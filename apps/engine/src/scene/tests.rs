@@ -368,19 +368,17 @@ fn long_lines_wrap_inside_the_frame() {
 }
 
 #[test]
-fn a_trailer_stays_inside_the_frame_while_its_wide_tracking_draws_in() {
-    let words = [
-        ("Never", 0.0, 0.5),
-        ("stop", 0.5, 1.0),
-        ("moving", 1.0, 1.5),
-    ];
+fn a_trailer_is_never_cut_by_the_box_it_paints_in_while_its_wide_tracking_draws_in() {
+    let words = [("Yeah,", 0.0, 0.5), ("absolutely", 0.5, 1.2)];
     let scene = Scene::new(
         &book(),
-        styled("trailer", &words, serde_json::json!({"font_size": 100})),
+        styled("trailer", &words, serde_json::json!({"font_size": 200})),
     );
     let width = scene.width as usize;
+    let bounds = scene.lines[0].bounds;
+    let (edge_left, edge_right) = (bounds.x() as usize, bounds.right() as usize);
     let mut renderer = Renderer::new(scene);
-    for at in [1.3, 1.5, 1.7] {
+    for at in [0.7, 0.9, 1.0, 1.1] {
         renderer.render(at);
         // The letters themselves, not the faint halo that reaches past them.
         let columns: Vec<usize> = renderer
@@ -395,8 +393,8 @@ fn a_trailer_stays_inside_the_frame_while_its_wide_tracking_draws_in() {
             *columns.iter().max().expect("the letters are drawn"),
         );
         assert!(
-            left >= width / 50 && right <= width - width / 50,
-            "at {at}s the line runs from {left} to {right} in a frame {width} wide"
+            left > edge_left + 1 && right + 1 < edge_right,
+            "at {at}s the letters run from {left} to {right}, in a box from {edge_left} to {edge_right}"
         );
     }
 }
