@@ -70,7 +70,7 @@
     },
     "pro": true
   },
- {
+  {
     "id": "builtin:depth",
     "name": "Depth",
     "config": {
