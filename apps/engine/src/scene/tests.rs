@@ -368,6 +368,40 @@ fn long_lines_wrap_inside_the_frame() {
 }
 
 #[test]
+fn a_trailer_stays_inside_the_frame_while_its_wide_tracking_draws_in() {
+    let words = [
+        ("Never", 0.0, 0.5),
+        ("stop", 0.5, 1.0),
+        ("moving", 1.0, 1.5),
+    ];
+    let scene = Scene::new(
+        &book(),
+        styled("trailer", &words, serde_json::json!({"font_size": 100})),
+    );
+    let width = scene.width as usize;
+    let mut renderer = Renderer::new(scene);
+    for at in [1.3, 1.5, 1.7] {
+        renderer.render(at);
+        // The letters themselves, not the faint halo that reaches past them.
+        let columns: Vec<usize> = renderer
+            .rgba()
+            .chunks(4)
+            .enumerate()
+            .filter(|(_, px)| px[3] >= 160)
+            .map(|(i, _)| i % width)
+            .collect();
+        let (left, right) = (
+            *columns.iter().min().expect("the letters are drawn"),
+            *columns.iter().max().expect("the letters are drawn"),
+        );
+        assert!(
+            left >= width / 50 && right <= width - width / 50,
+            "at {at}s the line runs from {left} to {right} in a frame {width} wide"
+        );
+    }
+}
+
+#[test]
 fn highlight_box_reserves_its_padding_so_words_never_touch() {
     let scene = Scene::new(&book(), input("highlight_box", WORDS, 3));
     let w = &scene.lines[0].words;

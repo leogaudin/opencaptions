@@ -293,23 +293,59 @@ pub(in crate::scene) fn reflow(fx: &Fx, widths: &[f32], after: &[f32]) -> Vec<f3
 /// Trailer: a film title card. A serif whose wide tracking slowly pulls in as each word fades out
 /// of a blur, a warm halo and grain inside the letters.
 pub(in crate::scene) fn trailer(fx: &Fx, canvas: &mut Pixmap) {
-    let tracks: Vec<f32> = fx
-        .words
-        .iter()
-        .map(|w| lerp(0.32, 0.03, cubic_out(w.a.max(0.0) / 1.5)) * w.fs)
-        .collect();
-    let widths: Vec<f32> = fx
-        .words
-        .iter()
-        .map(|w| w.w.ink_w + w.w.letters.len().saturating_sub(1) as f32 * tracks[w.i])
-        .collect();
-    // A title card's words stand well apart, and wider still while the letters are tracked wide.
-    let spaces: Vec<f32> = fx
-        .words
-        .iter()
-        .zip(&tracks)
-        .map(|(w, t)| 0.45 * w.fs + 3.0 * t)
-        .collect();
+    // The letters start tracked wide and the words well apart, then both draw in. `f` shrinks the
+    // two together (1 for the look as designed) so the widest row never leaves the frame.
+    let build = |f: f32| {
+        let tracks: Vec<f32> = fx
+            .words
+            .iter()
+            .map(|w| lerp(0.32, 0.03, cubic_out(w.a.max(0.0) / 1.5)) * w.fs * f)
+            .collect();
+        let widths: Vec<f32> = fx
+            .words
+            .iter()
+            .map(|w| w.w.ink_w + w.w.letters.len().saturating_sub(1) as f32 * tracks[w.i])
+            .collect();
+        let spaces: Vec<f32> = fx
+            .words
+            .iter()
+            .zip(&tracks)
+            .map(|(w, t)| 0.45 * w.fs * f + 3.0 * t)
+            .collect();
+        (tracks, widths, spaces)
+    };
+    let widest = |f: f32| {
+        let (_, widths, spaces) = build(f);
+        let rows = fx.words.iter().map(|w| w.w.row).max().map_or(0, |r| r + 1);
+        (0..rows)
+            .map(|row| {
+                let mut order: Vec<&Said> = fx.words.iter().filter(|w| w.w.row == row).collect();
+                order.sort_by(|a, b| a.w.ink_x.total_cmp(&b.w.ink_x));
+                let mut total: f32 = order.iter().map(|w| widths[w.i]).sum();
+                for pair in order.windows(2) {
+                    total +=
+                        pair[1].w.ink_x - (pair[0].w.ink_x + pair[0].w.ink_w) + spaces[pair[0].i];
+                }
+                total
+            })
+            .fold(0.0, f32::max)
+    };
+    let avail = 0.9 * fx.scene.width as f32;
+    let f = if widest(1.0) <= avail {
+        1.0
+    } else {
+        let (mut lo, mut hi) = (0.0_f32, 1.0_f32);
+        for _ in 0..12 {
+            let mid = (lo + hi) / 2.0;
+            if widest(mid) <= avail {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        lo
+    };
+    let (tracks, widths, spaces) = build(f);
     let starts = reflow(fx, &widths, &spaces);
     let Some(mut ink) = fx.layer() else { return };
     for w in fx.started() {
