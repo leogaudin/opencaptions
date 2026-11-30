@@ -87,11 +87,11 @@ describe("demo pages: one for each language", () => {
     assert.match(html.en as string, /<html lang="en">/);
   });
 
-  test("the sitemap lists each page once", () => {
+  test("the sitemap lists each page once: one per language, and the alternatives page", () => {
     const sitemap = read("sitemap.xml");
     assert.match(sitemap, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    assert.deepEqual(locs, codes().map(urlOf));
+    assert.deepEqual(locs, [...codes().map(urlOf), `${SITE_URL}alternatives/`]);
   });
 });
 
