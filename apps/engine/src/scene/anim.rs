@@ -157,8 +157,7 @@ pub(super) fn word_state(anim: Animation, w: &Placed, t: f32) -> WordState {
         | Animation::Embers
         | Animation::Shatter
         | Animation::Spray
-        | Animation::Resolve
-        | Animation::Spotlight => WordState {
+        | Animation::Resolve => WordState {
             enter: if t >= w.start - LEAD_S { 1.0 } else { 0.0 },
             ..steady
         },
@@ -219,8 +218,6 @@ pub(super) struct AnimTraits {
     pub wide: bool,
     /// The line is one row however long it is (it runs past the frame and glides).
     pub one_row: bool,
-    /// The look draws over the whole picture (it dims it), so the line's box is the frame.
-    pub whole_frame: bool,
 }
 
 fn reach_none(_fs: f32, _k: f32) -> f32 {
@@ -280,7 +277,6 @@ const fn fx(reach: fn(f32, f32) -> f32, lift: f32) -> AnimTraits {
         composed: true,
         wide: false,
         one_row: false,
-        whole_frame: false,
     }
 }
 
@@ -302,7 +298,6 @@ impl Animation {
             composed: false,
             wide: false,
             one_row: false,
-            whole_frame: false,
         };
 
         let lit = AnimTraits {
@@ -387,10 +382,6 @@ impl Animation {
             Animation::Shatter => wide(reach_shards, 0.5),
             Animation::Spray => fx(reach_some, 0.0),
             Animation::Resolve => fx(reach_near, 0.0),
-            Animation::Spotlight => AnimTraits {
-                whole_frame: true,
-                ..fx(reach_some, 0.0)
-            },
         }
     }
 }

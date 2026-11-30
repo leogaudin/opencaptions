@@ -94,7 +94,6 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 | `shatter` | Shatter | Showing it alone in the middle of the caption, punching in with a kick; when the next word lands it cracks into shards that are thrown out and fall. |
 | `spray` | Spray | Spraying it on through a stencil, left to right, in the highlight colours in turn, with overspray round the letters and two drips that run from where the paint is. |
 | `resolve` | Resolve | Sharpening it out of big blocks in the highlight colour into crisp letters in the text colour. |
-| `spotlight` | Spotlight | Dimming the picture except round the line, with a spot warmed by `glow_color` that travels to the word being said; the words nearest it are brightest. |
 
 The animations from `glint` on are drawn from layers, as a motion designer builds them: light, motion blur
 and mattes. They take their colours from the style: the letters are `text_color`, the highlight colours are
@@ -109,7 +108,7 @@ change the transcript.
 
 ## Presets
 
-The thirty-seven built-in looks are plain data in
+The thirty-six built-in looks are plain data in
 [`apps/web/src/lib/presets.json`](https://github.com/leogaudin/opencaptions/blob/main/apps/web/src/lib/presets.json),
 each a name and a complete style in this shape. They are shared by the web app, the API's tests and the iPhone
 app.

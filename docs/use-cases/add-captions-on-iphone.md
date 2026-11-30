@@ -20,7 +20,7 @@ downloaded. It needs iOS 18 or later.
    optimized for it. After that it loads in seconds.
 3. **Fix the words.** Double-tap a word to correct it. Names and jargon are the usual misses, and each speech model
    makes a few.
-4. **Pick a look.** The free app has Bold, Purple Punch, Rays, Karaoke and Plain, and Pro adds the other thirty-two.
+4. **Pick a look.** The free app has Bold, Purple Punch, Rays, Karaoke and Plain, and Pro adds the other thirty-one.
    Drag the caption to move it, and pinch to change its size.
 5. **Save.** Choose the size and frame rate. The video is saved as H.264, or as 10-bit HEVC when the original is HDR,
    and HDR stays HDR.

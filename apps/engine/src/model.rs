@@ -167,13 +167,11 @@ pub enum Animation {
     Spray,
     /// Each word sharpens out of big blocks into crisp letters.
     Resolve,
-    /// The picture dims except round the line, and a spot of light follows the word being said.
-    Spotlight,
 }
 
 impl Animation {
     /// Every animation, in the order the API and the editors list them.
-    pub const ALL: [Animation; 49] = [
+    pub const ALL: [Animation; 48] = [
         Animation::WordHighlight,
         Animation::HighlightBox,
         Animation::WordPop,
@@ -222,7 +220,6 @@ impl Animation {
         Animation::Shatter,
         Animation::Spray,
         Animation::Resolve,
-        Animation::Spotlight,
     ];
 }
 
@@ -579,7 +576,6 @@ mod tests {
             Animation::Shatter => 45,
             Animation::Spray => 46,
             Animation::Resolve => 47,
-            Animation::Spotlight => 48,
         };
         for (i, a) in Animation::ALL.into_iter().enumerate() {
             assert_eq!(place(a), i, "{a:?} is out of place");

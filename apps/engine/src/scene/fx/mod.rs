@@ -10,7 +10,7 @@
 //! preset is a starting point and every colour can be changed.
 
 use super::*;
-use tiny_skia::{BlendMode, MaskType, RadialGradient, StrokeDash};
+use tiny_skia::{BlendMode, MaskType, StrokeDash};
 
 mod exit;
 mod kit;
@@ -438,7 +438,6 @@ fn span(anim: Animation, w: &Placed) -> Option<f32> {
         Animation::Shatter => exit::BREAK_S,
         Animation::Spray => 1.3,
         Animation::Resolve => 0.45,
-        Animation::Spotlight => 0.35,
         _ => 0.0,
     })
 }
@@ -448,10 +447,6 @@ fn span(anim: Animation, w: &Placed) -> Option<f32> {
 pub(super) fn moving(anim: Animation, line: &Line, t: f32) -> bool {
     // The line comes up over a moment (and Reveal draws its rule through it).
     if t < line.start - LEAD_S + 0.75 {
-        return true;
-    }
-    // Spotlight gives the picture back as the line goes.
-    if anim == Animation::Spotlight && t > line.end + LINE_HOLD_S - light::SPOTLIGHT_OUT_S {
         return true;
     }
     line.words.iter().any(|w| {
@@ -496,7 +491,6 @@ impl Scene {
             Animation::Shatter => exit::shatter(&fx, canvas),
             Animation::Spray => texture::spray(&fx, canvas),
             Animation::Resolve => texture::resolve(&fx, canvas),
-            Animation::Spotlight => light::spotlight(&fx, canvas),
             _ => {}
         }
     }
