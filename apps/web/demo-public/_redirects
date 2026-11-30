@@ -1,4 +1,11 @@
 # Short addresses that stay valid if what they point at moves: for videos, press and store listings.
 /app https://apps.apple.com/app/id6820548922 302
+# The same listing with an App Store Connect campaign (ct=), so Analytics > Campaigns says where an install came from.
+/app/instagram https://apps.apple.com/app/id6820548922?ct=instagram 302
+/app/linkedin https://apps.apple.com/app/id6820548922?ct=linkedin 302
+/app/reddit https://apps.apple.com/app/id6820548922?ct=reddit 302
+/app/selfhst https://apps.apple.com/app/id6820548922?ct=selfhst 302
+/app/docs https://apps.apple.com/app/id6820548922?ct=docs 302
+/app/github https://apps.apple.com/app/id6820548922?ct=github 302
 /privacy https://github.com/leogaudin/opencaptions/blob/main/PRIVACY.md 302
 /support https://docs.opencaptions.app/support/ 302
