@@ -118,11 +118,12 @@ extension EngineSuites {
             #expect(await engine.watermarkRect() == nil)
             let marked = try await frame(Entitlements.watermarkText)
             let rect = try #require(await engine.watermarkRect(), "the preview keeps the mark in place by this")
-            #expect(rect.x > 200 && rect.y < 120 && rect.x + rect.width <= 540)
+            // A tall frame: below the header of the short-video apps (a tenth), above a fifth.
+            #expect(rect.x > 200 && rect.y >= 96 && rect.y + rect.height <= 192 && rect.x + rect.width <= 540)
             var corner = 0
             for (i, byte) in marked.rgba.enumerated() where i % 4 == 3 && byte != 0 {
                 let (x, y) = ((i / 4) % 540, (i / 4) / 540)
-                #expect(x > 200 && y < 120, "only in the top right: \(x),\(y)")
+                #expect(x > 200 && y >= 96 && y < 192, "only in the top right: \(x),\(y)")
                 corner += 1
             }
             #expect(corner > 100)
