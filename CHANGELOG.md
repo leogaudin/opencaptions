@@ -1,6 +1,41 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.5.0 (2026-11-30)
+
+### Changes
+- Fewer, better looks: eleven presets and word looks are gone, Rays is free and Paper is Pro
+
+### Documentation
+- What's new in 1.5.0
+
+### Features
+- Glint, Liquid, Depth, Trailer, Fill, Weight, Rays and Echo lead the presets and the demo opens on Glint; the App Store slides are captured in those looks
+- An alternatives page on the root domain, linked from the footer and the sitemap
+- Campaign addresses for the App Store listing, so analytics can say where installs come from
+- Embers, Shatter, Spray, Resolve and Spotlight
+
+### Fixes
+- Glint loses its star, Trailer opens the space between its tracked words, Block's rectangle clears sooner, Saber's glow settles earlier, and the Terminal look is removed
+- Trailer loses its dark vignette, and the Liquid preset is removed (the animation stays)
+- Format presets.json after the Liquid preset's removal
+- Trailer fits its widest row inside the frame while the wide tracking draws in
+- Trailer keeps every letter inside the box its line paints in, so the wide tracking never cuts a word's first letters
+- The free-export mark sits below the header of the short-video apps in a tall frame
+- A 4K export is no longer ended by the system for memory
+
+### Maintenance
+- The App Store slides stop where each look has drawn itself: the first on a line that has come in, the last once Depth has focused its word
+- The iPad slides leave the style sheet closed: the presets are beside the video there, and the sheet covered the caption
+- A script turns a clip into a promo reel: 9:16, captioned in one of the striking looks, with an outro for the app
+- Remove the promo script from the repository, it is personal tooling
+
+### Tests
+- The sitemap test expects the alternatives page beside one page per language
+- The mark is looked for below the header, where the engine now draws it in a tall frame
+
+### Revert
+- Spotlight is gone
 ## 1.4.0 (2026-11-27)
 
 ### Documentation
@@ -16,6 +51,7 @@ Every change to OpenCaptions, from its commit messages.
 
 ### Maintenance
 - The release steps push the tag first and main once npm has the version, since the plugin on main pins it
+- Release 1.4.0
 ## 1.3.4 (2026-11-24)
 
 ### Documentation
