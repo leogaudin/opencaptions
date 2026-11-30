@@ -39,4 +39,7 @@
   <url>
     <loc>https://opencaptions.app/id/</loc>
   </url>
+  <url>
+    <loc>https://opencaptions.app/alternatives/</loc>
+  </url>
 </urlset>

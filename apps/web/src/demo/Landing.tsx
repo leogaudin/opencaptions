@@ -68,6 +68,9 @@ function Nav() {
         <a href={DOCS_URL} {...external} className={linkClass}>
           {t("Docs")}
         </a>
+        <a href="/alternatives/" className={linkClass}>
+          {t("Alternatives")}
+        </a>
         <a href={GITHUB_URL} {...external} className={linkClass}>
           GitHub
         </a>
