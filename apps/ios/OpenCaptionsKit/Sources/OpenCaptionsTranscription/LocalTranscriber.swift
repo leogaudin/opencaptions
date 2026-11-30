@@ -50,7 +50,7 @@ public final class LocalTranscriber: Transcriber {
         case .parakeet: try await parakeet.download(id, megabytes: model.megabytes, progress: progress)
         case .appleSpeech: break
         }
-        // The default model is the one people use: have it loaded by the time they ask, as at launch.
+        // The default model is the one people use, just downloaded to be used: have it loaded by the time they ask.
         if id == SpeechModels.defaultID { preload(id) }
     }
 
@@ -65,10 +65,11 @@ public final class LocalTranscriber: Transcriber {
     }
 
     /// Lets go of the models in memory, for work that needs the memory more (a save, with 4K frames in
-    /// flight): the next transcription loads one again.
-    public func releaseModels() {
-        whisper.releaseModels()
-        parakeet.releaseModels()
+    /// flight): the next transcription loads one again. Returns once they are gone, so the work that
+    /// wanted the memory starts with it free.
+    public func releaseModels() async {
+        await whisper.releaseModels()
+        await parakeet.releaseModels()
     }
 
     public func transcribe(

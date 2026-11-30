@@ -2,6 +2,9 @@ import AVFoundation
 import CoreImage
 import Foundation
 import VideoToolbox
+#if canImport(UIKit)
+    import UIKit
+#endif
 
 public enum ExportError: Error, Equatable, Sendable, LocalizedError {
     case nothingToExport
@@ -199,12 +202,19 @@ public struct CaptionExporter: Sendable {
         guard writer.startWriting() else { throw ExportError.failed(writer.error?.localizedDescription ?? "cannot write") }
         writer.startSession(atSourceTime: .zero)
 
-        // Half-float working precision, so HDR values above reference white survive.
+        // Half-float working precision where there is HDR (written, or tone-mapped from), so values
+        // above reference white survive; 8 bits otherwise, half the memory for every picture in flight.
         // Nothing kept between frames: every frame is new, and a cache of each one's intermediate
         // pictures (a resized 4K frame is several megabytes) grows until the system ends the app.
-        let context = CIContext(options: [.workingFormat: CIFormat.RGBAh, .cacheIntermediates: false])
+        let hdr = toneMap || encoding.pixelFormat != kCVPixelFormatType_32BGRA
+        let context = CIContext(options: [
+            .workingFormat: hdr ? CIFormat.RGBAh : CIFormat.RGBA8, .cacheIntermediates: false,
+        ])
+        // When the system says memory is short, what the context holds goes at once, rather than
+        // at the next 30 frames: a warning ignored is the app ended a moment later.
+        let warned = MemoryWarnings()
         let bounds = CGRect(x: 0, y: 0, width: width, height: height)
-        var overlay: CIImage?
+        var overlay: CaptionFrame?
         var logged = 0
         var reportedPercent = -1
         var framesWritten = 0
@@ -214,7 +224,7 @@ public struct CaptionExporter: Sendable {
             try await ready(videoIn, writer: writer, reader: reader, audio: audio)
             guard let decoded = CMSampleBufferGetImageBuffer(sample), let pool = adaptor.pixelBufferPool else { return }
             // Unchanged since the last frame: the same overlay, no redraw.
-            if let frame = await engine.render(at: time.seconds) { overlay = frame.ciImage.scaled(by: encoding.overlayGain) }
+            if let frame = await engine.render(at: time.seconds) { overlay = frame }
             // Each frame holds tens of megabytes of pixel buffers; a pool per frame returns them
             // at once instead of whenever the long-running task next unwinds.
             try autoreleasepool {
@@ -226,15 +236,16 @@ public struct CaptionExporter: Sendable {
                 CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
                 guard let buffer else { throw ExportError.failed("out of memory") }
                 for (key, value) in encoding.attachments { CVBufferSetAttachment(buffer, key, value, .shouldPropagate) }
+                let captions = overlay.map { $0.ciImage.scaled(by: encoding.overlayGain) }
                 context.render(
-                    overlay.map { $0.composited(over: picture) } ?? picture, to: buffer, bounds: bounds,
+                    captions.map { $0.composited(over: picture) } ?? picture, to: buffer, bounds: bounds,
                     colorSpace: encoding.colorSpace)
                 // Calling into a writer that has failed raises an exception, which ends the app.
                 guard writer.status == .writing, adaptor.append(buffer, withPresentationTime: time) else {
                     throw ExportError.failed(writer.error?.localizedDescription ?? "cannot encode")
                 }
                 framesWritten += 1
-                if framesWritten % 30 == 0 { context.clearCaches() }
+                if framesWritten % 30 == 0 || warned.take() { context.clearCaches() }
             }
         }
         /// The frames for every slot before `until`, showing `held`.
@@ -382,5 +393,35 @@ extension CIImage {
     /// rather than clipped (a 1000-nit HDR peak is about five times SDR white).
     func toneMappedToSDR() -> CIImage {
         applyingFilter("CIToneMapHeadroom", parameters: ["inputSourceHeadroom": 4.93, "inputTargetHeadroom": 1.0])
+    }
+}
+
+/// Whether the system has warned that memory is short since the last time it was asked.
+final class MemoryWarnings: @unchecked Sendable {
+    private let lock = NSLock()
+    private var warned = false
+    private var observer: NSObjectProtocol?
+
+    init() {
+        #if canImport(UIKit)
+            observer = NotificationCenter.default.addObserver(
+                forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: nil
+            ) { [weak self] _ in
+                guard let self else { return }
+                self.lock.withLock { self.warned = true }
+            }
+        #endif
+    }
+
+    deinit {
+        if let observer { NotificationCenter.default.removeObserver(observer) }
+    }
+
+    /// True once after each warning.
+    func take() -> Bool {
+        lock.withLock {
+            defer { warned = false }
+            return warned
+        }
     }
 }

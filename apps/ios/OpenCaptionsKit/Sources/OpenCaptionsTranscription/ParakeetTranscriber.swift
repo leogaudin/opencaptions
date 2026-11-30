@@ -46,8 +46,9 @@ public final class ParakeetTranscriber: Transcriber {
         try FileManager.default.removeItem(at: folder)
     }
 
-    public func releaseModels() {
-        Task { [managers] in await managers.release() }
+    /// Lets go of the model in memory, and returns once it is gone.
+    public func releaseModels() async {
+        await managers.release()
     }
 
     /// Starts loading the downloaded model, so it is ready (or nearly) by the time someone has picked a

@@ -27,9 +27,9 @@ public final class WhisperKitTranscriber: Transcriber {
     }
 
     /// Lets go of the model in memory, for work that needs the memory more (a save, with 4K frames in
-    /// flight): the next transcription loads it again.
-    public func releaseModels() {
-        Task { [pipelines] in await pipelines.release() }
+    /// flight): the next transcription loads it again. Returns once it is gone.
+    public func releaseModels() async {
+        await pipelines.release()
     }
 
     /// Starts loading a downloaded model into memory, so that it is ready (or nearly) by the time
