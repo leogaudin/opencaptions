@@ -4,7 +4,7 @@
 //! itself rather than from a word's state (`WordState`), so a frame is redrawn while anything in the
 //! look moves (`moving`) and kept once it is still.
 //!
-//! Colours come from the style: the letters are `text_color` (or a word's own), `highlight_colors`
+//! Colours come from the style: the letters are `text_color`, `highlight_colors`
 //! are what the look paints in (a box, a swipe, echoes), `fill_colors` a gradient over the letters
 //! (gold, metal), `glow_color` its light, the outline `stroke_*` and the shadow `shadow_*`, so a
 //! preset is a starting point and every colour can be changed.
@@ -160,9 +160,9 @@ impl<'a> Fx<'a> {
         self.fill(px, path, fill, at);
     }
 
-    /// A word's own colour, or the style's text colour.
-    pub(super) fn ink_of(&self, w: &Said) -> Rgba {
-        w.w.color.unwrap_or(self.s.text_color)
+    /// The colour a word's letters are drawn in: the style's text colour.
+    pub(super) fn ink(&self) -> Rgba {
+        self.s.text_color
     }
 
     /// The style's gradient over a word's letters (top of the em box to the baseline, as `word_fill`

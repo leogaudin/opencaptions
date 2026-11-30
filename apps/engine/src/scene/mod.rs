@@ -24,9 +24,7 @@ mod tests;
 mod text;
 
 use crate::fonts::FontBook;
-use crate::model::{
-    Align, Animation, Background, Rgba, SceneInput, Style, TextCase, Word, cut, shifted,
-};
+use crate::model::{Align, Animation, Background, Rgba, SceneInput, Style, TextCase, cut, shifted};
 use anim::*;
 use draw::*;
 use ease::{ease_out_quad, lerp, linear, overshoot, ramp, wave};
@@ -146,12 +144,8 @@ struct Placed {
     chars: usize,
     /// Its place in the transcript, which decides which way it leans.
     index: usize,
-    /// How much larger than the style's size it is set: its row's scale in a stack times its look's.
+    /// How much larger than the style's size it is set: its row's scale in a stack.
     size: f32,
-    /// Its look's colour, in place of the style's text colour.
-    color: Option<Rgba>,
-    /// A square box of this colour behind it: a name's label.
-    label: Option<Rgba>,
     /// Which row of its line it is on, from the top.
     row: usize,
     /// Its letters, for the looks that take a word apart (empty for the others).

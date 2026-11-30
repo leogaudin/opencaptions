@@ -24,7 +24,7 @@ pub(in crate::scene) fn glint(fx: &Fx, canvas: &mut Pixmap) {
         let fill = if fx.is_act(w) {
             fx.gradient(w, fx.s.primary())
         } else {
-            paint(colour(fx.ink_of(w), 1.0))
+            paint(colour(fx.ink(), 1.0))
         };
         let dark = colour(fx.s.stroke_color, shown);
         let drop = at.pre_translate(0.0, 0.125 * w.fs);
@@ -146,7 +146,7 @@ pub(in crate::scene) fn saber(fx: &Fx, canvas: &mut Pixmap) {
         }
         let shown = cubic_out((w.a - 0.3) / 0.3);
         if shown > 0.0 {
-            let mut fill = fx.gradient(w, fx.ink_of(w));
+            let mut fill = fx.gradient(w, fx.ink());
             fill.shader.apply_opacity(shown);
             fx.fill(&mut face, path, &fill, Transform::identity());
         }
@@ -191,7 +191,7 @@ pub(in crate::scene) fn signal(fx: &Fx, canvas: &mut Pixmap) {
         let g = 1.0 - w.into(0.34);
         let n = w.w.index as u32;
         let d = 0.024 * w.fs + 0.18 * w.fs * g * (0.5 + hash(frame * 13 + n));
-        let [r, gr, b, _] = fx.ink_of(w).0;
+        let [r, gr, b, _] = fx.ink().0;
         for (c, dx) in [
             (Rgba([r, 0, 0, 255]), -d),
             (Rgba([0, gr, 0, 255]), 0.0),
@@ -346,7 +346,7 @@ pub(in crate::scene) fn trailer(fx: &Fx, canvas: &mut Pixmap) {
     let Some(mut ink) = fx.layer() else { return };
     for w in fx.started() {
         let shift = starts[w.i] - w.w.ink_x;
-        let fill = paint(colour(fx.ink_of(w), 1.0));
+        let fill = paint(colour(fx.ink(), 1.0));
         let soft = 0.083 * w.fs * (1.0 - cubic_out(w.a / 0.8));
         let alpha = cubic_out(w.a / 0.7);
         let Some(mut one) = fx.layer() else { continue };
@@ -403,7 +403,7 @@ pub(in crate::scene) fn rays(fx: &Fx, canvas: &mut Pixmap) {
             0.0,
             (0.0, 0.0),
         );
-        fx.fill(&mut ink, path, &paint(colour(fx.ink_of(w), p)), at);
+        fx.fill(&mut ink, path, &paint(colour(fx.ink(), p)), at);
         let glow = p * if fx.is_act(w) { 1.0 } else { 0.3 };
         fx.fill(&mut light, path, &paint(colour(WHITE, glow)), at);
     }
@@ -517,7 +517,7 @@ pub(in crate::scene) fn depth(fx: &Fx, canvas: &mut Pixmap) {
         let dx = pan * (1.0 + 0.15 * d.clamp(-1.0, 1.0));
         let dy = sine((fx.t * 1.3 + w.i as f32 * 1.7) / std::f32::consts::TAU) * 0.04 * w.fs;
         let at = about(w.centre(), (scale, scale), 0.0, (dx, dy)).post_concat(camera);
-        fx.fill(&mut one, path, &paint(colour(fx.ink_of(w), 1.0)), at);
+        fx.fill(&mut one, path, &paint(colour(fx.ink(), 1.0)), at);
         let sharp = 1.0 - near;
         let shade_sigma = s.shadow_blur / 2.0 + soft;
         let Some(extent) = extent_of(&one) else {
@@ -757,7 +757,7 @@ pub(in crate::scene) fn fill(fx: &Fx, canvas: &mut Pixmap) {
             fx.edge(
                 &mut ink,
                 path,
-                colour(fx.ink_of(w), shown),
+                colour(fx.ink(), shown),
                 (0.034 * w.fs).max(1.0),
                 Transform::identity(),
             );
@@ -864,9 +864,9 @@ pub(in crate::scene) fn mirror(fx: &Fx, canvas: &mut Pixmap) {
             (0.0, 0.0),
         );
         let c = if fx.is_act(w) {
-            fx.ink_of(w)
+            fx.ink()
         } else {
-            mix(fx.ink_of(w), BLACK, 0.07)
+            mix(fx.ink(), BLACK, 0.07)
         };
         let soft = 0.065 * w.fs * (1.0 - p);
         if soft > 0.6 || p < 1.0 {

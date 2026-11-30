@@ -20,7 +20,7 @@ import {
   type Transcript,
   unwrap,
 } from "./client.ts";
-import { type CaptionLine, captionLines, mergeWords, setWord, shuffleVariants } from "./engine.ts";
+import { type CaptionLine, captionLines, mergeWords, setWord } from "./engine.ts";
 import { findLook, LOOKS } from "./looks.ts";
 
 /** How far a job has got, from 0 to 1, and what it is doing. */
@@ -182,7 +182,7 @@ export async function waitForJob(
 
 /**
  * The project's style set to a look, with changes over it; without a look the changes go over the
- * style it has. A look with word variants deals them to the words, as picking it in an editor does.
+ * style it has.
  */
 export async function setStyle(
   client: Api,
@@ -192,11 +192,7 @@ export async function setStyle(
 ): Promise<StyleConfig> {
   const project = await getProject(client, projectId);
   const style = styled(project.style_config, look, changes);
-  const transcript = look ? await dealt(project.transcript ?? undefined, style) : undefined;
-  return (
-    (await update(client, projectId, { style_config: style, ...(transcript && { transcript }) }))
-      .style_config ?? style
-  );
+  return (await update(client, projectId, { style_config: style })).style_config ?? style;
 }
 
 /** A look with changes over it; without a look the changes go over `current`. */
@@ -208,11 +204,6 @@ export function styled(
   // A project never styled draws as the first look, so changes alone go over that.
   const base = look ? findLook(look).config : (current ?? LOOKS[0]?.config);
   return { ...base, ...changes } as StyleConfig;
-}
-
-export async function dealt(transcript: Transcript | undefined, style: StyleConfig) {
-  const count = style.variants?.length ?? 0;
-  return transcript && count > 0 ? shuffleVariants(transcript, count) : undefined;
 }
 
 /** A transcript's captions as they show, and every word with its index. */
@@ -410,16 +401,7 @@ export async function captionVideo(
       });
     }
   }
-  await afterTranscript(client, projectId);
   return saveVideo(client, projectId, saveOnly(save), progress, deadline);
-}
-
-/** A look's word variants go to the words once there are words to give them to. */
-async function afterTranscript(client: Api, projectId: string): Promise<void> {
-  const project = await getProject(client, projectId);
-  const transcript =
-    project.style_config && (await dealt(project.transcript ?? undefined, project.style_config));
-  if (transcript) await update(client, projectId, { transcript });
 }
 
 export function saveOnly(save: Destination): Destination {
@@ -440,6 +422,5 @@ export async function resume(
     const output = await downloadVideo(client, ticket.project_id, ticket.save);
     return { done: true, project_id: ticket.project_id, output };
   }
-  await afterTranscript(client, ticket.project_id);
   return saveVideo(client, ticket.project_id, ticket.save, progress, deadline);
 }

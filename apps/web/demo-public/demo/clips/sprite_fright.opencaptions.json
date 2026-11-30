@@ -327,8 +327,7 @@
     "extrude_back": "#00000000",
     "align": "center",
     "letter_spacing": 0,
-    "stretch": 1,
-    "variants": []
+    "stretch": 1
   },
   "caption_offset_ms": 0
 }

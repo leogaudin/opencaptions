@@ -1,7 +1,7 @@
 /**
  * The caption engine, through the same WebAssembly file the web editor loads: a word is fixed, a
- * look's word variants dealt, a frame drawn and a file's FFmpeg command made by the code every
- * editor and the render server use, never by a second implementation here.
+ * frame drawn and a file's FFmpeg command made by the code every editor and the render server use,
+ * never by a second implementation here.
  */
 import { readdir, readFile } from "node:fs/promises";
 import type { StyleConfig, Transcript } from "./client.ts";
@@ -21,7 +21,6 @@ interface Exports {
     textPtr: number,
     textLen: number,
   ): number;
-  oc_shuffle_variants(ptr: number, len: number, count: number, seed: number): number;
   oc_loudness_new(sampleRate: number): number;
   oc_loudness_push(meter: number, ptr: number, len: number): number;
   oc_loudness_finish(meter: number, ptr: number, len: number): number;
@@ -108,13 +107,6 @@ export async function mergeWords(
 ): Promise<Transcript> {
   const x = await exports();
   return result(x, x.oc_merge_words(...json(x, t), index, count, ...text(x, word)));
-}
-
-/** Deals every word one of `count` looks, or the style's own, as picking such a look does. */
-export async function shuffleVariants(t: Transcript, count: number): Promise<Transcript> {
-  const x = await exports();
-  const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
-  return result(x, x.oc_shuffle_variants(...json(x, t), count, seed));
 }
 
 /**

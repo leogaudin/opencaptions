@@ -1536,12 +1536,6 @@ export interface components {
              * @default 1
              */
             stretch: number;
-            /**
-             * Variants
-             * @description Looks a word can be given instead of the style's own (a word's variant is an index into this)
-             * @default []
-             */
-            variants: components["schemas"]["WordVariant"][];
         };
         /**
          * SubtitleExportLinks
@@ -1864,59 +1858,6 @@ export interface components {
              * @default 1
              */
             confidence: number;
-            /** Variant */
-            variant?: number | null;
-        };
-        /**
-         * WordVariant
-         * @description How one word differs from the style's look; what is left out is the style's own.
-         */
-        WordVariant: {
-            /**
-             * Font
-             * @description Font family for the word
-             */
-            font?: string | null;
-            /**
-             * Scale
-             * @description A multiple of the style's font size
-             */
-            scale?: number | null;
-            /**
-             * Italic
-             * @description Letters leaned to the right
-             */
-            italic?: boolean | null;
-            /**
-             * Text Case
-             * @description 'upper' sets the word in capitals
-             */
-            text_case?: ("none" | "upper") | null;
-            /**
-             * Text Color
-             * @description Colour of the letters
-             */
-            text_color?: string | null;
-            /**
-             * Letter Spacing
-             * @description Extra space after each letter, in font sizes
-             */
-            letter_spacing?: number | null;
-            /**
-             * Stretch
-             * @description Letters drawn wider (above 1) or narrower
-             */
-            stretch?: number | null;
-            /**
-             * Accent
-             * @description Set in the style's first highlight colour, so the accent follows it
-             */
-            accent?: boolean | null;
-            /**
-             * Box Color
-             * @description A square box of this colour behind the word: a label
-             */
-            box_color?: string | null;
         };
     };
     responses: never;

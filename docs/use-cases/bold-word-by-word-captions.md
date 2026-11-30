@@ -25,7 +25,7 @@ animation and the timing.
 ## What it costs
 
 The web editor is free to self-host, with every look. In the [iPhone app](../guides/iphone-app.md#free-and-pro) Bold,
-Purple Punch, Karaoke, Paper and Plain are free, up to 1080p at 30 fps with a small mark. Pro is one purchase, with
+Purple Punch, Rays, Karaoke and Plain are free, up to 1080p at 30 fps with a small mark. Pro is one purchase, with
 no subscription.
 
 ## Questions

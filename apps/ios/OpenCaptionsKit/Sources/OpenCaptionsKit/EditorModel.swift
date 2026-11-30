@@ -193,21 +193,6 @@ public final class EditorModel {
         enqueue { try await engine.setWord($0, index: index, text: text) }
     }
 
-    /// Gives one word the look `variant` of the style (an index into its variants), or the style's own
-    /// with nil. The text and timing stay; the change is saved like any other edit.
-    public func setVariant(index: Int, variant: Int?) {
-        let engine = engine
-        enqueue { try await engine.setVariant($0, index: index, variant: variant) }
-    }
-
-    /// Deals the style's looks to the words at random, in the engine: another seed each time, so asking
-    /// again deals again. A style with no looks leaves the words as they are.
-    public func shuffleLooks(seed: UInt32 = .random(in: .min ... .max)) {
-        let (engine, count) = (engine, project.styleConfig.variants.count)
-        guard count > 0 else { return }
-        enqueue { try await engine.shuffleVariants($0, count: count, seed: seed) }
-    }
-
     /// The captions as a subtitle file in a temporary folder, named after the project: the cues are the
     /// caption lines on the video, with the caption offset, written by the engine as the server's are.
     public func subtitleFile(_ format: SubtitleFormat) async throws -> URL {
@@ -278,8 +263,6 @@ public final class EditorModel {
             $0 = preset.config
             ($0.positionX, $0.positionY, $0.fontSize, $0.wordsPerLine) = (x, y, size, words)
         }
-        // A preset with looks is for mixing them: the words get theirs at random, and can be changed.
-        shuffleLooks()
     }
 
     /// Changes how the rows sit in the block, moving the block to its edge or back to the middle when that is

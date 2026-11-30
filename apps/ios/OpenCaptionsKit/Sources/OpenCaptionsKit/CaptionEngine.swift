@@ -216,15 +216,12 @@ public actor CaptionEngine {
     /// picker shows. The same drawing as the preview and the export, so a tile cannot disagree with
     /// the result. Each is drawn in a scene of its own, so a preview open at the same time carries on
     /// unaffected. Fonts must have been made available (`ensureFont`) already.
-    /// `variants` gives the word at each place its look (nil, or no entry, is the style's own).
     public func samples(
-        of styles: [StyleConfig], words: [String], variants: [Int?] = [], width: Int, height: Int
+        of styles: [StyleConfig], words: [String], width: Int, height: Int
     ) -> [CaptionFrame?] {
         let step = 0.4
         let spoken = words.enumerated().map { i, text in
-            Word(
-                text: text, start: Double(i) * step, end: Double(i + 1) * step,
-                variant: i < variants.count ? variants[i] : nil)
+            Word(text: text, start: Double(i) * step, end: Double(i + 1) * step)
         }
         let transcript = Transcript(
             language: "en", languageDetection: .manual, duration: Double(words.count) * step,
@@ -342,20 +339,6 @@ public actor CaptionEngine {
         let (ptr, len) = try put(json: t)
         let (tp, tl) = put(text)
         return try decoded(oc_set_word(ptr, len, UInt32(index), tp, tl), as: Transcript.self)
-    }
-
-    /// Gives one word the look `variant` of the style (an index into its variants), or the style's own
-    /// with nil, keeping its text and timing.
-    public func setVariant(_ t: Transcript, index: Int, variant: Int?) throws -> Transcript {
-        let (ptr, len) = try put(json: t)
-        return try decoded(oc_set_variant(ptr, len, UInt32(index), Int32(variant ?? -1)), as: Transcript.self)
-    }
-
-    /// Deals every word one of the style's `count` looks, or its own, at random from `seed`: the same
-    /// seed gives the same looks, another seed deals again. Text and timing stay.
-    public func shuffleVariants(_ t: Transcript, count: Int, seed: UInt32) throws -> Transcript {
-        let (ptr, len) = try put(json: t)
-        return try decoded(oc_shuffle_variants(ptr, len, UInt32(count), seed), as: Transcript.self)
     }
 
     /// How loud the voice is through `samples` (mono, at `sampleRate`), for the Pulse look: the

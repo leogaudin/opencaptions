@@ -16,9 +16,6 @@ class Word(BaseModel):
     start: float = Field(ge=0.0, description="seconds from start of audio")
     end: float = Field(ge=0.0, description="seconds from start of audio")
     confidence: float = Field(default=1.0, ge=0.0, le=1.0)
-    # The word's look: an index into the style's variants, None for the style's own. One past the
-    # end draws as the style's own and is kept, so a preset with more looks gives it back.
-    variant: int | None = Field(default=None, ge=0)
 
 
 class TranscriptSegment(BaseModel):
@@ -152,37 +149,6 @@ class PasswordResetConfirm(BaseModel):
 
 
 # Style config
-
-
-class WordVariant(BaseModel):
-    """How one word differs from the style's look; what is left out is the style's own."""
-
-    font: str | None = Field(default=None, description="Font family for the word")
-    scale: float | None = Field(
-        default=None, ge=0.3, le=3.0, description="A multiple of the style's font size"
-    )
-    italic: bool | None = Field(default=None, description="Letters leaned to the right")
-    text_case: Literal["none", "upper"] | None = Field(
-        default=None, description="'upper' sets the word in capitals"
-    )
-    text_color: str | None = Field(
-        default=None, pattern=r"^#[0-9A-Fa-f]{6}$", description="Colour of the letters"
-    )
-    letter_spacing: float | None = Field(
-        default=None, ge=-0.2, le=1.0, description="Extra space after each letter, in font sizes"
-    )
-    stretch: float | None = Field(
-        default=None, ge=0.5, le=2.0, description="Letters drawn wider (above 1) or narrower"
-    )
-    accent: bool | None = Field(
-        default=None,
-        description="Set in the style's first highlight colour, so the accent follows it",
-    )
-    box_color: str | None = Field(
-        default=None,
-        pattern=r"^#[0-9A-Fa-f]{6}$",
-        description="A square box of this colour behind the word: a label",
-    )
 
 
 class StyleConfig(BaseModel):
@@ -380,12 +346,6 @@ class StyleConfig(BaseModel):
         ge=0.5,
         le=2.0,
         description="How much wider (or narrower, below 1) the letters are drawn than the face",
-    )
-    variants: list[WordVariant] = Field(
-        default=[],
-        max_length=6,
-        description="Looks a word can be given instead of the style's own (a word's variant is an "
-        "index into this)",
     )
 
     @model_validator(mode="before")

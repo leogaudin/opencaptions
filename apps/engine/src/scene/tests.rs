@@ -1915,7 +1915,7 @@ fn a_glow_lies_under_the_extrusion_and_surrounds_it() {
     );
 }
 
-// Word looks: a style's variants, and a word's choice of one.
+// A family with an italic of its own.
 
 fn serif_book() -> FontBook<'static> {
     let mut b = FontBook::new();
@@ -1927,73 +1927,6 @@ fn serif_book() -> FontBook<'static> {
         b.add(font).unwrap();
     }
     b
-}
-
-/// Three words on one row, the middle one given look `variant`, over a style with these looks.
-fn with_looks(variants: serde_json::Value, variant: Option<u32>) -> SceneInput {
-    let mut scene = styled(
-        "none",
-        &[("xxx", 0.0, 0.5), ("xxx", 0.5, 1.0), ("xxx", 1.0, 1.5)],
-        serde_json::json!({ "variants": variants }),
-    );
-    scene.transcript.segments[0].words[1].variant = variant;
-    scene
-}
-
-#[test]
-fn a_word_with_a_look_is_set_at_its_scale_on_the_rows_baseline() {
-    let looks = serde_json::json!([{ "scale": 0.5 }]);
-    let plain = Scene::new(&serif_book(), with_looks(looks.clone(), None));
-    let small = Scene::new(&serif_book(), with_looks(looks, Some(0)));
-    let (a, b) = (&small.lines[0].words[0], &small.lines[0].words[1]);
-    assert_eq!((a.size, b.size), (1.0, 0.5));
-    assert_eq!(a.baseline, b.baseline, "one baseline for the row");
-    assert!(b.slot.width() < plain.lines[0].words[1].slot.width() * 0.6);
-    let (ga, gb) = (a.glyphs.as_ref().unwrap(), b.glyphs.as_ref().unwrap());
-    assert!(
-        gb.bounds().height() < ga.bounds().height() * 0.6,
-        "drawn smaller"
-    );
-    assert!(
-        (ga.bounds().bottom() - gb.bounds().bottom()).abs() < 1.0,
-        "and standing on the same line"
-    );
-    // The gap after a small word is small too.
-    let (c_plain, c_small) = (&plain.lines[0].words[2], &small.lines[0].words[2]);
-    assert!(c_small.slot.x() < c_plain.slot.x());
-}
-
-#[test]
-fn a_look_past_the_end_draws_as_the_base_look() {
-    let looks = serde_json::json!([{ "scale": 0.5, "text_color": "#00FF00" }]);
-    let frame = |variant| {
-        let mut r = Renderer::new(Scene::new(
-            &serif_book(),
-            with_looks(looks.clone(), variant),
-        ));
-        r.render(0.7);
-        r.rgba().to_vec()
-    };
-    assert_eq!(frame(Some(7)), frame(None));
-    assert_ne!(frame(Some(0)), frame(None));
-}
-
-#[test]
-fn a_look_can_change_a_words_face_colour_and_case() {
-    let looks = serde_json::json!([
-        { "font": "Instrument Serif", "text_color": "#00FF00", "text_case": "upper" }
-    ]);
-    let mut r = Renderer::new(Scene::new(&serif_book(), with_looks(looks, Some(0))));
-    r.render(0.7);
-    let green = r
-        .rgba()
-        .chunks(4)
-        .filter(|p| p[3] == 255 && p[1] > 200 && p[0] < 60 && p[2] < 60)
-        .count();
-    assert!(green > 100, "the word is painted in its own colour");
-    let word = &r.scene().lines[0].words[1];
-    assert_eq!(word.chars, 3);
-    assert_eq!(word.color, Some(Rgba([0, 255, 0, 255])));
 }
 
 #[test]
@@ -2051,42 +1984,6 @@ fn an_italic_family_uses_its_italic_and_is_not_leaned_again() {
     assert_eq!(p.ink_w, l.ink_w);
     assert!(
         l.glyphs.as_ref().unwrap().bounds().right() > p.glyphs.as_ref().unwrap().bounds().right()
-    );
-}
-
-#[test]
-fn an_accent_word_follows_the_highlight_colour_unless_it_has_its_own() {
-    let mut input = with_looks(
-        serde_json::json!([{ "accent": true }, { "accent": true, "text_color": "#00FF00" }]),
-        Some(0),
-    );
-    input.style.highlight_colors = vec![Rgba([255, 0, 0, 255])];
-    let scene = Scene::new(&serif_book(), input.clone());
-    assert_eq!(scene.lines[0].words[1].color, Some(Rgba([255, 0, 0, 255])));
-    assert_eq!(scene.lines[0].words[0].color, None);
-    input.transcript.segments[0].words[1].variant = Some(1);
-    let own = Scene::new(&serif_book(), input);
-    assert_eq!(own.lines[0].words[1].color, Some(Rgba([0, 255, 0, 255])));
-}
-
-#[test]
-fn a_boxed_word_has_a_square_box_behind_it() {
-    let looks = serde_json::json!([{ "box_color": "#00FF00", "scale": 0.8 }]);
-    let mut r = Renderer::new(Scene::new(&serif_book(), with_looks(looks, Some(0))));
-    r.render(0.7);
-    let slot = r.scene().lines[0].words[1].slot;
-    let (x, y) = (slot.x() as usize + 1, slot.y() as usize + 1);
-    let at = |x: usize, y: usize| {
-        let i = (y * 1080 + x) * 4;
-        r.rgba()[i..i + 4].to_vec()
-    };
-    // The corner of the box is its colour: a square, not rounded.
-    assert_eq!(at(x, y), vec![0, 255, 0, 255]);
-    // Another word has none.
-    let other = r.scene().lines[0].words[0].slot;
-    assert_ne!(
-        at(other.x() as usize + 1, other.y() as usize + 1),
-        vec![0, 255, 0, 255]
     );
 }
 

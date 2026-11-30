@@ -24,7 +24,6 @@ pytestmark = pytest.mark.skipif(not _IOS.is_dir(), reason="needs the iOS app's s
 
 def test_the_ios_transcript_fixture_is_a_valid_api_transcript() -> None:
     raw = json.loads(_FIXTURE.read_text())
-    # A word without a look has no `variant`; the API says so with None, which the phone leaves out.
     assert Transcript.model_validate(raw).model_dump(exclude_none=True) == raw
 
 

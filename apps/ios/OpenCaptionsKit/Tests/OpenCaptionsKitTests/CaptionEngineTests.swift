@@ -71,39 +71,6 @@ extension EngineSuites {
             #expect(Set(frames.compactMap { $0?.rgba }).count == presets.count, "no two presets look the same")
         }
 
-        @Test func aPresetThatMixesLooksShowsThemOnItsSampleWords() async throws {
-            try await engine.registerBundledFonts(in: Repo.fonts)
-            let editorial = try #require(try Presets.load(from: Repo.presets).first { $0.id == "builtin:editorial" })
-            #expect(editorial.config.variants.count == 4)
-            let shown = try #require(editorial.tileVariants)
-            #expect(shown.count == 3 && shown.allSatisfy { $0 == nil || $0! < editorial.config.variants.count })
-            let words = ["Make", "it", "pop"]
-            let plain = await engine.samples(of: [editorial.config], words: words, width: 600, height: 300)
-            let mixed = await engine.samples(
-                of: [editorial.config], words: words, variants: shown, width: 600, height: 300)
-            #expect(try #require(mixed[0]).rgba != (try #require(plain[0])).rgba, "the looks are drawn")
-        }
-
-        @Test func anAccentWordIsInTheHighlightColourWhateverItIs() async throws {
-            try await engine.registerBundledFonts(in: Repo.fonts)
-            let editorial = try #require(try Presets.load(from: Repo.presets).first { $0.id == "builtin:editorial" })
-            let accent = try #require(editorial.config.variants.firstIndex { $0.accent == true })
-            var blue = editorial.config
-            blue.highlightColors = ["#0000FF"]
-            func count(_ style: StyleConfig, red: Bool) async throws -> Int {
-                let frames = await engine.samples(
-                    of: [style], words: ["Make", "it", "pop"], variants: [accent, accent, accent], width: 600, height: 300)
-                let rgba = try #require(frames[0]).rgba
-                return stride(from: 0, to: rgba.count, by: 4).filter { i in
-                    let (r, b) = (rgba[i], rgba[i + 2])
-                    return rgba[i + 3] > 200 && (red ? r > 150 && b < 90 : b > 150 && r < 90)
-                }.count
-            }
-            #expect(try await count(editorial.config, red: true) > 200, "the preset's own highlight is red")
-            #expect(try await count(blue, red: true) == 0, "a blue highlight leaves no red word")
-            #expect(try await count(blue, red: false) > 200, "the accent word is blue")
-        }
-
         @Test func aWatermarkIsDrawnByTheEngineInTheTopRightOfEveryFrame() async throws {
             try await engine.registerBundledFonts(in: Repo.fonts)
             let style = try Repo.defaultStyle()
@@ -245,36 +212,6 @@ extension EngineSuites {
             await #expect(throws: EngineError.self) {
                 try await engine.setWord(t, index: 9, text: "x")
             }
-        }
-
-        @Test func aWordIsGivenALookAndLosesItAgain() async throws {
-            let t = try Repo.transcript()
-            let styled = try await engine.setVariant(t, index: 2, variant: 4)
-            #expect(styled.words[2].variant == 4 && styled.words[1].variant == nil)
-            #expect(styled.words.map(\.text) == t.words.map(\.text), "the text stays")
-            #expect(styled.words[2].start == t.words[2].start && styled.words[2].end == t.words[2].end)
-            let renamed = try await engine.setWord(styled, index: 2, text: "tres")
-            #expect(renamed.words[2].variant == 4, "a look survives a rename")
-            let cleared = try await engine.setVariant(styled, index: 2, variant: nil)
-            #expect(cleared.words[2].variant == nil)
-            await #expect(throws: EngineError.self) {
-                try await engine.setVariant(t, index: 9, variant: 0)
-            }
-        }
-
-        @Test func looksAreDealtFromASeedAndAnotherSeedDealsAgain() async throws {
-            let t = try Repo.transcript()
-            let a = try await engine.shuffleVariants(t, count: 5, seed: 7)
-            let again = try await engine.shuffleVariants(t, count: 5, seed: 7)
-            #expect(a.words.map(\.variant) == again.words.map(\.variant))
-            #expect(a.words.map(\.text) == t.words.map(\.text), "the text stays")
-            #expect(a.words.allSatisfy { ($0.variant ?? 0) < 5 })
-            var differs = false
-            for seed in UInt32(0)..<40 {
-                let other = try await engine.shuffleVariants(t, count: 5, seed: seed)
-                differs = differs || other.words.map(\.variant) != a.words.map(\.variant)
-            }
-            #expect(differs)
         }
 
         @Test func subtitlesAreTheCaptionLinesWithTheOffset() async throws {

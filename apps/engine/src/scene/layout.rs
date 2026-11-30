@@ -76,45 +76,6 @@ pub(super) fn pixel_bounds(r: Rect, margin: f32, width: u32, height: u32) -> Int
     IntRect::from_ltrb(x0, y0, x1, y1).unwrap_or(IntRect::from_xywh(0, 0, 1, 1).unwrap())
 }
 
-/// How one word is set: the style's look with the word's variant laid over it.
-struct Look {
-    /// The face it is drawn with, and the lean it is given for want of an italic one.
-    face: usize,
-    italic: bool,
-    sheared: bool,
-    /// Its size against the style's, the width of its gaps and its row's share of the baseline.
-    scale: f32,
-    tracking: Tracking,
-    case: TextCase,
-    color: Option<Rgba>,
-    label: Option<Rgba>,
-    /// Whether the word has a look of its own (a variant the style defines).
-    own: bool,
-}
-
-fn look_of(book: &FontBook, style: &Style, word: &Word) -> Look {
-    let variant = word.variant.and_then(|i| style.variants.get(i as usize));
-    let v = variant.cloned().unwrap_or_default();
-    let italic = v.italic.unwrap_or(style.italic);
-    let (face, sheared) = book.styled(v.font.as_deref().unwrap_or(&style.font), italic);
-    Look {
-        face,
-        italic,
-        sheared,
-        scale: v.scale.unwrap_or(1.0),
-        tracking: Tracking {
-            spacing: v.letter_spacing.unwrap_or(style.letter_spacing),
-            stretch: v.stretch.unwrap_or(style.stretch),
-        },
-        case: v.text_case.unwrap_or(style.text_case),
-        color: v
-            .text_color
-            .or_else(|| v.accent.unwrap_or(false).then(|| style.highlight(0))),
-        label: v.box_color,
-        own: variant.is_some(),
-    }
-}
-
 impl Scene {
     pub fn new(book: &FontBook, input: SceneInput) -> Self {
         // Encoders need even dimensions; the overlay must match the frame exactly.
@@ -129,7 +90,7 @@ impl Scene {
         } else {
             (fs * 0.6, fs * 0.3)
         };
-        let primary = book.styled(&style.font, style.italic).0;
+        let (primary, sheared) = book.styled(&style.font, style.italic);
         let fallbacks: Vec<usize> = input
             .fallback_fonts
             .iter()
@@ -159,7 +120,7 @@ impl Scene {
                 + style.glow_blur * 3.0
                 + style.stroke_width)
                 * k
-                + if style.italic || style.variants.iter().any(|v| v.italic == Some(true)) {
+                + if style.italic {
                     fs * ITALIC_SKEW * k
                 } else {
                     0.0
@@ -176,25 +137,21 @@ impl Scene {
             .map(|range| {
                 let first = range.start;
                 let chunk = &words[range];
-                let looks: Vec<Look> = chunk.iter().map(|w| look_of(book, &style, w)).collect();
                 let texts: Vec<String> = chunk
                     .iter()
-                    .zip(&looks)
-                    .map(|(w, look)| match look.case {
+                    .map(|w| match style.text_case {
                         TextCase::Upper => w.text.to_uppercase(),
                         TextCase::None => w.text.clone(),
                     })
                     .collect();
                 let faces: Vec<usize> = texts
                     .iter()
-                    .zip(&looks)
-                    .map(|(text, look)| book.for_text(look.face, &fallbacks, text))
+                    .map(|text| book.for_text(primary, &fallbacks, text))
                     .collect();
                 // A real italic is drawn as designed; a letter from another face is leaned.
-                let leans: Vec<bool> = looks
+                let leans: Vec<bool> = faces
                     .iter()
-                    .zip(&faces)
-                    .map(|(look, face)| look.italic && (look.sheared || face != &look.face))
+                    .map(|&face| style.italic && (sheared || face != primary))
                     .collect();
                 let lean = Transform::from_row(1.0, 0.0, -ITALIC_SKEW, 1.0, 0.0, 0.0);
                 let shaped: Vec<_> = texts
@@ -202,7 +159,7 @@ impl Scene {
                     .enumerate()
                     .map(|(i, text)| {
                         let (glyphs, advance) =
-                            shape_tracked(book.face(faces[i]), text, fs, looks[i].tracking);
+                            shape_tracked(book.face(faces[i]), text, fs, tracking);
                         let glyphs = if leans[i] {
                             glyphs.and_then(|p| p.transform(lean))
                         } else {
@@ -219,8 +176,7 @@ impl Scene {
                         if style.animation != Animation::LetterRise {
                             return vec![];
                         }
-                        let letters =
-                            cluster_paths(book.face(faces[i]), text, fs, looks[i].tracking);
+                        let letters = cluster_paths(book.face(faces[i]), text, fs, tracking);
                         if leans[i] {
                             letters
                                 .into_iter()
@@ -243,7 +199,7 @@ impl Scene {
                         if !apart {
                             return vec![];
                         }
-                        let mut letters = letters(book.face(faces[i]), text, fs, looks[i].tracking);
+                        let mut letters = letters(book.face(faces[i]), text, fs, tracking);
                         if leans[i] {
                             for l in &mut letters {
                                 l.0 = l.0.take().and_then(|p| p.transform(lean));
@@ -262,8 +218,7 @@ impl Scene {
                             .flatten()
                             .map(|faces| {
                                 Box::new(faces.map(|face| {
-                                    let (path, advance) =
-                                        shape_tracked(&face, text, fs, looks[i].tracking);
+                                    let (path, advance) = shape_tracked(&face, text, fs, tracking);
                                     let path = if leans[i] {
                                         path.and_then(|p| p.transform(lean))
                                     } else {
@@ -274,11 +229,11 @@ impl Scene {
                             })
                     })
                     .collect();
-                // A word's own face sets where its baseline sits in its line box.
-                let metrics: Vec<(f32, f32)> = looks
+                // The style's face sets where a word's baseline sits in its line box.
+                let metrics: Vec<(f32, f32)> = chunk
                     .iter()
-                    .map(|look| {
-                        let face = book.face(look.face);
+                    .map(|_| {
+                        let face = book.face(primary);
                         let em = fs / face.units_per_em() as f32;
                         (
                             f32::from(face.ascender()) * em,
@@ -286,11 +241,11 @@ impl Scene {
                         )
                     })
                     .collect();
-                // A boxed word, or any word of a boxing animation, is padded.
-                let pads: Vec<(f32, f32)> = looks
+                // Each word of a boxing animation is padded.
+                let pads: Vec<(f32, f32)> = chunk
                     .iter()
-                    .map(|look| {
-                        if boxed || look.label.is_some() {
+                    .map(|_| {
+                        if boxed {
                             (fs * 0.12, fs * 0.06)
                         } else {
                             (0.0, 0.0)
@@ -308,11 +263,8 @@ impl Scene {
                 };
                 let mut rows: Vec<(Vec<usize>, f32)> = vec![];
                 for (i, (_, adv)) in shaped.iter().enumerate() {
-                    let slot = (adv + 2.0 * pads[i].0) * looks[i].scale;
-                    let gap = rows
-                        .last()
-                        .and_then(|r| r.0.last())
-                        .map_or(sep, |&j| sep * looks[j].scale);
+                    let slot = adv + 2.0 * pads[i].0;
+                    let gap = sep;
                     match rows.last_mut() {
                         Some((row, w)) if *w + gap + slot <= limit => {
                             row.push(i);
@@ -348,17 +300,13 @@ impl Scene {
                     .iter()
                     .zip(&scales)
                     .map(|((row, _), scale)| {
-                        let (mut up, mut down, mut tall) = (0.0f32, 0.0f32, 0.0f32);
+                        let (mut up, mut tall) = (0.0f32, 0.0f32);
                         for &i in row {
-                            let size = scale * looks[i].scale;
-                            let (u, h) = (up_of(i, size), box_of(i, size));
+                            let (u, h) = (up_of(i, *scale), box_of(i, *scale));
                             up = up.max(u);
-                            down = down.max(h - u);
                             tall = tall.max(h);
                         }
-                        // A row of the style's own looks is as tall as its boxes, to the bit.
-                        let mixed = row.iter().any(|&i| looks[i].own);
-                        (up, if mixed { up + down } else { tall })
+                        (up, tall)
                     })
                     .collect();
                 let inner_w = rows
@@ -420,7 +368,7 @@ impl Scene {
                     };
                     for i in order {
                         let (glyphs, adv) = &shaped[i];
-                        let size = scale * looks[i].scale;
+                        let size = *scale;
                         biggest = biggest.max(size);
                         let slot_w = (adv + 2.0 * pads[i].0) * size;
                         let at =
@@ -445,8 +393,6 @@ impl Scene {
                             chars: texts[i].chars().count(),
                             index: first + i,
                             size,
-                            color: looks[i].color,
-                            label: looks[i].label,
                             row: row_index,
                             letters: std::mem::take(&mut letters[i])
                                 .into_iter()

@@ -108,9 +108,9 @@ pub(in crate::scene) fn weight(fx: &Fx, canvas: &mut Pixmap) {
     let Some(mut ink) = fx.layer() else { return };
     for ((w, st), shape) in fx.words.iter().zip(&states).zip(&shapes) {
         let c = if fx.is_act(w) {
-            fx.ink_of(w)
+            fx.ink()
         } else {
-            mix(fx.ink_of(w), BLACK, 0.055)
+            mix(fx.ink(), BLACK, 0.055)
         };
         let fill = paint(colour(c, st.1 * fx.shown()));
         match shape {
@@ -157,7 +157,7 @@ pub(in crate::scene) fn marker(fx: &Fx, canvas: &mut Pixmap) {
             let c = mix(fx.s.highlight(w.w.index), BLACK, 0.9);
             fx.fill(&mut dark, path, &paint(colour(c, shown)), at);
         } else {
-            fx.fill(&mut ink, path, &paint(colour(fx.ink_of(w), shown)), at);
+            fx.fill(&mut ink, path, &paint(colour(fx.ink(), shown)), at);
         }
     }
     fx.shadow(canvas, &ink, 1.0);
@@ -241,7 +241,7 @@ pub(in crate::scene) fn decode(fx: &Fx, canvas: &mut Pixmap) {
                 fx.fill(
                     &mut ink,
                     path,
-                    &paint(colour(fx.ink_of(w), settled)),
+                    &paint(colour(fx.ink(), settled)),
                     Transform::identity(),
                 );
                 let since = w.a - lock;
@@ -331,9 +331,9 @@ pub(in crate::scene) fn flap(fx: &Fx, canvas: &mut Pixmap) {
             let ch = letter.text.chars().next().unwrap_or(' ');
             let turning = left > 0 && before(ch, left).is_some();
             let c = if fx.is_act(w) || turning {
-                fx.ink_of(w)
+                fx.ink()
             } else {
-                mix(fx.ink_of(w), BLACK, 0.1)
+                mix(fx.ink(), BLACK, 0.1)
             };
             let fill = paint(colour(c, 1.0));
             if !turning {
@@ -428,7 +428,7 @@ pub(in crate::scene) fn count(fx: &Fx, canvas: &mut Pixmap) {
             fx.outlined(
                 &mut ink,
                 w,
-                &paint(colour(fx.ink_of(w), 1.0)),
+                &paint(colour(fx.ink(), 1.0)),
                 about(w.centre(), (s, s), 0.0, (0.0, 0.0)),
             );
             continue;

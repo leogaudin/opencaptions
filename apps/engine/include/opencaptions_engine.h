@@ -103,16 +103,9 @@ uint32_t oc_retime_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint
 uint32_t oc_set_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint8_t *text_ptr,
                      size_t text_len);
 /* Replaces `count` words from `index` with one word, timed from the first one's start to the
- * last one's end and keeping the first one's look. Leaves the edited transcript. */
+ * last one's end and keeping the first one's fields. Leaves the edited transcript. */
 uint32_t oc_merge_words(uint8_t *json_ptr, size_t json_len, uint32_t index, uint32_t count,
                         uint8_t *text_ptr, size_t text_len);
-/* Gives one word the look `variant` of the style (an index into its variants), or the style's own
- * with -1, keeping its text and timing. Leaves the edited transcript. */
-uint32_t oc_set_variant(uint8_t *json_ptr, size_t json_len, uint32_t index, int32_t variant);
-/* Deals every word one of the style's `count` looks, or its own, at random from `seed`: the same
- * seed gives the same looks, another seed deals again. Text and timing stay. Leaves the edited
- * transcript. */
-uint32_t oc_shuffle_variants(uint8_t *json_ptr, size_t json_len, uint32_t count, uint32_t seed);
 
 /* How loud the voice is through a video, for the Pulse look: a meter takes the audio (mono, at
  * sample_rate) in buffers of little-endian f32 samples, then is finished, and freed, for the

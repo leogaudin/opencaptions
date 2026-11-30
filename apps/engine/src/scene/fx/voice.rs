@@ -56,9 +56,9 @@ pub(in crate::scene) fn pulse(fx: &Fx, canvas: &mut Pixmap) {
         let c = if shout {
             fx.s.highlight(w.w.index)
         } else if lit {
-            fx.ink_of(w)
+            fx.ink()
         } else {
-            mix(fx.ink_of(w), BLACK, 0.09)
+            mix(fx.ink(), BLACK, 0.09)
         };
         let at = about(w.centre(), (swell, swell), 0.0, (dx, dy));
         fx.outlined(&mut ink, w, &paint(colour(c, (w.a / 0.06).min(1.0))), at);

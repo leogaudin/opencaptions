@@ -15,7 +15,7 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 
 | Field | Type and range | Default | |
 |---|---|---|---|
-| `font` | A font family name | `Poppins` | Inter, Poppins, Montserrat, Nimbus Roman, Instrument Serif and Barlow Condensed are bundled. Any other Google Fonts family is fetched once by the server. |
+| `font` | A font family name | `Poppins` | Inter, Poppins, Montserrat, Nimbus Roman and Instrument Serif are bundled. Any other Google Fonts family is fetched once by the server. |
 | `font_size` | Integer, 12 to 300 | `64` | The size of the text. |
 | `text_color` | Colour | `#FFFFFF` | |
 | `highlight_colors` | 1 to 4 colours | `["#7C3AED"]` | What the animation paints with. The first is the main one. See [Styling](../guides/styling.md#text). |
@@ -41,7 +41,6 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 | `align` | `center`, `left`, `right`, `justify` | `center` | How the rows sit in the block. `left` and `right` also make `position_x` the place of that edge of the block, not its centre, so each line of words starts (or ends) at the same spot. `justify` is a poster: short rows (cut at about half the width), each scaled up (at most three times) to the width of the widest, stacked tight. A style saved with `layout` (`stack`, `line`) is read as `justify` and `center`. |
 | `letter_spacing` | -0.2 to 1 | `0` | Extra space after each letter, as a fraction of the font size. Negative tightens. |
 | `stretch` | 0.5 to 2 | `1` | How much wider (or narrower, below 1) the letters are drawn than the font has them: `0.79` is a condensed version of any face. |
-| `variants` | 0 to 6 looks | none | Looks a word can be given instead of the style's own (see [Word looks](#word-looks)). |
 
 ## Animations
 
@@ -97,29 +96,6 @@ and mattes. They take their colours from the style: the letters are `text_color`
 what the look paints in, `fill_colors` is a gradient over the letters, `glow_color` is its light (whatever
 `glow_blur` is), and the outline and shadow are the style's own.
 
-## Word looks
-
-A style can define up to six **looks**, in `variants`, and a word in the transcript picks one by its index
-(`variant`, counting from 0; absent is the style's own look). A look overrides the style for that word, and
-every field is optional: what a look leaves out is the style's own.
-
-| Field | Range | |
-|---|---|---|
-| `font` | A font family name | Another face. A family with an italic file (Instrument Serif) draws that, not the upright face leaned. |
-| `scale` | 0.3 to 3 | A multiple of `font_size`. All the words of a line sit on one baseline, whatever their size. |
-| `italic` | Boolean | |
-| `text_case` | `none` or `upper` | |
-| `text_color` | Colour | Replaces `text_color` (and any `fill_colors` gradient) for this word. |
-| `accent` | Boolean | Sets the word in the style's first highlight colour, so the accent follows it. A `text_color` of its own wins. |
-| `letter_spacing`, `stretch` | As in the style | |
-| `box_color` | Colour | A square box of this colour behind the word, like a name label. |
-
-A `variant` past the end of the style's looks draws as the style's own and is kept, so switching to a
-preset with fewer looks and back loses nothing. Picking a preset that has looks (such as **Editorial**) deals them to the words at random: about half the
-words keep the style's own look and the rest take the looks in turn. **Shuffle looks** deals again. A look
-can be changed on a word in the editors (double-click a word, or tap it on the phone); the style panel does
-not edit the looks themselves, they come with the preset.
-
 ## Timing offset
 
 `caption_offset_ms` is a field of the project, next to `style_config`, not of the style. It is an integer from
@@ -128,7 +104,7 @@ change the transcript.
 
 ## Presets
 
-The forty-five built-in looks are plain data in
+The thirty-two built-in looks are plain data in
 [`apps/web/src/lib/presets.json`](https://github.com/leogaudin/opencaptions/blob/main/apps/web/src/lib/presets.json),
 each a name and a complete style in this shape. They are shared by the web app, the API's tests and the iPhone
 app.

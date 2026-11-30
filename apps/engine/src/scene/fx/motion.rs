@@ -13,7 +13,7 @@ pub(in crate::scene) fn elastic(fx: &Fx, canvas: &mut Pixmap) {
             fx.fill(
                 &mut ink,
                 path,
-                &paint(colour(fx.ink_of(w), shown)),
+                &paint(colour(fx.ink(), shown)),
                 Transform::identity(),
             );
         }
@@ -96,7 +96,7 @@ pub(in crate::scene) fn split(fx: &Fx, canvas: &mut Pixmap) {
             let Some(path) = &w.w.glyphs else { continue };
             let aj = (w.a - back).max(0.0);
             let off = (1.0 - expo_out(aj / 0.45)) * 3.94 * w.fs;
-            let p = paint(colour(fx.ink_of(w), (aj / 0.08).min(1.0)));
+            let p = paint(colour(fx.ink(), (aj / 0.08).min(1.0)));
             fx.fill_in(px, path, &p, Transform::from_translate(-off, 0.0), top);
             fx.fill_in(px, path, &p, Transform::from_translate(off, 0.0), bottom);
         }
@@ -159,7 +159,7 @@ pub(in crate::scene) fn block(fx: &Fx, canvas: &mut Pixmap) {
             fx.fill_in(
                 &mut ink,
                 path,
-                &paint(colour(fx.ink_of(w), 1.0)),
+                &paint(colour(fx.ink(), 1.0)),
                 Transform::identity(),
                 &m,
             );
@@ -244,9 +244,9 @@ pub(in crate::scene) fn scroll(fx: &Fx, canvas: &mut Pixmap) {
             let far = (((x - target).abs() - 0.083 * frame_w) / (0.39 * frame_w)).clamp(0.0, 1.0);
             let lit = w.i == act;
             let ink = if lit {
-                fx.ink_of(w)
+                fx.ink()
             } else {
-                mix(fx.ink_of(w), BLACK, 0.11)
+                mix(fx.ink(), BLACK, 0.11)
             };
             let at = Transform::from_translate(dx, 0.0);
             fx.fill(
@@ -345,7 +345,7 @@ pub(in crate::scene) fn snap(fx: &Fx, canvas: &mut Pixmap) {
             lerp(0.94, 1.0, cubic_out((w.a - 0.2) / 0.14))
         };
         let at = about(w.centre(), (sx, 1.0), 0.0, (0.0, 0.0));
-        let fill = paint(colour(fx.ink_of(w), (w.a / 0.06).min(1.0)));
+        let fill = paint(colour(fx.ink(), (w.a / 0.06).min(1.0)));
         let streak = (1.0 - p) * 0.57 * w.fs;
         if streak > 0.8
             && let Some(mut one) = fx.layer()
@@ -373,7 +373,7 @@ pub(in crate::scene) fn knockout(fx: &Fx, canvas: &mut Pixmap) {
             fx.fill(
                 &mut ink,
                 path,
-                &paint(colour(fx.ink_of(w), 1.0)),
+                &paint(colour(fx.ink(), 1.0)),
                 Transform::identity(),
             );
             continue;
@@ -408,7 +408,7 @@ pub(in crate::scene) fn fold(fx: &Fx, canvas: &mut Pixmap) {
                 return;
             };
             let at = about(w.centre(), (1.0, sy), 0.0, (0.0, 0.0));
-            fx.fill_in(ink, path, &paint(colour(fx.ink_of(w), 1.0)), at, &m);
+            fx.fill_in(ink, path, &paint(colour(fx.ink(), 1.0)), at, &m);
             let shade = 0.65 * (1.0 - sy.min(1.0));
             if shade > 0.0 {
                 fx.fill_in(ink, path, &paint(colour(BLACK, shade)), at, &m);
@@ -461,7 +461,7 @@ pub(in crate::scene) fn echo(fx: &Fx, canvas: &mut Pixmap) {
                 fx.edge(&mut echoes, path, c, line, pose(w, aj));
             }
         }
-        let fill = paint(colour(fx.ink_of(w), (w.a / 0.05).min(1.0)));
+        let fill = paint(colour(fx.ink(), (w.a / 0.05).min(1.0)));
         fx.outlined(&mut ink, w, &fill, pose(w, w.a));
         if fx.is_act(w) {
             for m in 0..2 {
@@ -502,9 +502,9 @@ pub(in crate::scene) fn reveal(fx: &Fx, canvas: &mut Pixmap) {
             let aj = (w.a - back).max(0.0);
             let dy = (1.0 - expo_out(aj / 0.6)) * 1.1 * w.fs;
             let c = if fx.is_act(w) {
-                fx.ink_of(w)
+                fx.ink()
             } else {
-                mix(fx.ink_of(w), BLACK, 0.075)
+                mix(fx.ink(), BLACK, 0.075)
             };
             fx.fill_in(
                 px,

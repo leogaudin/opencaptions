@@ -1,6 +1,6 @@
 ---
 title: "Styling captions"
-description: "The forty-five caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline and timing."
+description: "The thirty-two caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline and timing."
 sidebar:
   order: 3
 ---
@@ -32,11 +32,9 @@ redraws as you move a control, and the export uses exactly the same drawing.
 | **Reveal** | A thin rule draws itself under the line, then each word rises out of a slot on it. |
 | **Depth** | A focus pull: focus racks onto each word as it is said while the camera creeps in. |
 | **Elastic** | One pill travels from word to word, stretching like something elastic. |
-| **Split** | Each word arrives in two halves from opposite sides and locks with a flash along the cut. |
 | **Block** | A solid coral block sweeps across and leaves the word behind. |
 | **Beat** | One big word at a time, punching in on the beat with a kick of the camera. |
 | **Flap** | A departures board: each letter flips through the alphabet on its tile and settles. |
-| **Count** | Numbers roll up to their value like an odometer as they are said. |
 | **Scroll** | The line glides so the word being said always sits in the middle, underlined. |
 | **Reel** | Words roll through one slot in the middle, as if printed on a drum. |
 | **Fill** | Outlines that fill with a moving wave as each word is said. |
@@ -44,20 +42,11 @@ redraws as you move a control, and the export uses exactly the same drawing.
 | **Pulse** | The captions hear the voice: the word being said swells with how loudly it is spoken, a shout shakes, and a waveform draws the voice. It needs a transcription made since this look arrived (on the server or the phone); with an older one, the word swells on its timing alone. |
 | **Knockout** | The word being said is cut out of a white block, so the picture shows through it. |
 | **Mirror** | An italic serif on a glossy floor, each word fading up over its own reflection. |
-| **Fold** | Each word unfolds like paper over a crease. |
 | **Boom** | Big, bouncing words in a display font. |
-| **Lyric** | The line is soft and dim until each word is reached, then sharp. Nothing moves. |
-| **Stickers** | Each word on its own coloured label. |
-| **Cinema** | A serif face with words fading in. |
-| **Neon** | A glowing neon face. |
 | **Typewriter** | Words typed out one at a time. |
 | **Handwritten** | A handwriting face with a marker stroke drawn under each word. |
-| **Pop** | White letters with an orange outline that, as each word is said, rise out of the page on a short golden extrusion, with a soft dark shadow to read against any picture. |
 | **Poster** | Tall condensed capitals stacked into a block, every row as wide as the widest, the word being said in red. |
-| **Slam** | Heavy capitals dropping in, the line knocked down a little as each lands. |
-| **Cascade** | Plain white type whose letters rise into place one after another as each word is said. |
 | **Title Card** | Tall, condensed capitals in a bold serif, flush left on a sharp black rectangle with a faint white glow, as on a film title card. |
-| **Editorial** | A book serif, flush left, each word coming out of a short blur. Its looks are dealt to the words at random (**Shuffle looks** deals again), and you can pick another for any word: a tiny italic for the small words, an italic serif or a heavy sans in the highlight colour for the ones that matter. |
 
 A preset sets the whole style, so pick it first and adjust after. Selecting one keeps your caption
 position, font size and words per line, which belong to your video.

@@ -163,7 +163,7 @@ pub fn set_word(t: &Transcript, index: usize, text: &str) -> Result<Transcript, 
 
 /// Replaces `count` words from `index` with one word `text`, timed from the first one's start to
 /// the last one's end: "fun guys" heard for "fungi" becomes one word spoken across both. The word
-/// keeps the first one's look and other fields, and its segment.
+/// keeps the first one's fields, and its segment.
 pub fn merge_words(
     t: &Transcript,
     index: usize,
@@ -188,55 +188,6 @@ pub fn merge_words(
 /// Text as one word: spaces inside stay, collapsed to one.
 fn one_word(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
-}
-
-/// Gives word `index` the look `variant` of the style (None for the style's own), keeping its
-/// text, timing and every other field. An index the style has no look for is kept: a preset with
-/// more looks gives it back.
-pub fn set_variant(
-    t: &Transcript,
-    index: usize,
-    variant: Option<u32>,
-) -> Result<Transcript, String> {
-    let mut entries = flatten(t);
-    let Some(entry) = entries.get_mut(index) else {
-        return Err(format!("no word at index {index}"));
-    };
-    entry.1.variant = variant;
-    Ok(rebuild(t, entries))
-}
-
-/// Hands every word one of the style's `count` looks, or its own, at random: half the words keep the
-/// style's own look and the rest take the looks evenly, never the same one twice in a row. The same
-/// `seed` gives the same words the same looks, so what the preview shows is what is exported, and
-/// another seed deals again. Text, timing and every other field stay.
-pub fn shuffle_variants(t: &Transcript, count: u32, seed: u32) -> Transcript {
-    let mut entries = flatten(t);
-    let mut state = u64::from(seed);
-    let mut last = None;
-    for (_, word) in &mut entries {
-        let roll = splitmix(&mut state);
-        let mut pick = None;
-        if count > 0 && roll & 1 == 1 {
-            let mut look = ((roll >> 1) % u64::from(count)) as u32;
-            if count > 1 && Some(look) == last {
-                look = (look + 1) % count;
-            }
-            pick = Some(look);
-        }
-        word.variant = pick;
-        last = pick.or(last);
-    }
-    rebuild(t, entries)
-}
-
-/// The next number of a SplitMix64 sequence: small, and the same on every platform.
-fn splitmix(state: &mut u64) -> u64 {
-    *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
-    let mut z = *state;
-    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
-    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
-    z ^ (z >> 31)
 }
 
 /// Each word paired with the index of the segment it belongs to.
@@ -606,84 +557,5 @@ mod tests {
         assert!(merge_words(&transcript(), 4, 1, "x").is_err());
         assert!(merge_words(&transcript(), 0, 0, "x").is_err());
         assert!(merge_words(&transcript(), 0, 2, " ").is_err());
-    }
-
-    #[test]
-    fn set_variant_sets_and_clears_one_words_look_and_nothing_else() {
-        let t = set_variant(&transcript(), 1, Some(2)).unwrap();
-        let v = serde_json::to_value(&t).unwrap();
-        assert_eq!(v["segments"][0]["words"][1]["variant"], 2);
-        assert!(v["segments"][0]["words"][0].get("variant").is_none());
-        assert_eq!(v["segments"][0]["words"][1]["confidence"], 0.8f32);
-        assert_eq!(words(&t), words(&transcript()), "text and timing kept");
-        let cleared = set_variant(&t, 1, None).unwrap();
-        assert_eq!(
-            serde_json::to_value(&cleared.segments[0].words).unwrap(),
-            serde_json::to_value(&transcript().segments[0].words).unwrap(),
-            "a cleared look leaves the words as they were"
-        );
-        assert!(set_variant(&transcript(), 4, Some(0)).is_err());
-    }
-
-    #[test]
-    fn shuffle_deals_the_same_looks_for_a_seed_and_others_for_another() {
-        let looks = |t: &Transcript| t.words().map(|w| w.variant).collect::<Vec<_>>();
-        let a = shuffle_variants(&transcript(), 5, 7);
-        assert_eq!(looks(&a), looks(&shuffle_variants(&transcript(), 5, 7)));
-        assert!((0..40).any(|s| looks(&shuffle_variants(&transcript(), 5, s)) != looks(&a)));
-        assert_eq!(words(&a), words(&transcript()), "text and timing kept");
-    }
-
-    #[test]
-    fn shuffle_keeps_half_the_words_plain_and_never_repeats_a_look_in_a_row() {
-        let many = Transcript {
-            segments: vec![Segment {
-                words: (0..400)
-                    .map(|i| Word {
-                        text: "w".into(),
-                        start: i as f32,
-                        end: i as f32 + 1.0,
-                        variant: None,
-                        rest: Default::default(),
-                    })
-                    .collect(),
-                rest: Default::default(),
-            }],
-            ..transcript()
-        };
-        let t = shuffle_variants(&many, 4, 99);
-        let looks: Vec<_> = t.words().map(|w| w.variant).collect();
-        let plain = looks.iter().filter(|v| v.is_none()).count();
-        assert!((140..260).contains(&plain), "{plain} of 400 plain");
-        assert!(looks.iter().flatten().all(|&v| v < 4));
-        let dealt: Vec<_> = looks.iter().flatten().collect();
-        assert!(dealt.windows(2).all(|w| w[0] != w[1]));
-        let seen: std::collections::BTreeSet<_> = dealt.into_iter().collect();
-        assert_eq!(seen.len(), 4, "every look is used");
-    }
-
-    #[test]
-    fn shuffle_with_no_looks_clears_them() {
-        let with = set_variant(&transcript(), 1, Some(2)).unwrap();
-        assert!(
-            shuffle_variants(&with, 0, 3)
-                .words()
-                .all(|w| w.variant.is_none())
-        );
-    }
-
-    #[test]
-    fn a_look_survives_renaming_and_retiming_its_word() {
-        let t = set_variant(&transcript(), 1, Some(3)).unwrap();
-        let renamed = set_word(&t, 1, "deux").unwrap();
-        assert_eq!(renamed.words().nth(1).unwrap().variant, Some(3));
-        let moved = retime(&t, 1, Edge::End, 1.1, 0);
-        assert_eq!(moved.words().nth(1).unwrap().variant, Some(3));
-        let other = set_word(&t, 0, "uno").unwrap();
-        assert_eq!(
-            other.words().nth(1).unwrap().variant,
-            Some(3),
-            "a neighbour's edit"
-        );
     }
 }

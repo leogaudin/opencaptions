@@ -30,8 +30,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     }
   },
   {
@@ -65,8 +64,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -101,8 +99,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -137,8 +134,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -173,8 +169,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -209,8 +204,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -245,10 +239,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
+      "stretch": 1
+    }
   },
   {
     "id": "builtin:echo",
@@ -281,8 +273,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -317,8 +308,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -353,8 +343,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -389,8 +378,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -425,8 +413,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     }
   },
   {
@@ -460,8 +447,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     }
   },
   {
@@ -495,8 +481,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     }
   },
   {
@@ -530,9 +515,9 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    }
+      "stretch": 1
+    },
+    "pro": true
   },
   {
     "id": "builtin:saber",
@@ -565,8 +550,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -601,8 +585,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -637,8 +620,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -673,44 +655,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
-  },
-  {
-    "id": "builtin:split",
-    "name": "Split",
-    "config": {
-      "font": "Montserrat",
-      "font_size": 66,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#FFFFFF"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.8,
-      "animation": "split",
-      "words_per_line": 4,
-      "word_spacing": 0,
-      "stroke_width": 0,
-      "stroke_color": "#000000",
-      "shadow_blur": 20,
-      "shadow_color": "#00000099",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 5,
-      "glow_blur": 0,
-      "glow_color": "#3AA2FF",
-      "text_case": "upper",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -745,8 +690,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -781,8 +725,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -817,44 +760,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0.18,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
-  },
-  {
-    "id": "builtin:count",
-    "name": "Count",
-    "config": {
-      "font": "Montserrat",
-      "font_size": 62,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#FFD43B"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.8,
-      "animation": "count",
-      "words_per_line": 4,
-      "word_spacing": 0,
-      "stroke_width": 10,
-      "stroke_color": "#000000",
-      "shadow_blur": 20,
-      "shadow_color": "#0000008C",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 9,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "upper",
-      "italic": false,
-      "fill_colors": ["#FFF7CF", "#FFD43B", "#F0A500", "#FFE47E"],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -889,8 +795,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -925,8 +830,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -961,8 +865,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -997,8 +900,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -1033,44 +935,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
-  },
-  {
-    "id": "builtin:fold",
-    "name": "Fold",
-    "config": {
-      "font": "Montserrat",
-      "font_size": 70,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#FFFFFF"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.8,
-      "animation": "fold",
-      "words_per_line": 4,
-      "word_spacing": 0,
-      "stroke_width": 0,
-      "stroke_color": "#000000",
-      "shadow_blur": 20,
-      "shadow_color": "#000000A6",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 6,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "upper",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -1106,153 +971,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     }
-  },
-  {
-    "id": "builtin:lyric",
-    "name": "Lyric",
-    "pro": true,
-    "config": {
-      "font": "Inter",
-      "font_size": 78,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#FFFFFF"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.75,
-      "animation": "lyric_focus",
-      "words_per_line": 5,
-      "word_spacing": 0,
-      "stroke_width": 0,
-      "stroke_color": "#000000",
-      "shadow_blur": 14,
-      "shadow_color": "#00000099",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 0,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "none",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    }
-  },
-  {
-    "id": "builtin:stickers",
-    "name": "Stickers",
-    "pro": true,
-    "config": {
-      "font": "Poppins",
-      "font_size": 72,
-      "text_color": "#111111",
-      "highlight_colors": ["#FFE14D", "#7CF0C0", "#FF8FB1", "#8EC5FF"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.82,
-      "animation": "stickers",
-      "words_per_line": 3,
-      "word_spacing": 0.14,
-      "stroke_width": 0,
-      "stroke_color": "#000000",
-      "shadow_blur": 0,
-      "shadow_color": "#00000000",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 0,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "none",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    }
-  },
-  {
-    "id": "builtin:cinema",
-    "name": "Cinema",
-    "pro": true,
-    "config": {
-      "font": "Playfair Display",
-      "font_size": 58,
-      "text_color": "#F5EFE0",
-      "highlight_colors": ["#FFFFFF"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0.5,
-      "position_x": 0.5,
-      "position_y": 0.88,
-      "animation": "word_fade",
-      "words_per_line": 5,
-      "word_spacing": 0.02,
-      "stroke_width": 0,
-      "stroke_color": "#000000",
-      "shadow_blur": 14,
-      "shadow_color": "#000000D0",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 0,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "none",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    }
-  },
-  {
-    "id": "builtin:neon",
-    "name": "Neon",
-    "config": {
-      "font": "Tilt Neon",
-      "font_size": 76,
-      "text_color": "#FFF1FC",
-      "highlight_colors": ["#FF5CE1"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.84,
-      "animation": "word_highlight",
-      "words_per_line": 3,
-      "word_spacing": 0,
-      "stroke_width": 0,
-      "stroke_color": "#000000",
-      "shadow_blur": 0,
-      "shadow_color": "#00000000",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 0,
-      "glow_blur": 26,
-      "glow_color": "#FF2BD6",
-      "text_case": "none",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
   },
   {
     "id": "builtin:typewriter",
@@ -1285,8 +1005,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -1321,116 +1040,7 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
-  },
-  {
-    "id": "builtin:pop",
-    "name": "Pop",
-    "config": {
-      "font": "Luckiest Guy",
-      "font_size": 96,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#FFFFFF"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.8,
-      "animation": "word_press",
-      "words_per_line": 2,
-      "word_spacing": 0.3,
-      "stroke_width": 6,
-      "stroke_color": "#FFA305",
-      "shadow_blur": 0,
-      "shadow_color": "#FFA305",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 7,
-      "glow_blur": 8,
-      "glow_color": "#000000A0",
-      "text_case": "upper",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#FFBB00",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
-  },
-  {
-    "id": "builtin:cascade",
-    "name": "Cascade",
-    "config": {
-      "font": "Poppins",
-      "font_size": 70,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#FFFFFF"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.84,
-      "animation": "letter_rise",
-      "words_per_line": 3,
-      "word_spacing": 0,
-      "stroke_width": 6,
-      "stroke_color": "#000000",
-      "shadow_blur": 0,
-      "shadow_color": "#00000000",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 0,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "none",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
-    },
-    "pro": true
-  },
-  {
-    "id": "builtin:slam",
-    "name": "Slam",
-    "config": {
-      "font": "Montserrat",
-      "font_size": 96,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#FFE600"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.5,
-      "position_y": 0.78,
-      "animation": "word_slam",
-      "words_per_line": 2,
-      "word_spacing": 0.1,
-      "stroke_width": 8,
-      "stroke_color": "#000000",
-      "shadow_blur": 0,
-      "shadow_color": "#1F1F1FFF",
-      "shadow_offset_x": 6,
-      "shadow_offset_y": 8,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "upper",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0.5,
-      "extrude_back": "#00000000",
-      "align": "center",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -1465,8 +1075,7 @@
       "extrude_back": "#00000000",
       "align": "justify",
       "letter_spacing": 0,
-      "stretch": 1,
-      "variants": []
+      "stretch": 1
     },
     "pro": true
   },
@@ -1501,51 +1110,8 @@
       "extrude_back": "#00000000",
       "align": "left",
       "letter_spacing": -0.02,
-      "stretch": 0.79,
-      "variants": []
+      "stretch": 0.79
     },
-    "pro": true
-  },
-  {
-    "id": "builtin:editorial",
-    "name": "Editorial",
-    "config": {
-      "font": "Instrument Serif",
-      "font_size": 84,
-      "text_color": "#FFFFFF",
-      "highlight_colors": ["#E0241B"],
-      "background": "none",
-      "background_color": "#000000",
-      "background_opacity": 0,
-      "position_x": 0.08,
-      "position_y": 0.62,
-      "animation": "blur_in",
-      "words_per_line": 3,
-      "word_spacing": 0,
-      "stroke_width": 0,
-      "stroke_color": "#000000",
-      "shadow_blur": 8,
-      "shadow_color": "#00000080",
-      "shadow_offset_x": 0,
-      "shadow_offset_y": 0,
-      "glow_blur": 0,
-      "glow_color": "#FFFFFF",
-      "text_case": "none",
-      "italic": false,
-      "fill_colors": [],
-      "extrude_shade": 0,
-      "extrude_back": "#00000000",
-      "align": "left",
-      "letter_spacing": 0,
-      "stretch": 1,
-      "variants": [
-        { "font": "Barlow Condensed", "italic": true, "scale": 0.5 },
-        { "font": "Instrument Serif", "italic": true, "scale": 1.15 },
-        { "font": "Poppins", "scale": 1.05 },
-        { "font": "Poppins", "scale": 1.05, "accent": true }
-      ]
-    },
-    "tile_variants": [null, 0, 2],
     "pro": true
   }
 ]

@@ -35,7 +35,6 @@ export function describeLook(look: Look): string {
   const parts = [c.animation, c.font, ...(c.text_case === "upper" ? ["capitals"] : [])];
   if (c.background && c.background !== "none") parts.push(`${c.background} background`);
   parts.push(`highlight ${(c.highlight_colors ?? []).join(" ")}`);
-  if ((c.variants ?? []).length > 0) parts.push(`${c.variants?.length} word looks dealt at random`);
   return `${look.name}: ${parts.join(", ")}`;
 }
 

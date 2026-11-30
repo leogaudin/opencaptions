@@ -98,7 +98,7 @@ the iOS app.
 captions. The engine also owns the caption edits (cutting lines, retiming, editing a word, a word's look), the
 subtitle files, and the render server.
 
-Everything about it is on [its own page](./engine.md): scenes and lines, the forty-four animations, word looks,
+Everything about it is on [its own page](./engine.md): scenes and lines, the forty-four animations,
 fonts, colour, the C ABI and the render server.
 
 ## The editor
@@ -559,7 +559,7 @@ actions (`src/captioner.ts`) run in one of two places:
   style and the save options as the API's own JSON schemas (`src/generated/`). `scripts/generate-api-types.sh`
   writes them with the web's types, with the built-in looks, and `make typegen-check` fails on a stale copy.
   The style's descriptions in `schemas.py` are what an agent reads, in the tool and from `describe_style`.
-- **Edits.** Fixing a word and dealing a look's word variants are the engine's (`edit.rs`), through the same
+- **Edits.** Fixing a word is the engine's (`edit.rs`), through the same
   WebAssembly file the editor loads, built into the package by `make agent-engine`.
 - **Long jobs.** On a server, a tool waits up to 45 seconds (`OPENCAPTIONS_WAIT_SECONDS`), sending MCP progress, then hands
   back a ticket holding the project, the job and where the file goes; `check_progress` carries on from it.

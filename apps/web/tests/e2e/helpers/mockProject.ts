@@ -7,7 +7,6 @@ export interface MockWord {
   start: number;
   end: number;
   confidence: number;
-  variant?: number | null;
 }
 /** The transcript shape the API serves, as far as the tests read it. */
 export interface Transcript {

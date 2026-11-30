@@ -30,7 +30,6 @@ def test_every_preset_is_a_valid_style() -> None:
     assert [p["id"] for p in presets][0] == "builtin:purple-punch"
     assert len({p["id"] for p in presets}) == len(presets)
     for p in presets:
-        # A look lists only the fields it changes, so a variant's unset fields are left out.
         config = StyleConfig.model_validate(p["config"])
         assert config.model_dump(exclude_none=True) == p["config"], p["id"]
 
@@ -71,27 +70,3 @@ def test_the_bold_presets_font_ships_with_the_engine() -> None:
     config = bold["config"]
     assert isinstance(config, dict) and config["font"] == "Montserrat"
     assert (fonts / "Montserrat-Black.ttf").is_file() and (fonts / "Montserrat-OFL.txt").is_file()
-
-
-def test_the_editorial_preset_mixes_looks_with_fonts_the_engine_ships() -> None:
-    fonts = _PRESETS.parents[3] / "engine" / "fonts"
-    editorial = next(p for p in _presets() if p["name"] == "Editorial")
-    config = editorial["config"]
-    assert isinstance(config, dict) and config["animation"] == "blur_in"
-    variants = config["variants"]
-    assert isinstance(variants, list) and len(variants) == 4
-    families = {config["font"], *(v["font"] for v in variants)}
-    shipped = {"Instrument Serif", "Poppins", "Barlow Condensed"}
-    assert families == shipped
-    for name in (
-        "InstrumentSerif-Regular.ttf",
-        "InstrumentSerif-Italic.ttf",
-        "InstrumentSerif-OFL.txt",
-        "BarlowCondensed-MediumItalic.ttf",
-        "BarlowCondensed-OFL.txt",
-    ):
-        assert (fonts / name).is_file(), name
-    # Its tile shows the base look and two of the looks, each an index the preset defines.
-    tile = editorial["tile_variants"]
-    assert isinstance(tile, list)
-    assert all(v is None or 0 <= v < len(variants) for v in tile)

@@ -11,7 +11,6 @@ import type { Captioner } from "../captioner.ts";
 import {
   applyFixes,
   type CaptionRequest,
-  dealt,
   defaultOutput,
   type Outcome,
   type Progress,
@@ -109,12 +108,6 @@ function format(id = "mp4") {
   return found;
 }
 
-/** Every family the style draws with: its own, and its word looks'. */
-function families(style: StyleConfig): string[] {
-  const variants = (style.variants ?? []) as { font?: string | null }[];
-  return [style.font, ...variants.map((v) => v.font ?? "")].filter(Boolean);
-}
-
 async function saveVideo(
   project: Project,
   options: SaveOptions,
@@ -125,7 +118,7 @@ async function saveVideo(
   const info = await probe(project.source);
   const { width, height, fps } = geometry(info, options);
   const style = project.style_config ?? (LOOKS[0]?.config as StyleConfig);
-  for (const family of new Set(families(style))) await ensureFont(family);
+  if (style.font) await ensureFont(style.font);
   const output =
     options.output ?? `${defaultOutput(project.source, options.captions_only)}${fmt.extension}`;
   const partial = `${output}.part${fmt.extension}`;
@@ -200,10 +193,6 @@ async function caption(request: CaptionRequest, progress: Progress): Promise<Out
       { language: request.language, model: request.model },
       progress,
     ));
-  if (project.style_config) {
-    project.transcript =
-      (await dealt(project.transcript, project.style_config)) ?? project.transcript;
-  }
   await write(id, project);
   return { done: true, project_id: id, output: await saveVideo(project, request, progress) };
 }
@@ -219,11 +208,6 @@ export function localCaptioner(): Captioner {
     setStyle: async (id, look, changes) => {
       const project = await read(id);
       project.style_config = styled(project.style_config, look, changes);
-      if (look) {
-        project.transcript =
-          (await dealt(project.transcript ?? undefined, project.style_config)) ??
-          project.transcript;
-      }
       await write(id, project);
       return project.style_config;
     },

@@ -172,26 +172,6 @@ before, or imported) still draws: the word being said swells on its timing alone
   box's corner, a label's radius, the blur of a soft word, how far a letter rises, and the outline, shadow and
   extrusion, so every animation works in a stack.
 
-### Word looks
-
-`Style.variants` (at most six, defined by a preset) are looks a word can wear instead of the style's.
-
-- A `Variant` overrides `font`, `scale`, `italic`, `text_case`, `text_color`, `accent` (the style's highlight colour), `letter_spacing`, `stretch` and
-  `box_color` (a square label behind the word), each optional.
-- `Word.variant` is an index into them. Absent is the style's own; an index past the end draws as the style's own
-  and is kept.
-- The layout resolves each word's look once (`look_of`), shapes the word with its own face and tracking, and sits
-  every word of a row on one baseline: the row's height is the tallest word's, the baseline the tallest word's
-  half-leading, each word using its own face's ascent and descent, and a word's slot is its own line box on that
-  baseline.
-- A word's `size` is its row's scale times its look's `scale`, so every effect (outline, shadow, glow, extrusion)
-  grows with it.
-- The editors only choose. `set_variant` sets or clears one word's look; `shuffle_variants` deals the looks to
-  every word at random from a seed (half the words keep the style's own look, the rest take the looks evenly, never
-  one twice in a row; the same seed deals the same, SplitMix64, so it is identical on every platform). Picking a
-  preset with looks and the Shuffle looks button call it. `set_word` and `retime` keep a word's look, and the word
-  card shows the word drawn by the engine in each look.
-
 ### Highlight colours
 
 `highlight_colors` is a list of one to four hex colours, the first the primary (a row of pickers with a plus and a
@@ -206,11 +186,9 @@ remove, on both editors).
 
 - **Presets** are data (see [Data](./architecture.md#data)). Among them: Purple Punch (a box that slides between
   words), Karaoke, Bold (Montserrat Black, in capitals with a thick black outline carried out into a hard dark
-  extrusion with a little shading), Boom (the word being said grows and is drawn over its neighbours), Lyric (soft
-  until said, and the line never changes size), Stickers, Plain, Neon, Typewriter, Handwritten (a marker stroke laid
-  under the words as they are said), Pop (white letters in an orange outline, the word being said rising on a short
-  golden extrusion), Cascade (letters rising one after another), Slam (heavy capitals dropping in), Poster (a stack
-  of rows scaled to one width), Title Card (condensed bold serif capitals flush left on a sharp black box) and Editorial (a book serif with looks to mix).
+  extrusion with a little shading), Boom (the word being said grows and is drawn over its neighbours), Plain,
+  Typewriter, Handwritten (a marker stroke laid under the words as they are said), Poster (a stack of rows scaled to
+  one width) and Title Card (condensed bold serif capitals flush left on a sharp black box).
 - **Tiles.** The preset tiles, and the choices in the Background and Animation tabs, are drawn by the engine
   (`CaptionEngine.samples`: the same drawing as the preview and the export, in a phone-shaped frame, cropped to the
   band around the caption), so each shows its real font, colours and highlight, each in a scene of its own, so the
@@ -219,8 +197,8 @@ remove, on both editors).
 ## Fonts
 
 - Inter, Poppins (ExtraBold, the default preset's), Montserrat (Black, the Bold preset's), Nimbus Roman (Bold, the
-  Title Card's: a clone of Times Bold, AGPL with URW's font exception), Instrument Serif and Barlow Condensed (the
-  Editorial preset's) are bundled. Inter is the glyph fallback, so an offline install still draws.
+  Title Card's: a clone of Times Bold, AGPL with URW's font exception) and Instrument Serif (Trailer's and Mirror's)
+  are bundled. Inter is the glyph fallback, so an offline install still draws.
 - Any Google Fonts family can be chosen: the API fetches it once, keeps it in the store (`fonts/`), and gives the
   preview and the engine the same file. A bundled face wins over a requested one, and fallback only reaches
   bundled faces.

@@ -13,7 +13,6 @@ export interface SampleTranscript {
       start: number;
       end: number;
       confidence: number;
-      variant: number | null;
     }[];
     start: number;
     end: number;
@@ -24,20 +23,13 @@ export interface SampleTranscript {
 export const WORDS = ["Make", "it", "pop"];
 export const STEP = 0.4;
 
-/**
- * A sample caption: `words`, each in the look of the same place in `variants` (null or none for the
- * style's own), so a tile can show a preset's mixed looks, or one word in one look.
- */
-export function sample(
-  words: readonly string[] = WORDS,
-  variants: readonly (number | null)[] = [],
-): SampleTranscript {
+/** A sample caption: `words`, one after another. */
+export function sample(words: readonly string[] = WORDS): SampleTranscript {
   const timed = words.map((text, i) => ({
     text,
     start: i * STEP,
     end: (i + 1) * STEP,
     confidence: 1,
-    variant: variants[i] ?? null,
   }));
   const end = words.length * STEP;
   return {

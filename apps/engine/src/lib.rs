@@ -531,41 +531,6 @@ mod abi {
                 .and_then(|t| edit::merge_words(&t, index as usize, count as usize, &text)),
         )
     }
-
-    /// Gives word `index` the look `variant` of the style, or the style's own with -1; the edited
-    /// transcript is left as JSON. Returns 0 on failure with the reason.
-    ///
-    /// # Safety
-    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
-    #[unsafe(no_mangle)]
-    pub unsafe extern "C" fn oc_set_variant(
-        ptr: *mut u8,
-        len: usize,
-        index: u32,
-        variant: i32,
-    ) -> u32 {
-        let variant = u32::try_from(variant).ok();
-        respond(
-            unsafe { read_transcript(ptr, len) }
-                .and_then(|t| edit::set_variant(&t, index as usize, variant)),
-        )
-    }
-
-    /// Deals each word one of `count` looks (or none) from `seed`: a new transcript, as `oc_set_variant`.
-    ///
-    /// # Safety
-    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
-    #[unsafe(no_mangle)]
-    pub unsafe extern "C" fn oc_shuffle_variants(
-        ptr: *mut u8,
-        len: usize,
-        count: u32,
-        seed: u32,
-    ) -> u32 {
-        respond(
-            unsafe { read_transcript(ptr, len) }.map(|t| edit::shuffle_variants(&t, count, seed)),
-        )
-    }
 }
 
 #[cfg(test)]
@@ -715,7 +680,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 33);
+        assert_eq!(exported.len(), 31);
         assert_eq!(exported, declared);
     }
 }
