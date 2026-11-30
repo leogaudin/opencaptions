@@ -153,7 +153,12 @@ pub(super) fn word_state(anim: Animation, w: &Placed, t: f32) -> WordState {
         | Animation::Pulse
         | Animation::Knockout
         | Animation::Mirror
-        | Animation::Fold => WordState {
+        | Animation::Fold
+        | Animation::Embers
+        | Animation::Shatter
+        | Animation::Spray
+        | Animation::Resolve
+        | Animation::Spotlight => WordState {
             enter: if t >= w.start - LEAD_S { 1.0 } else { 0.0 },
             ..steady
         },
@@ -214,6 +219,8 @@ pub(super) struct AnimTraits {
     pub wide: bool,
     /// The line is one row however long it is (it runs past the frame and glides).
     pub one_row: bool,
+    /// The look draws over the whole picture (it dims it), so the line's box is the frame.
+    pub whole_frame: bool,
 }
 
 fn reach_none(_fs: f32, _k: f32) -> f32 {
@@ -260,6 +267,7 @@ reach_of!(
     reach_beams = 1.6,
     reach_saber = 1.8,
     reach_title = 2.2,
+    reach_shards = 2.5,
 );
 
 /// A composed look's traits: how far it reaches and lifts its words.
@@ -272,6 +280,7 @@ const fn fx(reach: fn(f32, f32) -> f32, lift: f32) -> AnimTraits {
         composed: true,
         wide: false,
         one_row: false,
+        whole_frame: false,
     }
 }
 
@@ -293,6 +302,7 @@ impl Animation {
             composed: false,
             wide: false,
             one_row: false,
+            whole_frame: false,
         };
 
         let lit = AnimTraits {
@@ -373,6 +383,14 @@ impl Animation {
             Animation::Knockout => fx(reach_some, 0.1),
             Animation::Mirror => fx(reach_mid, 0.04),
             Animation::Fold => fx(reach_tight, 0.2),
+            Animation::Embers => fx(reach_title, 0.0),
+            Animation::Shatter => wide(reach_shards, 0.5),
+            Animation::Spray => fx(reach_some, 0.0),
+            Animation::Resolve => fx(reach_near, 0.0),
+            Animation::Spotlight => AnimTraits {
+                whole_frame: true,
+                ..fx(reach_some, 0.0)
+            },
         }
     }
 }

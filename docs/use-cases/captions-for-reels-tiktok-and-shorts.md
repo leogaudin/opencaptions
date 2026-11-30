@@ -15,7 +15,7 @@ your own server, with no subscription.
 
 Five looks are free in the app: **Bold** (heavy type, each word popping as it is said), **Purple Punch** (a coloured box
 slides from word to word), **Rays** (light pours out of the letters), **Karaoke** (the colour sweeps across each word)
-and **Plain** (no animation). Pro adds twenty-seven more, such as **Glint**, **Weight** and **Knockout**. Every look
+and **Plain** (no animation). Pro adds thirty-two more, such as **Glint**, **Weight** and **Knockout**. Every look
 is a starting point: the [style panel](../guides/styling.md) changes the font, the colours, the outline and how many
 words show at once.
 

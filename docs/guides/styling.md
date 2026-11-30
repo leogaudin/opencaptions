@@ -1,6 +1,6 @@
 ---
 title: "Styling captions"
-description: "The thirty-two caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline and timing."
+description: "The thirty-seven caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline and timing."
 sidebar:
   order: 3
 ---
@@ -41,6 +41,11 @@ redraws as you move a control, and the export uses exactly the same drawing.
 | **Snap** | Each word arrives stretched and smeared sideways, then snaps tight. |
 | **Pulse** | The captions hear the voice: the word being said swells with how loudly it is spoken, a shout shakes, and a waveform draws the voice. It needs a transcription made since this look arrived (on the server or the phone); with an older one, the word swells on its timing alone. |
 | **Knockout** | The word being said is cut out of a white block, so the picture shows through it. |
+| **Embers** | Each word comes in out of a heat haze and burns away into sparks when the next one starts. |
+| **Shatter** | One big word at a time, punching in; the word before cracks and its shards fall away. |
+| **Spray** | Each word is sprayed on through a stencil, a new paint colour each time, with overspray and drips. |
+| **Resolve** | Each word sharpens out of big pixel blocks into crisp letters. |
+| **Spotlight** | The picture dims a little except round the line, and a spot of light follows the word being said. |
 | **Mirror** | An italic serif on a glossy floor, each word fading up over its own reflection. |
 | **Boom** | Big, bouncing words in a display font. |
 | **Typewriter** | Words typed out one at a time. |
@@ -82,7 +87,7 @@ Choose how the words are marked as they are said: **Highlight**, **Box**, **Pop*
 **Blur In**, or **None**, or one of the looks built from light and motion: **Glint**, **Weight**, **Saber**, **Signal**,
 **Trailer**, **Marker**, **Decode**, **Rays**, **Echo**, **Reveal**, **Depth**, **Liquid**, **Elastic**,
 **Split**, **Block**, **Beat**, **Flap**, **Count**, **Scroll**, **Reel**, **Fill**, **Snap**, **Pulse**,
-**Knockout**, **Mirror** and **Fold**. These paint with your colours: the highlight colours are what they draw in
+**Knockout**, **Mirror**, **Fold**, **Embers**, **Shatter**, **Spray**, **Resolve** and **Spotlight**. These paint with your colours: the highlight colours are what they draw in
 (a pill, a block, a swipe, echoes), the fill gradient is their gold or metal, and the glow colour is their light.
 Each tile shows the animation on your own caption.
 

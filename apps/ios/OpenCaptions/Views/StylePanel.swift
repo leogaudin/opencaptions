@@ -312,6 +312,11 @@ struct StylePanel: View {
         case .knockout: "Knockout"
         case .mirror: "Mirror"
         case .fold: "Fold"
+        case .embers: "Embers"
+        case .shatter: "Shatter"
+        case .spray: "Spray"
+        case .resolve: "Resolve"
+        case .spotlight: "Spotlight"
         }
     }
 

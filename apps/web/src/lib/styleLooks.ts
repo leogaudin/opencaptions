@@ -59,6 +59,11 @@ export const ANIMATION_NAMES: Record<Animation, string> = {
   knockout: msg("Knockout"),
   mirror: msg("Mirror"),
   fold: msg("Fold"),
+  embers: msg("Embers"),
+  shatter: msg("Shatter"),
+  spray: msg("Spray"),
+  resolve: msg("Resolve"),
+  spotlight: msg("Spotlight"),
 };
 
 /** Every animation, in the order the style panel shows them: the order of the names above. */

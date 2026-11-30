@@ -245,6 +245,11 @@ class StyleConfig(BaseModel):
         "knockout",
         "mirror",
         "fold",
+        "embers",
+        "shatter",
+        "spray",
+        "resolve",
+        "spotlight",
     ] = Field(
         default="highlight_slide",
         description="How words move as they are said. word_highlight: the word takes the highlight "
@@ -265,7 +270,9 @@ class StyleConfig(BaseModel):
         "board), count (numbers roll), scroll (the line glides), reel (words roll through a slot), "
         "fill (fills like water), snap (snaps in from a streak), pulse (follows the voice's "
         "loudness), knockout (cut out of a block), mirror (a reflection), fold (unfolds like "
-        "paper)",
+        "paper), embers (each word burns away into sparks), shatter (one word at a time, the one "
+        "before breaks into shards), spray (sprayed on through a stencil, with drips), resolve "
+        "(sharpens out of pixel blocks), spotlight (the picture dims and a light follows the word)",
     )
     words_per_line: int = Field(default=3, ge=1, le=10, description="Words shown at once")
     word_spacing: float = Field(

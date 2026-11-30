@@ -90,6 +90,11 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 | `knockout` | Knockout | Cutting it out of a solid block in the highlight colour, so the picture shows through its letters. |
 | `mirror` | Mirror | Fading it up out of a blur over its own reflection on a glossy floor, with a soft light of `glow_color` crossing it. |
 | `fold` | Fold | Unfolding it like paper, the bottom half dropping open and the top following over the crease. |
+| `embers` | Embers | Bringing it in out of a heat haze, then, once the next word starts, burning it away from the bottom up: an edge in the highlight colour, sparks and light in `glow_color`. The last word of a line stays. |
+| `shatter` | Shatter | Showing it alone in the middle of the caption, punching in with a kick; when the next word lands it cracks into shards that are thrown out and fall. |
+| `spray` | Spray | Spraying it on through a stencil, left to right, in the highlight colours in turn, with overspray round the letters and two drips that run from where the paint is. |
+| `resolve` | Resolve | Sharpening it out of big blocks in the highlight colour into crisp letters in the text colour. |
+| `spotlight` | Spotlight | Dimming the picture except round the line, with a spot warmed by `glow_color` that travels to the word being said; the words nearest it are brightest. |
 
 The animations from `glint` on are drawn from layers, as a motion designer builds them: light, motion blur
 and mattes. They take their colours from the style: the letters are `text_color`, the highlight colours are
@@ -104,7 +109,7 @@ change the transcript.
 
 ## Presets
 
-The thirty-two built-in looks are plain data in
+The thirty-seven built-in looks are plain data in
 [`apps/web/src/lib/presets.json`](https://github.com/leogaudin/opencaptions/blob/main/apps/web/src/lib/presets.json),
 each a name and a complete style in this shape. They are shared by the web app, the API's tests and the iPhone
 app.

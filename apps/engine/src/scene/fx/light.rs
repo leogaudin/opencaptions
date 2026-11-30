@@ -924,3 +924,134 @@ pub(in crate::scene) fn mirror(fx: &Fx, canvas: &mut Pixmap) {
     }
     fx.over(canvas, &ink);
 }
+
+/// Spotlight: the picture dims a little everywhere except a soft pool of light round the line, and
+/// a brighter spot travels to the word being said, warmed by the glow colour. The words nearest the
+/// spot are the brightest.
+pub(in crate::scene) fn spotlight(fx: &Fx, canvas: &mut Pixmap) {
+    let words = &fx.words;
+    let (Some(first), Some(last)) = (words.first(), words.last()) else {
+        return;
+    };
+    let on = spotlight_on(fx);
+    let mut x = first.cx();
+    for pair in words.windows(2) {
+        x = lerp(
+            x,
+            pair[1].cx(),
+            cubic_in_out((pair[1].a / 0.3).clamp(0.0, 1.0)),
+        );
+    }
+    let cy = first.mid();
+    let fs = fx.fs();
+    let mid = (first.w.ink_x + last.w.ink_x + last.w.ink_w) / 2.0;
+    if let Some(mut dim) = fx.layer() {
+        dim.fill(colour(Rgba([4, 5, 10, 255]), 0.62 * on));
+        let width = fx.scene.width as f32;
+        pool(fx, &mut dim, (mid, cy), (width * 0.42, fs * 2.1), 0.75);
+        pool(fx, &mut dim, (x, cy), (fs * 2.4, fs * 1.5), 1.0);
+        fx.over(canvas, &dim);
+    }
+    let glow = fx.s.glow_color;
+    if let Some(warm) = oval(glow, 0.22 * on, (x, cy), (fs * 2.6, fs * 1.43)) {
+        let r = fs * 3.0;
+        if let Some(area) = Rect::from_ltrb(x - r, cy - r, x + r, cy + r) {
+            let mut p = warm;
+            p.blend_mode = BlendMode::Plus;
+            canvas.fill_rect(area, &p, Transform::identity(), None);
+        }
+    }
+    let (Some(mut ink), Some(mut lit)) = (fx.layer(), fx.layer()) else {
+        return;
+    };
+    let shown = fx.shown();
+    for w in words {
+        let Some(path) = &w.w.glyphs else { continue };
+        let near = 1.0 - ((w.cx() - x).abs() / (fs * 3.0)).min(1.0);
+        fx.fill(
+            &mut ink,
+            path,
+            &paint(colour(fx.ink(), shown * lerp(0.5, 1.0, near))),
+            Transform::identity(),
+        );
+        if fx.is_act(w) {
+            fx.fill(
+                &mut lit,
+                path,
+                &paint(colour(glow, 1.0)),
+                Transform::identity(),
+            );
+        }
+    }
+    fx.shadow(canvas, &ink, 1.0);
+    fx.over(canvas, &ink);
+    fx.bloom(canvas, &lit, &[(0.12, None, 0.35)]);
+}
+
+/// How far the frame is dimmed for Spotlight: up as the line comes and down as it goes, but held
+/// across a line that follows straight on, so the picture does not flicker between them.
+fn spotlight_on(fx: &Fx) -> f32 {
+    let (line, lines) = (fx.line, &fx.scene.lines);
+    let after = lines
+        .iter()
+        .any(|l| l.end <= line.start && line.start - l.end < LINE_GAP_S);
+    let before = lines
+        .iter()
+        .any(|l| l.start >= line.end && l.start - line.end < LINE_GAP_S && l.start > line.start);
+    let up = if after {
+        1.0
+    } else {
+        cubic_in_out(ramp(fx.t, line.start - LEAD_S, 0.5))
+    };
+    let down = if before {
+        1.0
+    } else {
+        1.0 - ramp(
+            fx.t,
+            line.end + LINE_HOLD_S - SPOTLIGHT_OUT_S,
+            SPOTLIGHT_OUT_S,
+        )
+    };
+    up * down
+}
+
+/// How long Spotlight takes to give the picture back at the end of a line.
+pub(in crate::scene) const SPOTLIGHT_OUT_S: f32 = 0.25;
+
+/// A soft oval of `c` at `alpha` in its middle, fading to nothing at its edge (radii `r`).
+fn oval(c: Rgba, alpha: f32, (cx, cy): (f32, f32), (rx, ry): (f32, f32)) -> Option<Paint<'static>> {
+    let clear = Rgba([c.0[0], c.0[1], c.0[2], 0]);
+    let stops = vec![
+        GradientStop::new(0.0, colour(c, alpha)),
+        GradientStop::new(0.55, colour(c, alpha * 0.7)),
+        GradientStop::new(1.0, colour(clear, 1.0)),
+    ];
+    let squash = Transform::from_translate(-cx, -cy)
+        .post_scale(1.0, ry / rx)
+        .post_translate(cx, cy);
+    let shader = RadialGradient::new(
+        Point::from_xy(cx, cy),
+        0.0,
+        Point::from_xy(cx, cy),
+        rx,
+        stops,
+        SpreadMode::Pad,
+        squash,
+    )?;
+    Some(Paint {
+        shader,
+        anti_alias: true,
+        ..Paint::default()
+    })
+}
+
+/// Takes a soft oval out of the dimmed layer, `strength` of the way to clear in its middle.
+fn pool(fx: &Fx, dim: &mut Pixmap, at: (f32, f32), r: (f32, f32), strength: f32) {
+    let Some(mut p) = oval(BLACK, strength, at, r) else {
+        return;
+    };
+    p.blend_mode = BlendMode::DestinationOut;
+    if let Some(area) = Rect::from_ltrb(at.0 - r.0, at.1 - r.0, at.0 + r.0, at.1 + r.0) {
+        dim.fill_rect(area, &p, fx.local(Transform::identity()), None);
+    }
+}

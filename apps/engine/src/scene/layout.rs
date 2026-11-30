@@ -414,7 +414,9 @@ impl Scene {
                 let tallest = heights.iter().map(|h| h.1).fold(0.0, f32::max);
                 let grow = inner_w.max(tallest) * traits.lift;
                 let mut bounds = pixel_bounds(block, margin(biggest) + grow, width, height);
-                if traits.wide {
+                if traits.whole_frame {
+                    bounds = IntRect::from_xywh(0, 0, width, height).unwrap_or(bounds);
+                } else if traits.wide {
                     // Words that come in from the side or stretch past the block: the frame's width.
                     bounds =
                         IntRect::from_xywh(0, bounds.y(), width, bounds.height()).unwrap_or(bounds);

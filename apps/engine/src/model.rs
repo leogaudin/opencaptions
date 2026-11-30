@@ -159,11 +159,21 @@ pub enum Animation {
     Mirror,
     /// Each word unfolds like paper, the bottom half dropping open and the top following over the crease.
     Fold,
+    /// Each word burns away into sparks when the next one starts, and comes in out of a heat haze.
+    Embers,
+    /// One word at a time, punching in; the one before cracks into shards that fall away.
+    Shatter,
+    /// Each word sprayed on through a stencil, with overspray and drips, in the highlight colours.
+    Spray,
+    /// Each word sharpens out of big blocks into crisp letters.
+    Resolve,
+    /// The picture dims except round the line, and a spot of light follows the word being said.
+    Spotlight,
 }
 
 impl Animation {
     /// Every animation, in the order the API and the editors list them.
-    pub const ALL: [Animation; 44] = [
+    pub const ALL: [Animation; 49] = [
         Animation::WordHighlight,
         Animation::HighlightBox,
         Animation::WordPop,
@@ -208,6 +218,11 @@ impl Animation {
         Animation::Knockout,
         Animation::Mirror,
         Animation::Fold,
+        Animation::Embers,
+        Animation::Shatter,
+        Animation::Spray,
+        Animation::Resolve,
+        Animation::Spotlight,
     ];
 }
 
@@ -560,6 +575,11 @@ mod tests {
             Animation::Knockout => 41,
             Animation::Mirror => 42,
             Animation::Fold => 43,
+            Animation::Embers => 44,
+            Animation::Shatter => 45,
+            Animation::Spray => 46,
+            Animation::Resolve => 47,
+            Animation::Spotlight => 48,
         };
         for (i, a) in Animation::ALL.into_iter().enumerate() {
             assert_eq!(place(a), i, "{a:?} is out of place");

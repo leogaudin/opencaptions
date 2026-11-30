@@ -172,7 +172,7 @@ pub(in crate::scene) fn block(fx: &Fx, canvas: &mut Pixmap) {
 
 /// Where a word sits when it is shown on its own in the middle of the caption block: moved so its
 /// slot's middle is the block's, with the point it is scaled about.
-fn centred(fx: &Fx, w: &Said) -> (Transform, (f32, f32)) {
+pub(super) fn centred(fx: &Fx, w: &Said) -> (Transform, (f32, f32)) {
     let a = fx.line.anchor;
     let (ax, ay) = (a.x() + a.width() / 2.0, a.y() + a.height() / 2.0);
     let slot_y = w.w.slot.y() + w.w.slot.height() / 2.0;
