@@ -18,7 +18,10 @@ pub(super) fn scaled(style: &Style, k: f32) -> Style {
     }
 }
 
-/// The watermark as a small picture in white with a soft shadow, placed in the top right corner.
+/// The watermark as a small picture in white with a soft shadow, placed in the top right corner. In a
+/// tall frame (the short-video platforms) it sits lower, below the header those apps draw over the
+/// top of the picture (their status bar, title and camera button) and above the buttons down the
+/// right edge, so it is seen where the video is posted.
 pub(super) fn watermark(book: &FontBook, text: &str, width: u32, height: u32) -> Option<Mark> {
     if text.trim().is_empty() {
         return None;
@@ -38,7 +41,12 @@ pub(super) fn watermark(book: &FontBook, text: &str, width: u32, height: u32) ->
     }
     let edge = height as f32 * 0.035;
     let x = (width as f32 - edge - advance - margin).max(0.0) as i32;
-    let y = (edge - margin * 0.5).max(0.0) as i32;
+    let top = if height > width {
+        height as f32 * TALL_MARK_TOP
+    } else {
+        edge
+    };
+    let y = (top - margin * 0.5).max(0.0) as i32;
     let rect = IntRect::from_xywh(x, y, w.min(width - x as u32), h.min(height - y as u32))?;
     let mut pixmap = Pixmap::new(rect.width(), rect.height())?;
     let at = Transform::from_translate(margin, margin + size);

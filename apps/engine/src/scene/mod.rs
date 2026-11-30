@@ -124,6 +124,9 @@ const BAR_THICK: f32 = 0.07;
 /// The watermark is drawn in the application's default face.
 const MARK_FAMILY: &str = "Inter";
 const MARK_OPACITY: f32 = 0.85;
+/// How far down a tall frame the mark sits, as a fraction of its height: clear of the header of the
+/// short-video apps, above their button column.
+const TALL_MARK_TOP: f32 = 0.13;
 
 struct Placed {
     start: f32,

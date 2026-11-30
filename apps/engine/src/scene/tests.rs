@@ -1203,6 +1203,25 @@ fn a_watermark_is_in_the_corner_of_every_frame_and_only_there() {
 }
 
 #[test]
+fn a_watermark_sits_below_the_header_of_the_short_video_apps_in_a_tall_frame_only() {
+    // Tall (1080x1920): clear of the top tenth, where those apps draw their header, and above the
+    // fifth, where the button column starts well below.
+    let mut tall = Renderer::new(Scene::new(&book(), marked("word_pop", 0.5, 0.84)));
+    tall.render(100.0);
+    let (_, y, _, h) = tall.watermark_rect().expect("a rectangle");
+    assert!(y >= 1920.0 * 0.1, "under the header: {y}");
+    assert!(y + h <= 1920.0 * 0.2, "above the buttons: {}", y + h);
+
+    // Wide: the corner, as before.
+    let mut wide = marked("word_pop", 0.5, 0.84);
+    (wide.width, wide.height) = (1920, 1080);
+    let mut wide = Renderer::new(Scene::new(&book(), wide));
+    wide.render(100.0);
+    let (_, y, _, _) = wide.watermark_rect().expect("a rectangle");
+    assert!(y < 1080.0 * 0.06, "in the corner: {y}");
+}
+
+#[test]
 fn a_caption_over_the_watermark_does_not_erase_it_or_leave_it_doubled() {
     // The caption is at the top right, where the mark is.
     let mut r = Renderer::new(Scene::new(&book(), marked("word_pop", 0.8, 0.04)));
