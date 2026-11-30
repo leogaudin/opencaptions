@@ -16,7 +16,7 @@ The privacy policy is `PRIVACY.md` in the repository root, at <https://github.co
 
 **Keywords:** transcribe,reels,tiktok,shorts,speech to text,offline,whisper,video,animated,karaoke,srt,podcast
 
-**What's new:** 26 new cinematic caption styles, built like motion-design titles: light sweeps and glows, motion blur, glitches, liquid gold, a film title card, a departures board and more. Pulse follows how loudly each word is spoken. Plus fixes.
+**What's new:** Four new looks: Embers burns each word away, Shatter breaks it into pieces, Spray paints it on, and Resolve sharpens it out of pixels. We also cleared out the looks that weren't pulling their weight, and Rays is now free. Long 4K exports no longer quit halfway.
 
 **Description:**
 
@@ -50,7 +50,7 @@ OpenCaptions is open source (AGPL-3.0). Read the code, build it yourself, or hos
 
 **Keywords:** légendes,transcription,reels,tiktok,shorts,parole en texte,hors ligne,whisper,vidéo,animés,captions
 
-**What's new:** 26 nouveaux styles de sous-titres cinématographiques, construits comme des titres de motion design : balayages de lumière et halos, flou de mouvement, glitchs, or liquide, carton de titre de film, tableau des départs et plus encore. Pulsation suit l'intensité de chaque mot prononcé. Et quelques corrections.
+**What's new:** Quatre nouveaux styles : Braises brûle chaque mot, Éclats le brise en morceaux, Bombe le peint au spray et Netteté le fait sortir des pixels. On a aussi fait le tri dans les styles qui ne servaient pas à grand-chose, et Rayons est désormais gratuit. Les longs exports en 4K ne s'arrêtent plus en plein milieu.
 
 **Description:**
 
@@ -84,7 +84,7 @@ OpenCaptions est open source (AGPL-3.0). Lisez le code, compilez-le vous-même o
 
 **Keywords:** transcribir,reels,tiktok,shorts,voz a texto,sin conexión,whisper,vídeo,animados,karaoke,srt,captions
 
-**What's new:** 26 nuevos estilos de subtítulos cinematográficos, hechos como títulos de motion design: barridos de luz y resplandores, desenfoque de movimiento, glitches, oro líquido, un rótulo de película, un panel de salidas y más. Pulso sigue la fuerza con que se dice cada palabra. Además de correcciones.
+**What's new:** Cuatro estilos nuevos: Brasas quema cada palabra, Añicos la rompe en pedazos, Aerosol la pinta con spray y Nitidez la saca de los píxeles. También quitamos los estilos que no aportaban mucho, y Rayos ahora es gratis. Las exportaciones largas en 4K ya no se cortan a la mitad.
 
 **Description:**
 
@@ -118,7 +118,7 @@ OpenCaptions es de código abierto (AGPL-3.0). Lee el código, compílalo tú mi
 
 **Keywords:** Transkription,Reels,TikTok,Shorts,Sprache zu Text,offline,Whisper,Video,animiert,SRT,Captions
 
-**What's new:** 26 neue filmreife Untertitel-Stile, gebaut wie Motion-Design-Titel: Lichtstreifen und Leuchten, Bewegungsunschärfe, Glitches, flüssiges Gold, eine Filmtitelkarte, eine Abflugtafel und mehr. Puls folgt, wie laut jedes Wort gesprochen wird. Dazu Fehlerbehebungen.
+**What's new:** Vier neue Stile: Glut lässt jedes Wort verbrennen, Scherben zerbricht es, Spraydose sprüht es auf und Schärfen holt es aus den Pixeln. Außerdem haben wir Stile aussortiert, die wenig gebracht haben, und Strahlen ist jetzt kostenlos. Lange 4K-Exporte brechen nicht mehr mittendrin ab.
 
 **Description:**
 
@@ -152,7 +152,7 @@ OpenCaptions ist Open Source (AGPL-3.0). Lies den Code, baue ihn selbst oder hos
 
 **Keywords:** transkrypcja,reels,tiktok,shorts,mowa na tekst,offline,whisper,wideo,animowane,karaoke,srt,captions
 
-**What's new:** 26 nowych kinowych stylów napisów, zrobionych jak tytuły z motion designu: smugi światła i poświaty, rozmycie ruchu, glitche, płynne złoto, plansza tytułowa filmu, tablica odlotów i więcej. Puls podąża za tym, jak głośno pada każde słowo. Oraz poprawki.
+**What's new:** Cztery nowe style: Żar spala każde słowo, Odłamki rozbijają je na kawałki, Spray maluje je sprayem, a Wyostrzenie wyłania je z pikseli. Usunęliśmy też style, które niewiele wnosiły, a Promienie są teraz darmowe. Długie eksporty w 4K już nie przerywają się w połowie.
 
 **Description:**
 
@@ -186,7 +186,7 @@ OpenCaptions jest open source (AGPL-3.0). Czytaj kod, zbuduj go sam albo uruchom
 
 **Keywords:** transcrever,reels,tiktok,shorts,fala para texto,offline,whisper,vídeo,animadas,karaoke,srt,captions
 
-**What's new:** 26 novos estilos de legenda cinematográficos, feitos como títulos de motion design: varreduras de luz e brilhos, desfoque de movimento, glitches, ouro líquido, um letreiro de filme, um painel de embarque e mais. Pulso acompanha a força com que cada palavra é dita. Além de correções.
+**What's new:** Quatro estilos novos: Brasas queima cada palavra, Estilhaços quebra em pedaços, Spray pinta com tinta e Nitidez faz a palavra surgir dos pixels. Também tiramos os estilos que não faziam muita diferença, e Raios agora é grátis. Exportações longas em 4K não param mais no meio.
 
 **Description:**
 
@@ -220,7 +220,7 @@ O OpenCaptions é código aberto (AGPL-3.0). Leia o código, compile você mesmo
 
 **Keywords:** trascrizione,reels,tiktok,shorts,voce in testo,offline,whisper,video,animati,karaoke,srt,captions
 
-**What's new:** 26 nuovi stili di sottotitoli cinematografici, costruiti come titoli di motion design: scie di luce e bagliori, sfocatura di movimento, glitch, oro liquido, un titolo da film, un tabellone delle partenze e altro. Pulsazione segue quanto forte viene detta ogni parola. Più varie correzioni.
+**What's new:** Quattro nuovi stili: Braci brucia ogni parola, Schegge la manda in pezzi, Bomboletta la dipinge a spruzzo e Nitidezza la fa emergere dai pixel. Abbiamo anche tolto gli stili che servivano a poco, e Raggi ora è gratis. Le esportazioni lunghe in 4K non si fermano più a metà.
 
 **Description:**
 
@@ -254,7 +254,7 @@ OpenCaptions è open source (AGPL-3.0). Leggi il codice, compilalo da solo o osp
 
 **Keywords:** транскрибация,reels,tiktok,shorts,речь в текст,офлайн,whisper,видео,анимация,караоке,srt,captions
 
-**What's new:** 26 новых кинематографичных стилей субтитров, сделанных как титры в моушн-дизайне: блики и свечение, размытие движения, глитч, жидкое золото, титр фильма, табло вылетов и многое другое. «Пульс» следует за тем, насколько громко произнесено каждое слово. А также исправления.
+**What's new:** Четыре новых стиля: «Угли» сжигают каждое слово, «Осколки» разбивают его на куски, «Баллончик» рисует его краской, а «Резкость» проявляет его из пикселей. Ещё мы убрали стили, от которых было мало толку, а «Лучи» теперь бесплатны. Длинный экспорт в 4K больше не обрывается на полпути.
 
 **Description:**
 
@@ -288,7 +288,7 @@ OpenCaptions — проект с открытым кодом (AGPL-3.0). Чит�
 
 **Keywords:** deşifre,reels,tiktok,shorts,konuşmayı metne,çevrimdışı,whisper,video,animasyonlu,srt,captions,metin
 
-**What's new:** Hareketli tasarım başlıkları gibi yapılmış 26 yeni sinematik altyazı stili: ışık süpürmeleri ve parıltılar, hareket bulanıklığı, glitch, sıvı altın, film başlık kartı, kalkış panosu ve daha fazlası. Nabız, her kelimenin ne kadar yüksek sesle söylendiğini izler. Ayrıca düzeltmeler.
+**What's new:** Dört yeni stil: Kor her kelimeyi yakıp bitirir, Kırık onu parçalara ayırır, Sprey boyayla yazar, Netlik ise pikseller arasından belirginleştirir. Pek işe yaramayan stilleri de kaldırdık, Işınlar artık ücretsiz. Uzun 4K dışa aktarmalar artık yarıda kesilmiyor.
 
 **Description:**
 
@@ -322,7 +322,7 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 **Keywords:** 文字起こし,テロップ,リール,tiktok,ショート,音声認識,オフライン,whisper,動画,キャプション,アニメーション,カラオケ,srt,ポッドキャスト,動画編集
 
-**What's new:** モーショングラフィックスのタイトルのように作った、映画的な字幕スタイルを26種類追加:光のスイープとグロー、モーションブラー、グリッチ、溶けた金、映画のタイトルカード、空港の発着案内板など。「パルス」は一語一語の声の大きさに合わせて動きます。そのほか不具合の修正。
+**What's new:** 新しいスタイルを4つ追加:「残り火」は言葉を燃やし、「粉砕」は粉々に砕き、「スプレー」は吹き付けて描き、「解像」はピクセルからくっきり浮かび上がらせます。あまり使われないスタイルは整理し、「光線」は無料になりました。長い4Kの書き出しが途中で止まることもなくなりました。
 
 **Description:**
 
@@ -356,7 +356,7 @@ OpenCaptionsはオープンソース（AGPL-3.0）です。コードを読む、
 
 **Keywords:** 받아쓰기,릴스,틱톡,쇼츠,음성 텍스트,오프라인,whisper,동영상,캡션,애니메이션,노래방,srt,팟캐스트,영상 편집,자막 생성
 
-**What's new:** 모션 그래픽 타이틀처럼 만든 영화 같은 자막 스타일 26가지: 빛 스윕과 글로, 모션 블러, 글리치, 녹은 금, 영화 타이틀 카드, 공항 출발 안내판 등. 펄스는 단어마다 얼마나 크게 말했는지를 따라 움직입니다. 그리고 버그 수정.
+**What's new:** 새 스타일 네 가지: 불씨는 단어를 태우고, 산산조각은 조각내고, 스프레이는 뿌려서 그리고, 선명하게는 픽셀 속에서 또렷하게 떠오르게 합니다. 별로 쓸모없던 스타일은 정리했고, 광선은 이제 무료입니다. 긴 4K 내보내기가 중간에 멈추지 않습니다.
 
 **Description:**
 
@@ -390,7 +390,7 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 
 **Keywords:** 转录,短视频,tiktok,reels,语音转文字,离线,whisper,视频,captions,动画,卡拉OK,srt,播客,视频编辑,加字幕,语音识别
 
-**What's new:** 新增 26 种电影感字幕样式,像动态设计片头一样制作:光扫与辉光、运动模糊、故障效果、液态黄金、电影片名卡、航班信息翻牌等。“脉动”会随每个词说出的音量而变化。另有问题修复。
+**What's new:** 四种新样式:「余烬」让每个词燃烧殆尽,「碎裂」把它摔成碎片,「喷漆」把它喷涂上去,「清晰化」让它从像素中逐渐清晰。我们还删掉了一些用处不大的样式,「光束」现在免费。较长的 4K 导出不会再中途停止。
 
 **Description:**
 
@@ -424,7 +424,7 @@ OpenCaptions 是开源软件（AGPL-3.0）。你可以阅读代码、自行构�
 
 **Keywords:** teks,transkripsi,reels,tiktok,shorts,ucapan ke teks,offline,whisper,video,animasi,karaoke,caption
 
-**What's new:** 26 gaya teks film baru, dibuat seperti judul motion design: sapuan cahaya dan pendar, blur gerak, glitch, emas cair, kartu judul film, papan keberangkatan, dan lainnya. Denyut mengikuti seberapa keras setiap kata diucapkan. Plus perbaikan.
+**What's new:** Empat gaya baru: Bara membakar setiap kata, Pecahan memecahkannya, Semprot melukisnya dengan cat semprot, dan Ketajaman memunculkannya dari piksel. Kami juga membuang gaya yang kurang berguna, dan Sinar sekarang gratis. Ekspor 4K yang panjang tidak lagi berhenti di tengah jalan.
 
 **Description:**
 
