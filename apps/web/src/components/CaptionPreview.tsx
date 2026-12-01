@@ -292,7 +292,13 @@ function CaptionCanvas({
 
   return (
     <>
-      <canvas ref={canvas} className="pointer-events-none absolute inset-0 h-full w-full" />
+      <canvas
+        ref={canvas}
+        // An inverting look's picture is white where it covers (the engine's `Blend::Invert`): laid
+        // down as a difference, the video under it is inverted there, as the export does it.
+        style={{ mixBlendMode: scene.style.blend === "invert" ? "difference" : undefined }}
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
       {guides.x !== null && (
         <div
           data-testid="caption-guide-x"

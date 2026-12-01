@@ -1,6 +1,6 @@
 ---
 title: "Styling captions"
-description: "The thirty-six caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline and timing."
+description: "The thirty-seven caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline and timing."
 sidebar:
   order: 3
 ---
@@ -41,6 +41,7 @@ redraws as you move a control, and the export uses exactly the same drawing.
 | **Snap** | Each word arrives stretched and smeared sideways, then snaps tight. |
 | **Pulse** | The captions hear the voice: the word being said swells with how loudly it is spoken, a shout shakes, and a waveform draws the voice. It needs a transcription made since this look arrived (on the server or the phone); with an older one, the word swells on its timing alone. |
 | **Knockout** | The word being said is cut out of a white block, so the picture shows through it. |
+| **Inverted** | Big capitals that slam in and invert the video under them: dark over the light parts of the picture, light over the dark. |
 | **Embers** | Each word comes in out of a heat haze and burns away into sparks when the next one starts. |
 | **Shatter** | One big word at a time, punching in; the word before cracks and its shards fall away. |
 | **Spray** | Each word is sprayed on through a stencil, a new paint colour each time, with overspray and drips. |

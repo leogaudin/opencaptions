@@ -53,12 +53,16 @@ impl Renderer {
             Transform::identity(),
             None,
         );
-        unpremultiply(
-            self.canvas.data(),
-            &mut self.rgba,
-            mark.rect,
-            self.scene.width,
-        );
+        self.publish(mark.rect);
+    }
+
+    /// Copies `rect` of the canvas into the RGBA the host reads: straight alpha, and white where the
+    /// caption inverts the video under it, only its coverage counting then (`Blend::Invert`).
+    fn publish(&mut self, rect: IntRect) {
+        unpremultiply(self.canvas.data(), &mut self.rgba, rect, self.scene.width);
+        if self.scene.style.blend == Blend::Invert {
+            whiten(&mut self.rgba, rect, self.scene.width);
+        }
     }
 
     /// Clears the watermark's place, to draw it again once what overlapped it is drawn.
@@ -132,7 +136,7 @@ impl Renderer {
                     &mut self.layers,
                 );
             }
-            unpremultiply(self.canvas.data(), &mut self.rgba, bounds, width);
+            self.publish(bounds);
             self.dirty = Some(bounds);
         }
         if redraw_mark {

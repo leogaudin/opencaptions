@@ -162,6 +162,8 @@ public struct CaptionExporter: Sendable {
         let plan = options.plan(for: project)
         // An HDR source made into an SDR video is tone-mapped down before the captions go on.
         let toneMap = project.hdrTransfer != nil && plan.transfer == nil && !options.greenScreen
+        // Over green there is no video to invert: an inverting look is drawn over it.
+        let inverting = project.styleConfig.blend == .invert && !options.greenScreen
         let green = CIImage(color: CIColor(red: 0, green: 1, blue: 0, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)!).cropped(to: CGRect(x: 0, y: 0, width: width, height: height))
 
         let fallbacks = await engine.ensureFonts(for: transcript, style: project.styleConfig, cache: fonts)
@@ -238,7 +240,7 @@ public struct CaptionExporter: Sendable {
                 for (key, value) in encoding.attachments { CVBufferSetAttachment(buffer, key, value, .shouldPropagate) }
                 let captions = overlay.map { $0.ciImage.scaled(by: encoding.overlayGain) }
                 context.render(
-                    captions.map { $0.composited(over: picture) } ?? picture, to: buffer, bounds: bounds,
+                    captions.map { $0.laid(over: picture, inverting: inverting) } ?? picture, to: buffer, bounds: bounds,
                     colorSpace: encoding.colorSpace)
                 // Calling into a writer that has failed raises an exception, which ends the app.
                 guard writer.status == .writing, adaptor.append(buffer, withPresentationTime: time) else {
@@ -384,6 +386,21 @@ public struct CaptionExporter: Sendable {
 }
 
 extension CIImage {
+    /// These captions laid over `picture`: drawn over it, or, `inverting` (`CaptionBlend.invert`), as a window
+    /// onto its negative through their coverage, their colours not counting. The negative is taken of the
+    /// gamma-encoded picture, as the server's FFmpeg and the web's preview take it, not of linear light.
+    public func laid(over picture: CIImage, inverting: Bool) -> CIImage {
+        guard inverting else { return composited(over: picture) }
+        let negative = picture
+            .applyingFilter("CIColorClamp")
+            .applyingFilter("CILinearToSRGBToneCurve")
+            .applyingFilter("CIColorInvert")
+            .applyingFilter("CISRGBToneCurveToLinear")
+        return negative.applyingFilter(
+            "CIBlendWithAlphaMask",
+            parameters: [kCIInputBackgroundImageKey: picture, kCIInputMaskImageKey: self])
+    }
+
     /// Resized with Lanczos resampling, the sharp way to make a picture smaller.
     func downscaled(by scale: Double) -> CIImage {
         applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: scale, kCIInputAspectRatioKey: 1.0])

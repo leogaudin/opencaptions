@@ -30,7 +30,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     }
   },
   {
@@ -64,7 +65,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -99,7 +101,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -134,7 +137,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -169,7 +173,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -204,7 +209,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -239,7 +245,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     }
   },
   {
@@ -273,7 +280,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -308,7 +316,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -343,9 +352,45 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
+  },
+  {
+    "id": "builtin:inverted",
+    "name": "Inverted",
+    "config": {
+      "font": "Anton",
+      "font_size": 104,
+      "text_color": "#FFFFFF",
+      "highlight_colors": ["#FFFFFF"],
+      "background": "none",
+      "background_color": "#000000",
+      "background_opacity": 0,
+      "position_x": 0.5,
+      "position_y": 0.6,
+      "animation": "word_slam",
+      "words_per_line": 2,
+      "word_spacing": 0,
+      "stroke_width": 0,
+      "stroke_color": "#000000",
+      "shadow_blur": 0,
+      "shadow_color": "#00000000",
+      "shadow_offset_x": 0,
+      "shadow_offset_y": 0,
+      "glow_blur": 0,
+      "glow_color": "#FFFFFF",
+      "text_case": "upper",
+      "italic": false,
+      "fill_colors": [],
+      "extrude_shade": 0,
+      "extrude_back": "#00000000",
+      "align": "center",
+      "letter_spacing": 0.02,
+      "stretch": 1,
+      "blend": "invert"
+    }
   },
   {
     "id": "builtin:embers",
@@ -378,7 +423,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -413,7 +459,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -448,7 +495,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -483,7 +531,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -518,7 +567,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -553,7 +603,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     }
   },
   {
@@ -587,7 +638,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     }
   },
   {
@@ -621,7 +673,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     }
   },
   {
@@ -655,7 +708,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -690,7 +744,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -725,7 +780,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -760,7 +816,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -795,7 +852,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -830,7 +888,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -865,7 +924,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -900,7 +960,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0.18,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -935,7 +996,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -970,7 +1032,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -1005,7 +1068,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -1040,7 +1104,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -1075,7 +1140,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -1111,7 +1177,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     }
   },
   {
@@ -1145,7 +1212,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -1180,7 +1248,8 @@
       "extrude_back": "#00000000",
       "align": "center",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -1215,7 +1284,8 @@
       "extrude_back": "#00000000",
       "align": "justify",
       "letter_spacing": 0,
-      "stretch": 1
+      "stretch": 1,
+      "blend": "normal"
     },
     "pro": true
   },
@@ -1250,7 +1320,8 @@
       "extrude_back": "#00000000",
       "align": "left",
       "letter_spacing": -0.02,
-      "stretch": 0.79
+      "stretch": 0.79,
+      "blend": "normal"
     },
     "pro": true
   }

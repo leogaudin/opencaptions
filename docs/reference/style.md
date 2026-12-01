@@ -41,6 +41,7 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 | `align` | `center`, `left`, `right`, `justify` | `center` | How the rows sit in the block. `left` and `right` also make `position_x` the place of that edge of the block, not its centre, so each line of words starts (or ends) at the same spot. `justify` is a poster: short rows (cut at about half the width), each scaled up (at most three times) to the width of the widest, stacked tight. A style saved with `layout` (`stack`, `line`) is read as `justify` and `center`. |
 | `letter_spacing` | -0.2 to 1 | `0` | Extra space after each letter, as a fraction of the font size. Negative tightens. |
 | `stretch` | 0.5 to 2 | `1` | How much wider (or narrower, below 1) the letters are drawn than the font has them: `0.79` is a condensed version of any face. |
+| `blend` | `normal`, `invert` | `normal` | How the captions are laid over the video. `invert` makes them a window onto the video's negative: its colours are inverted wherever the letters (and their outline or shadow) cover it, whatever colours they are drawn in. Over a green screen they are drawn as usual. |
 
 ## Animations
 
@@ -108,7 +109,7 @@ change the transcript.
 
 ## Presets
 
-The thirty-six built-in looks are plain data in
+The thirty-seven built-in looks are plain data in
 [`apps/web/src/lib/presets.json`](https://github.com/leogaudin/opencaptions/blob/main/apps/web/src/lib/presets.json),
 each a name and a complete style in this shape. They are shared by the web app, the API's tests and the iPhone
 app.

@@ -226,6 +226,19 @@ impl Animation {
     ];
 }
 
+/// How the caption is laid over the video.
+#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum Blend {
+    /// Drawn over it.
+    #[default]
+    Normal,
+    /// A window in which the video's colours are inverted: only where the caption covers counts,
+    /// not its colours, so the engine hands it out white (`Renderer::rgba`) and every host lays it
+    /// down as the video's negative through that coverage. Over a green screen, it is drawn over it.
+    Invert,
+}
+
 #[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum TextCase {
@@ -318,6 +331,8 @@ pub struct Style {
     /// How much wider (or narrower, below 1) the letters are drawn than the face draws them.
     #[serde(default = "one")]
     pub stretch: f32,
+    #[serde(default)]
+    pub blend: Blend,
 }
 
 /// Where a caption must end besides the last word: after a pause, so words said minutes apart

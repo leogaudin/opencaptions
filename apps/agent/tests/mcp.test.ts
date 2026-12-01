@@ -6,6 +6,7 @@ import { after, before, test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { api } from "../src/client.ts";
+import { LOOKS } from "../src/looks.ts";
 import { createServer } from "../src/mcp.ts";
 import { serverCaptioner } from "../src/server.ts";
 import { type Fake, KEY, startFake } from "./fake-server.ts";
@@ -87,5 +88,5 @@ test("a failure comes back as the tool's error, in words", async () => {
 
 test("list_looks names every look", async () => {
   const result = await client.callTool({ name: "list_looks", arguments: {} });
-  assert.equal(text(result).split("\n").length, 36);
+  assert.equal(text(result).split("\n").length, LOOKS.length);
 });

@@ -200,6 +200,14 @@ public enum TextCase: String, Codable, CaseIterable, Sendable {
     case upper
 }
 
+/// How the captions are laid over the video (the engine's `Blend`).
+public enum CaptionBlend: String, Codable, CaseIterable, Sendable {
+    /// Drawn over it.
+    case normal
+    /// A window in which the video's colours are inverted: the letters' own colours do not count.
+    case invert
+}
+
 public enum Background: String, Codable, CaseIterable, Sendable {
     case none
     case solid
@@ -252,6 +260,7 @@ public struct StyleConfig: Codable, Equatable, Sendable {
     public var letterSpacing: Double
     /// How much wider (or narrower, below 1) the letters are drawn than the face has them.
     public var stretch: Double
+    public var blend: CaptionBlend
 
     public init(
         font: String, fontSize: Int, textColor: String, highlightColors: [String],
@@ -261,7 +270,8 @@ public struct StyleConfig: Codable, Equatable, Sendable {
         shadowColor: String, shadowOffsetX: Double = 0, shadowOffsetY: Double = 0, glowBlur: Double = 0,
         glowColor: String = "#FFFFFF", textCase: TextCase = .none, italic: Bool = false,
         fillColors: [String] = [], extrudeShade: Double = 0, extrudeBack: String = "#00000000",
-        align: CaptionAlign = .center, letterSpacing: Double = 0, stretch: Double = 1
+        align: CaptionAlign = .center, letterSpacing: Double = 0, stretch: Double = 1,
+        blend: CaptionBlend = .normal
     ) {
         self.font = font
         self.fontSize = fontSize
@@ -291,6 +301,7 @@ public struct StyleConfig: Codable, Equatable, Sendable {
         self.align = align
         self.letterSpacing = letterSpacing
         self.stretch = stretch
+        self.blend = blend
     }
 
     /// The fields a style gained later may be missing from a project saved before: they take their defaults.
@@ -322,7 +333,8 @@ public struct StyleConfig: Codable, Equatable, Sendable {
             extrudeBack: try c.decodeIfPresent(String.self, forKey: .extrudeBack) ?? "#00000000",
             align: try Self.decodeAlign(decoder, c),
             letterSpacing: try c.decodeIfPresent(Double.self, forKey: .letterSpacing) ?? 0,
-            stretch: try c.decodeIfPresent(Double.self, forKey: .stretch) ?? 1)
+            stretch: try c.decodeIfPresent(Double.self, forKey: .stretch) ?? 1,
+            blend: try c.decodeIfPresent(CaptionBlend.self, forKey: .blend) ?? .normal)
     }
 
     /// A project saved before `align` has a `layout`, whose `stack` is now `justify`.
@@ -388,5 +400,6 @@ public struct StyleConfig: Codable, Equatable, Sendable {
         case align
         case letterSpacing = "letter_spacing"
         case stretch
+        case blend
     }
 }

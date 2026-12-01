@@ -357,6 +357,11 @@ class StyleConfig(BaseModel):
         le=2.0,
         description="How much wider (or narrower, below 1) the letters are drawn than the face",
     )
+    blend: Literal["normal", "invert"] = Field(
+        default="normal",
+        description="How the captions are laid over the video: drawn over it, or (invert) as a "
+        "window in which its colours are inverted, the letters' own colours not counting",
+    )
 
     @model_validator(mode="before")
     @classmethod

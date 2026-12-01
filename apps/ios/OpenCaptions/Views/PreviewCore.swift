@@ -197,6 +197,13 @@ final class PreviewCore {
             sceneKey = nil  // draw it again in the new format
         }
         style = project.styleConfig
+        // An inverting look's picture is white where it covers (the engine's `Blend::Invert`): laid down
+        // as a difference, the video under it is inverted there, as the export does it.
+        let blend: String? = project.styleConfig.blend == .invert ? "differenceBlendMode" : nil
+        if (overlay.compositingFilter as? String) != blend {
+            overlay.compositingFilter = blend
+            markLayer.compositingFilter = blend
+        }
         applyLive()
         guard let transcript = project.transcript, bounds.width > 0, bounds.height > 0 else { return }
 

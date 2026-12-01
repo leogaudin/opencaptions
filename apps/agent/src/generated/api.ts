@@ -1536,6 +1536,13 @@ export interface components {
              * @default 1
              */
             stretch: number;
+            /**
+             * Blend
+             * @description How the captions are laid over the video: drawn over it, or (invert) as a window in which its colours are inverted, the letters' own colours not counting
+             * @default normal
+             * @enum {string}
+             */
+            blend: "normal" | "invert";
         };
         /**
          * SubtitleExportLinks

@@ -281,6 +281,16 @@
         "title": "Stretch",
         "description": "How much wider (or narrower, below 1) the letters are drawn than the face",
         "default": 1.0
+      },
+      "blend": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "invert"
+        ],
+        "title": "Blend",
+        "description": "How the captions are laid over the video: drawn over it, or (invert) as a window in which its colours are inverted, the letters' own colours not counting",
+        "default": "normal"
       }
     },
     "type": "object",

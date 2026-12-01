@@ -513,4 +513,9 @@ impl Scene {
     pub fn height(&self) -> u32 {
         self.height
     }
+
+    /// How the captions are laid over the video (`Blend`).
+    pub fn blend(&self) -> Blend {
+        self.style.blend
+    }
 }

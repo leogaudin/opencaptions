@@ -48,8 +48,19 @@ final class PresetPreviews {
         var images: [String: CGImage] = [:]
         for (look, frame) in zip(looks, frames) {
             guard let full = frame?.cgImage(using: context), let tile = full.cropping(to: crop) else { continue }
-            images[look.id] = tile
+            images[look.id] = look.config.blend == .invert ? inverting(tile, context: context) ?? tile : tile
         }
         return images
+    }
+
+    /// A look that inverts what is under it, shown over something to invert: light, then dark.
+    private static func inverting(_ tile: CGImage, context: CIContext) -> CGImage? {
+        let rect = CGRect(x: 0, y: 0, width: tile.width, height: tile.height)
+        let half = CGRect(x: 0, y: 0, width: rect.width / 2, height: rect.height)
+        let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
+        let dark = CIImage(color: CIColor(red: 0.137, green: 0.153, blue: 0.212, colorSpace: srgb)!).cropped(to: rect)
+        let light = CIImage(color: CIColor(red: 0.949, green: 0.933, blue: 0.902, colorSpace: srgb)!).cropped(to: half)
+        let picture = CIImage(cgImage: tile).laid(over: light.composited(over: dark), inverting: true)
+        return context.createCGImage(picture, from: rect)
     }
 }

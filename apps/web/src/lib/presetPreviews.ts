@@ -18,6 +18,8 @@ import type { StyleConfig } from "@/types";
  * so they need a dark ground to be seen in both. (Paper, which has dark text, brings its own pill.)
  */
 export const TILE_CARD = "#232736";
+/** The light half of an inverting look's tile. */
+const INVERT_GROUND = "#F2EEE6";
 
 const FRAME = { width: 540, height: 960 };
 const CROP = { x: 90, y: 380, width: 360, height: 200 };
@@ -81,7 +83,17 @@ export async function drawLooks(looks: readonly Look[]): Promise<Record<string, 
     fullCtx.clearRect(0, 0, FRAME.width, FRAME.height);
     fullCtx.putImageData(update.image, 0, update.top);
     cropCtx.clearRect(0, 0, CROP.width, CROP.height);
+    const inverts = look.config.blend === "invert";
+    if (inverts) {
+      // A look that inverts what is under it is shown over something to invert: light, then dark.
+      cropCtx.fillStyle = TILE_CARD;
+      cropCtx.fillRect(0, 0, CROP.width, CROP.height);
+      cropCtx.fillStyle = INVERT_GROUND;
+      cropCtx.fillRect(0, 0, CROP.width / 2, CROP.height);
+      cropCtx.globalCompositeOperation = "difference";
+    }
     cropCtx.drawImage(full, CROP.x, CROP.y, CROP.width, CROP.height, 0, 0, CROP.width, CROP.height);
+    cropCtx.globalCompositeOperation = "source-over";
     out[look.id] = crop.toDataURL("image/png");
   }
   return out;

@@ -24,7 +24,9 @@ mod tests;
 mod text;
 
 use crate::fonts::FontBook;
-use crate::model::{Align, Animation, Background, Rgba, SceneInput, Style, TextCase, cut, shifted};
+use crate::model::{
+    Align, Animation, Background, Blend, Rgba, SceneInput, Style, TextCase, cut, shifted,
+};
 use anim::*;
 use draw::*;
 use ease::{ease_out_quad, lerp, linear, overshoot, ramp, wave};

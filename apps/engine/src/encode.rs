@@ -5,6 +5,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::Scene;
+use crate::model::Blend;
 
 /// Encoder arguments and the pixel format the composite is converted to.
 #[derive(Debug)]
@@ -137,26 +138,40 @@ impl Colour {
     }
 
     /// The filter graph. The captions come in as a picture of `band` (x, y, width, height) only,
-    /// and are laid over the video there.
+    /// and are laid over the video there: drawn over it, or, with `invert`, as a window onto the
+    /// video's negative (`Blend::Invert`: the band of the video is negated and laid back through
+    /// the captions' coverage). Over a green screen they are always drawn over it.
     pub fn filter(
         &self,
         (w, h, fps): (u32, u32, u32),
-        band: (u32, u32),
+        (bx, by, bw, bh): (u32, u32, u32, u32),
         sdr_pix_fmt: &str,
         green_screen: bool,
+        invert: bool,
     ) -> String {
-        let at = format!("x={}:y={}", band.0, band.1);
+        let at = format!("x={bx}:y={by}");
         let base = if green_screen {
             format!("color=c=0x00FF00:s={w}x{h}:r={fps},setsar=1")
         } else {
             format!("[0:v]setpts=PTS-STARTPTS,fps={fps},scale={w}:{h}:flags=lanczos,setsar=1")
         };
         let cap = "[1:v]setpts=PTS-STARTPTS";
+        // The video under the band, negated, with the captions' coverage as its alpha: what is laid
+        // over the video in place of the captions themselves. `under` is the video split off it.
+        let window = (!green_screen && invert).then(|| {
+            format!(
+                ",split[base][under];{cap},alphaextract[mask];\
+                 [under]crop={bw}:{bh}:{bx}:{by},negate[negative];[negative][mask]alphamerge[cap]"
+            )
+        });
         // RGB compositing keeps the overlay at full chroma; the conversion is
         // explicit BT.709 rather than FFmpeg's BT.601 default.
         let sdr = |pre: &str| {
+            let layers = window
+                .clone()
+                .unwrap_or_else(|| format!("[base];{cap}[cap]"));
             format!(
-                "{base}{pre},format=gbrp[base];{cap}[cap];\
+                "{base}{pre},format=gbrp{layers};\
                  [base][cap]overlay={at}:format=gbrp:eof_action=pass,\
                  scale=out_color_matrix=bt709:out_range=tv,format={sdr_pix_fmt}[v]"
             )
@@ -171,12 +186,20 @@ impl Colour {
             )),
             // This FFmpeg's overlay has no 10-bit 4:4:4 mode, so it composites at
             // 4:2:2: luma, where text edges live, stays at full resolution.
-            Self::Hdr { transfer, pix_fmt } => format!(
-                "{base},format=yuv422p10le[base];\
-                 {cap},zscale=tin=iec61966-2-1:pin=bt709:min=gbr:rin=pc:\
-                 t={transfer}:p=bt2020:m=bt2020nc:r=tv:npl={CAPTION_NPL},format=yuva422p10le[cap];\
-                 [base][cap]overlay={at}:format=yuv422p10:eof_action=pass,format={pix_fmt}[v]"
-            ),
+            Self::Hdr { transfer, pix_fmt } => {
+                // The captions' colour does not count in a window, so it needs no conversion.
+                let layers = window.unwrap_or_else(|| {
+                    format!(
+                        "[base];{cap},zscale=tin=iec61966-2-1:pin=bt709:min=gbr:rin=pc:\
+                         t={transfer}:p=bt2020:m=bt2020nc:r=tv:npl={CAPTION_NPL},\
+                         format=yuva422p10le[cap]"
+                    )
+                });
+                format!(
+                    "{base},format=yuv422p10le{layers};\
+                     [base][cap]overlay={at}:format=yuv422p10:eof_action=pass,format={pix_fmt}[v]"
+                )
+            }
         }
     }
 
@@ -247,7 +270,9 @@ pub fn plan(scene: &Scene, out: &Output) -> Result<Plan, String> {
     } else {
         Colour::of(&out.source_transfer, enc.hdr_pix_fmt)
     };
-    let filter = colour.filter((w, h, out.fps), (bx, by), enc.pix_fmt, out.green_screen);
+    let invert = scene.blend() == Blend::Invert;
+    let band = (bx, by, bw, bh);
+    let filter = colour.filter((w, h, out.fps), band, enc.pix_fmt, out.green_screen, invert);
     let fps = out.fps.to_string();
     let size = format!("{bw}x{bh}");
     let length = format!("{duration:.3}");
@@ -360,6 +385,28 @@ mod tests {
     }
 
     #[test]
+    fn an_inverting_look_is_a_window_onto_the_negative_of_the_band_but_not_over_green() {
+        let band = (64, 1500, 952, 300);
+        let hdr = Colour::of("smpte2084", Some("yuv420p10le"));
+        for colour in [Colour::Sdr, Colour::ToneMapped, hdr] {
+            let graph = colour.filter((1080, 1920, 30), band, "yuv420p", false, true);
+            assert!(graph.contains("split[base][under]"), "{graph}");
+            assert!(
+                graph.contains("[under]crop=952:300:64:1500,negate[negative]"),
+                "{graph}"
+            );
+            assert!(graph.contains("alphaextract[mask]"), "{graph}");
+            assert!(graph.contains("[negative][mask]alphamerge[cap]"), "{graph}");
+            assert!(graph.contains("[base][cap]overlay=x=64:y=1500:"), "{graph}");
+        }
+        let green = Colour::Sdr.filter((1080, 1920, 30), band, "yuv420p", true, true);
+        assert!(
+            !green.contains("negate"),
+            "over green the captions are drawn: {green}"
+        );
+    }
+
+    #[test]
     fn hdr_is_kept_where_the_codec_can_carry_it_and_tone_mapped_where_not() {
         assert!(matches!(
             Colour::of("bt709", Some("yuv420p10le")),
@@ -370,7 +417,7 @@ mod tests {
         let hlg = Colour::of("arib-std-b67", Some("yuv420p10le"));
         assert_eq!(hlg.tags()[5], "arib-std-b67");
         assert!(
-            hlg.filter((1080, 1920, 30), (0, 0), "yuv420p", false)
+            hlg.filter((1080, 1920, 30), (0, 0, 100, 50), "yuv420p", false, false)
                 .contains("t=arib-std-b67")
         );
         assert_eq!(Colour::of("smpte2084", None).tags()[5], "bt709");
@@ -378,11 +425,11 @@ mod tests {
 
     #[test]
     fn green_screen_replaces_the_video_with_solid_green() {
-        let green = Colour::Sdr.filter((1080, 1920, 30), (0, 0), "yuv420p", true);
+        let green = Colour::Sdr.filter((1080, 1920, 30), (0, 0, 100, 50), "yuv420p", true, false);
         assert!(green.starts_with("color=c=0x00FF00:s=1080x1920:r=30"));
         assert!(!green.contains("[0:v]"), "the video picture is not read");
         assert!(green.contains("overlay"), "the captions go over it");
-        let plain = Colour::Sdr.filter((1080, 1920, 30), (0, 0), "yuv420p", false);
+        let plain = Colour::Sdr.filter((1080, 1920, 30), (0, 0, 100, 50), "yuv420p", false, false);
         assert!(plain.starts_with("[0:v]") && !plain.contains("0x00FF00"));
     }
 
@@ -393,7 +440,13 @@ mod tests {
             Colour::ToneMapped,
             Colour::of("smpte2084", Some("yuv420p10le")),
         ] {
-            let graph = colour.filter((1080, 1920, 30), (64, 1500), "yuv420p", false);
+            let graph = colour.filter(
+                (1080, 1920, 30),
+                (64, 1500, 952, 300),
+                "yuv420p",
+                false,
+                false,
+            );
             assert!(graph.contains("overlay=x=64:y=1500:"), "{graph}");
         }
     }
