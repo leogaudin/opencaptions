@@ -15,7 +15,7 @@ from app.api.deps import db_session, get_owned_job, require_job_token
 from app.api.errors import ApiError
 from app.core.celery_app import celery_app
 from app.core.events import publish as publish_project_event
-from app.models import Job
+from app.models import FINISHED_JOB_STATUSES, Job
 from app.models.schemas import JobStatus
 from app.services import fonts
 from app.services.progress import RENDERING
@@ -59,7 +59,7 @@ async def cancel_job(
     session: Annotated[AsyncSession, Depends(db_session, scope="function")],
 ) -> None:
     """Cancel a running or queued job. Idempotent: 204 if already terminal."""
-    if job.status in {"completed", "failed", "cancelled"}:
+    if job.status in FINISHED_JOB_STATUSES:
         return  # already terminal
 
     if job.celery_task_id:
@@ -113,7 +113,7 @@ async def report_progress(
     if job is None:
         # Idempotent, the engine might race with a cancellation/cleanup.
         return
-    if job.status in {"completed", "failed", "cancelled"}:
+    if job.status in FINISHED_JOB_STATUSES:
         return
 
     # The engine already reports 0..1 for the whole render; store it as-is.

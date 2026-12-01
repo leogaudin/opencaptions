@@ -11,12 +11,12 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import settings
-from app.models import Job
+from app.models import FINISHED_JOB_STATUSES, Job
 from app.services.progress import Stage
 
 SyncSessionFactory = sessionmaker[Session]
 
-TERMINAL_STATUSES = frozenset({"completed", "failed", "cancelled", "deleted"})
+TERMINAL_STATUSES = frozenset({*FINISHED_JOB_STATUSES, "deleted"})
 
 
 @functools.cache

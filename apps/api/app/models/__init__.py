@@ -77,6 +77,12 @@ class Project(Base):
     )
 
 
+# A job is in flight while pending or running, then finished. A finished job asked for through the
+# transcription API becomes "deleted" once its data is (the row stays for the account's usage).
+ACTIVE_JOB_STATUSES = ("pending", "running")
+FINISHED_JOB_STATUSES = ("completed", "failed", "cancelled")
+
+
 class Job(Base):
     """A unit of background work (transcription or rendering) attached to a project."""
 

@@ -21,7 +21,7 @@ from app.api.deps import (
     get_owned_project_light,
 )
 from app.api.errors import ApiError
-from app.models import Job, Project, User
+from app.models import ACTIVE_JOB_STATUSES, Job, Project, User
 from app.models.schemas import (
     DownloadResponse,
     ErrorResponse,
@@ -120,7 +120,7 @@ async def request_download(
         select(Job)
         .where(Job.project_id == proj.id)
         .where(Job.type == "rendering")
-        .where(Job.status.in_(("pending", "running")))
+        .where(Job.status.in_(ACTIVE_JOB_STATUSES))
         .order_by(Job.created_at.desc())
     )
     for existing_job in result.scalars().all():

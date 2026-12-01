@@ -25,7 +25,7 @@ from app.api.deps import (
 from app.api.errors import ApiError
 from app.api.ingest import ingest_remote_url, ingest_uploaded_file, reject_ambiguous_source
 from app.core.config import settings
-from app.models import Job, Project, User
+from app.models import ACTIVE_JOB_STATUSES, Job, Project, User
 from app.models.schemas import (
     JobStatus,
     ProjectList,
@@ -50,7 +50,7 @@ async def _project_with_active_job(session: AsyncSession, proj: Project) -> Proj
     result = await session.execute(
         select(Job)
         .where(Job.project_id == proj.id)
-        .where(Job.status.in_(("pending", "running")))
+        .where(Job.status.in_(ACTIVE_JOB_STATUSES))
         .order_by(Job.created_at.desc())
         .limit(1)
     )
@@ -76,7 +76,7 @@ async def list_projects(
     # What a project is doing is not stored: it is transcribing while a transcription job is in flight,
     # transcribed once it has a transcript, failed when its last transcription failed, else a draft.
     transcription = Job.project_id == Project.id, Job.type == "transcription"
-    transcribing = exists().where(*transcription, Job.status.in_(("pending", "running")))
+    transcribing = exists().where(*transcription, Job.status.in_(ACTIVE_JOB_STATUSES))
     last = (
         select(Job.status)
         .where(*transcription)
@@ -220,7 +220,7 @@ async def delete_project(
 
     jobs_q = await session.execute(select(Job).where(Job.project_id == proj.id))
     for job in jobs_q.scalars().all():
-        if job.celery_task_id and job.status in {"pending", "running"}:
+        if job.celery_task_id and job.status in ACTIVE_JOB_STATUSES:
             celery_app.control.revoke(job.celery_task_id, terminate=True)
 
     # The row first. Files left behind by a failed cleanup are an operator's chore (and

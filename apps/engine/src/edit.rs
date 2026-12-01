@@ -1,7 +1,7 @@
 //! Caption edits, shared by every editor: the web through WebAssembly, the phone
-//! natively. Captions are the transcript's words in reading order, cut every
-//! `words_per_line` words (fewer around a long pause) exactly as the scene cuts them; edits address words by
-//! that flat index and rebuild the segments around them. Text edits are one word
+//! natively. Captions are the transcript's words in reading order, cut exactly as the scene
+//! cuts them (`model::cut`); edits address words by that flat index and rebuild the segments
+//! around them. Text edits are one word
 //! at a time, so no edit ever has to invent a timing.
 
 use serde::Serialize;

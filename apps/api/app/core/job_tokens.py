@@ -26,8 +26,6 @@ _TOKEN_BYTES = 32
 # Comfortably longer than the engine's 30-minute render ceiling.
 JOB_TOKEN_TTL_SECONDS = 2 * 3600
 
-JOB_TOKEN_HEADER = "X-Job-Token"
-
 
 def job_token_key(job_id: str) -> str:
     return f"{_JOB_TOKEN_PREFIX}{job_id}"

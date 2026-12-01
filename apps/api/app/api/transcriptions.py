@@ -40,7 +40,7 @@ from app.api.deps import (
 from app.api.errors import ApiError
 from app.core.celery_app import celery_app
 from app.core.config import settings
-from app.models import Job, User
+from app.models import ACTIVE_JOB_STATUSES, FINISHED_JOB_STATUSES, Job, User
 from app.models.schemas import (
     ErrorResponse,
     LanguageOption,
@@ -61,8 +61,6 @@ TRANSCRIPTION_API_VERSION = 1
 # Set by the `opencaptions` provider on the requests it forwards, so an instance that
 # itself forwards cannot be made to forward to itself in a loop.
 HOP_HEADER = "X-OpenCaptions-Hop"
-_ACTIVE = ("pending", "running")
-_TERMINAL = ("completed", "failed", "cancelled")
 _SWEEP_BATCH = 20
 
 
@@ -124,7 +122,7 @@ async def _sweep_expired(session: AsyncSession) -> None:
                 .where(
                     Job.type == "transcription",
                     Job.project_id.is_(None),
-                    Job.status.in_(_TERMINAL),
+                    Job.status.in_(FINISHED_JOB_STATUSES),
                     Job.updated_at < cutoff,
                 )
                 .limit(_SWEEP_BATCH)
@@ -206,7 +204,7 @@ async def create_transcription(
             Job.user_id == user.id,
             Job.type == "transcription",
             Job.project_id.is_(None),
-            Job.status.in_(_ACTIVE),
+            Job.status.in_(ACTIVE_JOB_STATUSES),
         )
     )
     if (running or 0) >= settings.transcription_max_concurrent:
@@ -277,7 +275,7 @@ async def get_transcription(
     """The Transcript JSON (the schema of ``project.transcript``) of a completed job."""
     if not _is_api_job(job):
         raise ApiError.JOB_NOT_FOUND.exc("Job not found")
-    if job.status in _ACTIVE:
+    if job.status in ACTIVE_JOB_STATUSES:
         raise ApiError.TRANSCRIPTION_NOT_READY.exc()
     if job.status == "deleted":
         return _expired()
@@ -329,6 +327,6 @@ async def delete_transcription(
 ) -> None:
     if not _is_api_job(job):
         raise ApiError.JOB_NOT_FOUND.exc("Job not found")
-    if job.status in _ACTIVE and job.celery_task_id:
+    if job.status in ACTIVE_JOB_STATUSES and job.celery_task_id:
         celery_app.control.revoke(job.celery_task_id, terminate=True)
     await _delete_everything(job, session)

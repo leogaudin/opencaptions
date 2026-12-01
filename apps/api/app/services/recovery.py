@@ -21,8 +21,6 @@ from app.models import Job
 # message that old was lost (the broker's data was).
 PENDING_ABANDONED_AFTER = timedelta(hours=24)
 
-IN_PROGRESS = ("pending", "running")
-
 
 async def recover_orphan_jobs(session: AsyncSession, *, now: datetime | None = None) -> int:
     """Fail the jobs nothing is working on; return how many. The caller commits."""
