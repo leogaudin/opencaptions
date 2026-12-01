@@ -10,9 +10,11 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { AuthLayout } from "@/components/AuthLayout";
+import { Field } from "@/components/Field";
 import { requestPasswordReset } from "@/lib/api";
 import { validateEmail } from "@/lib/authValidation";
 import { useT } from "@/lib/i18n";
+import { errorBoxClass, submitButtonClass } from "@/lib/ui";
 import { useAuthStore } from "@/store/authStore";
 
 export function ForgotPasswordPage() {
@@ -86,42 +88,27 @@ export function ForgotPasswordPage() {
       ) : (
         <form onSubmit={onSubmit} className="space-y-4" noValidate>
           {formError && (
-            <div
-              role="alert"
-              className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
-            >
+            <div role="alert" className={errorBoxClass}>
               {formError}
             </div>
           )}
-          <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium">
-              {t("Email")}
-            </label>
-            <input
-              ref={emailRef}
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={emailError ? true : undefined}
-              aria-describedby={emailError ? "email-error" : undefined}
-              data-testid="auth-email"
-              className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm"
-            />
-            {emailError && (
-              <p id="email-error" role="alert" className="mt-1 text-xs text-destructive">
-                {emailError}
-              </p>
-            )}
-          </div>
+          <Field
+            id="email"
+            label={t("Email")}
+            error={emailError}
+            ref={emailRef}
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            data-testid="auth-email"
+          />
           <button
             type="submit"
             disabled={submitting}
             data-testid="auth-submit"
-            className="w-full rounded-md bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50"
+            className={submitButtonClass}
           >
             {submitting ? t("Sending…") : t("Send reset link")}
           </button>

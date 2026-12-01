@@ -36,8 +36,6 @@ export function loadManifest(): Promise<Clip[]> {
   return manifest;
 }
 
-export const clipVideoUrl = (clip: Pick<Clip, "video">): string => `${BASE}/clips/${clip.video}`;
-
 /** The project the editor's preview is given for a clip: one that exists nowhere but in the page. */
 export async function loadClip(clip: Clip): Promise<{ project: Project; transcript: Transcript }> {
   const r = await fetch(`${BASE}/clips/${clip.transcript}`);

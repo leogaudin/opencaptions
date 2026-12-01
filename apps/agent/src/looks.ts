@@ -81,12 +81,3 @@ function kind(p: Property): string {
   if (p.minimum !== undefined) return `${p.type} ${p.minimum} to ${p.maximum}`;
   return p.type ?? "value";
 }
-
-/** A look with changes over it; settings left out are the look's. */
-export function styleFor(
-  look: string | undefined,
-  changes: Partial<StyleConfig> = {},
-): StyleConfig {
-  const base = findLook(look ?? LOOKS[0]?.name ?? "").config;
-  return { ...base, ...changes };
-}

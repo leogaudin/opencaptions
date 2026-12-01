@@ -20,6 +20,7 @@ import { VideoDropzone } from "@/components/VideoDropzone";
 import { useT } from "@/lib/i18n";
 import { startProjectFromFile, startProjectFromUrl } from "@/lib/projectActions";
 import { emptyTranscript, readSubtitles } from "@/lib/subtitles";
+import { errorBoxClass, inputClass } from "@/lib/ui";
 import {
   rememberedLanguage,
   rememberLanguage,
@@ -209,7 +210,7 @@ export function UploadPage() {
                   value={videoUrl}
                   onChange={(e) => setVideoUrl(e.target.value)}
                   placeholder="https://example.com/video.mp4"
-                  className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm"
+                  className={inputClass}
                 />
                 <p className="mt-1 text-[11px] text-muted-foreground">
                   {t(
@@ -230,7 +231,7 @@ export function UploadPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={t("Untitled")}
-                className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm"
+                className={inputClass}
               />
             </div>
 
@@ -277,7 +278,7 @@ export function UploadPage() {
         )}
 
         {error && (
-          <div className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
+          <div className={errorBoxClass}>
             {error}
             {orphan && (
               <Link to={`/projects/${orphan}`} className="ml-2 font-semibold underline">

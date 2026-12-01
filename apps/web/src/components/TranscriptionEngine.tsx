@@ -6,6 +6,7 @@
  */
 import { ModelList } from "@/components/ModelList";
 import { useT } from "@/lib/i18n";
+import { inputClass } from "@/lib/ui";
 import type { TranscriptionChoice } from "@/lib/useTranscriptionChoice";
 import type { TranscriptionProvider } from "@/types";
 
@@ -28,7 +29,7 @@ export function TranscriptionEngine({ choice }: { choice: TranscriptionChoice })
             id="provider"
             value={provider}
             onChange={(e) => choice.setProvider(e.target.value as TranscriptionProvider)}
-            className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm"
+            className={inputClass}
           >
             <option value="local">{t("Local (faster-whisper, no upload)")}</option>
             <option value="openai" disabled={!choice.openaiConfigured}>

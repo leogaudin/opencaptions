@@ -10,9 +10,11 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { AuthLayout } from "@/components/AuthLayout";
+import { Field } from "@/components/Field";
 import { ApiException, confirmPasswordReset } from "@/lib/api";
 import { MIN_PASSWORD_LENGTH, validatePassword } from "@/lib/authValidation";
 import { useT } from "@/lib/i18n";
+import { errorBoxClass, submitButtonClass } from "@/lib/ui";
 import { useAuthStore } from "@/store/authStore";
 
 export function ResetPasswordPage() {
@@ -84,55 +86,33 @@ export function ResetPasswordPage() {
       {token ? (
         <form onSubmit={onSubmit} className="space-y-4" noValidate>
           {formError && (
-            <div
-              role="alert"
-              className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
-            >
+            <div role="alert" className={errorBoxClass}>
               {formError}
             </div>
           )}
-          <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium">
-              {t("New password")}
-            </label>
-            <input
-              ref={passwordRef}
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              aria-invalid={passwordError ? true : undefined}
-              aria-describedby={passwordError ? "password-error" : "password-hint"}
-              data-testid="auth-password"
-              className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm"
-            />
-            {passwordError ? (
-              <p id="password-error" role="alert" className="mt-1 text-xs text-destructive">
-                {passwordError}
-              </p>
-            ) : (
-              <p id="password-hint" className="mt-1 text-xs text-muted-foreground">
-                {t("At least {n} characters.", { n: MIN_PASSWORD_LENGTH })}
-              </p>
-            )}
-          </div>
+          <Field
+            id="password"
+            label={t("New password")}
+            error={passwordError}
+            hint={t("At least {n} characters.", { n: MIN_PASSWORD_LENGTH })}
+            ref={passwordRef}
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            data-testid="auth-password"
+          />
           <button
             type="submit"
             disabled={submitting}
             data-testid="auth-submit"
-            className="w-full rounded-md bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 disabled:opacity-50"
+            className={submitButtonClass}
           >
             {submitting ? t("Saving…") : t("Set new password")}
           </button>
         </form>
       ) : (
-        <div
-          role="alert"
-          data-testid="reset-missing-token"
-          className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
-        >
+        <div role="alert" data-testid="reset-missing-token" className={errorBoxClass}>
           {t(
             "This reset link is missing its token. Please open the link from your email again, or",
           )}{" "}
