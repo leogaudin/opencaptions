@@ -46,8 +46,10 @@ the caption track is one caption line.
 - **Zoom** with Ctrl or ⌘ and the mouse wheel, or pinch on a trackpad. The zoom buttons centre on the
   playhead, and **Fit** shows the whole video.
 
-How many words share a line is the **Words per line** setting in the Text tab. A line also breaks where
-the speaker paused, so words said minutes apart never share a caption.
+How many words share a line is the **Words per line** setting in the Text tab: the most a line holds. A
+line also ends where the speaker paused, so words said minutes apart never share a caption, and where a
+sentence ends, so a new sentence starts a new caption. In between, the words are shared out evenly ("two
+words, two words" rather than "three words, one"), and a line ends on a comma when one is a word away.
 
 ## Shift all the captions
 

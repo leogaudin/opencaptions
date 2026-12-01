@@ -229,11 +229,11 @@ final class Counter { var value = 0 }
     @Test func linesAppearAndFollowTheStyleAndOffset() async throws {
         let (model, _) = try make(offset: 500)
         await model.settled()
-        #expect(model.lines.map(\.text) == ["one two three", "four"])
+        #expect(model.lines.map(\.text) == ["one two three.", "Four"])
         #expect(abs(model.lines[0].start - 1.0) < 1e-5)
         model.updateStyle { $0.wordsPerLine = 2 }
         await model.settled()
-        #expect(model.lines.map(\.text) == ["one two", "three four"])
+        #expect(model.lines.map(\.text) == ["one two", "three.", "Four"], "a new sentence, a new line")
     }
 
     @Test func aWordEditIsTheEnginesAndIsSavedAfterAQuietMoment() async throws {
@@ -241,9 +241,9 @@ final class Counter { var value = 0 }
         model.setWord(index: 1, text: " zwei ")
         model.setWord(index: 2, text: "drei  vier")  // spaces stay inside: still one word
         await model.settled()
-        #expect(model.transcript?.words.map(\.text) == ["one", "zwei", "drei vier", "four"])
+        #expect(model.transcript?.words.map(\.text) == ["one", "zwei", "drei vier", "Four"])
         await model.flush()
-        #expect(try store.load(model.project.id).transcript?.words.map(\.text) == ["one", "zwei", "drei vier", "four"])
+        #expect(try store.load(model.project.id).transcript?.words.map(\.text) == ["one", "zwei", "drei vier", "Four"])
         #expect(model.saveState == .saved)
     }
 
@@ -380,7 +380,7 @@ final class Counter { var value = 0 }
         let (model, _) = try make()
         model.setWord(index: 0, text: "")
         await model.settled()
-        #expect(model.transcript?.words.map(\.text) == ["two", "three", "four"])
+        #expect(model.transcript?.words.map(\.text) == ["two", "three.", "Four"])
     }
 
     @Test func aFastDragCommitsWhereItEndsAndNeverCrossesTheNeighbour() async throws {

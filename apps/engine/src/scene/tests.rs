@@ -48,11 +48,12 @@ fn json_word(t: &str, s: f32, e: f32) -> serde_json::Value {
     serde_json::json!({ "text": t, "start": s, "end": e })
 }
 
+/// A sentence, then a word starting the next: two lines.
 const WORDS: &[(&str, f32, f32)] = &[
     ("one", 0.0, 0.5),
     ("two", 0.5, 1.0),
-    ("three", 1.0, 1.5),
-    ("four", 3.0, 3.5),
+    ("three.", 1.0, 1.5),
+    ("Four", 3.0, 3.5),
 ];
 
 #[test]

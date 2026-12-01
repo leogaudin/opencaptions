@@ -234,7 +234,7 @@ fn join<'a>(words: impl Iterator<Item = &'a Word>) -> String {
 mod tests {
     use super::*;
 
-    /// [one two] [three four]: at three words per line the first line spans both.
+    /// [one two] [three. Four]: the first line, a sentence, spans both segments.
     fn transcript() -> Transcript {
         serde_json::from_value(json!({
             "schema_version": 1,
@@ -244,9 +244,9 @@ mod tests {
                 { "id": "a", "start": 0.5, "end": 1.3, "text": "one two", "words": [
                     { "text": "one", "start": 0.5, "end": 0.9, "confidence": 0.9 },
                     { "text": "two", "start": 0.9, "end": 1.3, "confidence": 0.8 }] },
-                { "id": "b", "start": 1.3, "end": 3.0, "text": "three four", "words": [
-                    { "text": "three", "start": 1.3, "end": 1.7, "confidence": 1 },
-                    { "text": "four", "start": 2.6, "end": 3.0, "confidence": 1 }] }
+                { "id": "b", "start": 1.3, "end": 3.0, "text": "three. Four", "words": [
+                    { "text": "three.", "start": 1.3, "end": 1.7, "confidence": 1 },
+                    { "text": "Four", "start": 2.6, "end": 3.0, "confidence": 1 }] }
             ]
         }))
         .unwrap()
@@ -378,14 +378,14 @@ mod tests {
                     count: 3,
                     start: 0.5,
                     end: 1.7,
-                    text: "one two three".into(),
+                    text: "one two three.".into(),
                 },
                 Line {
                     from: 3,
                     count: 1,
                     start: 2.6,
                     end: 3.0,
-                    text: "four".into(),
+                    text: "Four".into(),
                 },
             ]
         );
@@ -411,7 +411,7 @@ mod tests {
         // Four is in the way, so it is pushed along, down to its minimum.
         let pushed = words(&retime(&t, 2, Edge::End, 3.5, 0));
         assert_eq!(pushed[2].2, 3.0 - MIN_WORD_S);
-        assert_eq!(pushed[3], ("four".into(), 3.0 - MIN_WORD_S, 3.0));
+        assert_eq!(pushed[3], ("Four".into(), 3.0 - MIN_WORD_S, 3.0));
         // Two starts where one ends: dragging it back shortens one, to its minimum.
         let rolled = words(&retime(&t, 1, Edge::Start, 0.1, 0));
         assert_eq!(rolled[0], ("one".into(), 0.5, 0.5 + MIN_WORD_S));
@@ -493,7 +493,7 @@ mod tests {
     fn set_word_renames_one_word_and_keeps_everything_else() {
         let t = set_word(&transcript(), 2, "  tres ").unwrap();
         assert_eq!(words(&t)[2], ("tres".into(), 1.3, 1.7), "timing kept");
-        assert_eq!(t.segments[1].rest["text"], "tres four");
+        assert_eq!(t.segments[1].rest["text"], "tres Four");
         assert_eq!(
             t.segments[0].rest["text"], "one two",
             "other segments untouched"

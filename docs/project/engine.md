@@ -34,9 +34,13 @@ The drawing is `src/scene/`:
   (`oc_scene_free` releases it). `render(t)` then draws one frame, redrawing only the area that changed, and
   reports the band of rows it changed (`oc_changed_top`/`_bottom`; the whole frame after a new scene), so the web
   preview copies and draws just that band while a video plays.
-- **Lines.** A line is the transcript's words in reading order, cut every `words_per_line` words, or sooner where
-  the speaker paused (`model::cut`, the one rule the scene and the editors' line list share). Words said minutes
-  apart never share a caption. A pause is a silence of three times the usual start-to-start time between words in
+- **Lines.** A line is the transcript's words in reading order (`model::cut`, the one rule the scene, the
+  editors' line list and subtitle files share). A line must end where the speaker paused, so words said minutes
+  apart never share a caption, and after a sentence that the next word does not carry on in lowercase (the
+  marks that end one are listed, for the scripts the models write; a word with a dot inside, "U.S.", ends
+  none). Between two such breaks the words take as few lines as `words_per_line` allows, as even as they can
+  be, each ending on a clause mark (a comma) when one is a word from the even cut. There is no list of words:
+  only punctuation and timing decide, in every language alike. A pause is a silence of three times the usual start-to-start time between words in
   that transcript, so it is judged against the speaker's tempo and not a clock (`model::pauses`; the API's copy is
   held to the same cases in `apps/engine/testdata/pauses.json`). A line holds through short gaps and clears in long
   ones. `oc_active_index` is the flat index of the showing line's first word, not its number, because lines are not

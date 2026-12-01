@@ -11,7 +11,7 @@ import Testing
     @Test func theFixtureDecodesAndRoundTrips() throws {
         let t = try Repo.transcript()
         #expect(t.segments.count == 2)
-        #expect(t.words.map(\.text) == ["one", "two", "three", "four"])
+        #expect(t.words.map(\.text) == ["one", "two", "three.", "Four"])
         #expect(t.languageDetection == .auto)
         let again = try JSONDecoder().decode(Transcript.self, from: JSONEncoder().encode(t))
         #expect(again == t)

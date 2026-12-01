@@ -395,20 +395,72 @@ pub fn pauses(words: &[&Word]) -> Vec<usize> {
         .collect()
 }
 
-/// How the words are cut into captions, as ranges of the flat word list: `per_line` words each,
-/// fewer where the speech pauses, so words said minutes apart never share a caption. The one rule
-/// for the scene and for the editors' timeline, so what is drawn and what is listed cannot
-/// disagree.
+/// The marks that end a sentence, in the scripts the speech models write.
+const SENTENCE_ENDS: &[char] = &[
+    '.', '!', '?', '…', '。', '！', '？', '؟', '।', '۔', '։', '።',
+];
+/// The marks that end a clause inside a sentence.
+const CLAUSE_ENDS: &[char] = &[',', ';', ':', '—', '–', '、', '，', '；', '：', '،'];
+/// What may follow a word's last mark: closing quotes and brackets.
+const CLOSERS: &[char] = &['"', '\'', ')', ']', '”', '’', '»', '」', '』', '）'];
+
+/// A word's text up to its last mark, past any closing quotes and brackets.
+fn bare(word: &Word) -> &str {
+    word.text.trim_end_matches(CLOSERS)
+}
+
+/// Whether a word ends a sentence: "here.”" does, "U.S." does not (its dots are inside it).
+fn ends_sentence(word: &Word) -> bool {
+    let text = bare(word);
+    text.ends_with(SENTENCE_ENDS) && !text.trim_end_matches(SENTENCE_ENDS).contains('.')
+}
+
+/// Whether a word ends a clause inside a sentence: "said,".
+fn ends_clause(word: &Word) -> bool {
+    bare(word).ends_with(CLAUSE_ENDS)
+}
+
+/// Where a caption must end besides the last word: after a pause, so words said minutes apart
+/// never share a caption, and after a sentence that the next word does not carry on in lowercase
+/// (a new sentence, a new caption). Sorted indices of the words that start a caption.
+fn breaks(words: &[&Word]) -> Vec<usize> {
+    let mut at = pauses(words);
+    at.extend((1..words.len()).filter(|&i| {
+        ends_sentence(words[i - 1]) && !words[i].text.starts_with(char::is_lowercase)
+    }));
+    at.sort_unstable();
+    at.dedup();
+    at
+}
+
+/// How the words are cut into captions, as ranges of the flat word list. Between two breaks (see
+/// `breaks`), the words take as few captions as `per_line` allows, as even as they can be ("two
+/// words, two words" rather than "three words, one"), each ending on a clause where one is a word
+/// from the even cut. The one rule for the scene, the editors' timeline and subtitle files, so
+/// what is drawn and what is listed cannot disagree.
 pub fn cut(words: &[&Word], per_line: usize) -> Vec<Range<usize>> {
     let per_line = per_line.max(1);
-    let mut pauses = pauses(words).into_iter().peekable();
     let mut lines = vec![];
     let mut from = 0;
-    for i in 1..=words.len() {
-        let paused = pauses.next_if_eq(&i).is_some();
-        if i == words.len() || i - from == per_line || paused {
-            lines.push(from..i);
-            from = i;
+    for to in breaks(words).into_iter().chain([words.len()]) {
+        let mut left = (to - from).div_ceil(per_line);
+        while left > 1 {
+            let rest = to - from;
+            // Each caption after this one keeps a word, and none takes more than `per_line`.
+            let sizes =
+                rest.saturating_sub((left - 1) * per_line).max(1)..=per_line.min(rest + 1 - left);
+            let even = rest.div_ceil(left);
+            let size = [even, even - 1, even + 1]
+                .into_iter()
+                .find(|s| sizes.contains(s) && ends_clause(words[from + s - 1]))
+                .unwrap_or(even);
+            lines.push(from..from + size);
+            from += size;
+            left -= 1;
+        }
+        if from < to {
+            lines.push(from..to);
+            from = to;
         }
     }
     lines
@@ -698,9 +750,76 @@ mod tests {
             .map(|s| word(*s, s + 0.4))
             .collect();
         let refs: Vec<&Word> = words.iter().collect();
-        assert_eq!(cut(&refs, 3), vec![0..3, 3..4, 4..6]);
+        // Four words at three a caption are two and two, not three and one.
+        assert_eq!(cut(&refs, 3), vec![0..2, 2..4, 4..6]);
         assert_eq!(cut(&refs, 10), vec![0..4, 4..6]);
         assert_eq!(cut(&refs, 0), cut(&refs, 1), "a count of nothing is one");
         assert!(cut(&[], 3).is_empty());
+    }
+
+    /// A word every half second, spoken without a pause, cut `per_line` a caption.
+    fn said(text: &str, per_line: usize) -> Vec<String> {
+        let words: Vec<Word> = text
+            .split(' ')
+            .enumerate()
+            .map(|(i, t)| Word {
+                text: t.into(),
+                ..word(i as f32 * 0.5, i as f32 * 0.5 + 0.4)
+            })
+            .collect();
+        let refs: Vec<&Word> = words.iter().collect();
+        let text = |r: Range<usize>| refs[r].iter().map(|w| w.text.as_str()).collect::<Vec<_>>();
+        cut(&refs, per_line)
+            .into_iter()
+            .map(|r| text(r).join(" "))
+            .collect()
+    }
+
+    #[test]
+    fn a_new_sentence_starts_a_new_caption() {
+        assert_eq!(
+            said("Okay. A little about me: I grew up in Eugene.", 4),
+            ["Okay.", "A little about me:", "I grew up", "in Eugene."]
+        );
+        assert_eq!(
+            said("¿Qué tal? «Bien.» Gracias", 5),
+            ["¿Qué tal?", "«Bien.»", "Gracias"]
+        );
+        assert_eq!(
+            said("你好。 我很好！ 谢谢", 5),
+            ["你好。", "我很好！", "谢谢"]
+        );
+    }
+
+    #[test]
+    fn a_dot_that_ends_no_sentence_is_read_through() {
+        // Dots inside the word, and a sentence carried on in lowercase.
+        assert_eq!(said("the U.S. Senate", 5), ["the U.S. Senate"]);
+        assert_eq!(
+            said("apples, pears, etc. and more", 5),
+            ["apples, pears, etc. and more"]
+        );
+    }
+
+    #[test]
+    fn a_caption_ends_on_a_clause_near_the_even_cut() {
+        // Six words at four a caption are three and three, moved a word to end on the comma.
+        assert_eq!(
+            said("Jim, thank you for joining us", 4),
+            ["Jim, thank you", "for joining us"]
+        );
+        assert_eq!(
+            said("Well thank you, for joining us", 4),
+            ["Well thank you,", "for joining us"]
+        );
+        assert_eq!(
+            said("Well thank you for joining, us", 4),
+            ["Well thank you", "for joining, us"],
+            "a clause two words from the even cut is not taken"
+        );
+        assert_eq!(
+            said("one two three four", 1),
+            ["one", "two", "three", "four"]
+        );
     }
 }

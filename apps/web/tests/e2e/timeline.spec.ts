@@ -3,8 +3,8 @@ import { MOCK_PROJECT_ID, mockTranscribedProject, type Transcript } from "./help
 
 const word = (text: string, start: number, end: number) => ({ text, start, end, confidence: 1 });
 
-// Two on-screen lines at the default three words per line, the first spanning
-// both segments: [one two three] and [four].
+// Two on-screen lines, the first a sentence spanning both segments: [one two three.]
+// and [Four].
 const TRANSCRIPT: Transcript = {
   schema_version: 1,
   language: "en",
@@ -22,8 +22,8 @@ const TRANSCRIPT: Transcript = {
       id: "b",
       start: 1.3,
       end: 3,
-      text: "three four",
-      words: [word("three", 1.3, 1.7), word("four", 2.6, 3)],
+      text: "three. Four",
+      words: [word("three.", 1.3, 1.7), word("Four", 2.6, 3)],
     },
   ],
 };
@@ -77,7 +77,7 @@ test.describe("Timeline", () => {
     ).toEqual([
       ["one", expect.any(Number)],
       ["two", 0.9],
-      ["three", 1.3],
+      ["three.", 1.3],
     ]);
   });
 
@@ -86,9 +86,9 @@ test.describe("Timeline", () => {
   }) => {
     await timeline.getByTestId("timeline-line").first().click();
     await dragTo(page, timeline, timeline.getByTestId("timeline-end"), 3.5);
-    // "four" (2.6 to 3) gives way down to its minimum length, and stays after "three".
+    // "Four" (2.6 to 3) gives way down to its minimum length, and stays after "three.".
     await expect.poll(() => savedWords(saved)[2]?.end).toBeCloseTo(2.95, 1);
-    expect(savedWords(saved)[3]).toMatchObject({ text: "four", end: 3 });
+    expect(savedWords(saved)[3]).toMatchObject({ text: "Four", end: 3 });
     expect(savedWords(saved)[3]?.start).toBeCloseTo(2.95, 1);
   });
 

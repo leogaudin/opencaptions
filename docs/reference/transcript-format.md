@@ -66,8 +66,9 @@ stored in the iPhone app's project files. A project can move between the phone a
 - Times are seconds, as numbers, and never negative.
 - Words are in reading order, and a word does not start before the word that comes before it. The editor's text
   dialog names the segment and the word where this fails.
-- The captions on screen are made from the words, not from the `text` of a segment: lines are cut every
-  *words per line* words, or sooner where the speaker paused.
+- The captions on screen are made from the words, not from the `text` of a segment: lines hold at most
+  *words per line* words, end where the speaker paused or a sentence ends, and share the words between
+  evenly. A segment's own boundaries do not cut a line.
 - The format has no place for styling. A caption's look is a separate [style](./style.md).
 
 ## Editing and importing

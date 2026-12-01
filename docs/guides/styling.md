@@ -72,7 +72,8 @@ position, font size and words per line, which belong to your video.
   A look that marks each word (the lit word, a box, a label, an underline) takes the colours in turn,
   a single shape (the sliding box, the progress bar) uses the first, and a sweep runs through all
   of them. Add a colour with **+**, remove one with **×** (the first cannot be removed).
-- **Words per line**: how many words are shown together. A line also ends where the speaker paused.
+- **Words per line**: the most words shown together. A line also ends where the speaker paused and where a
+  sentence ends, and the words between are shared out evenly ([Editing](./editing.md) has the rule).
 - **Word spacing**.
 
 ## Background

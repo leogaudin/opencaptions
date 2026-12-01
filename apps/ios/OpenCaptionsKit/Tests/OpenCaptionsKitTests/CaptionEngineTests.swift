@@ -181,7 +181,7 @@ extension EngineSuites {
         @Test func linesAreCutLikeTheExportAndShowShiftedTimes() async throws {
             let t = try Repo.transcript()
             let lines = try await engine.lines(t, wordsPerLine: 3, offsetMs: 0)
-            #expect(lines.map(\.text) == ["one two three", "four"])
+            #expect(lines.map(\.text) == ["one two three.", "Four"])
             #expect(lines[0].from == 0 && lines[0].count == 3 && lines[1].from == 3)
             let shifted = try await engine.lines(t, wordsPerLine: 3, offsetMs: 500)
             #expect(abs(shifted[0].start - 1.0) < 1e-5 && abs(shifted[0].end - 2.2) < 1e-5)
@@ -204,10 +204,10 @@ extension EngineSuites {
             #expect(renamed.words[2].text == "tres" && renamed.words[2].start == t.words[2].start)
             #expect(renamed.words[2].confidence == t.words[2].confidence)
             let removed = try await engine.setWord(t, index: 1, text: "")
-            #expect(removed.words.map(\.text) == ["one", "three", "four"])
+            #expect(removed.words.map(\.text) == ["one", "three.", "Four"])
             #expect(removed.segments[0].text == "one")
             let spaced = try await engine.setWord(t, index: 0, text: " uno   dos ")
-            #expect(spaced.words.map(\.text) == ["uno dos", "two", "three", "four"], "spaces inside stay: one word")
+            #expect(spaced.words.map(\.text) == ["uno dos", "two", "three.", "Four"], "spaces inside stay: one word")
             #expect(spaced.words[0].start == t.words[0].start && spaced.words[0].end == t.words[0].end)
             await #expect(throws: EngineError.self) {
                 try await engine.setWord(t, index: 9, text: "x")
