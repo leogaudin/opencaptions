@@ -92,6 +92,14 @@ mod abi {
         unsafe { Vec::from_raw_parts(ptr, len, len) }
     }
 
+    /// Text handed over as UTF-8 (a stray byte becomes a replacement character).
+    ///
+    /// # Safety
+    /// As `take`.
+    unsafe fn take_text(ptr: *mut u8, len: usize) -> String {
+        String::from_utf8_lossy(&unsafe { take(ptr, len) }).into_owned()
+    }
+
     #[unsafe(no_mangle)]
     pub extern "C" fn oc_alloc(len: usize) -> *mut u8 {
         let mut v = std::mem::ManuallyDrop::new(vec![0u8; len]);
@@ -157,8 +165,7 @@ mod abi {
     /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8.
     #[unsafe(no_mangle)]
     pub unsafe extern "C" fn oc_has_font(ptr: *mut u8, len: usize) -> u32 {
-        let name = unsafe { take(ptr, len) };
-        let name = String::from_utf8_lossy(&name);
+        let name = unsafe { take_text(ptr, len) };
         u32::from(lock(&BOOK).has(&name))
     }
 
@@ -174,9 +181,8 @@ mod abi {
         ptr: *mut u8,
         len: usize,
     ) -> u32 {
-        let name = unsafe { take(name_ptr, name_len) };
+        let name = unsafe { take_text(name_ptr, name_len) };
         let data = keep(unsafe { take(ptr, len) });
-        let name = String::from_utf8_lossy(&name);
         u32::from(lock(&BOOK).add_requested(&name, data))
     }
 
@@ -552,8 +558,7 @@ mod abi {
         text_ptr: *mut u8,
         text_len: usize,
     ) -> u32 {
-        let text = unsafe { take(text_ptr, text_len) };
-        let text = String::from_utf8_lossy(&text);
+        let text = unsafe { take_text(text_ptr, text_len) };
         respond(
             unsafe { read_transcript(ptr, len) }
                 .and_then(|t| edit::set_word(&t, index as usize, &text)),
@@ -574,8 +579,7 @@ mod abi {
         text_ptr: *mut u8,
         text_len: usize,
     ) -> u32 {
-        let text = unsafe { take(text_ptr, text_len) };
-        let text = String::from_utf8_lossy(&text);
+        let text = unsafe { take_text(text_ptr, text_len) };
         respond(
             unsafe { read_transcript(ptr, len) }
                 .and_then(|t| edit::merge_words(&t, index as usize, count as usize, &text)),

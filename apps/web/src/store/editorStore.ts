@@ -172,10 +172,7 @@ export const useEditorStore = create<EditorState>((set, get) => {
 
   const autosave = createAutosave({
     delayMs: 800,
-    read: () => {
-      const { transcript, style, captionOffsetMs } = get();
-      return { transcript, style, captionOffsetMs };
-    },
+    read: snapshot,
     save,
     // A render hashes its inputs when it starts; editing them mid-render would
     // make the result describe a state nobody has anymore.
