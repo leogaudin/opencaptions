@@ -12,13 +12,15 @@ FROM --platform=$BUILDPLATFORM rust:1.99-slim-bookworm AS wasm
 RUN rustup target add wasm32-unknown-unknown
 WORKDIR /src
 COPY --from=engine Cargo.toml Cargo.lock ./
-# Dependencies first, against an empty crate (they change rarely; the engine's code does).
-RUN mkdir src && touch src/lib.rs \
+COPY --from=engine transcript/Cargo.toml transcript/
+# Dependencies first, against empty crates (they change rarely; the engine's code does).
+RUN mkdir src transcript/src && touch src/lib.rs transcript/src/lib.rs \
  && cargo build --release --locked --lib --target wasm32-unknown-unknown \
- && rm -rf src
+ && rm -rf src transcript/src
 COPY --from=engine src src
+COPY --from=engine transcript/src transcript/src
 COPY --from=engine fonts fonts
-RUN touch src/lib.rs
+RUN touch src/lib.rs transcript/src/lib.rs
 # Same files in the same order as the server's load_fonts, so glyph fallback
 # picks the same face in the preview as in the export. The script faces (NotoSans*, the files the
 # engine lists as such) are listed apart: the browser fetches them when a caption needs one.
