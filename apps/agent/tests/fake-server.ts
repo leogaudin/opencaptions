@@ -24,6 +24,7 @@ interface Project {
   transcript: unknown;
   style_config: unknown;
   caption_offset_ms: number;
+  video_duration: number;
   upload?: { name: string; size: number };
   video_url?: string;
 }
@@ -105,6 +106,7 @@ export async function startFake(): Promise<Fake> {
         transcript: null,
         style_config: null,
         caption_offset_ms: 0,
+        video_duration: 4,
         ...(video instanceof Blob && { upload: { name: (video as File).name, size: video.size } }),
         ...(form.get("video_url") && { video_url: String(form.get("video_url")) }),
       };

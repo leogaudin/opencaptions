@@ -337,6 +337,25 @@ public final class EditorModel {
         }
     }
 
+    /// Captions from subtitles someone already has: a SubRip or WebVTT file's words in place of the
+    /// transcript's, in `language`, as one step to undo. Throws for a file with no cues within the video.
+    public func importSubtitles(_ file: Data, language: String) async throws {
+        guard !isTranscribing, let duration = project.videoDuration ?? transcript?.duration else {
+            throw CocoaError(.fileReadUnknown)
+        }
+        var base = transcript ?? Transcript(language: language, languageDetection: .manual, duration: duration, segments: [])
+        base.language = language
+        base.languageDetection = .manual
+        var imported = try await engine.importSubtitles(base, file: file)
+        if imported.loudness == nil, let source = store.sourceURL(for: project.id) {
+            imported.loudness = await Self.loudness(of: source, for: imported, engine: engine)
+        }
+        record(step())
+        project.transcript = imported
+        selectedLine = nil
+        changed()
+    }
+
     /// The voice's loudness for the Pulse look, measured from the audio the transcript was made from
     /// (a server's transcription comes with it). None if the audio cannot be read: Pulse then swells
     /// on the words' timing alone.

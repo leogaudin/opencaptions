@@ -466,6 +466,25 @@ mod abi {
         }))
     }
 
+    /// The transcript (JSON) with its words replaced by those of the subtitle file (SubRip or
+    /// WebVTT) at `file_ptr`, left as JSON (`subtitles::import`). Returns 0 on failure with the
+    /// reason.
+    ///
+    /// # Safety
+    /// Both pointers must come from `oc_alloc` with their lengths, filled as described.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_import_subtitles(
+        ptr: *mut u8,
+        len: usize,
+        file_ptr: *mut u8,
+        file_len: usize,
+    ) -> u32 {
+        let file = unsafe { take(file_ptr, file_len) };
+        respond(
+            unsafe { read_transcript(ptr, len) }.and_then(|t| crate::subtitles::import(&t, &file)),
+        )
+    }
+
     /// Moves the start (`edge` 0) or end (1) of word `index` to `time` as shown
     /// with `offset_ms`; the edited transcript, in unshifted times, is left as
     /// JSON. Returns 0 on failure with the reason.
@@ -680,7 +699,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 31);
+        assert_eq!(exported.len(), 32);
         assert_eq!(exported, declared);
     }
 }

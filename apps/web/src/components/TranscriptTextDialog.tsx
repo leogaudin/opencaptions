@@ -11,18 +11,18 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Braces, FileInput, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
+import { importFile, SUBTITLE_FILES } from "@/lib/subtitles";
 import {
   formatTranscript,
   highlight,
-  importSubtitles,
   type Parsed,
   parseTranscript,
   type TextError,
 } from "@/lib/transcriptText";
 import { useEditorStore } from "@/store/editorStore";
 
-/** Subtitle files read as text; the picker offers these. */
-const ACCEPT = ".srt,.vtt,.json,application/x-subrip,text/vtt,application/json";
+/** Subtitle files, and our JSON; the picker offers these. */
+const ACCEPT = `${SUBTITLE_FILES},.json,application/json`;
 
 /** Shared by the textarea and the coloured copy under it, so the two line up letter for letter. */
 const EDITOR_TEXT = "m-0 whitespace-pre p-3 font-mono text-xs leading-5";
@@ -63,7 +63,7 @@ export function TranscriptTextDialog() {
 
   async function readFile(file: File | undefined): Promise<void> {
     if (!file || !transcript) return;
-    const result = importSubtitles(await file.text(), transcript);
+    const result = await importFile(file, transcript);
     if (result.ok) {
       setText(formatTranscript(result.transcript));
       setImportError(null);

@@ -5,7 +5,7 @@
  * depend on where it runs (`styled`, `applyFixes`, `viewTranscript`).
  */
 import { createWriteStream, openAsBlob } from "node:fs";
-import { rename, rm, stat, writeFile } from "node:fs/promises";
+import { readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -20,7 +20,7 @@ import {
   type Transcript,
   unwrap,
 } from "./client.ts";
-import { type CaptionLine, captionLines, mergeWords, setWord } from "./engine.ts";
+import { type CaptionLine, captionLines, importSubtitles, mergeWords, setWord } from "./engine.ts";
 import { findLook, LOOKS } from "./looks.ts";
 
 /** How far a job has got, from 0 to 1, and what it is doing. */
@@ -45,8 +45,8 @@ export interface CaptionRequest extends SaveOptions {
   language?: string;
   model?: string;
   provider?: TranscribeRequest["provider"];
-  /** Captions to use instead of transcribing (the API's Transcript). */
-  transcript?: Transcript;
+  /** A file of captions to use instead of transcribing (see `captionsFromFile`). */
+  transcript?: string;
 }
 
 /** Save options with where the file goes by default: `stem`, given the format's extension. */
@@ -389,7 +389,13 @@ export async function captionVideo(
     await setStyle(client, projectId, request.look, request.style);
   }
   if (request.transcript) {
-    await update(client, projectId, { transcript: request.transcript });
+    const { video_duration } = await getProject(client, projectId);
+    const transcript = await captionsFromFile(
+      request.transcript,
+      video_duration ?? 0,
+      request.language,
+    );
+    await update(client, projectId, { transcript });
   } else {
     const job = await startTranscription(client, projectId, request);
     if (!(await waitForJob(client, job.id, progress, deadline))) {
@@ -402,6 +408,35 @@ export async function captionVideo(
     }
   }
   return saveVideo(client, projectId, saveOnly(save), progress, deadline);
+}
+
+/**
+ * The captions in a file, for a video of `duration` seconds: the API's Transcript JSON as it is, or a
+ * SubRip or WebVTT file's cues read by the engine, its words in `language` (undetermined without one).
+ */
+export async function captionsFromFile(
+  path: string,
+  duration: number,
+  language?: string,
+): Promise<Transcript> {
+  const bytes = await readFile(path);
+  const text = bytes.toString("utf8");
+  if (text.trimStart().startsWith("{")) return JSON.parse(text) as Transcript;
+  const base: Transcript = {
+    schema_version: 1,
+    language: language && language !== "auto" ? language : "und",
+    language_detection: "manual",
+    duration,
+    segments: [],
+  };
+  try {
+    return await importSubtitles(base, bytes);
+  } catch {
+    throw new OpenCaptionsError(
+      `No captions could be read from ${path}: it should be an SRT or WebVTT file whose times fall ` +
+        "within the video, or the API's Transcript JSON.",
+    );
+  }
 }
 
 export function saveOnly(save: Destination): Destination {

@@ -1,10 +1,12 @@
 import OpenCaptionsKit
 import OpenCaptionsTranscription
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Two steps. First where to transcribe and with which model; then the language, from the ones that
 /// model knows, and the download if the model is not here yet. Models are fetched on demand, never
-/// bundled, and a metered connection asks first.
+/// bundled, and a metered connection asks first. Someone with subtitles already can caption from their
+/// file instead, in the language chosen.
 struct TranscribeSheet: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
@@ -26,6 +28,7 @@ struct TranscribeSheet: View {
     @State private var offered = TranscriptionLanguages.all
     @State private var showLanguages = false
     @State private var search = ""
+    @State private var pickingSubtitles = false
 
     private var chosen: SpeechModel { SpeechModels.model(modelID) ?? SpeechModels.all[0] }
     /// Where this transcription goes: what Settings says until the user changes it here, which applies
@@ -169,11 +172,18 @@ struct TranscribeSheet: View {
                     if shown != nil { withAnimation { proxy.scrollTo("top", anchor: .top) } }
                 }
             }
-            footer(Button(downloaded ? (onServer ? "Transcribe on \(app.serverConnection?.displayName ?? "the server")" : "Transcribe") : "Download and transcribe") {
-                Task { await begin(allowMetered: false) }
+            footer(VStack(spacing: 8) {
+                Button(downloaded ? (onServer ? "Transcribe on \(app.serverConnection?.displayName ?? "the server")" : "Transcribe") : "Download and transcribe") {
+                    Task { await begin(allowMetered: false) }
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                Button("Use a subtitles file", systemImage: "captions.bubble") { pickingSubtitles = true }
+                    .buttonStyle(SecondaryButtonStyle())
             }
-            .buttonStyle(PrimaryButtonStyle())
             .disabled(busy || !offered.contains { $0.code == language }))
+            .fileImporter(isPresented: $pickingSubtitles, allowedContentTypes: Self.subtitleTypes) { result in
+                if case .success(let url) = result { Task { await importSubtitles(url) } }
+            }
         }
         .background(Theme.background)
         .navigationBarBackButtonHidden()
@@ -443,6 +453,21 @@ struct TranscribeSheet: View {
     }
 
     // MARK: Work
+
+    /// SubRip and WebVTT, by their extensions where the system has no type for them.
+    private static let subtitleTypes = ["srt", "vtt"].compactMap { UTType(filenameExtension: $0) }
+
+    private func importSubtitles(_ url: URL) async {
+        failure = nil
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        do {
+            try await model.importSubtitles(try Data(contentsOf: url), language: language)
+            dismiss()
+        } catch {
+            failure = String(localized: "No subtitles could be read from this file. Use an SRT or WebVTT file.")
+        }
+    }
 
     private func begin(allowMetered: Bool) async {
         failure = nil

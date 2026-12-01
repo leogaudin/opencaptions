@@ -82,6 +82,12 @@ const TOOLS: Tool[] = [
             "A speech model id the server offers; its default if left out. Without a server, " +
             "parakeet-ultra only",
         },
+        transcript: {
+          type: "string",
+          description:
+            "A file of captions to use instead of transcribing: SRT or WebVTT (its words timed " +
+            "across each cue, in `language`), or the API's Transcript JSON",
+        },
         ...saveProperties,
       },
       required: ["source"],

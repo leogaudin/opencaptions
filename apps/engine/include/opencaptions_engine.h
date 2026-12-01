@@ -93,6 +93,10 @@ uint32_t oc_caption_lines(uint8_t *json_ptr, size_t json_len, uint32_t words_per
  * are the caption lines of oc_caption_lines, with the caption offset applied. */
 uint32_t oc_subtitles(uint8_t *json_ptr, size_t json_len, uint32_t words_per_line, int32_t offset_ms,
                       uint32_t format);
+/* The transcript with its words replaced by a subtitle file's (SubRip or WebVTT, in UTF-8, UTF-16 or
+ * Latin-1), each cue a segment, its words timed across it or by WebVTT's word tags. Leaves the
+ * transcript; everything but its words, its duration (the video's length) included, is kept. */
+uint32_t oc_import_subtitles(uint8_t *json_ptr, size_t json_len, uint8_t *file_ptr, size_t file_len);
 /* edge 0 = start, 1 = end. time is as shown (with offset_ms); the edited transcript
  * is left with unshifted times. */
 uint32_t oc_retime_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint32_t edge,

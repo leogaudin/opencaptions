@@ -75,3 +75,7 @@ If a transcript comes back empty, the app says that no speech was found.
   it runs, the model and the language. It replaces the transcript, so **your word edits are discarded**.
 - **Edit as text** opens the transcript as JSON, and **imports a subtitle file** (SRT, WebVTT, with or
   without per-word times, or OpenCaptions JSON). See [Editing](./editing.md#edit-as-text-and-import-subtitles).
+- **A new project from subtitles you already have**: on the second step of a new project, **Use a subtitles
+  file** captions the video from an SRT or WebVTT file instead of transcribing it, in the language chosen. The
+  iPhone app has the same button on the language step, and the command line takes the file with
+  `--transcript`.

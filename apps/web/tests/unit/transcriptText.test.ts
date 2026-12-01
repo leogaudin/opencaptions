@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 import {
   formatTranscript,
   highlight,
-  importSubtitles,
   type Parsed,
   parseTranscript,
   type Transcript,
@@ -37,8 +36,6 @@ function ok(parsed: Parsed): Transcript {
   assert.ok(parsed.ok, `expected success, got ${JSON.stringify(parsed)}`);
   return parsed.transcript;
 }
-
-const texts = (t: Transcript) => t.segments.map((s) => s.words.map((w) => w.text));
 
 describe("the raw editor", () => {
   it("shows a word to a line, without what is worked out from the words", () => {
@@ -109,106 +106,10 @@ describe("the raw editor", () => {
   });
 });
 
-describe("importing subtitles", () => {
-  const srt = `1
-00:00:01,000 --> 00:00:03,000
-Bonjour <i>tout</i> le monde
-
-2
-00:00:04,500 --> 00:00:05,000
-Ça va ?
-`;
-
-  it("reads SRT: one segment a cue, the words spread over it", () => {
-    const t = ok(importSubtitles(srt, base));
-    assert.deepEqual(texts(t), [
-      ["Bonjour", "tout", "le", "monde"],
-      ["Ça", "va", "?"],
-    ]);
-    const [first, second] = t.segments;
-    assert.equal(first?.start, 1);
-    assert.equal(first?.end, 3);
-    assert.equal(second?.start, 4.5);
-    assert.equal(t.language_detection, "manual");
-    // The longer word takes longer than the short one.
-    const w = first?.words ?? [];
-    assert.ok((w[0]?.end ?? 0) - (w[0]?.start ?? 0) > (w[2]?.end ?? 0) - (w[2]?.start ?? 0));
-  });
-
-  it("reads WebVTT: the header, notes, cue settings, identifiers and short times", () => {
-    const vtt = `WEBVTT - a title
-
-NOTE this is skipped
-
-intro
-00:01.000 --> 00:02.000 align:start position:0%
-<v Anna>Hello there</v>
-
-00:00:02.500 --> 00:00:03.000
-Bye
-`;
-    const t = ok(importSubtitles(vtt, base));
-    assert.deepEqual(texts(t), [["Hello", "there"], ["Bye"]]);
-    assert.equal(t.segments[0]?.start, 1);
-  });
-
-  it("reads the per-word times our own WebVTT export writes", () => {
-    const vtt = `WEBVTT
-
-00:00:00.500 --> 00:00:01.300
-<00:00:00.500>un <00:00:00.900>deux
-`;
-    const words = ok(importSubtitles(vtt, base)).segments[0]?.words ?? [];
-    assert.deepEqual(
-      words.map((w) => [w.text, w.start, w.end]),
-      [
-        ["un", 0.5, 0.9],
-        ["deux", 0.9, 1.3],
-      ],
-    );
-  });
-
-  it("copes with a byte order mark, Windows line ends and dots in SRT times", () => {
-    const text =
-      "﻿1\r\n00:00:01.000 --> 00:00:02.000\r\nHi\r\n\r\n2\r\n00:00:03.000 --> 00:00:04.000\r\nYou\r\n";
-    assert.deepEqual(texts(ok(importSubtitles(text, base))), [["Hi"], ["You"]]);
-  });
-
-  it("keeps cues in order and words from overlapping", () => {
-    const text = `00:00:05,000 --> 00:00:06,000
-second
-
-00:00:01,000 --> 00:00:05,500
-first one
-`;
-    const t = ok(importSubtitles(text, base));
-    assert.deepEqual(texts(t), [["first", "one"], ["second"]]);
-    const all = t.segments.flatMap((s) => s.words);
-    for (const [i, w] of all.entries()) {
-      assert.ok(w.end >= w.start);
-      const next = all[i + 1];
-      if (next) assert.ok(w.end <= next.start + 1e-9, "no overlap");
-    }
-  });
-
-  it("gives a cue with no length enough room for its words", () => {
-    const t = ok(importSubtitles("00:00:01,000 --> 00:00:01,000\none two three\n", base));
-    const words = t.segments[0]?.words ?? [];
-    assert.ok(words.every((w) => w.end > w.start));
-  });
-
+describe("importing our JSON", () => {
+  // Subtitle files are the engine's to read (apps/engine/src/subtitles.rs and its tests).
   it("takes our JSON export as it is", () => {
-    assert.deepEqual(ok(importSubtitles(JSON.stringify(sample), base)), sample);
-  });
-
-  it("says when a file is no subtitle format", () => {
-    assert.deepEqual(importSubtitles("hello\nworld", base), { ok: false, code: "format" });
-    assert.deepEqual(importSubtitles("", base), { ok: false, code: "format" });
-  });
-
-  it("skips a cue that has no words", () => {
-    const text = "00:00:01,000 --> 00:00:02,000\n<i></i>\n\n00:00:03,000 --> 00:00:04,000\nHi\n";
-    assert.deepEqual(texts(ok(importSubtitles(text, base))), [["Hi"]]);
+    assert.deepEqual(ok(parseTranscript(JSON.stringify(sample), base)), sample);
   });
 });
 

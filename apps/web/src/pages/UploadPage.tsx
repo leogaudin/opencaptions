@@ -3,7 +3,8 @@
  *
  * Two steps, as on the iPhone. First the video, its title, where to transcribe and with which
  * model; then the spoken language, from the languages that model knows (there is no "detect it":
- * a language is always chosen).
+ * a language is always chosen). Someone with subtitles already can caption from their file instead of
+ * transcribing, in that language.
  *
  * Two-mode input: "Upload file" (local file via dropzone) or "From URL"
  * (direct link to a video file: page links like YouTube are NOT supported).
@@ -13,10 +14,12 @@
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LanguageList } from "@/components/LanguageList";
+import { SubtitleFileButton } from "@/components/SubtitleFileButton";
 import { TranscriptionEngine } from "@/components/TranscriptionEngine";
 import { VideoDropzone } from "@/components/VideoDropzone";
 import { useT } from "@/lib/i18n";
 import { startProjectFromFile, startProjectFromUrl } from "@/lib/projectActions";
+import { emptyTranscript, readSubtitles } from "@/lib/subtitles";
 import {
   rememberedLanguage,
   rememberLanguage,
@@ -31,6 +34,8 @@ export function UploadPage() {
   const nav = useNavigate();
   const [mode, setMode] = useState<InputMode>("file");
   const [file, setFile] = useState<File | null>(null);
+  /** Subtitles to caption from instead of transcribing. */
+  const [subtitles, setSubtitles] = useState<File | null>(null);
   const [videoUrl, setVideoUrl] = useState("");
   const [title, setTitle] = useState("");
   const [step, setStep] = useState<1 | 2>(1);
@@ -52,6 +57,18 @@ export function UploadPage() {
     // Default the title to the filename (without extension) only if empty.
     setTitle((prev) => prev || stripExt(f.name));
   }, []);
+
+  /** Takes a subtitle file once it is known to have cues, before any video is sent. */
+  async function pickSubtitles(f: File): Promise<void> {
+    try {
+      // The video's length is not known yet: the most a transcript holds.
+      await readSubtitles(f, emptyTranscript(language, 24 * 3600));
+      setSubtitles(f);
+      setError(null);
+    } catch {
+      setError(t("No subtitles could be read from this file. Use an SRT or WebVTT file."));
+    }
+  }
 
   /** Client-side URL validation: must be a valid http(s) URL. */
   function validateUrl(url: string): string | null {
@@ -98,21 +115,26 @@ export function UploadPage() {
         provider,
         language,
         model: provider === "local" ? model || undefined : undefined,
+        subtitles: subtitles ?? undefined,
       };
-      const { project, transcriptionError } =
+      const { project, captionsError } =
         mode === "file"
           ? await startProjectFromFile(file!, options, {
               signal: controller.signal,
               onProgress: (sent, total) => setUploaded(total ? sent / total : null),
             })
           : await startProjectFromUrl(videoUrl.trim(), options);
-      if (transcriptionError) {
+      if (captionsError) {
         // The video is saved; sending the form again would make a second copy.
         setOrphan(project.id);
         setError(
-          t("The project was created, but transcription did not start: {error}", {
-            error: transcriptionError,
-          }),
+          subtitles
+            ? t("The project was created, but its subtitles could not be added: {error}", {
+                error: captionsError,
+              })
+            : t("The project was created, but transcription did not start: {error}", {
+                error: captionsError,
+              }),
         );
         setSubmitting(false);
         return;
@@ -217,12 +239,41 @@ export function UploadPage() {
         )}
 
         {step === 2 && (
-          <LanguageList
-            languages={choice.languages}
-            value={language}
-            onChange={choice.setLanguage}
-            testId="language-list"
-          />
+          <>
+            <LanguageList
+              languages={choice.languages}
+              value={language}
+              onChange={choice.setLanguage}
+              testId="language-list"
+            />
+            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              {subtitles ? (
+                <>
+                  <span data-testid="subtitles-chosen">
+                    {t("Captions from {name}, not transcribed", { name: subtitles.name })}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSubtitles(null)}
+                    disabled={submitting}
+                    className="text-xs font-semibold text-foreground underline"
+                  >
+                    {t("Transcribe instead")}
+                  </button>
+                </>
+              ) : (
+                <>
+                  {t("Already have subtitles?")}
+                  <SubtitleFileButton
+                    label={t("Use a subtitles file")}
+                    onPick={pickSubtitles}
+                    disabled={submitting}
+                    testId="subtitles-file"
+                  />
+                </>
+              )}
+            </div>
+          </>
         )}
 
         {error && (

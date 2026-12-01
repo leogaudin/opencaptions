@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdtemp, readFile } from "node:fs/promises";
+import { copyFile, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -19,7 +19,6 @@ import {
   windows,
   wordsFromTokens,
 } from "../src/local/transcribe.ts";
-import { TRANSCRIPT } from "./fake-server.ts";
 
 const FIXTURES = new URL(
   "../../ios/OpenCaptionsKit/Tests/OpenCaptionsKitTests/Fixtures/",
@@ -142,9 +141,15 @@ test("a video is captioned on this computer, fixed and saved again, beside the s
   const folder = await mkdtemp(join(tmpdir(), "opencaptions-local-"));
   const source = join(folder, "clip.webm");
   await copyFile(CLIP, source);
+  // Captions from a subtitle file, its cues within the 4 s clip.
+  const given = join(folder, "given.srt");
+  await writeFile(
+    given,
+    "1\n00:00:00,500 --> 00:00:01,500\none two\n\n2\n00:00:02,000 --> 00:00:03,000\nthree four\n",
+  );
   const captioner = localCaptioner();
   const result = await captioner.caption(
-    { source, look: "Bold", transcript: TRANSCRIPT, resolution: "720" },
+    { source, look: "Bold", transcript: given, language: "en", resolution: "720" },
     quiet,
   );
   assert.ok(result.done);

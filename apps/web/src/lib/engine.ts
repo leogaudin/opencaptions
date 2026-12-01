@@ -60,6 +60,7 @@ interface Exports {
     offsetMs: number,
   ): number;
   oc_set_word(ptr: number, len: number, index: number, textPtr: number, textLen: number): number;
+  oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
 }
 
 /** The rows of the overlay that changed, from `top`, the frame's width. */
@@ -160,6 +161,12 @@ export interface CaptionEditor {
    * spaces inside stay (collapsed to one), so it is still a single word.
    */
   setWord(t: Transcript, index: number, text: string): Transcript;
+  /**
+   * The transcript with its words replaced by a subtitle file's (SRT or WebVTT, its bytes), each cue
+   * timed across its words. Everything else is the transcript's own, its duration (the video's length,
+   * past which cues are dropped) included. Throws for a file with no cues within the video.
+   */
+  importSubtitles(t: Transcript, file: Uint8Array): Transcript;
 }
 
 export interface CaptionRenderer {
@@ -473,6 +480,7 @@ export function loadCaptionEditor(): Promise<CaptionEditor> {
         parse(x.oc_retime_word(...json(t), index, edge === "start" ? 0 : 1, time, offsetMs)),
       setWord: (t, index, text) =>
         parse(x.oc_set_word(...json(t), index, ...copyIn(x, encoder.encode(text)))),
+      importSubtitles: (t, file) => parse(x.oc_import_subtitles(...json(t), ...copyIn(x, file))),
       snapAxis: (position, extent, anchor, size, threshold, margin) => {
         x.oc_snap_axis(position, extent, anchor, size, threshold, margin, snapOut);
         const [snapped, line] = new Float32Array(x.memory.buffer, snapOut, 2);

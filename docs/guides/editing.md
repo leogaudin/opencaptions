@@ -71,8 +71,9 @@ checks the text first and names the segment and word that are wrong.
 
 The same dialog **imports subtitles**: pick an SRT or WebVTT file (with or without per-word times) or an
 OpenCaptions JSON export. It is turned into the transcript text for you to look over before you apply it,
-as one undoable step. This is how to caption a video whose subtitles you already have. The format is
-described in [Transcript format](../reference/transcript-format.md).
+as one undoable step. A new project can start from a subtitle file too, with no transcription: **Use a
+subtitles file** on its second step. The format is described in
+[Transcript format](../reference/transcript-format.md).
 
 ## Autosave
 

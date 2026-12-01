@@ -11,6 +11,7 @@ import type { Captioner } from "../captioner.ts";
 import {
   applyFixes,
   type CaptionRequest,
+  captionsFromFile,
   defaultOutput,
   type Outcome,
   type Progress,
@@ -186,13 +187,17 @@ async function caption(request: CaptionRequest, progress: Progress): Promise<Out
   if (request.look !== undefined || request.style !== undefined) {
     project.style_config = styled(project.style_config, request.look, request.style);
   }
-  project.transcript =
-    request.transcript ??
-    (await transcribe(
-      project.source,
-      { language: request.language, model: request.model },
-      progress,
-    ));
+  project.transcript = request.transcript
+    ? await captionsFromFile(
+        request.transcript,
+        (await probe(project.source)).duration,
+        request.language,
+      )
+    : await transcribe(
+        project.source,
+        { language: request.language, model: request.model },
+        progress,
+      );
   await write(id, project);
   return { done: true, project_id: id, output: await saveVideo(project, request, progress) };
 }

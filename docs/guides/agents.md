@@ -118,8 +118,9 @@ npx opencaptions looks     # the looks
 npx opencaptions style     # every style setting
 ```
 
-It prints the path of what it saved, so a script can pick it up. `--transcript words.json` uses captions
-you already have (the API's transcript JSON) instead of transcribing. `npx opencaptions help` lists every
+It prints the path of what it saved, so a script can pick it up. `--transcript subtitles.srt` uses captions
+you already have instead of transcribing: an SRT or WebVTT file (its words in `--language`), or the API's
+transcript JSON. The MCP tool `caption_video` takes the same file as `transcript`. `npx opencaptions help` lists every
 option.
 
 ## Good to know

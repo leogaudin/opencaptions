@@ -48,6 +48,13 @@ The drawing is `src/scene/`:
 - **Timing offset.** One global nudge of every caption against the audio (`caption_offset_ms`, positive is later,
   times clamp at zero) is part of the scene, so the preview and the export shift identically. The edit calls take it
   too: they report times as shown and write them back unshifted.
+- **Subtitle files, read.** `subtitles::import` (`oc_import_subtitles`) puts an SRT or WebVTT file's words in a
+  transcript's place, for captions from subtitles someone already has: UTF-8, UTF-16 by its byte order mark,
+  else Latin-1; markup is dropped; each cue is a segment whose words share it by their length, or take the
+  starts WebVTT's word tags give (so a file written here comes back with its timing). Cues are read in order,
+  one after the other, each word given at least `MIN_WORD_S`, and none past the transcript's duration (the
+  video's). The web's new-project form and text dialog, the iPhone's Transcribe sheet and the agent's
+  `--transcript` all read files this way.
 - **Subtitle files.** SRT and VTT are written here too (`subtitles.rs`, `oc_subtitles`): a cue is a caption line as
   the scene cuts it, with the offset applied, so a file lines up with the picture. The server answers
   `POST /subtitles` with it, and the iPhone app calls it natively.

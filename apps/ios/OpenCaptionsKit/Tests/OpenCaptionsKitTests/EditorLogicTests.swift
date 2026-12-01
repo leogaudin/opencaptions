@@ -247,6 +247,20 @@ final class Counter { var value = 0 }
         #expect(model.saveState == .saved)
     }
 
+    @Test func aSubtitleFileReplacesTheWordsInTheLanguageChosenAsOneStep() async throws {
+        let (model, _) = try make()
+        let srt = "1\n00:00:00,500 --> 00:00:01,500\nBonjour tout\n\n2\n00:00:02,000 --> 00:00:03,000\nle monde\n"
+        try await model.importSubtitles(Data(srt.utf8), language: "fr")
+        #expect(model.transcript?.words.map(\.text) == ["Bonjour", "tout", "le", "monde"])
+        #expect(model.transcript?.language == "fr" && model.transcript?.languageDetection == .manual)
+        #expect(model.transcript?.duration == 4, "the video's length is kept")
+        model.undo()
+        #expect(model.transcript?.words.map(\.text) == ["one", "two", "three.", "Four"])
+        await #expect(throws: (any Error).self) {
+            try await model.importSubtitles(Data("just notes".utf8), language: "fr")
+        }
+    }
+
     @Test func subtitlesAreWrittenToAFileNamedAfterTheProject() async throws {
         let (model, _) = try make()
         let url = try await model.subtitleFile(.srt)

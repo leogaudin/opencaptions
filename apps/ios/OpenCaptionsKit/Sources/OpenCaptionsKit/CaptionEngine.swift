@@ -341,6 +341,15 @@ public actor CaptionEngine {
         return try decoded(oc_set_word(ptr, len, UInt32(index), tp, tl), as: Transcript.self)
     }
 
+    /// `t` with its words replaced by a subtitle file's (SRT or WebVTT), each cue timed across its
+    /// words. Everything else, its duration (the video's length, past which cues are dropped)
+    /// included, is `t`'s own. Throws for a file with no cues within the video.
+    public func importSubtitles(_ t: Transcript, file: Data) throws -> Transcript {
+        let (ptr, len) = try put(json: t)
+        let (fp, fl) = put(file)
+        return try decoded(oc_import_subtitles(ptr, len, fp, fl), as: Transcript.self)
+    }
+
     /// How loud the voice is through `samples` (mono, at `sampleRate`), for the Pulse look: the
     /// engine's meter, fed a buffer at a time and finished for the transcript of the same audio.
     public func loudness(samples: [Float], sampleRate: Double, for t: Transcript) throws -> Loudness {

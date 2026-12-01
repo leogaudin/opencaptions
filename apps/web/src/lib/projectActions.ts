@@ -1,11 +1,12 @@
 import * as api from "@/lib/api";
+import { emptyTranscript, readSubtitles } from "@/lib/subtitles";
 import { stripExt } from "@/lib/utils";
 import type { Project, TranscriptionProvider } from "@/types";
 
-/** A project that exists, and why its transcription did not start (null: it did). */
+/** A project that exists, and why its captions did not start (null: they did). */
 export interface Started {
   project: Project;
-  transcriptionError: string | null;
+  captionsError: string | null;
 }
 
 /** Transcription options for creating a project and starting its first job. */
@@ -14,6 +15,8 @@ export interface StartOptions {
   provider?: TranscriptionProvider;
   model?: string;
   language?: string;
+  /** A subtitle file to caption from instead of transcribing, its words in `language`. */
+  subtitles?: File;
 }
 
 /** What a file upload reports and takes: progress, and a way to cancel. */
@@ -34,7 +37,7 @@ export async function startProjectFromFile(
   hooks: api.UploadHooks = {},
 ): Promise<Started> {
   const title = (opts.title ?? "").trim() || stripExt(file.name) || "Untitled";
-  return withTranscription(await api.createProject(title, file, hooks), opts);
+  return withCaptions(await api.createProject(title, file, hooks), opts);
 }
 
 /** URL counterpart of {@link startProjectFromFile}, used by /upload URL mode. */
@@ -43,23 +46,29 @@ export async function startProjectFromUrl(
   opts: StartOptions = {},
 ): Promise<Started> {
   const title = (opts.title ?? "").trim() || "Untitled";
-  return withTranscription(await api.createProjectFromUrl(title, videoUrl), opts);
+  return withCaptions(await api.createProjectFromUrl(title, videoUrl), opts);
 }
 
 /**
- * Start the first transcription. The project exists whether or not this works,
- * so a failure is reported beside it: retrying the whole form would make a
- * second copy of the video.
+ * Start the first transcription, or caption from the subtitle file. The project exists whether or not this
+ * works, so a failure is reported beside it: retrying the whole form would make a second copy of the video.
  */
-async function withTranscription(project: Project, opts: StartOptions): Promise<Started> {
+async function withCaptions(project: Project, opts: StartOptions): Promise<Started> {
+  const language = opts.language ?? "auto";
   try {
-    await api.startTranscription(project.id, {
-      provider: opts.provider ?? "local",
-      model: opts.model,
-      language: opts.language ?? "auto",
-    });
-    return { project, transcriptionError: null };
+    if (opts.subtitles) {
+      const base = emptyTranscript(language, project.video_duration ?? 0);
+      const transcript = await readSubtitles(opts.subtitles, base);
+      await api.updateProject(project.id, { transcript });
+    } else {
+      await api.startTranscription(project.id, {
+        provider: opts.provider ?? "local",
+        model: opts.model,
+        language,
+      });
+    }
+    return { project, captionsError: null };
   } catch (e) {
-    return { project, transcriptionError: (e as Error).message };
+    return { project, captionsError: (e as Error).message };
   }
 }

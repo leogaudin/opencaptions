@@ -3,11 +3,10 @@
  * `opencaptions`: captions a video from the command line, or serves the same actions to an agent
  * over MCP (`opencaptions mcp`).
  */
-import { readFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { captionerFromEnv } from "./captioner.ts";
 import type { CaptionRequest, Progress } from "./captions.ts";
-import { OpenCaptionsError, type Transcript } from "./client.ts";
+import { OpenCaptionsError } from "./client.ts";
 import { describeLook, describeStyle, LOOKS } from "./looks.ts";
 import { VERSION } from "./version.ts";
 
@@ -24,7 +23,8 @@ Options for caption:
   --style <json>           style settings over the look, e.g. '{"position_y":0.7}'
   --language <code>        ISO 639-1, or auto (default)
   --model <id>             a speech model the server offers (without one: parakeet-ultra)
-  --transcript <file>      use these captions (the API's Transcript JSON) instead of transcribing
+  --transcript <file>      use these captions instead of transcribing: an SRT or WebVTT file, or
+                           the API's Transcript JSON
   --format <id>            mp4 (default), mp4-hevc, webm or mov
   --resolution <side>      original (default), 2160, 1080 or 720
   --fps <rate>             original (default), 30 or 60
@@ -69,9 +69,7 @@ async function caption(args: string[]): Promise<void> {
     style: values.style ? JSON.parse(values.style) : undefined,
     language: values.language,
     model: values.model,
-    transcript: values.transcript
-      ? (JSON.parse(await readFile(values.transcript, "utf8")) as Transcript)
-      : undefined,
+    transcript: values.transcript,
     format: values.format,
     resolution: values.resolution as CaptionRequest["resolution"],
     frame_rate: values.fps as CaptionRequest["frame_rate"],

@@ -21,6 +21,7 @@ interface Exports {
     textPtr: number,
     textLen: number,
   ): number;
+  oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
   oc_loudness_new(sampleRate: number): number;
   oc_loudness_push(meter: number, ptr: number, len: number): number;
   oc_loudness_finish(meter: number, ptr: number, len: number): number;
@@ -129,6 +130,15 @@ export async function loudness(
     );
   }
   return result(x, x.oc_loudness_finish(meter, ...json(x, t)));
+}
+
+/**
+ * `t` with its words replaced by a SubRip or WebVTT file's (its bytes), each cue timed across its words;
+ * everything else, its duration (the video's length) included, is `t`'s own.
+ */
+export async function importSubtitles(t: Transcript, file: Uint8Array): Promise<Transcript> {
+  const x = await exports();
+  return result(x, x.oc_import_subtitles(...json(x, t), ...copyIn(x, file)));
 }
 
 /** The captions as SubRip or WebVTT, cue for cue the caption lines. */

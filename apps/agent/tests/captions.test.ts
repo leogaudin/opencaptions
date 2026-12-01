@@ -11,7 +11,7 @@ import {
   resume,
   setStyle,
 } from "../src/captions.ts";
-import { api, connectionFromEnv, OpenCaptionsError } from "../src/client.ts";
+import { api, connectionFromEnv, OpenCaptionsError, type Transcript } from "../src/client.ts";
 import { findLook } from "../src/looks.ts";
 import { type Fake, KEY, startFake } from "./fake-server.ts";
 
@@ -78,19 +78,44 @@ test("captions only, in another format and at another size, go where they are as
 test("a given transcript is used instead of transcribing", async () => {
   fake.jobs.fails = "transcribing must not happen";
   fake.jobs.takes = 0;
-  const transcript = {
+  const transcript: Transcript = {
     schema_version: 1,
     language: "en",
-    language_detection: "manual" as const,
+    language_detection: "manual",
     duration: 1,
     segments: [],
   };
+  const json = join(folder, "given.json");
+  await writeFile(json, JSON.stringify(transcript));
   await assert.rejects(
-    captionVideo(client(), { source: video, transcript }, quiet),
+    captionVideo(client(), { source: video, transcript: json }, quiet),
     /must not happen/,
   );
-  const sent = fake.patches.at(-1)?.body.transcript;
-  assert.deepEqual(sent, transcript);
+  assert.deepEqual(fake.patches.at(-1)?.body.transcript, transcript);
+
+  // A subtitle file's cues, timed within the video (4 s on the stand-in).
+  const srt = join(folder, "given.srt");
+  await writeFile(
+    srt,
+    "1\n00:00:01,000 --> 00:00:02,000\nhi there\n\n2\n00:00:09,000 --> 00:00:10,000\nlate\n",
+  );
+  await assert.rejects(
+    captionVideo(client(), { source: video, transcript: srt, language: "fr" }, quiet),
+    /must not happen/,
+  );
+  const sent = fake.patches.at(-1)?.body.transcript as Transcript;
+  assert.deepEqual(
+    sent.segments.flatMap((s) => s.words.map((w) => w.text)),
+    ["hi", "there"],
+  );
+  assert.equal(sent.language, "fr");
+  assert.equal(sent.duration, 4);
+
+  await writeFile(srt, "not subtitles");
+  await assert.rejects(
+    captionVideo(client(), { source: video, transcript: srt }, quiet),
+    /No captions could be read/,
+  );
 });
 
 test("a link is sent as a link, and the video is saved in the working folder", async () => {
