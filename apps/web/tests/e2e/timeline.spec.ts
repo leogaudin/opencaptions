@@ -131,8 +131,11 @@ test.describe("Timeline", () => {
     if (!box) throw new Error("ruler not laid out");
     await page.mouse.click(box.x + box.width / 2, box.y + 8);
     await expect.poll(() => currentTime(page)).toBeCloseTo(2, 1);
-    const head = await page.getByTestId("timeline-playhead").boundingBox();
-    expect(head?.x).toBeCloseTo(box.x + box.width / 2, -1);
+    // The playhead follows the video on the next frame, so it is waited for, not read once.
+    const head = page.getByTestId("timeline-playhead");
+    await expect
+      .poll(async () => (await head.boundingBox())?.x ?? Number.NaN)
+      .toBeCloseTo(box.x + box.width / 2, -1);
 
     // Dragging scrubs.
     await page.mouse.move(box.x + box.width * 0.25, box.y + 8);
