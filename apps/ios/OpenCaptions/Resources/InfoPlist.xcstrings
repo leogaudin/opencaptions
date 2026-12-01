@@ -81,6 +81,12 @@
             "state": "translated",
             "value": "Terhubung ke server OpenCaptions di jaringan Anda untuk mentranskripsi video Anda di sana."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключається до сервера OpenCaptions у вашій мережі, щоб транскрибувати там ваші відео."
+          }
         }
       }
     },
@@ -163,6 +169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menyimpan video Anda yang bersubjudul ke Foto."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігає експортовані відео із субтитрами у вашу медіатеку «Фото», щоб ви могли ними поділитися."
           }
         }
       }

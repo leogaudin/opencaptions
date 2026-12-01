@@ -170,7 +170,7 @@ struct SaveOptionsSheet: View {
 
     private var estimateRow: some View {
         HStack {
-            Label("About", systemImage: "internaldrive").scaledFont(13, weight: .medium)
+            Label("Estimated size", systemImage: "internaldrive").scaledFont(13, weight: .medium)
             Spacer()
             Text(options.estimatedBytes(for: project).map(Self.size) ?? "")
                 .scaledFont(15, weight: .bold).monospacedDigit()

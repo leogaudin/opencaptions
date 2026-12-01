@@ -81,6 +81,12 @@
             "state": "translated",
             "value": "Saving your video"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збереження відео"
+          }
         }
       }
     },
@@ -157,6 +163,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Putaran kedua (%lld dari %lld)…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другий прохід (%lld з %lld)…"
           }
         }
       }
@@ -235,6 +247,12 @@
             "state": "translated",
             "value": "Tidak dapat menjangkau %@. Periksa alamat dan koneksi Anda."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося зв'язатися з %@. Перевірте адресу та з'єднання."
+          }
         }
       }
     },
@@ -311,6 +329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selesai"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
           }
         }
       }
@@ -389,6 +413,12 @@
             "state": "translated",
             "value": "Mengunduh bahasa dari Apple…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантаження мови від Apple…"
+          }
         }
       }
     },
@@ -465,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prosesnya berhenti maju sehingga dihentikan. Silakan coba lagi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процес перестав просуватися, тому його зупинено. Спробуйте ще раз."
           }
         }
       }
@@ -543,6 +579,12 @@
             "state": "translated",
             "value": "Tidak ada ucapan di video ini."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У цьому відео не знайдено мовлення."
+          }
         }
       }
     },
@@ -619,6 +661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menyiapkan audio…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підготовка звуку…"
           }
         }
       }
@@ -697,6 +745,12 @@
             "state": "translated",
             "value": "Membaca audio…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читання звуку…"
+          }
         }
       }
     },
@@ -773,6 +827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Memulai…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск…"
           }
         }
       }
@@ -851,6 +911,12 @@
             "state": "translated",
             "value": "Model %@ belum diunduh."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель %@ не завантажено."
+          }
         }
       }
     },
@@ -927,6 +993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server tidak dapat mentranskripsikannya: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер не зміг це транскрибувати: %@"
           }
         }
       }
@@ -1005,6 +1077,12 @@
             "state": "translated",
             "value": "Server tidak menerima kunci. Mungkin sudah dicabut: buat yang baru."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер не прийняв ключ. Можливо, його відкликано: створіть новий."
+          }
         }
       }
     },
@@ -1081,6 +1159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server memakai transkripsi versi %lld, dan aplikasi ini versi %lld. Perbarui yang lebih lama."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер використовує версію транскрибування %lld, а цей застосунок — %lld. Оновіть старішу."
           }
         }
       }
@@ -1159,6 +1243,12 @@
             "state": "translated",
             "value": "Video tidak dapat disimpan: %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося зберегти відео: %@"
+          }
         }
       }
     },
@@ -1235,6 +1325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Belum ada teks untuk ditambahkan."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поки що немає субтитрів для додавання."
           }
         }
       }
@@ -1313,6 +1409,12 @@
             "state": "translated",
             "value": "Model ini tidak mentranskripsikan %@. Pilih model lain."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ця модель не розпізнає цю мову (%@). Виберіть іншу модель."
+          }
         }
       }
     },
@@ -1389,6 +1491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proyek ini tidak memiliki video."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У цьому проєкті немає відео."
           }
         }
       }
@@ -1467,6 +1575,12 @@
             "state": "translated",
             "value": "Video ini tidak memiliki audio untuk ditranskripsi."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У цьому відео немає звуку для транскрибування."
+          }
         }
       }
     },
@@ -1543,6 +1657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mentranskripsi di %@…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибування на %@…"
           }
         }
       }
@@ -1621,6 +1741,12 @@
             "state": "translated",
             "value": "Mentranskripsi…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибування…"
+          }
         }
       }
     },
@@ -1697,6 +1823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Model tidak dikenal: %@."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Невідома модель %@."
           }
         }
       }
@@ -1775,6 +1907,12 @@
             "state": "translated",
             "value": "Mengunggah ke %@…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надсилання на %@…"
+          }
         }
       }
     },
@@ -1851,6 +1989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mengoptimalkan untuk perangkat ini… Beberapa menit, hanya sekali. Transkripsi berikutnya jauh lebih cepat."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оптимізація для цього пристрою… Кілька хвилин, один раз. Наступні транскрибування будуть набагато швидшими."
           }
         }
       }

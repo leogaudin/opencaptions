@@ -28,7 +28,7 @@ Claude and other agents, or on your own server with one Docker file.
 | Agents and scripts | The [`opencaptions`](https://www.npmjs.com/package/opencaptions) npm package: an MCP server for Claude Code, Claude Desktop, Cursor and other clients, and a command line. It runs on the computer with no server |
 | Try it | [opencaptions.app](https://opencaptions.app), in the browser, with nothing to install |
 | Source | [github.com/leogaudin/opencaptions](https://github.com/leogaudin/opencaptions) |
-| Interface | 13 languages |
+| Interface | 13 languages, 14 in the app |
 | Speech models | Whisper (about 100 languages), Parakeet (25 European languages), Apple Speech on iOS 26 |
 
 ## What is different about it

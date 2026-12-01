@@ -19,6 +19,7 @@
 		<string>ko</string>
 		<string>zh-Hans</string>
 		<string>id</string>
+		<string>uk</string>
 	</array>
 	<!-- opencaptions://connect?url=…&key=… : the link the web app makes to pair this app with a server. -->
 	<key>CFBundleURLTypes</key>

@@ -67,6 +67,7 @@ LOCALES = {
     "ko": "ko",
     "zh-Hans": "zh-Hans",
     "id": "id",
+    "uk": "uk",
 }
 LIMITS = {
     "Name": 30,

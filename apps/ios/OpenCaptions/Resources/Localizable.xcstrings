@@ -75,6 +75,12 @@
             "state": "translated",
             "value": "%@ tidak dapat dihapus: %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося видалити %@: %@"
+          }
         }
       }
     },
@@ -151,6 +157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ tidak dapat diunduh: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося завантажити %@: %@"
           }
         }
       }
@@ -235,6 +247,12 @@
             "state": "translated",
             "value": "%lld languages"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мов: %lld"
+          }
         }
       }
     },
@@ -311,6 +329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld MB"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld МБ"
           }
         }
       }
@@ -389,6 +413,12 @@
             "state": "translated",
             "value": "%lld fps"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld к/с"
+          }
         }
       }
     },
@@ -465,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld%% dari %lld MB"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% з %lld МБ"
           }
         }
       }
@@ -543,6 +579,12 @@
             "state": "translated",
             "value": "4,99 € (harga uji)"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4,99 € (тестова ціна)"
+          }
         }
       }
     },
@@ -619,6 +661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "60 bingkai per detik"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 кадрів на секунду"
           }
         }
       }
@@ -697,6 +745,12 @@
             "state": "translated",
             "value": "Sebuah transkripsi sedang berjalan."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибування вже триває."
+          }
         }
       }
     },
@@ -706,73 +760,79 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Environ"
+            "value": "À propos"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aprox."
+            "value": "Acerca de"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Etwa"
+            "value": "Info"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Około"
+            "value": "Informacje"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerca de"
+            "value": "Sobre"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Circa"
+            "value": "Informazioni"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Около"
+            "value": "О приложении"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yaklaşık"
+            "value": "Hakkında"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "約"
+            "value": "情報"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "약"
+            "value": "정보"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "约"
+            "value": "关于"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sekitar"
+            "value": "Tentang"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Про застосунок"
           }
         }
       }
@@ -851,6 +911,12 @@
             "state": "translated",
             "value": "Sekitar sepertiga lebih kecil. Dapat diputar di ponsel dan komputer terbaru, tidak di beberapa pemutar dan situs lama."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приблизно на третину менше. Відтворюється на нових телефонах і комп'ютерах, але не в деяких старих плеєрах і на сайтах."
+          }
         }
       }
     },
@@ -927,6 +993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tambah warna gradien"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати колір градієнта"
           }
         }
       }
@@ -1005,6 +1077,12 @@
             "state": "translated",
             "value": "Tambah warna sorotan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати колір виділення"
+          }
         }
       }
     },
@@ -1082,6 +1160,12 @@
             "state": "translated",
             "value": "Tambahkan teks yang bergerak"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додайте анімовані субтитри"
+          }
         }
       }
     },
@@ -1158,6 +1242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menambahkan teks ke video Anda. Biarkan OpenCaptions terbuka sampai selesai."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додаємо субтитри до відео. Не закривайте OpenCaptions до завершення."
           }
         }
       }
@@ -1242,6 +1332,12 @@
             "state": "translated",
             "value": "Adding the captions to your video. You can leave OpenCaptions: the progress shows on your lock screen."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додаємо субтитри до відео. Можна вийти з OpenCaptions: перебіг видно на екрані блокування."
+          }
         }
       }
     },
@@ -1318,6 +1414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alamat, mis. 192.168.1.20:5173"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адреса, наприклад 192.168.1.20:5173"
           }
         }
       }
@@ -1396,6 +1498,12 @@
             "state": "translated",
             "value": "Video biasa yang tampil benar di mana saja, termasuk di tempat yang tidak mendukung HDR."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звичайне відео, яке добре виглядає всюди, зокрема там, де HDR не підтримується."
+          }
         }
       }
     },
@@ -1473,6 +1581,12 @@
             "state": "translated",
             "value": "Animasi"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Анімація"
+          }
         }
       }
     },
@@ -1549,6 +1663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tampilan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оформлення"
           }
         }
       }
@@ -1633,6 +1753,12 @@
             "state": "translated",
             "value": "Apple's own, built into iOS"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель Apple, вбудована в iOS"
+          }
         }
       }
     },
@@ -1716,6 +1842,12 @@
             "state": "translated",
             "value": "Apple's own, built into macOS"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель Apple, вбудована в macOS"
+          }
         }
       }
     },
@@ -1792,6 +1924,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seperti saat direkam (%lld fps)."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Як знято (%lld к/с)."
           }
         }
       }
@@ -1870,6 +2008,12 @@
             "state": "translated",
             "value": "Menanyakan ke %@…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запит до %@…"
+          }
         }
       }
     },
@@ -1946,6 +2090,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kembali"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назад"
           }
         }
       }
@@ -2024,6 +2174,12 @@
             "state": "translated",
             "value": "Latar"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фон"
+          }
         }
       }
     },
@@ -2100,6 +2256,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warna latar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колір фону"
           }
         }
       }
@@ -2178,6 +2340,12 @@
             "state": "translated",
             "value": "Memantul"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стрибок"
+          }
         }
       }
     },
@@ -2254,6 +2422,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kotak"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рамка"
           }
         }
       }
@@ -2332,6 +2506,12 @@
             "state": "translated",
             "value": "Bawaan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вбудована"
+          }
         }
       }
     },
@@ -2408,6 +2588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bawaan iOS"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вбудована в iOS"
           }
         }
       }
@@ -2486,6 +2672,12 @@
             "state": "translated",
             "value": "Bawaan macOS"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вбудована в macOS"
+          }
         }
       }
     },
@@ -2562,6 +2754,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bawaan iOS. Apple mengunduh setiap bahasa saat pertama kali digunakan, dan bahasa harus dipilih."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вбудована в iOS. Apple завантажує кожну мову під час першого використання, і мову потрібно вибрати."
           }
         }
       }
@@ -2640,6 +2838,12 @@
             "state": "translated",
             "value": "Bawaan macOS. Apple mengunduh setiap bahasa saat pertama kali digunakan, dan bahasa harus dipilih."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вбудована в macOS. Apple завантажує кожну мову під час першого використання, і мову потрібно вибрати."
+          }
         }
       }
     },
@@ -2716,6 +2920,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video dalam cache"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кешовані відео"
           }
         }
       }
@@ -2794,6 +3004,12 @@
             "state": "translated",
             "value": "Batal"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скасувати"
+          }
         }
       }
     },
@@ -2870,6 +3086,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Akhir teks"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кінець субтитру"
           }
         }
       }
@@ -2948,6 +3170,12 @@
             "state": "translated",
             "value": "Awal teks"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Початок субтитру"
+          }
         }
       }
     },
@@ -3024,6 +3252,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teks yang bergerak, dibuat di ponsel Anda. Tidak ada yang diunggah: ucapan ditranskripsi di perangkat ini."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Анімовані субтитри, створені на телефоні. Нічого не надсилається: мовлення транскрибується на цьому пристрої."
           }
         }
       }
@@ -3102,6 +3336,12 @@
             "state": "translated",
             "value": "Ganti server"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Змінити сервер"
+          }
         }
       }
     },
@@ -3178,6 +3418,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periksa koneksi Anda dan coba lagi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте з'єднання та спробуйте ще раз."
           }
         }
       }
@@ -3256,6 +3502,12 @@
             "state": "translated",
             "value": "Memeriksa…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірка…"
+          }
         }
       }
     },
@@ -3332,6 +3584,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pilih “Server jarak jauh” untuk bertranskripsi di server OpenCaptions lain, lebih cepat di komputer dengan kartu grafis."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть «Віддалений сервер», щоб натомість транскрибувати на іншому сервері OpenCaptions: це швидше на комп'ютері з відеокартою."
           }
         }
       }
@@ -3410,6 +3668,12 @@
             "state": "translated",
             "value": "Hapus"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистити"
+          }
         }
       }
     },
@@ -3486,6 +3750,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kosongkan untuk menghapus kata."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистьте поле, щоб видалити слово."
           }
         }
       }
@@ -3564,6 +3834,12 @@
             "state": "translated",
             "value": "Tutup"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрити"
+          }
         }
       }
     },
@@ -3640,6 +3916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warna"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колір"
           }
         }
       }
@@ -3718,6 +4000,12 @@
             "state": "translated",
             "value": "Hubungkan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключити"
+          }
         }
       }
     },
@@ -3794,6 +4082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hubungkan server"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключити сервер"
           }
         }
       }
@@ -3872,6 +4166,12 @@
             "state": "translated",
             "value": "Terhubung ke %@."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключено до %@."
+          }
         }
       }
     },
@@ -3948,6 +4248,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak dapat mengimpor video itu: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося імпортувати це відео: %@"
           }
         }
       }
@@ -4026,6 +4332,12 @@
             "state": "translated",
             "value": "Tidak dapat menyimpan: %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося зберегти: %@"
+          }
         }
       }
     },
@@ -4102,6 +4414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelap"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Темна"
           }
         }
       }
@@ -4180,6 +4498,12 @@
             "state": "translated",
             "value": "Hapus"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити"
+          }
         }
       }
     },
@@ -4256,6 +4580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hapus %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити %@"
           }
         }
       }
@@ -4334,6 +4664,12 @@
             "state": "translated",
             "value": "Hapus video dalam cache"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити кешовані відео"
+          }
         }
       }
     },
@@ -4410,6 +4746,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hapus semua video dalam cache?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити всі кешовані відео?"
           }
         }
       }
@@ -4488,6 +4830,12 @@
             "state": "translated",
             "value": "Hapus model ini?"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити цю модель?"
+          }
         }
       }
     },
@@ -4564,6 +4912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hapus proyek ini?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити цей проєкт?"
           }
         }
       }
@@ -4642,6 +4996,12 @@
             "state": "translated",
             "value": "Hapus “%@”"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити «%@»"
+          }
         }
       }
     },
@@ -4718,6 +5078,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Putuskan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відключити"
           }
         }
       }
@@ -4796,6 +5162,12 @@
             "state": "translated",
             "value": "Selesai"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
         }
       }
     },
@@ -4872,6 +5244,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unduh"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити"
           }
         }
       }
@@ -4950,6 +5328,12 @@
             "state": "translated",
             "value": "Unduh %lld MB"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити %lld МБ"
+          }
         }
       }
     },
@@ -5026,6 +5410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unduh %lld MB dengan koneksi berkuota?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити %lld МБ через лімітне з'єднання?"
           }
         }
       }
@@ -5104,6 +5494,12 @@
             "state": "translated",
             "value": "Unduh dan transkripsikan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити й транскрибувати"
+          }
         }
       }
     },
@@ -5180,6 +5576,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unduh dengan koneksi berkuota?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити через лімітне з'єднання?"
           }
         }
       }
@@ -5258,6 +5660,12 @@
             "state": "translated",
             "value": "Terunduh"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажено"
+          }
         }
       }
     },
@@ -5334,6 +5742,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terunduh. Transkripsi berjalan di perangkat ini."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажено. Транскрибування відбувається на цьому пристрої."
           }
         }
       }
@@ -5412,6 +5826,12 @@
             "state": "translated",
             "value": "Mengunduh model"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантаження моделі"
+          }
         }
       }
     },
@@ -5488,6 +5908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Melayang"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дрейф"
           }
         }
       }
@@ -5566,6 +5992,12 @@
             "state": "translated",
             "value": "Dari buram"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З розмиття"
+          }
         }
       }
     },
@@ -5642,6 +6074,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lebih awal 50 milidetik"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раніше на 50 мілісекунд"
           }
         }
       }
@@ -5720,6 +6158,12 @@
             "state": "translated",
             "value": "Edit kata"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Змінити слово"
+          }
         }
       }
     },
@@ -5796,6 +6240,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Semua gaya teks"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі стилі субтитрів"
           }
         }
       }
@@ -5874,6 +6324,12 @@
             "state": "translated",
             "value": "Keluar dari layar penuh"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вийти з повноекранного режиму"
+          }
         }
       }
     },
@@ -5950,6 +6406,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekstrusi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видавлювання"
           }
         }
       }
@@ -6028,6 +6490,12 @@
             "state": "translated",
             "value": "Warna belakang ekstrusi"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колір задньої частини видавлювання"
+          }
         }
       }
     },
@@ -6104,6 +6572,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bayangan ekstrusi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затінення об'єму"
           }
         }
       }
@@ -6182,6 +6656,12 @@
             "state": "translated",
             "value": "Pudar"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Згасання"
+          }
         }
       }
     },
@@ -6259,6 +6739,12 @@
             "state": "translated",
             "value": "Bingkai lebih sedikit: berkas lebih kecil."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Менше кадрів: менший файл."
+          }
         }
       }
     },
@@ -6335,6 +6821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Isian"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заливка"
           }
         }
       }
@@ -6419,6 +6911,12 @@
             "state": "translated",
             "value": "Menyelesaikan…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершуємо…"
+          }
         }
       }
     },
@@ -6495,6 +6993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fokus"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фокус"
           }
         }
       }
@@ -6573,6 +7077,12 @@
             "state": "translated",
             "value": "Font"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шрифт"
+          }
         }
       }
     },
@@ -6649,6 +7159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Format"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Формат"
           }
         }
       }
@@ -6727,6 +7243,12 @@
             "state": "translated",
             "value": "Kecepatan bingkai"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частота кадрів"
+          }
         }
       }
     },
@@ -6803,6 +7325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Layar penuh"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На весь екран"
           }
         }
       }
@@ -6881,6 +7409,12 @@
             "state": "translated",
             "value": "Cahaya"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сяйво"
+          }
         }
       }
     },
@@ -6958,6 +7492,12 @@
             "state": "translated",
             "value": "Warna cahaya"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колір сяйва"
+          }
         }
       }
     },
@@ -7031,6 +7571,12 @@
           }
         },
         "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Fonts"
+          }
+        },
+        "uk": {
           "stringUnit": {
             "state": "translated",
             "value": "Google Fonts"
@@ -7112,6 +7658,12 @@
             "state": "translated",
             "value": "Gradien"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Градієнт"
+          }
         }
       }
     },
@@ -7188,6 +7740,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warna gradien"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кольори градієнта"
           }
         }
       }
@@ -7266,6 +7824,12 @@
             "state": "translated",
             "value": "Layar hijau"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зелений екран"
+          }
         }
       }
     },
@@ -7342,6 +7906,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video HDR tetap HDR"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HDR-відео залишається HDR"
           }
         }
       }
@@ -7420,6 +7990,12 @@
             "state": "translated",
             "value": "Sorotan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виділення"
+          }
         }
       }
     },
@@ -7496,6 +8072,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warna sorotan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кольори виділення"
           }
         }
       }
@@ -7574,6 +8156,12 @@
             "state": "translated",
             "value": "Impor"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортувати"
+          }
         }
       }
     },
@@ -7650,6 +8238,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impor video"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортувати відео"
           }
         }
       }
@@ -7728,6 +8322,12 @@
             "state": "translated",
             "value": "Impor video ini?"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортувати це відео?"
+          }
         }
       }
     },
@@ -7804,6 +8404,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mengimpor…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпорт…"
           }
         }
       }
@@ -7882,6 +8488,12 @@
             "state": "translated",
             "value": "Di aplikasi web server, buka Akun dan buat kunci: kunci itu disertai tautan. Tempel tautan di sini, atau masukkan alamat dan kuncinya."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вебзастосунку сервера відкрийте обліковий запис (Account) і створіть ключ: до нього додається посилання. Вставте посилання сюди або введіть адресу й ключ."
+          }
         }
       }
     },
@@ -7958,6 +8570,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak dapat disimpan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося зберегти"
           }
         }
       }
@@ -8036,6 +8654,12 @@
             "state": "translated",
             "value": "Membebaskan %@ dan diunduh lagi saat Anda memilihnya berikutnya."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звільняє %@, а модель завантажиться знову, коли ви її наступного разу виберете."
+          }
         }
       }
     },
@@ -8112,6 +8736,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Miring"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курсив"
           }
         }
       }
@@ -8190,6 +8820,12 @@
             "state": "translated",
             "value": "Hanya kali ini. Pengaturan tetap menyimpan pilihan biasa Anda."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише цього разу. У «Параметрах» залишається ваш звичайний вибір."
+          }
         }
       }
     },
@@ -8266,6 +8902,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Karaoke"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Караоке"
           }
         }
       }
@@ -8344,6 +8986,12 @@
             "state": "translated",
             "value": "Pertahankan HDR"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти HDR"
+          }
         }
       }
     },
@@ -8420,6 +9068,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biarkan OpenCaptions terbuka sampai audio terkirim."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не закривайте OpenCaptions, доки звук не буде надіслано."
           }
         }
       }
@@ -8498,6 +9152,12 @@
             "state": "translated",
             "value": "Biarkan OpenCaptions terbuka sampai selesai."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не закривайте OpenCaptions до завершення."
+          }
         }
       }
     },
@@ -8574,6 +9234,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biarkan OpenCaptions terbuka selama bekerja."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не закривайте OpenCaptions, поки триває робота."
           }
         }
       }
@@ -8652,6 +9318,12 @@
             "state": "translated",
             "value": "Mempertahankan seluruh kecerahan dan warna aslinya. Disimpan sebagai HEVC."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігає всю яскравість і кольори оригіналу. Зберігається як HEVC."
+          }
         }
       }
     },
@@ -8728,6 +9400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kunci (oc_…)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ (oc_…)"
           }
         }
       }
@@ -8806,6 +9484,12 @@
             "state": "translated",
             "value": "Bahasa"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мова"
+          }
         }
       }
     },
@@ -8882,6 +9566,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lebih lambat 50 milidetik"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пізніше на 50 мілісекунд"
           }
         }
       }
@@ -8960,6 +9650,12 @@
             "state": "translated",
             "value": "Huruf besar/kecil"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Регістр"
+          }
         }
       }
     },
@@ -9036,6 +9732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terang"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Світла"
           }
         }
       }
@@ -9114,6 +9816,12 @@
             "state": "translated",
             "value": "Model"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель"
+          }
         }
       }
     },
@@ -9190,6 +9898,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Model diunduh sekali dan berjalan di perangkat ini. Hapus yang tidak dipakai untuk mengosongkan ruang."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моделі завантажуються один раз і працюють на цьому пристрої. Видаліть ті, якими не користуєтеся, щоб звільнити місце."
           }
         }
       }
@@ -9268,6 +9982,12 @@
             "state": "translated",
             "value": "Lainnya"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ще"
+          }
         }
       }
     },
@@ -9344,6 +10064,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Font lainnya"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Більше шрифтів"
           }
         }
       }
@@ -9422,6 +10148,12 @@
             "state": "translated",
             "value": "Menggeser semua teks terhadap audio, tanpa transkripsi ulang."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зсуває всі субтитри відносно звуку без повторного транскрибування."
+          }
         }
       }
     },
@@ -9499,6 +10231,12 @@
             "state": "translated",
             "value": "Bisukan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнути звук"
+          }
         }
       }
     },
@@ -9575,6 +10313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nama"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назва"
           }
         }
       }
@@ -9659,6 +10403,12 @@
             "state": "translated",
             "value": "Lanjut"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Далі"
+          }
         }
       }
     },
@@ -9735,6 +10485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak ada font yang cocok dengan “%@”."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає шрифтів, що відповідають «%@»."
           }
         }
       }
@@ -9813,6 +10569,12 @@
             "state": "translated",
             "value": "Tanpa tanda air pada video Anda"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без водяного знака на відео"
+          }
         }
       }
     },
@@ -9889,6 +10651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak ada"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає"
           }
         }
       }
@@ -9967,6 +10735,12 @@
             "state": "translated",
             "value": "Normal"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звичайний"
+          }
         }
       }
     },
@@ -10043,6 +10817,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nanti saja"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не зараз"
           }
         }
       }
@@ -10121,6 +10901,12 @@
             "state": "translated",
             "value": "Belum ditranskripsi"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не транскрибовано"
+          }
         }
       }
     },
@@ -10197,6 +10983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tidak ada yang diunggah: transkripsi berjalan di perangkat Anda."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нічого не надсилається: транскрибування відбувається на вашому пристрої."
           }
         }
       }
@@ -10281,6 +11073,12 @@
             "state": "translated",
             "value": "NVIDIA's default, bigger model"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основна модель NVIDIA, більша"
+          }
         }
       }
     },
@@ -10364,6 +11162,12 @@
             "state": "translated",
             "value": "NVIDIA's smaller, less precise model"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Менша й менш точна модель NVIDIA"
+          }
         }
       }
     },
@@ -10440,6 +11244,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Di perangkat ini · %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На цьому пристрої · %@"
           }
         }
       }
@@ -10518,6 +11328,12 @@
             "state": "translated",
             "value": "Di ponsel ini"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На цьому телефоні"
+          }
         }
       }
     },
@@ -10594,6 +11410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pembelian sekali bayar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разова покупка"
           }
         }
       }
@@ -10672,6 +11494,12 @@
             "state": "translated",
             "value": "Hanya audio yang dikirim, ke %@, yang menghapusnya setelah selesai."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надсилається лише звук, на %@, і там його видаляють після завершення."
+          }
         }
       }
     },
@@ -10748,6 +11576,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hanya teks, di atas hijau, untuk di-key di editor Anda."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише субтитри на зеленому тлі, щоб прибрати фон у вашому редакторі."
           }
         }
       }
@@ -10826,6 +11660,12 @@
             "state": "translated",
             "value": "Opasitas"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Непрозорість"
+          }
         }
       }
     },
@@ -10903,6 +11743,12 @@
             "state": "translated",
             "value": "Sumber terbuka (AGPL-3.0). Model suara, font, dan pustaka yang digunakan tetap memakai lisensinya sendiri."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкритий код (AGPL-3.0). Мовні моделі, шрифти й бібліотеки, які він використовує, мають власні ліцензії."
+          }
         }
       }
     },
@@ -10979,6 +11825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lisensi dan kredit"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ліцензії та автори"
           }
         }
       }
@@ -11063,6 +11915,12 @@
             "state": "translated",
             "value": "OpenAI's default, bigger model"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основна модель OpenAI, більша"
+          }
         }
       }
     },
@@ -11146,6 +12004,12 @@
             "state": "translated",
             "value": "OpenAI's smaller, less precise model"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Менша й менш точна модель OpenAI"
+          }
         }
       }
     },
@@ -11219,6 +12083,12 @@
           }
         },
         "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCaptions Pro"
+          }
+        },
+        "uk": {
           "stringUnit": {
             "state": "translated",
             "value": "OpenCaptions Pro"
@@ -11300,6 +12170,12 @@
             "state": "translated",
             "value": "OpenCaptions memerlukan izin untuk menambahkan ke Foto. Anda dapat mengizinkannya di Pengaturan."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCaptions потрібен дозвіл на додавання у «Фото». Його можна надати в «Параметрах»."
+          }
         }
       }
     },
@@ -11376,6 +12252,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garis tepi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контур"
           }
         }
       }
@@ -11454,6 +12336,12 @@
             "state": "translated",
             "value": "Warna garis tepi"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колір контуру"
+          }
         }
       }
     },
@@ -11527,6 +12415,12 @@
           }
         },
         "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRO"
+          }
+        },
+        "uk": {
           "stringUnit": {
             "state": "translated",
             "value": "PRO"
@@ -11608,6 +12502,12 @@
             "state": "translated",
             "value": "Tempel tautan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставити посилання"
+          }
         }
       }
     },
@@ -11684,6 +12584,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jeda"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза"
           }
         }
       }
@@ -11762,6 +12668,12 @@
             "state": "translated",
             "value": "Foto"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото"
+          }
         }
       }
     },
@@ -11838,6 +12750,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapsul"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Капсула"
           }
         }
       }
@@ -11916,6 +12834,12 @@
             "state": "translated",
             "value": "Putar"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відтворити"
+          }
         }
       }
     },
@@ -11992,6 +12916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kepala putar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курсор відтворення"
           }
         }
       }
@@ -12070,6 +13000,12 @@
             "state": "translated",
             "value": "Bisa diputar di mana saja."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відтворюється всюди."
+          }
         }
       }
     },
@@ -12146,6 +13082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pop"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сплеск"
           }
         }
       }
@@ -12224,6 +13166,12 @@
             "state": "translated",
             "value": "Menyiapkan video Anda…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підготовка відео…"
+          }
         }
       }
     },
@@ -12300,6 +13248,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preset"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаблони"
           }
         }
       }
@@ -12378,6 +13332,12 @@
             "state": "translated",
             "value": "Tekan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Втиснення"
+          }
         }
       }
     },
@@ -12451,6 +13411,12 @@
           }
         },
         "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro"
+          }
+        },
+        "uk": {
           "stringUnit": {
             "state": "translated",
             "value": "Pro"
@@ -12532,6 +13498,12 @@
             "state": "translated",
             "value": "Pro sudah terbuka"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro розблоковано"
+          }
         }
       }
     },
@@ -12608,6 +13580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kemajuan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прогрес"
           }
         }
       }
@@ -12686,6 +13664,12 @@
             "state": "translated",
             "value": "Proyek"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проєкти"
+          }
         }
       }
     },
@@ -12762,6 +13746,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rentang"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Діапазон"
           }
         }
       }
@@ -12840,6 +13830,12 @@
             "state": "translated",
             "value": "Transkripsi ulang"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибувати знову"
+          }
         }
       }
     },
@@ -12916,6 +13912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ulangi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторити"
           }
         }
       }
@@ -12994,6 +13996,12 @@
             "state": "translated",
             "value": "Server jarak jauh"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Віддалений сервер"
+          }
         }
       }
     },
@@ -13070,6 +14078,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hapus warna gradien ini"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибрати цей колір градієнта"
           }
         }
       }
@@ -13148,6 +14162,12 @@
             "state": "translated",
             "value": "Hapus warna sorotan ini"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прибрати цей колір виділення"
+          }
         }
       }
     },
@@ -13224,6 +14244,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ganti nama"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перейменувати"
           }
         }
       }
@@ -13302,6 +14328,12 @@
             "state": "translated",
             "value": "Setel ulang pergeseran"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скинути зсув"
+          }
         }
       }
     },
@@ -13378,6 +14410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pulihkan pembelian"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відновити покупки"
           }
         }
       }
@@ -13456,6 +14494,12 @@
             "state": "translated",
             "value": "Naik"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підйом"
+          }
         }
       }
     },
@@ -13532,6 +14576,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simpan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти"
           }
         }
       }
@@ -13610,6 +14660,12 @@
             "state": "translated",
             "value": "Gagal menyimpan: %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося зберегти: %@"
+          }
         }
       }
     },
@@ -13686,6 +14742,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simpan ke Foto"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти у «Фото»"
           }
         }
       }
@@ -13764,6 +14826,12 @@
             "state": "translated",
             "value": "Simpan video"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти відео"
+          }
         }
       }
     },
@@ -13840,6 +14908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tersimpan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережено"
           }
         }
       }
@@ -13918,6 +14992,12 @@
             "state": "translated",
             "value": "Tersimpan di Foto."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережено у «Фото»."
+          }
         }
       }
     },
@@ -13995,6 +15075,12 @@
             "state": "translated",
             "value": "Menyimpan…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збереження…"
+          }
         }
       }
     },
@@ -14071,6 +15157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cari font"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пошук шрифтів"
           }
         }
       }
@@ -14155,6 +15247,12 @@
             "state": "translated",
             "value": "Cari bahasa"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пошук мов"
+          }
         }
       }
     },
@@ -14231,6 +15329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pengaturan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Параметри"
           }
         }
       }
@@ -14309,6 +15413,12 @@
             "state": "translated",
             "value": "Bayangan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тінь"
+          }
         }
       }
     },
@@ -14385,6 +15495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warna bayangan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колір тіні"
           }
         }
       }
@@ -14463,6 +15579,12 @@
             "state": "translated",
             "value": "Bayangan ke bawah"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тінь униз"
+          }
         }
       }
     },
@@ -14539,6 +15661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bayangan ke kanan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тінь праворуч"
           }
         }
       }
@@ -14617,6 +15745,12 @@
             "state": "translated",
             "value": "Bagikan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділитися"
+          }
         }
       }
     },
@@ -14693,6 +15827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bagikan diagnostik"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділитися діагностикою"
           }
         }
       }
@@ -14771,6 +15911,12 @@
             "state": "translated",
             "value": "Ukuran"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розмір"
+          }
         }
       }
     },
@@ -14847,6 +15993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hantam"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удар"
           }
         }
       }
@@ -14925,6 +16077,12 @@
             "state": "translated",
             "value": "Kemiringan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нахил"
+          }
         }
       }
     },
@@ -15001,6 +16159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geser"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ковзання"
           }
         }
       }
@@ -15079,6 +16243,12 @@
             "state": "translated",
             "value": "Solid"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Суцільний"
+          }
         }
       }
     },
@@ -15155,6 +16325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terjadi kesalahan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щось пішло не так"
           }
         }
       }
@@ -15233,6 +16409,12 @@
             "state": "translated",
             "value": "Kode sumber"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вихідний код"
+          }
         }
       }
     },
@@ -15309,6 +16491,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Model suara"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мовні моделі"
           }
         }
       }
@@ -15387,6 +16575,12 @@
             "state": "translated",
             "value": "Bahasa yang diucapkan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мова мовлення"
+          }
         }
       }
     },
@@ -15463,6 +16657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Standar (SDR)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стандартний (SDR)"
           }
         }
       }
@@ -15541,6 +16741,12 @@
             "state": "translated",
             "value": "Memulai…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск…"
+          }
         }
       }
     },
@@ -15617,6 +16823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stiker"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наліпки"
           }
         }
       }
@@ -15695,6 +16907,12 @@
             "state": "translated",
             "value": "Penyimpanan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сховище"
+          }
         }
       }
     },
@@ -15771,6 +16989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gaya"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стиль"
           }
         }
       }
@@ -15849,6 +17073,12 @@
             "state": "translated",
             "value": "Sistem"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системна"
+          }
         }
       }
     },
@@ -15925,6 +17155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uji"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірити"
           }
         }
       }
@@ -16003,6 +17239,12 @@
             "state": "translated",
             "value": "Menguji…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірка…"
+          }
         }
       }
     },
@@ -16079,6 +17321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teks"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст"
           }
         }
       }
@@ -16157,6 +17405,12 @@
             "state": "translated",
             "value": "Warna teks"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колір тексту"
+          }
         }
       }
     },
@@ -16233,6 +17487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Itu tidak terlihat seperti alamat."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це не схоже на адресу."
           }
         }
       }
@@ -16311,6 +17571,12 @@
             "state": "translated",
             "value": "Berkas itu tampaknya bukan video."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей файл не схожий на відео."
+          }
         }
       }
     },
@@ -16387,6 +17653,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video itu tidak dapat dibaca."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати це відео."
           }
         }
       }
@@ -16465,6 +17737,12 @@
             "state": "translated",
             "value": "Audio video dikirim ke %@ untuk ditranskripsi, lalu dihapus di sana."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звук відео надсилається на %@ для транскрибування, а потім там видаляється."
+          }
         }
       }
     },
@@ -16541,6 +17819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audio video Anda akan dikirim ke %@ untuk ditranskripsi di sana. Lanjutkan hanya jika Anda memercayainya."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звук ваших відео надсилатиметься на %@ для транскрибування. Продовжуйте, лише якщо довіряєте йому."
           }
         }
       }
@@ -16619,6 +17903,12 @@
             "state": "translated",
             "value": "Papan klip tidak berisi tautan OpenCaptions."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У буфері обміну немає посилання OpenCaptions."
+          }
         }
       }
     },
@@ -16695,6 +17985,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daftar font tidak dapat dimuat."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося завантажити список шрифтів."
           }
         }
       }
@@ -16773,6 +18069,12 @@
             "state": "translated",
             "value": "Model tidak dapat diunduh: %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося завантажити модель: %@"
+          }
         }
       }
     },
@@ -16849,6 +18151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gambar tetap seperti saat direkam; teks beranimasi pada %lld fps, lebih halus."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зображення залишається як зняте; субтитри анімуються з частотою %lld к/с, плавніше."
           }
         }
       }
@@ -16927,6 +18235,12 @@
             "state": "translated",
             "value": "Pembelian tidak dapat diverifikasi."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося перевірити покупку."
+          }
         }
       }
     },
@@ -17003,6 +18317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Penyimpanan berhenti karena OpenCaptions meninggalkan layar. Biarkan aplikasi terbuka saat menyimpan, lalu coba lagi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збереження зупинилося, бо OpenCaptions зник з екрана. Не закривайте застосунок під час збереження і спробуйте ще раз."
           }
         }
       }
@@ -17081,6 +18401,12 @@
             "state": "translated",
             "value": "Server memilih modelnya."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель вибирає сервер."
+          }
         }
       }
     },
@@ -17157,6 +18483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video dan teksnya dihapus dari perangkat ini."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відео та його субтитри буде видалено з цього пристрою."
           }
         }
       }
@@ -17235,6 +18567,12 @@
             "state": "translated",
             "value": "Video, dengan teks di atasnya."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відео із субтитрами на ньому."
+          }
         }
       }
     },
@@ -17311,6 +18649,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tema"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тема"
           }
         }
       }
@@ -17389,6 +18733,12 @@
             "state": "translated",
             "value": "Ruang tidak cukup: dibutuhkan sekitar %@ dan ponsel hanya punya %@ kosong. Pilih ukuran atau kecepatan bingkai yang lebih kecil, atau kosongkan ruang."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бракує місця: потрібно близько %@, а на телефоні вільно %@. Виберіть менший розмір або частоту кадрів чи звільніть місце."
+          }
         }
       }
     },
@@ -17465,6 +18815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ini menggantikan teks saat ini, termasuk suntingan Anda."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це замінить поточні субтитри разом із вашими правками."
           }
         }
       }
@@ -17543,6 +18899,12 @@
             "state": "translated",
             "value": "Penggaris linimasa"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лінійка шкали часу"
+          }
         }
       }
     },
@@ -17619,6 +18981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waktu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час"
           }
         }
       }
@@ -17697,6 +19065,12 @@
             "state": "translated",
             "value": "Transkripsi"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибувати"
+          }
         }
       }
     },
@@ -17773,6 +19147,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transkripsi di"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибувати на"
           }
         }
       }
@@ -17851,6 +19231,12 @@
             "state": "translated",
             "value": "Transkripsi di %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибувати на %@"
+          }
         }
       }
     },
@@ -17927,6 +19313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transkripsi di %@?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибувати на %@?"
           }
         }
       }
@@ -18005,6 +19397,12 @@
             "state": "translated",
             "value": "Transkripsikan, ubah gaya, dan **simpan** video, semua di ponsel ini."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибуйте, оформлюйте та **зберігайте** відео, усе на цьому телефоні."
+          }
         }
       }
     },
@@ -18081,6 +19479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mentranskripsi…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибування…"
           }
         }
       }
@@ -18159,6 +19563,12 @@
             "state": "translated",
             "value": "Mentranskripsi… %lld%%"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибування… %lld%%"
+          }
         }
       }
     },
@@ -18235,6 +19645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transkripsi gagal"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося транскрибувати"
           }
         }
       }
@@ -18313,6 +19729,12 @@
             "state": "translated",
             "value": "Coba lagi"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спробувати ще"
+          }
         }
       }
     },
@@ -18389,6 +19811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mesin tik"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Друкарська машинка"
           }
         }
       }
@@ -18467,6 +19895,12 @@
             "state": "translated",
             "value": "Garis bawah"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підкреслення"
+          }
         }
       }
     },
@@ -18543,6 +19977,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Urungkan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відмінити"
           }
         }
       }
@@ -18621,6 +20061,12 @@
             "state": "translated",
             "value": "Buka Pro"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити Pro"
+          }
         }
       }
     },
@@ -18697,6 +20143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bunyikan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкнути звук"
           }
         }
       }
@@ -18775,6 +20227,12 @@
             "state": "translated",
             "value": "Huruf kapital"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Великі літери"
+          }
         }
       }
     },
@@ -18851,6 +20309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tegak"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямий"
           }
         }
       }
@@ -18929,6 +20393,12 @@
             "state": "translated",
             "value": "Gunakan %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використати %@"
+          }
         }
       }
     },
@@ -19005,6 +20475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відео"
           }
         }
       }
@@ -19083,6 +20559,12 @@
             "state": "translated",
             "value": "Video %@"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відео %@"
+          }
         }
       }
     },
@@ -19159,6 +20641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video 4K dan di atas 1080p"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відео в 4K і понад 1080p"
           }
         }
       }
@@ -19237,6 +20725,12 @@
             "state": "translated",
             "value": "Di mana"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Де"
+          }
         }
       }
     },
@@ -19313,6 +20807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tempat transkripsi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Де транскрибувати"
           }
         }
       }
@@ -19391,6 +20891,12 @@
             "state": "translated",
             "value": "Kata"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слово"
+          }
         }
       }
     },
@@ -19467,6 +20973,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jarak antarkata"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відстань між словами"
           }
         }
       }
@@ -19545,6 +21057,12 @@
             "state": "translated",
             "value": "Kata per baris"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слів у рядку"
+          }
         }
       }
     },
@@ -19621,6 +21139,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anda memakai data seluler atau hotspot. Koneksi Wi‑Fi akan menghemat kuota Anda."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви в мобільній мережі або на точці доступу. Через Wi‑Fi ви не витрачатимете мобільний трафік."
           }
         }
       }
@@ -19699,6 +21223,12 @@
             "state": "translated",
             "value": "Proyek Anda tetap ada. Menyimpan proyek lagi akan membuat ulang videonya."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваші проєкти зберігаються. Повторне збереження проєкту знову створить його відео."
+          }
         }
       }
     },
@@ -19775,6 +21305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video Anda siap"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваше відео готове"
           }
         }
       }
@@ -19853,6 +21389,12 @@
             "state": "translated",
             "value": "sekitar %lld mnt lagi"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "залишилося близько %lld хв"
+          }
         }
       }
     },
@@ -19929,6 +21471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "sekitar %lld dtk lagi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "залишилося близько %lld с"
           }
         }
       }
@@ -20007,6 +21555,12 @@
             "state": "translated",
             "value": "Perataan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вирівнювання"
+          }
         }
       }
     },
@@ -20083,6 +21637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kiri"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ліворуч"
           }
         }
       }
@@ -20161,6 +21721,12 @@
             "state": "translated",
             "value": "Tengah"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По центру"
+          }
         }
       }
     },
@@ -20237,6 +21803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kanan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Праворуч"
           }
         }
       }
@@ -20315,6 +21887,12 @@
             "state": "translated",
             "value": "Rata kanan-kiri"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По ширині"
+          }
         }
       }
     },
@@ -20391,6 +21969,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jarak huruf"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Міжлітерний інтервал"
           }
         }
       }
@@ -20469,6 +22053,12 @@
             "state": "translated",
             "value": "Peregangan"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розтягування"
+          }
         }
       }
     },
@@ -20545,6 +22135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Persegi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Квадрат"
           }
         }
       }
@@ -20623,6 +22219,12 @@
             "state": "translated",
             "value": "Transkripsikan, ubah gaya, dan **simpan** video, semua di Mac ini."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Транскрибуйте, оформлюйте та **зберігайте** відео, усе на цьому Mac."
+          }
         }
       }
     },
@@ -20699,6 +22301,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teks yang bergerak, dibuat di Mac Anda. Tidak ada yang diunggah: ucapan ditranskripsi di perangkat ini."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Анімовані субтитри, створені на Mac. Нічого не надсилається: мовлення транскрибується на цьому пристрої."
           }
         }
       }
@@ -20777,6 +22385,12 @@
             "state": "translated",
             "value": "Di Mac ini"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На цьому Mac"
+          }
         }
       }
     },
@@ -20853,6 +22467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ruang tidak cukup: dibutuhkan sekitar %@ dan Mac hanya punya %@ kosong. Pilih ukuran atau kecepatan bingkai yang lebih kecil, atau kosongkan ruang."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бракує місця: потрібно близько %@, а на Mac вільно %@. Виберіть менший розмір або частоту кадрів чи звільніть місце."
           }
         }
       }
@@ -20931,6 +22551,12 @@
             "state": "translated",
             "value": "Impor Video…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортувати відео…"
+          }
         }
       }
     },
@@ -21007,6 +22633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekspor…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експорт…"
           }
         }
       }
@@ -21085,6 +22717,12 @@
             "state": "translated",
             "value": "Simpan…"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберегти…"
+          }
         }
       }
     },
@@ -21161,6 +22799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impor dari Foto"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортувати з Фото"
           }
         }
       }
@@ -21239,6 +22883,12 @@
             "state": "translated",
             "value": "Tersimpan."
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережено."
+          }
         }
       }
     },
@@ -21315,6 +22965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pemutaran"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відтворення"
           }
         }
       }
@@ -21393,6 +23049,12 @@
             "state": "translated",
             "value": "Putar/Jeda"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відтворення/Пауза"
+          }
         }
       }
     },
@@ -21469,6 +23131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diunduh sekali (%lld MB), lalu berjalan di perangkat ini. Model yang lebih besar lebih lambat dan akurat, dan yang terbesar memerlukan perangkat terbaru."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажується один раз (%lld МБ), потім працює на цьому пристрої. Більші моделі повільніші й точніші, а найбільшим потрібен новий пристрій."
           }
         }
       }
@@ -21547,6 +23215,12 @@
             "state": "translated",
             "value": "Subjudul"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Субтитри"
+          }
         }
       }
     },
@@ -21623,6 +23297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "File teks untuk pemutar atau editor: setiap baris adalah satu subjudul, seperti pada video."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текстові файли для плеєра або редактора: кожен рядок — це субтитр, як на відео."
           }
         }
       }
@@ -21701,6 +23381,12 @@
             "state": "translated",
             "value": "Beri teks pada video"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати субтитри до відео"
+          }
         }
       }
     },
@@ -21777,6 +23463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Membuka video di OpenCaptions, siap diberi teks."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкриває відео в OpenCaptions, щоб додати субтитри."
           }
         }
       }
@@ -21855,6 +23547,12 @@
             "state": "translated",
             "value": "闪光"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відблиск"
+          }
         }
       }
     },
@@ -21931,6 +23629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "字重"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Насиченість"
           }
         }
       }
@@ -22009,6 +23713,12 @@
             "state": "translated",
             "value": "光剑"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шабля"
+          }
         }
       }
     },
@@ -22085,6 +23795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "信号"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сигнал"
           }
         }
       }
@@ -22163,6 +23879,12 @@
             "state": "translated",
             "value": "预告片"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Трейлер"
+          }
         }
       }
     },
@@ -22239,6 +23961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "荧光笔"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Маркер"
           }
         }
       }
@@ -22317,6 +24045,12 @@
             "state": "translated",
             "value": "解码"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Декодування"
+          }
         }
       }
     },
@@ -22393,6 +24127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "光束"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Промені"
           }
         }
       }
@@ -22471,6 +24211,12 @@
             "state": "translated",
             "value": "回声"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відлуння"
+          }
         }
       }
     },
@@ -22547,6 +24293,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "揭示"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поява"
           }
         }
       }
@@ -22625,6 +24377,12 @@
             "state": "translated",
             "value": "景深"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Глибина"
+          }
         }
       }
     },
@@ -22701,6 +24459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "液态"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рідина"
           }
         }
       }
@@ -22779,6 +24543,12 @@
             "state": "translated",
             "value": "弹性"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гумка"
+          }
         }
       }
     },
@@ -22855,6 +24625,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "分割"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розріз"
           }
         }
       }
@@ -22933,6 +24709,12 @@
             "state": "translated",
             "value": "色块"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Блок"
+          }
         }
       }
     },
@@ -23009,6 +24791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "节拍"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Біт"
           }
         }
       }
@@ -23087,6 +24875,12 @@
             "state": "translated",
             "value": "翻牌"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Табло"
+          }
         }
       }
     },
@@ -23163,6 +24957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "计数"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лічильник"
           }
         }
       }
@@ -23241,6 +25041,12 @@
             "state": "translated",
             "value": "滚动"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прокрутка"
+          }
         }
       }
     },
@@ -23317,6 +25123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "滚轮"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Барабан"
           }
         }
       }
@@ -23395,6 +25207,12 @@
             "state": "translated",
             "value": "弹入"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Клацання"
+          }
         }
       }
     },
@@ -23471,6 +25289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "脉动"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пульс"
           }
         }
       }
@@ -23549,6 +25373,12 @@
             "state": "translated",
             "value": "镂空"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виріз"
+          }
         }
       }
     },
@@ -23625,6 +25455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "镜面"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дзеркало"
           }
         }
       }
@@ -23703,6 +25539,12 @@
             "state": "translated",
             "value": "折叠"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Згин"
+          }
         }
       }
     },
@@ -23779,6 +25621,95 @@
           "stringUnit": {
             "state": "translated",
             "value": "余烬"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жарини"
+          }
+        }
+      }
+    },
+    "Estimated size": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille estimée"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño estimado"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschätzte Größe"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szacowany rozmiar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho estimado"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensione stimata"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Примерный размер"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahmini boyut"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推定サイズ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예상 크기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预计大小"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perkiraan ukuran"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Орієнтовний розмір"
           }
         }
       }
@@ -23857,6 +25788,12 @@
             "state": "translated",
             "value": "碎裂"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уламки"
+          }
         }
       }
     },
@@ -23934,6 +25871,12 @@
             "state": "translated",
             "value": "喷漆"
           }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Балончик"
+          }
         }
       }
     },
@@ -24010,6 +25953,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "清晰化"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Різкість"
           }
         }
       }

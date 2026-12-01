@@ -231,8 +231,8 @@ app's tests, so neither end can change the contract alone.
 ## Languages
 
 **The interface** is in English, French, Spanish, German, Polish, Portuguese (Brazil), Italian,
-Russian, Turkish, Japanese, Korean, Simplified Chinese and Indonesian. The browser's or the phone's
-language is used; the web also has a choice on the Account page and on the sign-in screens.
+Russian, Turkish, Japanese, Korean, Simplified Chinese and Indonesian, and the app is also in Ukrainian.
+The browser's or the phone's language is used; the web also has a choice on the Account page and on the sign-in screens.
 
 - **Web.** The English text in the code is the key: `t("Download")`, with `{name}` for values, and
   `locales/<code>.json` holds the others (`lib/i18n.ts`, which loads only the language in use,
