@@ -546,7 +546,7 @@ actions (`src/captioner.ts`) run in one of two places:
 
 - **On a server**, when `OPENCAPTIONS_KEY` (or `OPENCAPTIONS_URL`) is set: it is a client of the HTTP API and
   nothing more. It uploads a video with an API key, starts the transcription, sets the style, and asks for the
-  download (`src/captions.ts`).
+  download (`src/server.ts`; what both places share, the request, fixes and looks, is `src/captions.ts`).
 - **On the computer** otherwise (`src/local/`). Parakeet Ultra, the server's default model at the same pinned
   revision, runs through `sherpa-onnx-node`; the audio is cut into windows as the server cuts it, and the
   model's pieces are made into words and segments by the engine (`tokens.rs`), as on the iPhone. The engine's WebAssembly draws

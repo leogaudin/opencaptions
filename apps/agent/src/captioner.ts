@@ -1,27 +1,19 @@
 /**
- * The actions the command line and the MCP server offer, on a server or on this computer. With
- * neither OPENCAPTIONS_URL nor OPENCAPTIONS_KEY set, the work is done here (`local/`); otherwise on
- * the server they name. A project is an id on a server and a file beside the video here.
+ * The actions the command line and the MCP server offer, on a server (`server.ts`) or on this
+ * computer (`local/`). With neither OPENCAPTIONS_URL nor OPENCAPTIONS_KEY set, the work is done here;
+ * otherwise on the server they name. A project is an id on a server and a file beside the video here.
  */
-import {
-  type CaptionRequest,
-  captionVideo,
-  defaultOutput,
-  exportSubtitles,
-  fixWords,
-  getProject,
-  type Outcome,
-  type Progress,
-  readTranscript,
-  resume,
-  type SaveOptions,
-  saveVideo,
-  setStyle,
-  type Ticket,
-  type TranscriptView,
-  type WordFix,
+import type {
+  CaptionRequest,
+  Outcome,
+  Progress,
+  SaveOptions,
+  Ticket,
+  TranscriptView,
+  WordFix,
 } from "./captions.ts";
-import { type Api, api, connectionFromEnv, type StyleConfig } from "./client.ts";
+import { api, connectionFromEnv, type StyleConfig } from "./client.ts";
+import { serverCaptioner } from "./server.ts";
 
 export interface Captioner {
   caption(request: CaptionRequest, progress: Progress, deadline?: number): Promise<Outcome>;
@@ -45,27 +37,6 @@ export interface Captioner {
     kind: "srt" | "vtt" | "json",
     output?: string,
   ): Promise<string>;
-}
-
-export function serverCaptioner(client: Api): Captioner {
-  return {
-    caption: (request, progress, deadline) => captionVideo(client, request, progress, deadline),
-    resume: (ticket, progress, deadline) => resume(client, ticket, progress, deadline),
-    setStyle: (id, look, changes) => setStyle(client, id, look, changes),
-    readTranscript: (id) => readTranscript(client, id),
-    fixWords: (id, fixes) => fixWords(client, id, fixes),
-    save: async (id, options, progress, deadline) => {
-      const stem = defaultOutput((await getProject(client, id)).title, options.captions_only);
-      return saveVideo(client, id, { ...options, stem }, progress, deadline);
-    },
-    exportSubtitles: async (id, kind, output) =>
-      exportSubtitles(
-        client,
-        id,
-        kind,
-        output ?? defaultOutput((await getProject(client, id)).title),
-      ),
-  };
 }
 
 /** Whether the environment names a server; without one, the work is done on this computer. */

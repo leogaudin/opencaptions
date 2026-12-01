@@ -5,9 +5,9 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { serverCaptioner } from "../src/captioner.ts";
 import { api } from "../src/client.ts";
 import { createServer } from "../src/mcp.ts";
+import { serverCaptioner } from "../src/server.ts";
 import { type Fake, KEY, startFake } from "./fake-server.ts";
 
 process.env.OPENCAPTIONS_POLL_MS = "5";

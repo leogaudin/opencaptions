@@ -3,6 +3,8 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
+import { api, connectionFromEnv, OpenCaptionsError, type Transcript } from "../src/client.ts";
+import { findLook } from "../src/looks.ts";
 import {
   captionVideo,
   exportSubtitles,
@@ -10,9 +12,7 @@ import {
   readTranscript,
   resume,
   setStyle,
-} from "../src/captions.ts";
-import { api, connectionFromEnv, OpenCaptionsError, type Transcript } from "../src/client.ts";
-import { findLook } from "../src/looks.ts";
+} from "../src/server.ts";
 import { type Fake, KEY, startFake } from "./fake-server.ts";
 
 process.env.OPENCAPTIONS_POLL_MS = "5";

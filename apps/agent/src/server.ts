@@ -1,0 +1,353 @@
+/**
+ * The captioner over an OpenCaptions server's API: open a video as a project, transcribe it, give it a
+ * look, fix words, and save the captioned video or its subtitles. The server transcribes and draws;
+ * a job that outlasts the wait leaves a ticket to carry on from.
+ */
+import { createWriteStream, openAsBlob } from "node:fs";
+import { rename, rm, stat, writeFile } from "node:fs/promises";
+import { basename, extname, resolve } from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import type { ReadableStream as WebStream } from "node:stream/web";
+import type { Captioner } from "./captioner.ts";
+import {
+  applyFixes,
+  type CaptionRequest,
+  captionsFromFile,
+  type Destination,
+  defaultOutput,
+  isUrl,
+  type Outcome,
+  type Progress,
+  type SaveOptions,
+  styled,
+  type Ticket,
+  type TranscriptView,
+  viewTranscript,
+  type WordFix,
+} from "./captions.ts";
+import {
+  type Api,
+  type Job,
+  OpenCaptionsError,
+  type RenderRequest,
+  type StyleConfig,
+  type Transcript,
+  unwrap,
+} from "./client.ts";
+
+/** How often a job is asked about, in milliseconds. */
+const pollMs = () => Number(process.env.OPENCAPTIONS_POLL_MS) || 1000;
+
+export async function openProject(client: Api, source: string): Promise<string> {
+  if (isUrl(source)) {
+    const title = basename(new URL(source).pathname) || "Video";
+    return unwrap(
+      await client.POST("/api/v1/projects", {
+        body: { title, video_url: source },
+        bodySerializer: (body) => form({ title: body.title, video_url: source }),
+      }),
+    ).id;
+  }
+  const path = resolve(source);
+  const file = await stat(path).catch(() => undefined);
+  if (!file?.isFile()) throw new OpenCaptionsError(`There is no video at ${path}.`);
+  const video = await openAsBlob(path);
+  return unwrap(
+    await client.POST("/api/v1/projects", {
+      body: { title: basename(path, extname(path)) },
+      bodySerializer: (body) => form({ title: body.title }, ["video", video, basename(path)]),
+    }),
+  ).id;
+}
+
+function form(fields: Record<string, string>, file?: [string, Blob, string]): FormData {
+  const data = new FormData();
+  for (const [key, value] of Object.entries(fields)) data.append(key, value);
+  if (file) data.append(...file);
+  return data;
+}
+
+export async function getProject(client: Api, projectId: string) {
+  return unwrap(
+    await client.GET("/api/v1/projects/{project_id}", {
+      params: { path: { project_id: projectId } },
+    }),
+  );
+}
+
+async function update(
+  client: Api,
+  projectId: string,
+  body: { transcript?: Transcript; style_config?: StyleConfig },
+) {
+  return unwrap(
+    await client.PATCH("/api/v1/projects/{project_id}", {
+      params: { path: { project_id: projectId } },
+      body,
+    }),
+  );
+}
+
+export async function startTranscription(
+  client: Api,
+  projectId: string,
+  request: Pick<CaptionRequest, "language" | "model" | "provider">,
+): Promise<Job> {
+  return unwrap(
+    await client.POST("/api/v1/projects/{project_id}/transcribe", {
+      params: { path: { project_id: projectId } },
+      body: {
+        language: request.language ?? "auto",
+        model: request.model ?? null,
+        provider: request.provider ?? null,
+      },
+    }),
+  );
+}
+
+/**
+ * Waits for a job, reporting as it goes. True once it has finished; false when `deadline` (a time
+ * in milliseconds) came first and it is still going. A job that failed or was cancelled throws.
+ */
+export async function waitForJob(
+  client: Api,
+  jobId: string,
+  progress: Progress,
+  deadline = Number.POSITIVE_INFINITY,
+): Promise<boolean> {
+  for (;;) {
+    const job = unwrap(
+      await client.GET("/api/v1/jobs/{job_id}", { params: { path: { job_id: jobId } } }),
+    );
+    if (job.status === "completed") return true;
+    if (job.status === "failed") {
+      throw new OpenCaptionsError(job.error ?? job.message ?? "The job failed on the server.");
+    }
+    if (job.status === "cancelled") throw new OpenCaptionsError("The job was cancelled.");
+    progress(
+      job.progress,
+      job.message ?? (job.type === "transcription" ? "Transcribing" : "Saving"),
+    );
+    if (Date.now() + pollMs() > deadline) return false;
+    await new Promise((done) => setTimeout(done, pollMs()));
+  }
+}
+
+/**
+ * The project's style set to a look, with changes over it; without a look the changes go over the
+ * style it has.
+ */
+export async function setStyle(
+  client: Api,
+  projectId: string,
+  look: string | undefined,
+  changes: Partial<StyleConfig> = {},
+): Promise<StyleConfig> {
+  const project = await getProject(client, projectId);
+  const style = styled(project.style_config, look, changes);
+  return (await update(client, projectId, { style_config: style })).style_config ?? style;
+}
+
+export async function readTranscript(client: Api, projectId: string): Promise<TranscriptView> {
+  const project = await getProject(client, projectId);
+  return viewTranscript(project.transcript, project.style_config, project.caption_offset_ms);
+}
+
+export async function fixWords(client: Api, projectId: string, fixes: WordFix[]): Promise<number> {
+  const project = await getProject(client, projectId);
+  await update(client, projectId, { transcript: await applyFixes(project.transcript, fixes) });
+  return fixes.length;
+}
+
+function renderRequest(save: SaveOptions): RenderRequest {
+  return {
+    format: save.format ?? "mp4",
+    resolution: save.resolution ?? "original",
+    frame_rate: save.frame_rate ?? "original",
+    green_screen: save.captions_only ?? false,
+  };
+}
+
+/** Asks for the video; it comes back at once when an identical one was made before. */
+export async function requestVideo(
+  client: Api,
+  projectId: string,
+  save: SaveOptions,
+): Promise<string | undefined> {
+  const answer = unwrap(
+    await client.POST("/api/v1/projects/{project_id}/download", {
+      params: { path: { project_id: projectId } },
+      body: renderRequest(save),
+    }),
+  );
+  return answer.ready ? undefined : (answer.job_id ?? undefined);
+}
+
+/**
+ * Writes the finished video to `output`, or to `stem` with the extension of the format the server
+ * made. Returns the path written.
+ */
+export async function downloadVideo(
+  client: Api,
+  projectId: string,
+  save: Destination,
+): Promise<string> {
+  const request = renderRequest(save);
+  const { data, response } = await client.GET(
+    "/api/v1/projects/{project_id}/download/{format_id}",
+    {
+      params: {
+        path: { project_id: projectId, format_id: request.format },
+        query: {
+          resolution: request.resolution,
+          frame_rate: request.frame_rate,
+          green_screen: request.green_screen,
+        },
+      },
+      parseAs: "stream",
+    },
+  );
+  if (!response.ok || !data) unwrap({ error: await response.json().catch(() => null), response });
+  const named = /filename="[^"]*?(\.[a-z0-9]+)"/i.exec(
+    response.headers.get("content-disposition") ?? "",
+  );
+  const output = save.output ?? `${save.stem}${named?.[1] ?? ".mp4"}`;
+  const partial = `${output}.part`;
+  try {
+    await pipeline(Readable.fromWeb(data as WebStream<Uint8Array>), createWriteStream(partial));
+    await rename(partial, output);
+  } catch (error) {
+    await rm(partial, { force: true });
+    throw error;
+  }
+  return output;
+}
+
+/** Saves the captioned video, waiting for it up to `deadline`. */
+export async function saveVideo(
+  client: Api,
+  projectId: string,
+  save: Destination,
+  progress: Progress,
+  deadline?: number,
+): Promise<Outcome> {
+  const job = await requestVideo(client, projectId, save);
+  if (job && !(await waitForJob(client, job, progress, deadline))) {
+    return pending({ project_id: projectId, job_id: job, step: "save", save });
+  }
+  progress(1, "Writing the file");
+  return {
+    done: true,
+    project_id: projectId,
+    output: await downloadVideo(client, projectId, save),
+  };
+}
+
+/** The captions as SRT or VTT, or the transcript as JSON, written next to `output`. */
+export async function exportSubtitles(
+  client: Api,
+  projectId: string,
+  kind: "srt" | "vtt" | "json",
+  output: string,
+): Promise<string> {
+  const path = extname(output) === `.${kind}` ? output : `${output}.${kind}`;
+  const options = { params: { path: { project_id: projectId } }, parseAs: "text" } as const;
+  const { data, response } =
+    kind === "srt"
+      ? await client.GET("/api/v1/projects/{project_id}/export.srt", options)
+      : kind === "vtt"
+        ? await client.GET("/api/v1/projects/{project_id}/export.vtt", options)
+        : await client.GET("/api/v1/projects/{project_id}/export.json", options);
+  if (!response.ok || data === undefined) {
+    unwrap({ error: await response.json().catch(() => null), response });
+  }
+  await writeFile(path, data ?? "");
+  return path;
+}
+
+function pending(ticket: Ticket): Outcome {
+  const what = ticket.step === "transcribe" ? "Transcribing" : "Saving the video";
+  return { done: false, ticket, message: `${what} is still going on the server.` };
+}
+
+/** Opens, transcribes, styles and saves: the whole of "caption this video". */
+export async function captionVideo(
+  client: Api,
+  request: CaptionRequest,
+  progress: Progress,
+  deadline?: number,
+): Promise<Outcome> {
+  progress(0, "Sending the video");
+  const projectId = await openProject(client, request.source);
+  const save = {
+    ...request,
+    stem: defaultOutput(request.source, request.captions_only),
+  };
+  if (request.look !== undefined || request.style !== undefined) {
+    await setStyle(client, projectId, request.look, request.style);
+  }
+  if (request.transcript) {
+    const { video_duration } = await getProject(client, projectId);
+    const transcript = await captionsFromFile(
+      request.transcript,
+      video_duration ?? 0,
+      request.language,
+    );
+    await update(client, projectId, { transcript });
+  } else {
+    const job = await startTranscription(client, projectId, request);
+    if (!(await waitForJob(client, job.id, progress, deadline))) {
+      return pending({
+        project_id: projectId,
+        job_id: job.id,
+        step: "transcribe",
+        save: saveOnly(save),
+      });
+    }
+  }
+  return saveVideo(client, projectId, saveOnly(save), progress, deadline);
+}
+
+export function saveOnly(save: Destination): Destination {
+  const { format, resolution, frame_rate, captions_only, output, stem } = save;
+  return { format, resolution, frame_rate, captions_only, output, stem };
+}
+
+/** Carries on from where a ticket was left. */
+export async function resume(
+  client: Api,
+  ticket: Ticket,
+  progress: Progress,
+  deadline?: number,
+): Promise<Outcome> {
+  if (!(await waitForJob(client, ticket.job_id, progress, deadline))) return pending(ticket);
+  if (ticket.step === "save") {
+    progress(1, "Writing the file");
+    const output = await downloadVideo(client, ticket.project_id, ticket.save);
+    return { done: true, project_id: ticket.project_id, output };
+  }
+  return saveVideo(client, ticket.project_id, ticket.save, progress, deadline);
+}
+
+/** The captioner over `client`'s server. */
+export function serverCaptioner(client: Api): Captioner {
+  return {
+    caption: (request, progress, deadline) => captionVideo(client, request, progress, deadline),
+    resume: (ticket, progress, deadline) => resume(client, ticket, progress, deadline),
+    setStyle: (id, look, changes) => setStyle(client, id, look, changes),
+    readTranscript: (id) => readTranscript(client, id),
+    fixWords: (id, fixes) => fixWords(client, id, fixes),
+    save: async (id, options, progress, deadline) => {
+      const stem = defaultOutput((await getProject(client, id)).title, options.captions_only);
+      return saveVideo(client, id, { ...options, stem }, progress, deadline);
+    },
+    exportSubtitles: async (id, kind, output) =>
+      exportSubtitles(
+        client,
+        id,
+        kind,
+        output ?? defaultOutput((await getProject(client, id)).title),
+      ),
+  };
+}
