@@ -57,6 +57,10 @@ class Transcript(BaseModel):
 
 # Auth & users
 
+# The bar every new password is held to, at registration, on reset and on change. The web checks the
+# same length before sending (`authValidation.ts`).
+NewPassword = Annotated[str, Field(min_length=8, max_length=1024)]
+
 
 class UserRead(BaseModel):
     """Public user shape returned everywhere. NEVER includes password_hash."""
@@ -93,7 +97,7 @@ class RegisterRequest(BaseModel):
     """POST /auth/register body."""
 
     email: str = Field(min_length=3, max_length=320)
-    password: str = Field(min_length=8, max_length=1024)
+    password: NewPassword
 
     @field_validator("email")
     @classmethod
@@ -145,7 +149,7 @@ class PasswordResetConfirm(BaseModel):
     """
 
     token: str = Field(min_length=1, max_length=512)
-    password: str = Field(min_length=8, max_length=1024)
+    password: NewPassword
 
 
 # Style config
@@ -774,7 +778,7 @@ class ChangePasswordRequest(BaseModel):
     cannot weaken an account below the bar it was created under."""
 
     current_password: str = Field(min_length=1)
-    new_password: str = Field(min_length=8, max_length=1024)
+    new_password: NewPassword
 
 
 class UsageRead(BaseModel):

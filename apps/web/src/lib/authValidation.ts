@@ -7,7 +7,7 @@
 
 import { translate } from "@/lib/i18n";
 
-/** Minimum password length enforced on account creation. */
+/** The shortest password the API takes for a new one (`NewPassword` in its schemas). */
 export const MIN_PASSWORD_LENGTH = 8;
 
 /** Returns an error message, or null when the email is acceptable. */
