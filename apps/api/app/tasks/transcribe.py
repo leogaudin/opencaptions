@@ -96,6 +96,42 @@ def _transcribe_audio(
     return clean_transcript(transcript)
 
 
+def _transcribe_stored(
+    task: TaskContext, key: str, *, provider: str, model: str | None, language: str
+) -> tuple[Transcript, float]:
+    """The media stored at `key`, fetched, made into audio and transcribed: the transcript with the
+    voice's loudness, and the audio's length in seconds."""
+    from app.storage import s3
+
+    with tempfile.TemporaryDirectory(prefix="opencaptions-") as tmpdir:
+        media, audio = Path(tmpdir) / "media.bin", Path(tmpdir) / "audio.wav"
+        task.enter_stage(progress.TRANSCRIBE_DOWNLOADING, STAGE)
+        s3.download_file(key, str(media))
+        task.enter_stage(progress.TRANSCRIBE_EXTRACTING, STAGE)
+        try:
+            extract_audio(media, audio)
+        except AudioExtractionError as e:
+            raise RuntimeError(f"Audio extraction failed: {e}") from e
+        duration = probe_duration(audio)
+        logger.info("Audio extracted, duration=%.2fs", duration)
+        transcript = _transcribe_audio(
+            task, audio, provider=provider, model=model, language=language
+        )
+        return with_loudness(audio, transcript), duration
+
+
+def _completed(task: TaskContext, transcript: Transcript, duration: float) -> None:
+    """Marks the job done and counts the audio's length toward the account's usage."""
+    from app.services.usage import UNIT_TRANSCRIPTION_SECONDS
+
+    task.set_job_status(
+        "completed",
+        progress=progress.DONE,
+        message=f"Transcribed {len(transcript.segments)} segments",
+    )
+    task.record_usage(UNIT_TRANSCRIPTION_SECONDS, float(duration))
+
+
 @celery_app.task(
     name="app.tasks.transcribe.transcribe_video",
     bind=True,
@@ -121,10 +157,6 @@ def transcribe_video(
         language,
     )
 
-    # Defer heavy imports so module load doesn't pull torch/faster-whisper for
-    # workers on the rendering queue (which won't import this file at all).
-    from app.storage import s3
-
     session_local = _sync_session_factory()
     task = TaskContext(job_id, project_id, session_local, logger)
 
@@ -144,32 +176,11 @@ def transcribe_video(
             {"job_id": job_id, "project_id": project_id, "stage": STAGE},
         )
 
-        with tempfile.TemporaryDirectory(prefix="opencaptions-") as tmpdir:
-            tmp = Path(tmpdir)
-            local_video = tmp / "source.bin"
-            local_audio = tmp / "audio.wav"
+        transcript, duration = _transcribe_stored(
+            task, video_key, provider=provider, model=model, language=language
+        )
 
-            # 2. Download
-            task.enter_stage(progress.TRANSCRIBE_DOWNLOADING, STAGE)
-            s3.download_file(video_key, str(local_video))
-
-            # 3. Extract audio
-            task.enter_stage(progress.TRANSCRIBE_EXTRACTING, STAGE)
-            try:
-                extract_audio(local_video, local_audio)
-            except AudioExtractionError as e:
-                raise RuntimeError(f"Audio extraction failed: {e}") from e
-
-            duration = probe_duration(local_audio)
-            logger.info("Audio extracted, duration=%.2fs", duration)
-
-            # 4. Run provider
-            transcript = _transcribe_audio(
-                task, local_audio, provider=provider, model=model, language=language
-            )
-            transcript = with_loudness(local_audio, transcript)
-
-        # 5. Persist transcript
+        # Saved before the job says it is done, so a client told so finds it.
         with session_local() as session:
             project = session.get(Project, UUID(project_id))
             if project is None:
@@ -177,15 +188,7 @@ def transcribe_video(
             project.transcript = transcript.model_dump()
             session.commit()
 
-        # 6. Finalize
-        task.set_job_status(
-            "completed",
-            progress=progress.DONE,
-            message=f"Transcribed {len(transcript.segments)} segments",
-        )
-        from app.services.usage import UNIT_TRANSCRIPTION_SECONDS
-
-        task.record_usage(UNIT_TRANSCRIPTION_SECONDS, float(duration))
+        _completed(task, transcript, duration)
         task.publish(
             "transcript_updated",
             {"project_id": project_id, "segments": len(transcript.segments)},
@@ -230,30 +233,11 @@ def transcribe_upload(
     task = TaskContext(job_id, None, _sync_session_factory(), logger)
     try:
         task.set_job_status("running", celery_task_id=self.request.id, progress=0.0)
-        with tempfile.TemporaryDirectory(prefix="opencaptions-") as tmpdir:
-            tmp = Path(tmpdir)
-            local_media, local_audio = tmp / "upload.bin", tmp / "audio.wav"
-            task.enter_stage(progress.TRANSCRIBE_DOWNLOADING, STAGE)
-            s3.download_file(audio_key, str(local_media))
-            task.enter_stage(progress.TRANSCRIBE_EXTRACTING, STAGE)
-            try:
-                extract_audio(local_media, local_audio)
-            except AudioExtractionError as e:
-                raise RuntimeError(f"Audio extraction failed: {e}") from e
-            duration = probe_duration(local_audio)
-            transcript = _transcribe_audio(
-                task, local_audio, provider=provider, model=model, language=language
-            )
-            transcript = with_loudness(local_audio, transcript)
-        s3.put_object_bytes(result_key, transcript.model_dump_json().encode(), "application/json")
-        task.set_job_status(
-            "completed",
-            progress=progress.DONE,
-            message=f"Transcribed {len(transcript.segments)} segments",
+        transcript, duration = _transcribe_stored(
+            task, audio_key, provider=provider, model=model, language=language
         )
-        from app.services.usage import UNIT_TRANSCRIPTION_SECONDS
-
-        task.record_usage(UNIT_TRANSCRIPTION_SECONDS, float(duration))
+        s3.put_object_bytes(result_key, transcript.model_dump_json().encode(), "application/json")
+        _completed(task, transcript, duration)
         return {"status": "completed", "segments": str(len(transcript.segments))}
     except Exception as e:
         logger.exception("transcribe_upload failed")
