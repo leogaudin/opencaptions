@@ -12,7 +12,7 @@ import { ThemeSelect } from "@/components/ThemeSelect";
 import { TranscriptionService } from "@/components/TranscriptionService";
 import * as api from "@/lib/api";
 import { MIN_PASSWORD_LENGTH } from "@/lib/authValidation";
-import { useT } from "@/lib/i18n";
+import { translate, useT } from "@/lib/i18n";
 import { useAuthStore } from "@/store/authStore";
 import type { UsageRead } from "@/types";
 import type { AuthUser } from "@/types/auth";
@@ -113,14 +113,14 @@ function ChangeEmailForm({
       const updated = await api.changeEmail(email.trim(), password);
       onChanged(updated);
       setPassword("");
-      setState({ kind: "done", message: "Email updated." });
+      setState({ kind: "done", message: t("Email updated.") });
     } catch (err) {
       setState({ kind: "error", message: messageFor(err) });
     }
   }
 
   return (
-    <Section title={t("Email")} onSubmit={submit} state={state} submitLabel="Update email">
+    <Section title={t("Email")} onSubmit={submit} state={state} submitLabel={t("Update email")}>
       <Field label={t("New email")} htmlFor="account-email">
         <input
           id="account-email"
@@ -161,7 +161,7 @@ function ChangePasswordForm() {
       setNext("");
       setState({
         kind: "done",
-        message: "Password updated. Other devices have been signed out.",
+        message: t("Password updated. Other devices have been signed out."),
       });
     } catch (err) {
       setState({ kind: "error", message: messageFor(err) });
@@ -169,7 +169,12 @@ function ChangePasswordForm() {
   }
 
   return (
-    <Section title={t("Password")} onSubmit={submit} state={state} submitLabel="Update password">
+    <Section
+      title={t("Password")}
+      onSubmit={submit}
+      state={state}
+      submitLabel={t("Update password")}
+    >
       <Field label={t("Current password")} htmlFor="account-current">
         <input
           id="account-current"
@@ -213,11 +218,11 @@ const inputClass =
 function messageFor(err: unknown): string {
   if (err instanceof api.ApiException) {
     const code = err.body?.error;
-    if (code === "invalid_credentials") return "That password is not correct.";
-    if (code === "email_taken") return "That email is already registered.";
-    return err.body?.detail || "Something went wrong.";
+    if (code === "invalid_credentials") return translate("That password is not correct.");
+    if (code === "email_taken") return translate("That email is already registered.");
+    return err.body?.detail || translate("Something went wrong.");
   }
-  return "Something went wrong.";
+  return translate("Something went wrong.");
 }
 
 function Field({
@@ -252,6 +257,7 @@ function Section({
   onSubmit: (e: FormEvent) => void;
   children: ReactNode;
 }) {
+  const t = useT();
   return (
     <section className="mt-8 rounded-lg border border-border bg-card p-4">
       <h2 className="text-sm font-semibold">{title}</h2>
@@ -263,7 +269,7 @@ function Section({
             disabled={state.kind === "busy"}
             className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
           >
-            {state.kind === "busy" ? "Saving…" : submitLabel}
+            {state.kind === "busy" ? t("Saving…") : submitLabel}
           </button>
           {state.kind === "error" && (
             <span className="text-xs text-destructive" role="alert">
