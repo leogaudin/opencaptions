@@ -446,7 +446,12 @@ export function CaptionPreview({ interactive = true }: { interactive?: boolean }
   );
 
   return (
-    <div ref={container} className="flex h-full min-h-0 w-full items-center justify-center">
+    // The picture is the video's, not the page's: it is never mirrored.
+    <div
+      ref={container}
+      dir="ltr"
+      className="flex h-full min-h-0 w-full items-center justify-center"
+    >
       {!project.video_storage_key ? (
         note(t("No video uploaded yet."))
       ) : shown.segments.length === 0 ? (

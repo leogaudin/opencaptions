@@ -30,7 +30,7 @@ thing a server fetches on its own is a font or a model it does not have yet:
 
 Whisper transcribes about 100 languages, Parakeet 25 European ones, and Apple Speech covers the languages
 iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the
-interface is available in 13 languages (14 in the app, which adds Ukrainian). See [Transcription](./guides/transcription.md).
+interface is available in 19 languages, on the web and in the app. See [Transcription](./guides/transcription.md).
 
 ## How do I host it myself?
 

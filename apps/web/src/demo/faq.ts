@@ -28,7 +28,7 @@ export const FAQ: readonly { q: string; a: string }[] = [
   {
     q: msg("Which languages does it support?"),
     a: msg(
-      "Whisper transcribes about 100 languages and Parakeet 25 European ones, and Apple Speech covers the languages iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the interface is available in 13 languages.",
+      "Whisper transcribes about 100 languages and Parakeet 25 European ones, and Apple Speech covers the languages iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the interface is available in 19 languages.",
     ),
   },
   {

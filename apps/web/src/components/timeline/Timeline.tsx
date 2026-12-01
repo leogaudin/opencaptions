@@ -229,7 +229,8 @@ export function Timeline({
 
   const rowLabel = "flex items-center px-3 text-[11px] font-semibold text-muted-foreground";
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    // Time runs left to right in every language: the timeline and its transport are not mirrored.
+    <div dir="ltr" className="flex h-full min-h-0 flex-col">
       <Transport duration={duration} fps={fps}>
         <button
           type="button"

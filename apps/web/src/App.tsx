@@ -110,7 +110,7 @@ function BootstrapSplash() {
   const t = useT();
   return (
     <output className="flex h-screen w-full items-center justify-center bg-background text-foreground">
-      <Loader2 className="mr-2 h-5 w-5 animate-spin text-muted-foreground" aria-hidden />
+      <Loader2 className="me-2 h-5 w-5 animate-spin text-muted-foreground" aria-hidden />
       <span className="text-sm text-muted-foreground">{t("Loading…")}</span>
     </output>
   );
@@ -172,7 +172,7 @@ function PageLoading() {
   const t = useT();
   return (
     <output className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
-      <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
+      <Loader2 className="me-2 h-4 w-4 animate-spin" aria-hidden />
       {t("Loading…")}
     </output>
   );
@@ -200,7 +200,7 @@ function Header() {
           className="inline-flex items-baseline bg-black px-2 py-0.5 text-base font-bold leading-none tracking-tight text-white dark:bg-white dark:text-black"
         >
           OpenCaptions
-          <span aria-hidden="true" className="ml-px">
+          <span aria-hidden="true" className="ms-px">
             .
           </span>
         </Link>

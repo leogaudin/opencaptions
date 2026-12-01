@@ -19,7 +19,13 @@ export const HREFLANG: Record<LanguageCode, string> = {
   ja: "ja",
   ko: "ko",
   zh: "zh-Hans",
+  "zh-Hant": "zh-Hant",
   id: "id",
+  uk: "uk",
+  ar: "ar",
+  hi: "hi",
+  vi: "vi",
+  th: "th",
 };
 
 /** Open Graph's locale of each page (the Portuguese is the Brazilian one). */
@@ -36,7 +42,13 @@ export const OG_LOCALE: Record<LanguageCode, string> = {
   ja: "ja_JP",
   ko: "ko_KR",
   zh: "zh_CN",
+  "zh-Hant": "zh_TW",
   id: "id_ID",
+  uk: "uk_UA",
+  ar: "ar_AR",
+  hi: "hi_IN",
+  vi: "vi_VN",
+  th: "th_TH",
 };
 
 export const pagePath = (code: LanguageCode): string => (code === "en" ? "/" : `/${code}/`);

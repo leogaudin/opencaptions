@@ -117,7 +117,7 @@ export function LoginPage() {
           data-testid="auth-password"
         />
         {resetAvailable && (
-          <div className="text-right">
+          <div className="text-end">
             <Link
               to="/forgot-password"
               data-testid="forgot-password-link"

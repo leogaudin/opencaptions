@@ -21,12 +21,21 @@ export const LANGUAGES = [
   { code: "ja", name: "日本語" },
   { code: "ko", name: "한국어" },
   { code: "zh", name: "简体中文" },
+  { code: "zh-Hant", name: "繁體中文" },
   { code: "id", name: "Bahasa Indonesia" },
+  { code: "uk", name: "Українська" },
+  { code: "ar", name: "العربية" },
+  { code: "hi", name: "हिन्दी" },
+  { code: "vi", name: "Tiếng Việt" },
+  { code: "th", name: "ไทย" },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];
 
 type Dictionary = Record<string, string>;
+
+/** The languages written right to left: the page is laid out mirrored for them. */
+const RIGHT_TO_LEFT: ReadonlySet<LanguageCode> = new Set(["ar"]);
 
 /**
  * The translations are loaded when a language is in use, not shipped all together: the
@@ -44,7 +53,13 @@ const LOADERS: Record<Exclude<LanguageCode, "en">, () => Promise<{ default: Dict
   ja: () => import("@/locales/ja.json"),
   ko: () => import("@/locales/ko.json"),
   zh: () => import("@/locales/zh.json"),
+  "zh-Hant": () => import("@/locales/zh-Hant.json"),
   id: () => import("@/locales/id.json"),
+  uk: () => import("@/locales/uk.json"),
+  ar: () => import("@/locales/ar.json"),
+  hi: () => import("@/locales/hi.json"),
+  vi: () => import("@/locales/vi.json"),
+  th: () => import("@/locales/th.json"),
 };
 
 const loaded = new Map<LanguageCode, Dictionary>();
@@ -78,10 +93,22 @@ function initialLanguage(): LanguageCode {
     // Storage unavailable: the browser's language is used.
   }
   for (const tag of navigator.languages ?? [navigator.language]) {
-    const code = tag.toLowerCase().split("-")[0];
-    if (isLanguage(code)) return code;
+    const code = languageOfTag(tag);
+    if (code) return code;
   }
   return "en";
+}
+
+/**
+ * The offered language a browser's language tag names: by its first part ("fr-CA" is French), but
+ * Chinese as written in Taiwan, Hong Kong and Macau, or tagged Traditional, is Traditional Chinese.
+ */
+export function languageOfTag(tag: string): LanguageCode | null {
+  const [base = "", ...rest] = tag.toLowerCase().split("-");
+  if (base === "zh" && rest.some((part) => ["hant", "tw", "hk", "mo"].includes(part))) {
+    return "zh-Hant";
+  }
+  return isLanguage(base) ? base : null;
 }
 
 let current: LanguageCode = initialLanguage();
@@ -91,10 +118,17 @@ const listeners = new Set<() => void>();
 export const languageReady: Promise<void> = loadLanguage(current);
 
 function announce(): void {
-  if (typeof document !== "undefined") document.documentElement.lang = current;
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = current;
+    document.documentElement.dir = isRightToLeft(current) ? "rtl" : "ltr";
+  }
   for (const listener of listeners) listener();
 }
 announce();
+
+export function isRightToLeft(code: LanguageCode): boolean {
+  return RIGHT_TO_LEFT.has(code);
+}
 
 export function getLanguage(): LanguageCode {
   return current;

@@ -76,9 +76,11 @@ Please measure it first; [how the current choices were made](./speech-model-benc
 
 ### An interface language
 
-The interface is in 13 languages, and the app adds Ukrainian. On the web, the English text in the code is the key (`t("Download")`), and each
-`apps/web/src/locales/*.json` file holds the translations. On iOS, the string catalogs hold them. The tests fail on
-a missing translation, so a new string needs all of them.
+The interface is in 19 languages, the same on the web and in the app; Arabic is laid out right to left. On the web,
+the English text in the code is the key (`t("Download")`), and each `apps/web/src/locales/*.json` file holds the
+translations. On iOS, the string catalogs hold them. The tests fail on a missing translation, so a new string needs
+all of them. Text shown on screen goes through `t()` (or the catalog), never as a plain string: the test only sees
+what is passed to it.
 
 ### These docs
 

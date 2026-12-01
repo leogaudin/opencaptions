@@ -281,7 +281,7 @@ export function UploadPage() {
           <div className={errorBoxClass}>
             {error}
             {orphan && (
-              <Link to={`/projects/${orphan}`} className="ml-2 font-semibold underline">
+              <Link to={`/projects/${orphan}`} className="ms-2 font-semibold underline">
                 {t("Open project")}
               </Link>
             )}

@@ -322,7 +322,7 @@
   "Does it upload my videos?": "它会上传我的视频吗？",
   "Not unless you choose to. On the iPhone the speech is transcribed on the device, and when you host OpenCaptions yourself your videos stay on your own server. There is no tracking and no analytics.": "除非你自己选择，否则不会。在 iPhone 上，语音在设备上转写；如果你自己托管 OpenCaptions，视频会留在你自己的服务器上。没有跟踪，也没有统计分析。",
   "Which languages does it support?": "支持哪些语言？",
-  "Whisper transcribes about 100 languages and Parakeet 25 European ones, and Apple Speech covers the languages iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the interface is available in 13 languages.": "Whisper 可转写约 100 种语言，Parakeet 可转写 25 种欧洲语言，Apple Speech 支持 iOS 提供的语言。字幕可用拉丁、西里尔、阿拉伯、希伯来、印度系、泰文以及中日韩文字绘制，界面提供 13 种语言。",
+  "Whisper transcribes about 100 languages and Parakeet 25 European ones, and Apple Speech covers the languages iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the interface is available in 19 languages.": "Whisper 可转写约 100 种语言，Parakeet 可转写 25 种欧洲语言，Apple Speech 支持 iOS 提供的语言。字幕可用拉丁、西里尔、阿拉伯、希伯来、印度系、泰文以及中日韩文字绘制，界面提供 19 种语言。",
   "How do I host it myself?": "我该如何自行托管？",
   "With Docker: download one file, start it with a single command, and open the editor in your browser. A GPU is optional and makes transcription faster.": "使用 Docker：下载一个文件，用一条命令启动，然后在浏览器中打开编辑器。GPU 是可选的，可加快转写速度。",
   "Which formats can I export?": "可以导出哪些格式？",

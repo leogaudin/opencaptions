@@ -87,6 +87,36 @@
             "state": "translated",
             "value": "Підключається до сервера OpenCaptions у вашій мережі, щоб транскрибувати там ваші відео."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連到你網路中的 OpenCaptions 伺服器，在那裡轉錄你的影片。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتصل بخادم OpenCaptions على شبكتك ليحوّل مقاطع الفيديو إلى نص هناك."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके नेटवर्क पर किसी OpenCaptions सर्वर से जुड़कर वहाँ आपके वीडियो ट्रांसक्राइब करता है।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối tới một máy chủ OpenCaptions trong mạng của bạn để chép lời video ở đó."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เชื่อมต่อเซิร์ฟเวอร์ OpenCaptions ในเครือข่ายของคุณเพื่อถอดเสียงวิดีโอที่นั่น"
+          }
         }
       }
     },
@@ -175,6 +205,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зберігає експортовані відео із субтитрами у вашу медіатеку «Фото», щоб ви могли ними поділитися."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將你匯出的加字幕影片存到照片圖庫，方便分享。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ الفيديو الذي تصدّره مع التسميات التوضيحية في مكتبة الصور، لتتمكن من مشاركته."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका एक्सपोर्ट किया हुआ कैप्शन वाला वीडियो आपकी फ़ोटो लाइब्रेरी में सेव करता है, ताकि आप उसे शेयर कर सकें।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu video có phụ đề bạn xuất vào thư viện Ảnh để bạn chia sẻ."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกวิดีโอที่มีคำบรรยายที่คุณส่งออกลงในคลังรูปภาพ เพื่อให้คุณแชร์ได้"
           }
         }
       }

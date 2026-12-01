@@ -34,7 +34,7 @@ export function ModelList({
           <label
             key={model.id}
             data-testid={`model-${model.id}`}
-            className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${
+            className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-start transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${
               selected ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-accent/50"
             }`}
           >

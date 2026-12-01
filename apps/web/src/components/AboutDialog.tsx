@@ -59,7 +59,7 @@ function TranscriptionRuntime({
         <span className="font-mono text-xs">
           {runtime.device}
           {runtime.requested_device !== runtime.device && (
-            <span className="ml-1 text-yellow-600 dark:text-yellow-400">
+            <span className="ms-1 text-yellow-600 dark:text-yellow-400">
               (requested: {runtime.requested_device})
             </span>
           )}
@@ -68,7 +68,7 @@ function TranscriptionRuntime({
         <span className="font-mono text-xs">
           {runtime.compute_type}
           {runtime.requested_compute_type !== runtime.compute_type && (
-            <span className="ml-1 text-yellow-600 dark:text-yellow-400">
+            <span className="ms-1 text-yellow-600 dark:text-yellow-400">
               (requested: {runtime.requested_compute_type})
             </span>
           )}
@@ -202,7 +202,7 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
             <button
               type="button"
               aria-label={t("Close")}
-              className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="absolute end-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <X className="h-4 w-4" aria-hidden />
             </button>

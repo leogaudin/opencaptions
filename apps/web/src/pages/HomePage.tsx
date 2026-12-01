@@ -204,7 +204,7 @@ function EmptyState() {
           The old bordered cards are gone; each step is now a small numbered badge
           with a short label, sitting well below the primary action and laid out
           left-to-right as a sequence. */}
-      <ol className="mt-16 flex flex-col gap-8 text-left sm:flex-row sm:gap-6">
+      <ol className="mt-16 flex flex-col gap-8 text-start sm:flex-row sm:gap-6">
         {FLOW_STEPS.map((step, i) => (
           <li key={step.label} className="flex flex-1 items-start gap-3">
             <span
@@ -286,7 +286,7 @@ function ProjectRow({
           className="absolute inset-0 rounded-2xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         />
         {/* Controls sit above the link (z-10) and take clicks without opening the project. */}
-        <div className="absolute right-2 top-2 z-10 flex items-center gap-1">
+        <div className="absolute end-2 top-2 z-10 flex items-center gap-1">
           {confirming ? (
             <span className="flex items-center gap-1 rounded-full bg-black/70 p-1 text-white backdrop-blur">
               <button
@@ -331,7 +331,7 @@ function ProjectRow({
             }}
             title={t("Click to rename")}
             data-testid="project-title"
-            className="-mx-2 block w-[calc(100%+1rem)] cursor-text truncate rounded-md px-2 py-1 text-left font-semibold hover:bg-muted"
+            className="-mx-2 block w-[calc(100%+1rem)] cursor-text truncate rounded-md px-2 py-1 text-start font-semibold hover:bg-muted"
           >
             {item.title}
           </button>

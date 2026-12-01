@@ -75,7 +75,9 @@ describe("demo pages: one for each language", () => {
   test("the page of a language is in that language", () => {
     const english = words((pages.en as DemoHtml).body);
     for (const code of OTHERS) {
-      assert.match(html[code] as string, new RegExp(`<html lang="${code}">`));
+      // Arabic is written right to left, and its page says so; no other one does.
+      const direction = code === "ar" ? ' dir="rtl"' : "";
+      assert.match(html[code] as string, new RegExp(`<html lang="${code}"${direction}>`));
       const text = words((pages[code] as DemoHtml).body);
       assert.notEqual(text, english, `${code} is the English text`);
       assert.notEqual(

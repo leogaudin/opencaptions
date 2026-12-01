@@ -18,7 +18,13 @@ const ROOT_ELEMENT = '<div id="root"></div>';
 export interface DemoHtml {
   head: string;
   body: string;
+  /** Written right to left: the page is laid out mirrored. */
+  rightToLeft: boolean;
 }
+
+/** The page's opening tag in a language: its `lang`, and its direction where that is not the default. */
+const htmlTag = (code: string, page: DemoHtml): string =>
+  `<html lang="${code}"${page.rightToLeft ? ' dir="rtl"' : ""}>`;
 
 interface PrerenderModule {
   languages: string[];
@@ -70,7 +76,7 @@ export function fillPage(html: string, page: DemoHtml, code = "en", withBody = t
   }
   // Functions, not strings: the page may contain "$&" and the like, which a string would expand.
   return html
-    .replace('<html lang="en">', () => `<html lang="${code}">`)
+    .replace('<html lang="en">', () => htmlTag(code, page))
     .replace(HEAD_PLACEHOLDER, () => page.head)
     .replace(ROOT_ELEMENT, () => (withBody ? `<div id="root">${page.body}</div>` : ROOT_ELEMENT));
 }
@@ -84,7 +90,7 @@ export function localizePage(built: string, english: DemoHtml, page: DemoHtml, c
     if (!built.includes(part)) throw new Error("the built demo page is not the one that was prerendered");
   }
   return built
-    .replace('<html lang="en">', () => `<html lang="${code}">`)
+    .replace('<html lang="en">', () => htmlTag(code, page))
     .replace(english.head, () => page.head)
     .replace(english.body, () => page.body);
 }

@@ -26,7 +26,7 @@ export function AuthLayout({
         <div className="mb-8 flex justify-center">
           <span className="inline-flex items-baseline bg-black px-2 py-0.5 text-base font-bold leading-none tracking-tight text-white dark:bg-white dark:text-black">
             OpenCaptions
-            <span aria-hidden="true" className="ml-px">
+            <span aria-hidden="true" className="ms-px">
               .
             </span>
           </span>

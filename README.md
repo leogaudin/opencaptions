@@ -34,7 +34,7 @@ Nothing leaves your machine unless you say so.
 - **[iPhone, iPad and Mac app](https://apps.apple.com/app/id6820548922)** with on-device Whisper, Parakeet and Apple Speech, no
   server and no account. One purchase covers all three
 - **Many scripts and languages**: Latin, Cyrillic, Arabic, Hebrew, Indic, Thai, CJK and more, and
-  an interface in 13 languages (14 in the app)
+  an interface in 19 languages
 - **From Claude and other agents**: an MCP server and a command line (`npx opencaptions`) that caption
   a video on your computer, with no server, or on yours: for Claude Code, Claude Desktop, Cursor or a
   video pipeline

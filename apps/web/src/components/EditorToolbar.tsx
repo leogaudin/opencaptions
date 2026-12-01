@@ -143,7 +143,7 @@ export function EditorToolbar() {
        * border, high-contrast foreground, accent on hover) matching the header's
        * Info and theme-toggle buttons.
        */}
-      <div className="ml-auto flex flex-wrap items-center gap-2">
+      <div className="ms-auto flex flex-wrap items-center gap-2">
         {transcript && (
           <>
             <span

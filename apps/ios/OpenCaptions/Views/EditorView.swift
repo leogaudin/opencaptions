@@ -202,6 +202,8 @@ struct EditorView: View {
                     edit = WordEdit(index: index, text: text)
                 }
             )
+            // The picture is the video's: a right-to-left language does not mirror it, or the drags on it.
+            .environment(\.layoutDirection, .leftToRight)
         }
         .overlay(alignment: .topTrailing) {
             Button {
@@ -230,6 +232,8 @@ struct EditorView: View {
     private var timelinePanel: some View {
         // As tall as its content: the preview takes whatever is left, and the panel leaves no gap under it.
         CaptionTimeline(model: model, playback: playback, compact: fullScreen)
+            // Time runs left to right in every language, as in Apple's own players.
+            .environment(\.layoutDirection, .leftToRight)
             .fixedSize(horizontal: false, vertical: true)
             .background {
                 Theme.surface

@@ -322,7 +322,7 @@
   "Does it upload my videos?": "動画はアップロードされますか？",
   "Not unless you choose to. On the iPhone the speech is transcribed on the device, and when you host OpenCaptions yourself your videos stay on your own server. There is no tracking and no analytics.": "ご自身で選ばない限り、されません。iPhoneでは音声は端末の中で書き起こされ、OpenCaptionsを自分でホストする場合、動画は自分のサーバーに残ります。トラッキングも分析もありません。",
   "Which languages does it support?": "どの言語に対応していますか？",
-  "Whisper transcribes about 100 languages and Parakeet 25 European ones, and Apple Speech covers the languages iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the interface is available in 13 languages.": "Whisperは約100言語、Parakeetは25のヨーロッパ言語を書き起こせ、Apple SpeechはiOSが提供する言語に対応します。字幕はラテン文字、キリル文字、アラビア文字、ヘブライ文字、インド系文字、タイ文字、中国語・日本語・韓国語の文字で描画でき、画面表示は13言語に対応しています。",
+  "Whisper transcribes about 100 languages and Parakeet 25 European ones, and Apple Speech covers the languages iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the interface is available in 19 languages.": "Whisperは約100言語、Parakeetは25のヨーロッパ言語を書き起こせ、Apple SpeechはiOSが提供する言語に対応します。字幕はラテン文字、キリル文字、アラビア文字、ヘブライ文字、インド系文字、タイ文字、中国語・日本語・韓国語の文字で描画でき、画面表示は19言語に対応しています。",
   "How do I host it myself?": "自分でホストするには？",
   "With Docker: download one file, start it with a single command, and open the editor in your browser. A GPU is optional and makes transcription faster.": "Dockerで：ファイルを1つダウンロードし、コマンド1つで起動して、ブラウザでエディタを開きます。GPUは必須ではありませんが、書き起こしが速くなります。",
   "Which formats can I export?": "どの形式で書き出せますか？",

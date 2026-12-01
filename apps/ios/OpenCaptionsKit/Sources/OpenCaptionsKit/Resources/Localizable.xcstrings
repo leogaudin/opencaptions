@@ -87,6 +87,36 @@
             "state": "translated",
             "value": "Збереження відео"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在儲存你的影片"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ حفظ الفيديو"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका वीडियो सेव हो रहा है"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang lưu video"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังบันทึกวิดีโอ"
+          }
         }
       }
     },
@@ -169,6 +199,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Другий прохід (%lld з %lld)…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第二輪（%lld／%lld）…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرور الثاني (%lld من %lld)…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा राउंड (%2$lld में से %1$lld)…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt thứ hai (%lld/%lld)…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รอบที่สอง (%lld จาก %lld)…"
           }
         }
       }
@@ -253,6 +313,36 @@
             "state": "translated",
             "value": "Не вдалося зв'язатися з %@. Перевірте адресу та з'єднання."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法連到 %@。請檢查位址和你的連線。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الوصول إلى %@. تحقق من العنوان ومن اتصالك."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ तक नहीं पहुँच सके। पता और अपना कनेक्शन जाँचें।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không kết nối được tới %@. Hãy kiểm tra địa chỉ và kết nối mạng."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เข้าถึง %@ ไม่ได้ ตรวจสอบที่อยู่และการเชื่อมต่อ"
+          }
         }
       }
     },
@@ -335,6 +425,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Готово"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो गया"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xong"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสร็จ"
           }
         }
       }
@@ -419,6 +539,36 @@
             "state": "translated",
             "value": "Завантаження мови від Apple…"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在從 Apple 下載語言…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تنزيل اللغة من Apple…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple से भाषा डाउनलोड हो रही है…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tải ngôn ngữ từ Apple…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังดาวน์โหลดภาษาจาก Apple…"
+          }
         }
       }
     },
@@ -501,6 +651,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Процес перестав просуватися, тому його зупинено. Спробуйте ще раз."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它停止進展，因此已被停止。請再試一次。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقف عن التقدم، فأُوقف. يُرجى المحاولة مرة أخرى."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसकी प्रगति रुक गई थी, इसलिए इसे रोक दिया गया। कृपया फिर से कोशिश करें।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiến trình bị đứng nên đã dừng lại. Vui lòng thử lại."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "งานหยุดคืบหน้า จึงถูกหยุดไว้ โปรดลองอีกครั้ง"
           }
         }
       }
@@ -585,6 +765,36 @@
             "state": "translated",
             "value": "У цьому відео не знайдено мовлення."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此影片中找不到語音。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُعثر على كلام في هذا الفيديو."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस वीडियो में कोई आवाज़ नहीं मिली।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy giọng nói trong video này."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่พบเสียงพูดในวิดีโอนี้"
+          }
         }
       }
     },
@@ -667,6 +877,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підготовка звуку…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在準備音訊…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تجهيز الصوت…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऑडियो तैयार हो रहा है…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chuẩn bị âm thanh…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังเตรียมเสียง…"
           }
         }
       }
@@ -751,6 +991,36 @@
             "state": "translated",
             "value": "Читання звуку…"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在讀取音訊…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ قراءة الصوت…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऑडियो पढ़ा जा रहा है…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang đọc âm thanh…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังอ่านเสียง…"
+          }
         }
       }
     },
@@ -833,6 +1103,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запуск…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在開始…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ البدء…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरू हो रहा है…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang bắt đầu…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังเริ่ม…"
           }
         }
       }
@@ -917,6 +1217,36 @@
             "state": "translated",
             "value": "Модель %@ не завантажено."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未下載 %@ 模型。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُنزَّل النموذج %@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ मॉडल डाउनलोड नहीं हुआ है।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mô hình %@ chưa được tải xuống."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่ได้ดาวน์โหลดโมเดล %@"
+          }
         }
       }
     },
@@ -999,6 +1329,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сервер не зміг це транскрибувати: %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伺服器無法轉錄：%@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على الخادم تحويله إلى نص: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर इसे ट्रांसक्राइब नहीं कर सका: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ không thể chép lời: %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซิร์ฟเวอร์ถอดเสียงไม่ได้: %@"
           }
         }
       }
@@ -1083,6 +1443,36 @@
             "state": "translated",
             "value": "Сервер не прийняв ключ. Можливо, його відкликано: створіть новий."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伺服器不接受此金鑰。它可能已被撤銷：請建立新的金鑰。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يقبل الخادم المفتاح. ربما أُبطل: أنشئ مفتاحًا جديدًا."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर ने कुंजी स्वीकार नहीं की। हो सकता है वह रद्द कर दी गई हो: एक नई बनाएँ।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ không chấp nhận khóa. Có thể khóa đã bị thu hồi: hãy tạo khóa mới."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซิร์ฟเวอร์ไม่ยอมรับคีย์ คีย์อาจถูกเพิกถอนแล้ว: สร้างคีย์ใหม่"
+          }
         }
       }
     },
@@ -1165,6 +1555,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сервер використовує версію транскрибування %lld, а цей застосунок — %lld. Оновіть старішу."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伺服器使用轉錄版本 %lld，而此 App 使用 %lld。請更新較舊的一方。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم الخادم الإصدار %lld من واجهة التحويل إلى نص، ويستخدم هذا التطبيق %lld. حدّث الأقدم منهما."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर ट्रांसक्रिप्शन वर्शन %lld इस्तेमाल करता है, और यह ऐप %lld। पुराने वाले को अपडेट करें।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ dùng phiên bản chép lời %lld, còn ứng dụng này dùng %lld. Hãy cập nhật bên cũ hơn."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซิร์ฟเวอร์ใช้การถอดเสียงเวอร์ชัน %lld และแอปนี้ใช้ %lld อัปเดตฝั่งที่เก่ากว่า"
           }
         }
       }
@@ -1249,6 +1669,36 @@
             "state": "translated",
             "value": "Не вдалося зберегти відео: %@"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法儲存影片：%@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر حفظ الفيديو: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वीडियो सेव नहीं हो सका: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể lưu video: %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกวิดีโอไม่ได้: %@"
+          }
         }
       }
     },
@@ -1331,6 +1781,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поки що немає субтитрів для додавання."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前還沒有可加入的字幕。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد تسميات توضيحية لإضافتها بعد."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी जोड़ने के लिए कोई कैप्शन नहीं है।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có phụ đề nào để thêm."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีคำบรรยายให้เพิ่ม"
           }
         }
       }
@@ -1415,6 +1895,36 @@
             "state": "translated",
             "value": "Ця модель не розпізнає цю мову (%@). Виберіть іншу модель."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此模型無法轉錄%@。請選擇其他模型。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحوّل هذا النموذج %@ إلى نص. اختر نموذجًا آخر."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह मॉडल %@ ट्रांसक्राइब नहीं करता। कोई दूसरा मॉडल चुनें।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mô hình này không chép lời %@. Hãy chọn mô hình khác."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โมเดลนี้ไม่ถอดเสียงภาษา%@ เลือกโมเดลอื่น"
+          }
         }
       }
     },
@@ -1497,6 +2007,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "У цьому проєкті немає відео."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此專案沒有影片。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي هذا المشروع على فيديو."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस प्रोजेक्ट में कोई वीडियो नहीं है।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dự án này không có video."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โปรเจกต์นี้ไม่มีวิดีโอ"
           }
         }
       }
@@ -1581,6 +2121,36 @@
             "state": "translated",
             "value": "У цьому відео немає звуку для транскрибування."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此影片沒有可轉錄的音訊。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يحتوي هذا الفيديو على صوت لتحويله إلى نص."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस वीडियो में ट्रांसक्राइब करने के लिए कोई ऑडियो नहीं है।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video này không có âm thanh để chép lời."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วิดีโอนี้ไม่มีเสียงให้ถอด"
+          }
         }
       }
     },
@@ -1663,6 +2233,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Транскрибування на %@…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在 %@ 上轉錄…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحويل إلى نص على %@…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर ट्रांसक्राइब हो रहा है…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chép lời trên %@…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังถอดเสียงบน %@…"
           }
         }
       }
@@ -1747,6 +2347,36 @@
             "state": "translated",
             "value": "Транскрибування…"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在轉錄…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحويل إلى نص…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ट्रांसक्राइब हो रहा है…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chép lời…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังถอดเสียง…"
+          }
         }
       }
     },
@@ -1829,6 +2459,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Невідома модель %@."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知的模型 %@。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نموذج غير معروف %@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अज्ञात मॉडल %@।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không biết mô hình %@."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่รู้จักโมเดล %@"
           }
         }
       }
@@ -1913,6 +2573,36 @@
             "state": "translated",
             "value": "Надсилання на %@…"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在上傳到 %@…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ الرفع إلى %@…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर अपलोड हो रहा है…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tải lên %@…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังอัปโหลดไปยัง %@…"
+          }
         }
       }
     },
@@ -1995,6 +2685,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Оптимізація для цього пристрою… Кілька хвилин, один раз. Наступні транскрибування будуть набагато швидшими."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在為這部裝置最佳化… 只需幾分鐘，只做一次。之後的轉錄會快很多。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحسين لهذا الجهاز… بضع دقائق، مرة واحدة. ستكون التحويلات التالية إلى نص أسرع بكثير."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस डिवाइस के लिए ऑप्टिमाइज़ हो रहा है… कुछ मिनट, सिर्फ़ एक बार। बाद के ट्रांसक्रिप्शन काफ़ी तेज़ होंगे।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tối ưu cho thiết bị này… Mất vài phút, chỉ một lần. Các lần chép lời sau nhanh hơn nhiều."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังปรับให้เหมาะกับอุปกรณ์นี้… ใช้เวลาไม่กี่นาที ครั้งเดียว การถอดเสียงครั้งต่อไปจะเร็วขึ้นมาก"
           }
         }
       }

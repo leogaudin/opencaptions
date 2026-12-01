@@ -9,7 +9,10 @@ import { expect, test } from "@playwright/test";
  * that is gone. No browser: this reads the source.
  */
 const SRC = fileURLToPath(new URL("../../src", import.meta.url));
-const LANGUAGES = ["fr", "es", "de", "pl", "pt", "it", "ru", "tr", "ja", "ko", "zh", "id"];
+/** Every language with a file of translations (English is the code itself). */
+const LANGUAGES = readdirSync(join(SRC, "locales"))
+  .filter((name) => name.endsWith(".json"))
+  .map((name) => name.replace(/\.json$/, ""));
 
 function sources(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -37,8 +40,9 @@ const placeholders = (text: string): string[] => (text.match(/\{\w+\}/g) ?? []).
 test.describe("Translations", () => {
   const used = usedTexts();
 
-  test("there are texts to translate", () => {
+  test("there are texts to translate, and languages to translate them into", () => {
     expect(used.size).toBeGreaterThan(100);
+    expect(LANGUAGES.length).toBeGreaterThan(15);
   });
 
   for (const language of LANGUAGES) {

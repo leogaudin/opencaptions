@@ -107,7 +107,7 @@ export function FontPicker({ value, onChange }: { value: string; onChange: (f: s
           setOpen(false);
         }}
         aria-current={r.family === value}
-        className="flex w-full items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-left hover:bg-accent aria-[current=true]:bg-accent"
+        className="flex w-full items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-start hover:bg-accent aria-[current=true]:bg-accent"
       >
         <FontName family={r.family} />
       </button>
