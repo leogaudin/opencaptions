@@ -1,9 +1,8 @@
 /**
  * Transcription on this computer: Parakeet Ultra, the server's own default model and the same
- * pinned files, run by sherpa-onnx. The audio is cut into windows and the model's pieces made into
- * timed words exactly as the server does it (`apps/api/app/transcription/chunking.py` and
- * `sherpa.py`); the Swift app has its own copy too, and all three pass the shared
- * `Fixtures/token-words.json`.
+ * pinned files, run by sherpa-onnx. The audio is cut into windows as the server cuts it
+ * (`apps/api/app/transcription/chunking.py`), and the model's pieces are made into words and
+ * segments by the engine (`tokens.rs`), as on the iPhone; the server's `sherpa.py` mirrors it.
  */
 import { createWriteStream } from "node:fs";
 import { mkdir, rename, rm, stat } from "node:fs/promises";
@@ -15,7 +14,7 @@ import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebStream } from "node:stream/web";
 import type { Progress } from "../captions.ts";
 import { OpenCaptionsError, type Transcript } from "../client.ts";
-import { loudness } from "../engine.ts";
+import { loudness, segmentsFromWords, type Word, wordsFromTokens } from "../engine.ts";
 import { cacheDir } from "./cache.ts";
 import { audioSamples } from "./media.ts";
 
@@ -29,7 +28,6 @@ const QUIET_DB = -55;
 /** The shortest piece an empty window is split into. */
 const MIN_RETRY_S = 4;
 const WINDOW_S = 20;
-const SENTENCE_END = [".", "?", "!", "…", "。", "？", "！"];
 
 /** The model, as `apps/api/app/services/asr_models.py` pins it. */
 const MODEL = {
@@ -41,57 +39,6 @@ const MODEL = {
     "bg hr cs da nl en et fi fr de el hu it lv lt mt pl pt ro ru sk sl es sv uk".split(" "),
   ),
 };
-
-/** (text, start, end, confidence), times in seconds. */
-export type Word = [string, number, number, number];
-
-/**
- * SentencePiece pieces grouped into timed words: a leading space (or ▁) starts a word, and so does
- * a piece of nothing but that mark; empty and special pieces (`<blank>`) are skipped. A word's
- * confidence is the geometric mean of its pieces' probabilities.
- */
-export function wordsFromTokens(
-  tokens: string[],
-  starts: number[],
-  durations: number[],
-  logProbs: number[],
-): Word[] {
-  const words: { text: string; start: number; end: number; probs: number[] }[] = [];
-  let boundary = true;
-  tokens.forEach((token, index) => {
-    const piece = token.replaceAll("▁", " ");
-    const text = piece.trim();
-    if (!text || (text.startsWith("<") && text.endsWith(">"))) {
-      boundary ||= piece.startsWith(" ");
-      return;
-    }
-    const start = starts[index] ?? 0;
-    const end = start + (durations[index] ?? 0);
-    const logProb = logProbs[index] ?? 0;
-    const last = words.at(-1);
-    if (boundary || piece.startsWith(" ") || !last) {
-      words.push({ text, start, end, probs: [logProb] });
-      boundary = false;
-    } else {
-      last.text += text;
-      last.end = end;
-      last.probs.push(logProb);
-    }
-  });
-  return words.map(({ text, start, end, probs }) => {
-    const from = Math.max(0, start);
-    const confidence = Math.exp(probs.reduce((a, b) => a + b, 0) / probs.length);
-    return [text, from, Math.max(end, from), Math.min(1, Math.max(0, confidence))];
-  });
-}
-
-/** Every word ends before the next one starts (windows can overlap by a piece). */
-export function separate(words: Word[]): void {
-  for (let i = 0; i + 1 < words.length; i++) {
-    const [word, next] = [words[i] as Word, words[i + 1] as Word];
-    if (word[2] > next[1]) word[2] = Math.max(word[1], next[1]);
-  }
-}
 
 /** The level of every 50 ms frame, in dBFS. */
 function frameLevels(samples: Float32Array): Float64Array {
@@ -140,13 +87,13 @@ function isQuiet(samples: Float32Array): boolean {
  * Words for a window, timed from the start of the audio. A window that yields nothing though it
  * is not quiet is split at its quietest point near the middle and each half decoded alone.
  */
-export function decodeWindow(
-  decode: (samples: Float32Array) => Word[],
+export async function decodeWindow(
+  decode: (samples: Float32Array) => Promise<Word[]>,
   samples: Float32Array,
   offset: number,
-): Word[] {
-  const words = decode(samples).map(
-    ([text, start, end, confidence]): Word => [text, offset + start, offset + end, confidence],
+): Promise<Word[]> {
+  const words = (await decode(samples)).map(
+    (w): Word => ({ ...w, start: offset + w.start, end: offset + w.end }),
   );
   if (words.length || samples.length < 2 * MIN_RETRY_S * SAMPLE_RATE || isQuiet(samples)) {
     return words;
@@ -156,34 +103,9 @@ export function decodeWindow(
   const spread = Math.max(1, Math.floor(levels.length / 5));
   const cut = quietestCut(levels, middle - spread, middle + spread) * FRAME;
   return [
-    ...decodeWindow(decode, samples.subarray(0, cut), offset),
-    ...decodeWindow(decode, samples.subarray(cut), offset + cut / SAMPLE_RATE),
+    ...(await decodeWindow(decode, samples.subarray(0, cut), offset)),
+    ...(await decodeWindow(decode, samples.subarray(cut), offset + cut / SAMPLE_RATE)),
   ];
-}
-
-/** Segments that end at a sentence's end; the rest of the words form the last one. */
-export function segments(words: Word[]): Transcript["segments"] {
-  const out: Transcript["segments"] = [];
-  let current: Word[] = [];
-  const close = () => {
-    const first = current[0];
-    const last = current.at(-1);
-    if (!first || !last) return;
-    out.push({
-      id: crypto.randomUUID(),
-      start: first[1],
-      end: last[2],
-      text: current.map((w) => w[0]).join(" "),
-      words: current.map(([text, start, end, confidence]) => ({ text, start, end, confidence })),
-    });
-    current = [];
-  };
-  for (const word of words) {
-    current.push(word);
-    if (SENTENCE_END.some((mark) => word[0].endsWith(mark))) close();
-  }
-  close();
-  return out;
 }
 
 /** The model's files in the cache, fetched once with progress. Returns the folder. */
@@ -284,31 +206,37 @@ export async function transcribe(
   progress(0, "Reading the sound");
   const samples = await audioSamples(source);
   const model = recognizer(folder);
-  const decode = (window: Float32Array): Word[] => {
+  const decode = (window: Float32Array): Promise<Word[]> => {
     const stream = model.createStream();
     stream.acceptWaveform({ sampleRate: SAMPLE_RATE, samples: window });
     model.decode(stream);
     const r = model.getResult(stream);
-    return wordsFromTokens(r.tokens, r.timestamps, r.durations, r.ys_log_probs);
+    return wordsFromTokens(
+      r.tokens.map((text, i) => {
+        const start = r.timestamps[i] ?? 0;
+        const end = start + (r.durations[i] ?? 0);
+        return { text, start, end, confidence: Math.exp(r.ys_log_probs[i] ?? 0) };
+      }),
+    );
   };
   const duration = samples.length / SAMPLE_RATE;
   const words: Word[] = [];
   for (const [start, end] of windows(samples, WINDOW_S)) {
-    for (const word of decodeWindow(decode, samples.subarray(start, end), start / SAMPLE_RATE)) {
-      words.push([word[0], word[1], Math.min(word[2], duration), word[3]]);
+    const window = samples.subarray(start, end);
+    for (const word of await decodeWindow(decode, window, start / SAMPLE_RATE)) {
+      words.push({ ...word, end: Math.min(word.end, duration) });
     }
     progress(
       end / samples.length,
       `Transcribed ${(end / SAMPLE_RATE).toFixed(1)}s of ${duration.toFixed(1)}s`,
     );
   }
-  separate(words);
   const transcript = {
     schema_version: 1,
     language: language === "auto" ? "en" : language,
     language_detection: language === "auto" ? "auto" : "manual",
     duration,
-    segments: segments(words),
+    segments: await segmentsFromWords(words),
   } as Transcript;
   // Measured from the same sound, on the same clock, for the pulse look.
   return { ...transcript, loudness: await loudness(samples, SAMPLE_RATE, transcript) };

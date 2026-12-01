@@ -341,6 +341,19 @@ public actor CaptionEngine {
         return try decoded(oc_set_word(ptr, len, UInt32(index), tp, tl), as: Transcript.self)
     }
 
+    /// The words a transducer model's pieces make, each ending no later than the next begins (the
+    /// engine's `tokens::words`, which the server mirrors).
+    public func words(from tokens: [SpeechToken]) throws -> [Word] {
+        let (ptr, len) = try put(json: tokens)
+        return try decoded(oc_words_from_tokens(ptr, len), as: [Word].self)
+    }
+
+    /// Words as a transcript's segments, numbered from 1, each ending at a sentence's end.
+    public func segments(from words: [Word]) throws -> [TranscriptSegment] {
+        let (ptr, len) = try put(json: words)
+        return try decoded(oc_segments_from_words(ptr, len), as: [TranscriptSegment].self)
+    }
+
     /// `t` with its words replaced by a subtitle file's (SRT or WebVTT), each cue timed across its
     /// words. Everything else, its duration (the video's length, past which cues are dropped)
     /// included, is `t`'s own. Throws for a file with no cues within the video.

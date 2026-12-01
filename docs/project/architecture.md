@@ -548,8 +548,8 @@ actions (`src/captioner.ts`) run in one of two places:
   nothing more. It uploads a video with an API key, starts the transcription, sets the style, and asks for the
   download (`src/captions.ts`).
 - **On the computer** otherwise (`src/local/`). Parakeet Ultra, the server's default model at the same pinned
-  revision, runs through `sherpa-onnx-node`; the audio is cut into windows and the model's pieces made into
-  words as the server does it, held to the shared `Fixtures/token-words.json`. The engine's WebAssembly draws
+  revision, runs through `sherpa-onnx-node`; the audio is cut into windows as the server cuts it, and the
+  model's pieces are made into words and segments by the engine (`tokens.rs`), as on the iPhone. The engine's WebAssembly draws
   each frame's caption band, and FFmpeg runs the command the engine's `encode::plan` makes, the render server's
   own, so a file comes out as the server makes it. The size and frame rate are decided as the API decides them,
   the formats are `render_formats.json`, and the look's font is fetched from Google Fonts as the API fetches

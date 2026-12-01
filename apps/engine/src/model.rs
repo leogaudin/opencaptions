@@ -333,6 +333,28 @@ pub struct Segment {
     pub rest: Map<String, Value>,
 }
 
+impl Segment {
+    /// A new segment of `words` (at least one), named `id`.
+    pub fn new(id: String, words: Vec<Word>) -> Segment {
+        let mut segment = Segment {
+            words,
+            rest: Map::from_iter([("id".to_owned(), Value::String(id))]),
+        };
+        segment.refresh();
+        segment
+    }
+
+    /// Sets what is worked out from the words (at least one): the span and the text.
+    pub fn refresh(&mut self) {
+        let (start, end) = (self.words[0].start, self.words[self.words.len() - 1].end);
+        let text: Vec<&str> = self.words.iter().map(|w| w.text.as_str()).collect();
+        let text = text.join(" ");
+        self.rest.insert("start".into(), start.into());
+        self.rest.insert("end".into(), end.into());
+        self.rest.insert("text".into(), text.into());
+    }
+}
+
 /// How loud the voice is through the video, measured once from its audio (`crate::loudness`):
 /// `rate` levels a second from the video's start, each a byte (0 silence, 255 its loudest words),
 /// as base64.
@@ -368,6 +390,16 @@ impl Transcript {
     /// Every word in reading order, across segments: the sequence captions are cut from.
     pub fn words(&self) -> impl Iterator<Item = &Word> {
         self.segments.iter().flat_map(|s| &s.words)
+    }
+
+    /// This transcript with other segments, everything else kept (without copying its own segments).
+    pub fn with_segments(&self, segments: Vec<Segment>) -> Transcript {
+        Transcript {
+            duration: self.duration,
+            segments,
+            loudness: self.loudness.clone(),
+            rest: self.rest.clone(),
+        }
     }
 }
 
@@ -410,7 +442,7 @@ fn bare(word: &Word) -> &str {
 }
 
 /// Whether a word ends a sentence: "here.”" does, "U.S." does not (its dots are inside it).
-fn ends_sentence(word: &Word) -> bool {
+pub fn ends_sentence(word: &Word) -> bool {
     let text = bare(word);
     text.ends_with(SENTENCE_ENDS) && !text.trim_end_matches(SENTENCE_ENDS).contains('.')
 }

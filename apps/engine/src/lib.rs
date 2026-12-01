@@ -13,6 +13,7 @@ pub mod model;
 pub mod scene;
 pub mod scripts;
 pub mod subtitles;
+pub mod tokens;
 
 pub use fonts::FontBook;
 
@@ -45,7 +46,7 @@ mod abi {
 
     use crate::edit::{self, Edge};
     use crate::encode;
-    use crate::model::Transcript;
+    use crate::model::{Transcript, Word};
     use crate::{FontBook, Renderer, Scene, SceneInput};
 
     static BOOK: Mutex<FontBook<'static>> = Mutex::new(FontBook::new());
@@ -327,6 +328,15 @@ mod abi {
     /// # Safety
     /// As `take`.
     unsafe fn read_transcript(ptr: *mut u8, len: usize) -> Result<Transcript, String> {
+        unsafe { read_json(ptr, len) }
+    }
+
+    /// # Safety
+    /// As `take`.
+    unsafe fn read_json<T: serde::de::DeserializeOwned>(
+        ptr: *mut u8,
+        len: usize,
+    ) -> Result<T, String> {
         serde_json::from_slice(&unsafe { take(ptr, len) }).map_err(|e| e.to_string())
     }
 
@@ -483,6 +493,27 @@ mod abi {
         respond(
             unsafe { read_transcript(ptr, len) }.and_then(|t| crate::subtitles::import(&t, &file)),
         )
+    }
+
+    /// The words a transducer model's tokens make (JSON array of `{text, start, end, confidence}`),
+    /// left as a JSON array of words (`tokens::words`). Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_words_from_tokens(ptr: *mut u8, len: usize) -> u32 {
+        let tokens = unsafe { read_json::<Vec<crate::tokens::Token>>(ptr, len) };
+        respond(tokens.map(|t| crate::tokens::words(&t)))
+    }
+
+    /// Words (a JSON array) as a transcript's segments, each ending at a sentence's end, left as a
+    /// JSON array (`tokens::segments`). Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_segments_from_words(ptr: *mut u8, len: usize) -> u32 {
+        respond(unsafe { read_json::<Vec<Word>>(ptr, len) }.map(crate::tokens::segments))
     }
 
     /// Moves the start (`edge` 0) or end (1) of word `index` to `time` as shown
@@ -699,7 +730,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 32);
+        assert_eq!(exported.len(), 34);
         assert_eq!(exported, declared);
     }
 }

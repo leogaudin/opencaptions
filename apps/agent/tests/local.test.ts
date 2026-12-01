@@ -9,61 +9,13 @@ import { copyFile, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import type { Word } from "../src/engine.ts";
 import { geometry, localCaptioner } from "../src/local/index.ts";
 import { probe } from "../src/local/media.ts";
-import {
-  decodeWindow,
-  segments,
-  separate,
-  type Word,
-  windows,
-  wordsFromTokens,
-} from "../src/local/transcribe.ts";
+import { decodeWindow, windows } from "../src/local/transcribe.ts";
 
-const FIXTURES = new URL(
-  "../../ios/OpenCaptionsKit/Tests/OpenCaptionsKitTests/Fixtures/",
-  import.meta.url,
-);
 const CLIP = new URL("../../web/tests/e2e/fixtures/blank-4s.webm", import.meta.url);
 const quiet = () => {};
-
-interface TokenCase {
-  name: string;
-  tokens: { text: string; start: number; end: number; confidence: number }[];
-  words: { text: string; start: number; end: number; confidence: number }[];
-}
-
-test("tokens make the words the shared cases say, as the server and the app make them", async () => {
-  const { cases } = JSON.parse(await readFile(new URL("token-words.json", FIXTURES), "utf8")) as {
-    cases: TokenCase[];
-  };
-  assert.ok(cases.length > 0);
-  for (const c of cases) {
-    const made = wordsFromTokens(
-      c.tokens.map((t) => t.text),
-      c.tokens.map((t) => t.start),
-      c.tokens.map((t) => t.end - t.start),
-      c.tokens.map((t) => Math.log(t.confidence)),
-    );
-    separate(made);
-    assert.deepEqual(
-      made.map((w) => w[0]),
-      c.words.map((w) => w.text),
-      c.name,
-    );
-    made.forEach(([, start, end, confidence], i) => {
-      const want = c.words[i];
-      assert.ok(want);
-      for (const [got, expected] of [
-        [start, want.start],
-        [end, want.end],
-        [confidence, want.confidence],
-      ] as const) {
-        assert.ok(Math.abs(got - expected) < 1e-4, `${c.name}: ${got} for ${expected}`);
-      }
-    });
-  }
-});
 
 /** Speech-loud noise, with the quiet stretches given in seconds. */
 function audio(seconds: number, quietAt: [number, number][]): Float32Array {
@@ -86,37 +38,23 @@ test("windows are cut at the quietest moment near their end, and cover everythin
   assert.ok(cuts.every(([a, b]) => b - a <= 20 * 16_000));
 });
 
-test("a window that comes back empty though it is not quiet is decoded again in halves", () => {
+test("a window that comes back empty though it is not quiet is decoded again in halves", async () => {
   const samples = audio(12, [[6, 6.2]]);
   const calls: number[] = [];
-  const decode = (window: Float32Array): Word[] => {
+  const decode = async (window: Float32Array): Promise<Word[]> => {
     calls.push(window.length / 16_000);
-    return window.length === samples.length ? [] : [["word", 0.1, 0.4, 0.9]];
+    const word = { text: "word", start: 0.1, end: 0.4, confidence: 0.9 };
+    return window.length === samples.length ? [] : [word];
   };
-  const words = decodeWindow(decode, samples, 10);
+  const words = await decodeWindow(decode, samples, 10);
   assert.equal(calls.length, 3, "the window, then its halves");
   assert.equal(words.length, 2);
-  assert.ok(Math.abs((words[0]?.[1] ?? 0) - 10.1) < 1e-6, "timed from the start of the audio");
-  assert.ok((words[1]?.[1] ?? 0) > 15, "the second half's word after the cut");
+  assert.ok(Math.abs((words[0]?.start ?? 0) - 10.1) < 1e-6, "timed from the start of the audio");
+  assert.ok((words[1]?.start ?? 0) > 15, "the second half's word after the cut");
   assert.deepEqual(
-    decodeWindow(() => [], audio(12, [[0, 12]]), 0),
+    await decodeWindow(async () => [], audio(12, [[0, 12]]), 0),
     [],
     "silence is not retried",
-  );
-});
-
-test("segments end at a sentence's end", () => {
-  const made = segments([
-    ["Hello", 0, 0.4, 1],
-    ["there.", 0.4, 0.8, 1],
-    ["Again", 1, 1.4, 1],
-  ]);
-  assert.deepEqual(
-    made.map((s) => [s.text, s.start, s.end]),
-    [
-      ["Hello there.", 0, 0.8],
-      ["Again", 1, 1.4],
-    ],
   );
 });
 

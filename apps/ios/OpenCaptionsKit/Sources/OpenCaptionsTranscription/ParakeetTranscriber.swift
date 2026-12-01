@@ -129,7 +129,7 @@ public final class ParakeetTranscriber: Transcriber {
         try Task.checkCancellation()
 
         let seconds = duration.isFinite ? duration : Double(samples.count) / AudioExtractor.sampleRate
-        let transcript = TokenMapping.transcript(
+        let transcript = try await TokenMapping.transcript(
             from: Self.tokens(of: result, duration: seconds), duration: seconds, requestedLanguage: requested,
             languages: SpeechModels.parakeetLanguages)
         progress(1, KitStrings.localized("Done"))

@@ -5,7 +5,6 @@
 //! at a time, so no edit ever has to invent a timing.
 
 use serde::Serialize;
-use serde_json::json;
 
 use crate::model::{Segment, Transcript, Word, cut, shifted};
 
@@ -199,31 +198,26 @@ fn flatten(t: &Transcript) -> Vec<(usize, Word)> {
         .collect()
 }
 
-/// Regroups words into their segments, refreshing each segment's span and text;
-/// a segment left with no words is dropped.
+/// Regroups words into their segments, refreshing each segment's span and text; a segment
+/// left with no words is dropped. Edits keep the words in reading order, so a segment's
+/// words come together.
 fn rebuild(t: &Transcript, entries: Vec<(usize, Word)>) -> Transcript {
-    let segments = t
-        .segments
-        .iter()
-        .enumerate()
-        .filter_map(|(i, seg)| {
-            let words: Vec<_> = entries
-                .iter()
-                .filter(|e| e.0 == i)
-                .map(|e| e.1.clone())
-                .collect();
-            let (first, last) = (words.first()?, words.last()?);
-            let mut rest = seg.rest.clone();
-            rest.insert("start".into(), json!(first.start));
-            rest.insert("end".into(), json!(last.end));
-            rest.insert("text".into(), json!(join(words.iter())));
-            Some(Segment { words, rest })
-        })
-        .collect();
-    Transcript {
-        segments,
-        ..t.clone()
+    let mut segments: Vec<Segment> = vec![];
+    let mut owner = None;
+    for (i, word) in entries {
+        if owner != Some(i) {
+            owner = Some(i);
+            segments.push(Segment {
+                words: vec![],
+                rest: t.segments[i].rest.clone(),
+            });
+        }
+        if let Some(segment) = segments.last_mut() {
+            segment.words.push(word);
+        }
     }
+    segments.iter_mut().for_each(Segment::refresh);
+    t.with_segments(segments)
 }
 
 fn join<'a>(words: impl Iterator<Item = &'a Word>) -> String {
@@ -233,6 +227,7 @@ fn join<'a>(words: impl Iterator<Item = &'a Word>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
     /// [one two] [three. Four]: the first line, a sentence, spans both segments.
     fn transcript() -> Transcript {

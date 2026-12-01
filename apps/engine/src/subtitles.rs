@@ -97,22 +97,13 @@ pub fn import(t: &Transcript, file: &[u8]) -> Result<Transcript, String> {
         let least = start + cue.words.len() as f32 * MIN_WORD_S;
         let end = cue.end.max(least).min(t.duration);
         end_before = end;
-        let words = timed(cue.words, start, end);
-        let mut rest = Map::new();
-        rest.insert("id".into(), json!((segments.len() + 1).to_string()));
-        rest.insert("start".into(), json!(start));
-        rest.insert("end".into(), json!(end));
-        let text: Vec<&str> = words.iter().map(|w| w.text.as_str()).collect();
-        rest.insert("text".into(), json!(text.join(" ")));
-        segments.push(Segment { words, rest });
+        let id = (segments.len() + 1).to_string();
+        segments.push(Segment::new(id, timed(cue.words, start, end)));
     }
     if segments.is_empty() {
         return Err("no subtitles within the video".into());
     }
-    Ok(Transcript {
-        segments,
-        ..t.clone()
-    })
+    Ok(t.with_segments(segments))
 }
 
 /// A cue as the file has it: its span, and its words, each with the start a WebVTT tag gives it.

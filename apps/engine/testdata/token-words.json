@@ -1,5 +1,5 @@
 {
-  "comment": "Tokens (a transducer model's SentencePiece pieces) and the words they make, with the overlap between neighbours removed. The Python (sherpa.words_from_tokens) and Swift (TokenMapping.words) mappings both pass these; times and confidences agree to 1e-4.",
+  "comment": "Tokens (a transducer model's SentencePiece pieces) and the words they make, with the overlap between neighbours removed, and which words end a sentence (where a segment ends). The engine (tokens.rs) and the server's mirror (sherpa.py) both pass these; times and confidences agree to 1e-4.",
   "cases": [
     {
       "name": "pieces join at a leading space",
@@ -352,6 +352,48 @@
       "name": "nothing in, nothing out",
       "tokens": [],
       "words": []
+    }
+  ],
+  "sentence_ends": [
+    {
+      "text": "here.",
+      "ends": true
+    },
+    {
+      "text": "here.”",
+      "ends": true
+    },
+    {
+      "text": "Why?",
+      "ends": true
+    },
+    {
+      "text": "Wait...",
+      "ends": true
+    },
+    {
+      "text": "你好。",
+      "ends": true
+    },
+    {
+      "text": "لماذا؟",
+      "ends": true
+    },
+    {
+      "text": "U.S.",
+      "ends": false
+    },
+    {
+      "text": "e.g.",
+      "ends": false
+    },
+    {
+      "text": "said,",
+      "ends": false
+    },
+    {
+      "text": "3.5",
+      "ends": false
     }
   ]
 }

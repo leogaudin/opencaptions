@@ -48,6 +48,11 @@ The drawing is `src/scene/`:
 - **Timing offset.** One global nudge of every caption against the audio (`caption_offset_ms`, positive is later,
   times clamp at zero) is part of the scene, so the preview and the export shift identically. The edit calls take it
   too: they report times as shown and write them back unshifted.
+- **Words from a speech model's pieces.** `tokens.rs` (`oc_words_from_tokens`, `oc_segments_from_words`) makes
+  Parakeet's timed SentencePiece pieces into words (a leading space or ▁ starts one; a word's confidence is the
+  geometric mean of its pieces'; none overruns the next) and the words into segments ending at sentence ends
+  (`model::ends_sentence`). The iPhone app and the agent run it; the server's `sherpa.py` mirrors it, and both are
+  held to `testdata/token-words.json`.
 - **Subtitle files, read.** `subtitles::import` (`oc_import_subtitles`) puts an SRT or WebVTT file's words in a
   transcript's place, for captions from subtitles someone already has: UTF-8, UTF-16 by its byte order mark,
   else Latin-1; markup is dropped; each cue is a segment whose words share it by their length, or take the

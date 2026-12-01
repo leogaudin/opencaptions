@@ -35,8 +35,7 @@ public enum TranscriptGaps {
 
     /// The words of `first` that begin in `gap` (a little early is allowed) and that `second` has
     /// too: the same word, at about the same time. Times are from the same origin in both. Held to
-    /// `Fixtures/second-look.json`, which the server's version (`chunking.agreed_in_gap`) passes
-    /// as well.
+    /// `Fixtures/second-look.json` (the server takes no second look).
     public static func kept(
         _ first: [Word], _ second: [Word], in gap: ClosedRange<Double>, tolerance: Double = 1.5
     ) -> [Word] {

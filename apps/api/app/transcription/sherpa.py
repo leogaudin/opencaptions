@@ -30,7 +30,16 @@ logger = logging.getLogger(__name__)
 # windows keep an empty or garbled one cheap to decode again.
 WINDOW_S = 20.0
 
-_SENTENCE_END = (".", "?", "!", "…", "。", "？", "！")
+# The engine's rule for the end of a sentence (`model::ends_sentence`), held to the same cases in
+# apps/engine/testdata/token-words.json: its marks, and what may close a quote after one.
+_SENTENCE_END = (".", "!", "?", "…", "。", "！", "？", "؟", "।", "۔", "։", "።")
+_CLOSERS = "\"')]”’»」』）"
+
+
+def ends_sentence(text: str) -> bool:
+    """Whether a word ends a sentence: "here.”" does, "U.S." does not (its dots are inside it)."""
+    bare = text.rstrip(_CLOSERS)
+    return bare.endswith(_SENTENCE_END) and "." not in bare.rstrip("".join(_SENTENCE_END))
 
 
 def model_dir() -> str:
@@ -55,9 +64,9 @@ def words_from_tokens(
 
     A leading space (or the SentencePiece mark ▁) starts a word, and so does a piece of nothing but
     that mark: the piece after it begins the word. An empty piece and a special one (`<blank>`)
-    are ignored. A word's confidence is the geometric mean of its pieces' probabilities. Held to
-    `Fixtures/token-words.json` in the iOS tests, which the app's own mapping
-    (`TokenMapping.swift`) passes as well.
+    are ignored. A word's confidence is the geometric mean of its pieces' probabilities. The
+    engine's `tokens::words` is the same rule, and both are held to
+    apps/engine/testdata/token-words.json.
     """
     words: list[list[Any]] = []  # [text, start, end, [log prob, ...]]
     boundary = True  # the next piece begins a word
@@ -91,7 +100,7 @@ def segments_from_words(words: list[Word]) -> list[TranscriptSegment]:
     current: list[Word] = []
     for word in words:
         current.append(word)
-        if word.text.endswith(_SENTENCE_END):
+        if ends_sentence(word.text):
             segments.append(segment_of(current))
             current = []
     if current:

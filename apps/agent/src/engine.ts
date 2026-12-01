@@ -22,6 +22,8 @@ interface Exports {
     textLen: number,
   ): number;
   oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
+  oc_words_from_tokens(ptr: number, len: number): number;
+  oc_segments_from_words(ptr: number, len: number): number;
   oc_loudness_new(sampleRate: number): number;
   oc_loudness_push(meter: number, ptr: number, len: number): number;
   oc_loudness_finish(meter: number, ptr: number, len: number): number;
@@ -139,6 +141,31 @@ export async function loudness(
 export async function importSubtitles(t: Transcript, file: Uint8Array): Promise<Transcript> {
   const x = await exports();
   return result(x, x.oc_import_subtitles(...json(x, t), ...copyIn(x, file)));
+}
+
+/** A speech model's piece of text, timed in seconds, with how sure it was of it (0 to 1). */
+export interface Token {
+  text: string;
+  start: number;
+  end: number;
+  confidence: number;
+}
+
+export type Word = Transcript["segments"][number]["words"][number];
+
+/**
+ * The words a transducer model's pieces (Parakeet's) make, each ending no later than the next begins:
+ * the engine's rule (`tokens::words`), which the server mirrors and the iPhone app runs too.
+ */
+export async function wordsFromTokens(tokens: Token[]): Promise<Word[]> {
+  const x = await exports();
+  return result(x, x.oc_words_from_tokens(...json(x, tokens)));
+}
+
+/** Words as a transcript's segments, each ending at a sentence's end (`tokens::segments`). */
+export async function segmentsFromWords(words: Word[]): Promise<Transcript["segments"]> {
+  const x = await exports();
+  return result(x, x.oc_segments_from_words(...json(x, words)));
 }
 
 /** The captions as SubRip or WebVTT, cue for cue the caption lines. */

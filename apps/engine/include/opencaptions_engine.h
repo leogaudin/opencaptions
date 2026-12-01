@@ -97,6 +97,12 @@ uint32_t oc_subtitles(uint8_t *json_ptr, size_t json_len, uint32_t words_per_lin
  * Latin-1), each cue a segment, its words timed across it or by WebVTT's word tags. Leaves the
  * transcript; everything but its words, its duration (the video's length) included, is kept. */
 uint32_t oc_import_subtitles(uint8_t *json_ptr, size_t json_len, uint8_t *file_ptr, size_t file_len);
+/* Transcription: a transducer model's tokens (a JSON array of {text, start, end, confidence}) as words,
+ * each ending no later than the next begins, left as a JSON array. */
+uint32_t oc_words_from_tokens(uint8_t *json_ptr, size_t json_len);
+/* Words (a JSON array) as a transcript's segments, numbered from 1 and each ending at a sentence's
+ * end, left as a JSON array. */
+uint32_t oc_segments_from_words(uint8_t *json_ptr, size_t json_len);
 /* edge 0 = start, 1 = end. time is as shown (with offset_ms); the edited transcript
  * is left with unshifted times. */
 uint32_t oc_retime_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint32_t edge,
