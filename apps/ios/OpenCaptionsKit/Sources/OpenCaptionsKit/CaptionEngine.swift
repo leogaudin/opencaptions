@@ -342,7 +342,7 @@ public actor CaptionEngine {
     }
 
     /// The words a transducer model's pieces make, each ending no later than the next begins (the
-    /// engine's `tokens::words`, which the server mirrors).
+    /// transcript crate's `tokens::words`, shipped in the engine library, which the server mirrors).
     public func words(from tokens: [SpeechToken]) throws -> [Word] {
         let (ptr, len) = try put(json: tokens)
         return try decoded(oc_words_from_tokens(ptr, len), as: [Word].self)

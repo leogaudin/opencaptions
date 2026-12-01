@@ -83,13 +83,13 @@ test-backend:        ## Run pytest
 	@./scripts/ci-shell.sh uv apps/api '$(UV_SYNC) && uv run pytest -q'
 
 lint-engine:         ## Engine format and clippy (server, WebAssembly, iOS)
-	@$(ENGINE) sh -euc 'cargo fmt --check \
-	 && cargo clippy --locked --all-targets --features server -q -- -D warnings \
-	 && cargo clippy --locked --lib --target wasm32-unknown-unknown -q -- -D warnings \
-	 && cargo clippy --locked --lib --target aarch64-apple-ios -q -- -D warnings'
+	@$(ENGINE) sh -euc 'cargo fmt --all --check \
+	 && cargo clippy --locked --workspace --all-targets --features opencaptions-engine/server -q -- -D warnings \
+	 && cargo clippy --locked --workspace --lib --target wasm32-unknown-unknown -q -- -D warnings \
+	 && cargo clippy --locked --workspace --lib --target aarch64-apple-ios -q -- -D warnings'
 
 test-engine:         ## Run the engine's tests
-	@$(ENGINE) cargo test --locked --features server -q
+	@$(ENGINE) cargo test --locked --workspace --features opencaptions-engine/server -q
 
 test-engine-wasm:    ## Hold the WebAssembly build to the frames the native build draws
 	@$(ENGINE) cargo build --release --locked --lib --target wasm32-unknown-unknown -q
@@ -149,7 +149,7 @@ engine-wasm:         ## Build the engine for the browser into apps/web/public/en
 format:              ## Auto-format all code
 	@cd apps/api && uv run ruff format . && uv run ruff check --fix .
 	@$(WEB) format
-	@$(ENGINE) cargo fmt
+	@$(ENGINE) cargo fmt --all
 
 generate-types:      ## Regenerate TypeScript types from the OpenAPI spec
 	@$(WEB) generate-types

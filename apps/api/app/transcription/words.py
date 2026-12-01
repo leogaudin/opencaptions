@@ -8,7 +8,7 @@ from app.models.schemas import Transcript, TranscriptSegment, Word
 
 # A silence is a pause when it is this many times the usual time from one word's start to the next's,
 # so it is judged against how fast the speaker talks, not against a clock. The engine holds the same
-# rule (`model::pauses`), and both are held to apps/engine/testdata/pauses.json.
+# rule (`speech::pauses` in apps/engine/transcript), and both are held to apps/engine/testdata/pauses.json.
 PAUSE_PERIODS = 3.0
 
 

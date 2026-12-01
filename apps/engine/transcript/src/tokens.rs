@@ -1,12 +1,13 @@
 //! A transducer model's output made into a transcript: Parakeet's SentencePiece pieces, each timed,
 //! joined into words, and the words into segments that end at a sentence's end. The phone and the
 //! agent run this; the server's `sherpa.py` mirrors it, and both are held to
-//! `testdata/token-words.json`.
+//! `apps/engine/testdata/token-words.json`.
 
 use serde::Deserialize;
 use serde_json::{Map, json};
 
-use crate::model::{Segment, Word, ends_sentence};
+use crate::text::ends_sentence;
+use crate::{Segment, Word};
 
 /// A piece of text with when it was said, in seconds, and how sure the model was of it, 0 to 1.
 #[derive(Clone, Debug, Deserialize)]
@@ -77,7 +78,7 @@ pub fn words(tokens: &[Token]) -> Vec<Word> {
 }
 
 /// Words made into segments, numbered from 1, each ending at a sentence's end
-/// (`model::ends_sentence`), the words after the last one forming the last. Every word first ends
+/// (`text::ends_sentence`), the words after the last one forming the last. Every word first ends
 /// no later than the next begins: windows decoded apart can overlap by a piece.
 pub fn segments(mut words: Vec<Word>) -> Vec<Segment> {
     separate(&mut words);
@@ -114,7 +115,7 @@ mod tests {
     use serde_json::Value;
 
     fn fixture() -> Value {
-        serde_json::from_str(include_str!("../testdata/token-words.json")).unwrap()
+        serde_json::from_str(include_str!("../../testdata/token-words.json")).unwrap()
     }
 
     fn token(text: &str, start: f32, end: f32) -> Token {

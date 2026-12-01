@@ -1,7 +1,7 @@
 """The server's Parakeet mapping is held to the engine's cases.
 
-`sherpa.words_from_tokens` and `sherpa.ends_sentence` mirror the engine's `tokens::words` and
-`model::ends_sentence` (which the phone and the agent run), and both read
+`sherpa.words_from_tokens` and `sherpa.ends_sentence` mirror the transcript crate's `tokens::words`
+and `text::ends_sentence` (apps/engine/transcript, which the phone and the agent run), and both read
 apps/engine/testdata/token-words.json: a case added there must pass in both languages.
 """
 

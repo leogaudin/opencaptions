@@ -1,12 +1,15 @@
-//! The render request vocabulary, shared with the API's Pydantic schemas.
-//! Unknown style fields are ignored so the API can grow without breaking the
-//! engine. A transcript keeps its unknown fields, so an edit hands back everything
-//! it was given; its times are f32, the precision the engine draws at.
+//! The render request vocabulary, shared with the API's Pydantic schemas: the style, the scene,
+//! and how a transcript's words are cut into captions. Unknown style fields are ignored so the API
+//! can grow without breaking the engine. The transcript itself is the transcript crate's.
 
+use opencaptions_transcript::speech::pauses;
+use opencaptions_transcript::text::{ends_clause, ends_sentence};
 use serde::de::Error as _;
 use serde::{Deserialize, Deserializer, Serialize};
-use serde_json::{Map, Value};
 use std::ops::Range;
+
+/// The words captions are drawn from, as the transcript crate has them.
+pub use opencaptions_transcript::{Loudness, Segment, Transcript, Word};
 
 /// A straight-alpha colour parsed from `#RRGGBB` or `#RRGGBBAA`.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -317,141 +320,6 @@ pub struct Style {
     pub stretch: f32,
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct Word {
-    pub text: String,
-    pub start: f32,
-    pub end: f32,
-    #[serde(flatten)]
-    pub rest: Map<String, Value>,
-}
-
-#[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct Segment {
-    pub words: Vec<Word>,
-    #[serde(flatten)]
-    pub rest: Map<String, Value>,
-}
-
-impl Segment {
-    /// A new segment of `words` (at least one), named `id`.
-    pub fn new(id: String, words: Vec<Word>) -> Segment {
-        let mut segment = Segment {
-            words,
-            rest: Map::from_iter([("id".to_owned(), Value::String(id))]),
-        };
-        segment.refresh();
-        segment
-    }
-
-    /// Sets what is worked out from the words (at least one): the span and the text.
-    pub fn refresh(&mut self) {
-        let (start, end) = (self.words[0].start, self.words[self.words.len() - 1].end);
-        let text: Vec<&str> = self.words.iter().map(|w| w.text.as_str()).collect();
-        let text = text.join(" ");
-        self.rest.insert("start".into(), start.into());
-        self.rest.insert("end".into(), end.into());
-        self.rest.insert("text".into(), text.into());
-    }
-}
-
-/// How loud the voice is through the video, measured once from its audio (`crate::loudness`):
-/// `rate` levels a second from the video's start, each a byte (0 silence, 255 its loudest words),
-/// as base64.
-#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
-pub struct Loudness {
-    pub rate: u32,
-    pub values: String,
-}
-
-#[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct Transcript {
-    pub duration: f32,
-    pub segments: Vec<Segment>,
-    /// The voice's loudness, for the look that follows it; absent until it is measured.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub loudness: Option<Loudness>,
-    #[serde(flatten)]
-    pub rest: Map<String, Value>,
-}
-
-impl Transcript {
-    /// The families the words' scripts need that are not bundled, by the transcript's language
-    /// (see `scripts::fallback_families`): the host fetches and registers them.
-    pub fn fallback_families(&self) -> Vec<String> {
-        let language = self
-            .rest
-            .get("language")
-            .and_then(|l| l.as_str())
-            .unwrap_or("");
-        crate::scripts::fallback_families(self.words().map(|w| w.text.as_str()), language)
-    }
-
-    /// Every word in reading order, across segments: the sequence captions are cut from.
-    pub fn words(&self) -> impl Iterator<Item = &Word> {
-        self.segments.iter().flat_map(|s| &s.words)
-    }
-
-    /// This transcript with other segments, everything else kept (without copying its own segments).
-    pub fn with_segments(&self, segments: Vec<Segment>) -> Transcript {
-        Transcript {
-            duration: self.duration,
-            segments,
-            loudness: self.loudness.clone(),
-            rest: self.rest.clone(),
-        }
-    }
-}
-
-/// A silence is a pause when it is this many times the usual time from one word's start to the
-/// next's. It is judged against how fast the speaker talks, not against a clock: a second of quiet
-/// is a pause in a rap and not in a slow documentary.
-const PAUSE_PERIODS: f32 = 3.0;
-
-/// Where the speech pauses: the index of every word that comes after one. The usual time between
-/// words is the median start-to-start gap, which pauses (being few) do not move. The API holds the
-/// same rule, and both are held to `testdata/pauses.json`.
-pub fn pauses(words: &[&Word]) -> Vec<usize> {
-    let mut periods: Vec<f32> = words
-        .windows(2)
-        .map(|pair| pair[1].start - pair[0].start)
-        .filter(|d| d.is_finite() && *d > 0.0)
-        .collect();
-    if periods.is_empty() {
-        return vec![];
-    }
-    periods.sort_by(f32::total_cmp);
-    let limit = PAUSE_PERIODS * periods[periods.len() / 2];
-    (1..words.len())
-        .filter(|&i| words[i].start - words[i - 1].end > limit)
-        .collect()
-}
-
-/// The marks that end a sentence, in the scripts the speech models write.
-const SENTENCE_ENDS: &[char] = &[
-    '.', '!', '?', '…', '。', '！', '？', '؟', '।', '۔', '։', '።',
-];
-/// The marks that end a clause inside a sentence.
-const CLAUSE_ENDS: &[char] = &[',', ';', ':', '—', '–', '、', '，', '；', '：', '،'];
-/// What may follow a word's last mark: closing quotes and brackets.
-const CLOSERS: &[char] = &['"', '\'', ')', ']', '”', '’', '»', '」', '』', '）'];
-
-/// A word's text up to its last mark, past any closing quotes and brackets.
-fn bare(word: &Word) -> &str {
-    word.text.trim_end_matches(CLOSERS)
-}
-
-/// Whether a word ends a sentence: "here.”" does, "U.S." does not (its dots are inside it).
-pub fn ends_sentence(word: &Word) -> bool {
-    let text = bare(word);
-    text.ends_with(SENTENCE_ENDS) && !text.trim_end_matches(SENTENCE_ENDS).contains('.')
-}
-
-/// Whether a word ends a clause inside a sentence: "said,".
-fn ends_clause(word: &Word) -> bool {
-    bare(word).ends_with(CLAUSE_ENDS)
-}
-
 /// Where a caption must end besides the last word: after a pause, so words said minutes apart
 /// never share a caption, and after a sentence that the next word does not carry on in lowercase
 /// (a new sentence, a new caption). Sorted indices of the words that start a caption.
@@ -593,6 +461,7 @@ impl SceneInput {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::Map;
 
     /// `testdata/animations.json` holds the ids once for every side: the API's schema, the web's and the
     /// iPhone's lists are each tested against it.
@@ -733,37 +602,6 @@ mod tests {
     }
 
     /// The cases the API's copy of the rule is held to as well.
-    #[test]
-    fn the_shared_pause_cases_hold() {
-        let cases: Vec<Value> =
-            serde_json::from_str(include_str!("../testdata/pauses.json")).unwrap();
-        assert!(cases.len() >= 8);
-        for case in cases {
-            let words: Vec<Word> = case["words"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .map(|w| word(w[0].as_f64().unwrap() as f32, w[1].as_f64().unwrap() as f32))
-                .collect();
-            let refs: Vec<&Word> = words.iter().collect();
-            let expected: Vec<usize> = case["breaks"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .map(|i| i.as_u64().unwrap() as usize)
-                .collect();
-            assert_eq!(pauses(&refs), expected, "{}", case["name"]);
-        }
-    }
-
-    #[test]
-    fn a_word_keeps_the_fields_it_was_saved_with() {
-        // A word given a look before word looks were removed keeps the key, and draws as the rest.
-        let json = r#"{"text":"a","start":0.0,"end":1.0,"variant":2}"#;
-        let word: Word = serde_json::from_str(json).unwrap();
-        assert_eq!(serde_json::to_string(&word).unwrap(), json);
-    }
-
     #[test]
     fn a_time_that_is_not_a_number_is_refused() {
         let mut scene = input(serde_json::json!({}));

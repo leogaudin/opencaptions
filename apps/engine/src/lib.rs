@@ -13,7 +13,6 @@ pub mod model;
 pub mod scene;
 pub mod scripts;
 pub mod subtitles;
-pub mod tokens;
 
 pub use fonts::FontBook;
 
@@ -413,7 +412,9 @@ mod abi {
     /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
     #[unsafe(no_mangle)]
     pub unsafe extern "C" fn oc_fallback_fonts(ptr: *mut u8, len: usize) -> u32 {
-        respond(unsafe { read_transcript(ptr, len) }.map(|t| t.fallback_families()))
+        respond(
+            unsafe { read_transcript(ptr, len) }.map(|t| crate::scripts::transcript_fallbacks(&t)),
+        )
     }
 
     /// The bundled script faces a transcript (JSON) needs, as a JSON array of `{file, family}`
@@ -497,7 +498,8 @@ mod abi {
     ) -> u32 {
         let file = unsafe { take(file_ptr, file_len) };
         respond(
-            unsafe { read_transcript(ptr, len) }.and_then(|t| crate::subtitles::import(&t, &file)),
+            unsafe { read_transcript(ptr, len) }
+                .and_then(|t| opencaptions_transcript::subtitles::import(&t, &file)),
         )
     }
 
@@ -508,8 +510,8 @@ mod abi {
     /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
     #[unsafe(no_mangle)]
     pub unsafe extern "C" fn oc_words_from_tokens(ptr: *mut u8, len: usize) -> u32 {
-        let tokens = unsafe { read_json::<Vec<crate::tokens::Token>>(ptr, len) };
-        respond(tokens.map(|t| crate::tokens::words(&t)))
+        let tokens = unsafe { read_json::<Vec<opencaptions_transcript::tokens::Token>>(ptr, len) };
+        respond(tokens.map(|t| opencaptions_transcript::tokens::words(&t)))
     }
 
     /// Words (a JSON array) as a transcript's segments, each ending at a sentence's end, left as a
@@ -519,7 +521,10 @@ mod abi {
     /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
     #[unsafe(no_mangle)]
     pub unsafe extern "C" fn oc_segments_from_words(ptr: *mut u8, len: usize) -> u32 {
-        respond(unsafe { read_json::<Vec<Word>>(ptr, len) }.map(crate::tokens::segments))
+        respond(
+            unsafe { read_json::<Vec<Word>>(ptr, len) }
+                .map(opencaptions_transcript::tokens::segments),
+        )
     }
 
     /// Moves the start (`edge` 0) or end (1) of word `index` to `time` as shown

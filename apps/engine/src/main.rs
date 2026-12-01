@@ -326,7 +326,7 @@ mod tests {
             "segments": [{ "words": [{ "text": "こんにちは", "start": 0.0, "end": 0.5 }] }]
         }))
         .unwrap();
-        let families = req.scene.transcript.fallback_families();
+        let families = opencaptions_engine::scripts::transcript_fallbacks(&req.scene.transcript);
         assert_eq!(families, vec!["Noto Sans JP".to_string()]);
         // Only the fetching is under test here: the scene and the font book are not rendered.
         let url = format!(

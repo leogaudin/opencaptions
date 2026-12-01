@@ -4,15 +4,18 @@
 FROM rust:1.99-slim-bookworm AS builder
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
-# The dependencies come first, built against an empty crate: they are the slow part and change
-# rarely, so a change to src/ does not compile them again.
-RUN mkdir src && echo 'fn main() {}' > src/main.rs && touch src/lib.rs \
+COPY transcript/Cargo.toml transcript/
+# The dependencies come first, built against empty crates: they are the slow part and change
+# rarely, so a change to the sources does not compile them again.
+RUN mkdir src transcript/src && echo 'fn main() {}' > src/main.rs && touch src/lib.rs transcript/src/lib.rs \
  && cargo build --release --locked --features server --bin opencaptions-engine \
- && rm -rf src
+ && rm -rf src transcript/src
 COPY src src
+COPY transcript/src transcript/src
 COPY fonts fonts
-# Copied files can be older than the stub's build; touched, cargo builds the crate itself.
-RUN touch src/main.rs src/lib.rs && cargo build --release --locked --features server --bin opencaptions-engine
+# Copied files can be older than the stub's build; touched, cargo builds the crates themselves.
+RUN touch src/main.rs src/lib.rs transcript/src/lib.rs \
+ && cargo build --release --locked --features server --bin opencaptions-engine
 
 FROM debian:bookworm-slim AS runtime
 RUN apt-get update \

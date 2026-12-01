@@ -18,7 +18,8 @@ public struct SpeechToken: Codable, Equatable, Sendable {
 }
 
 /// A model's tokens in the API's `Transcript` shape, so its transcripts and the server's are
-/// interchangeable. The words and the segments are the engine's (`tokens.rs`, which the server's
+/// interchangeable. The words and the segments are the transcript crate's (`tokens.rs` in
+/// apps/engine/transcript, shipped in the engine library, which the server's
 /// `sherpa.py` mirrors and the agent runs too); the language, when none was asked for, is told
 /// from the text.
 public enum TokenMapping {

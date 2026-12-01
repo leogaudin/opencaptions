@@ -100,7 +100,7 @@ pub(crate) fn render(
     // scene names them. One that cannot be fetched is left out and its letters are drawn as far as
     // the other faces can.
     let mut scene = req.scene.clone();
-    let families = scene.transcript.fallback_families();
+    let families = opencaptions_engine::scripts::transcript_fallbacks(&scene.transcript);
     let mut fallbacks: Vec<(&String, Vec<u8>)> = Vec::new();
     for family in &families {
         if book.has(family) {

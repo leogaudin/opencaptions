@@ -2,7 +2,8 @@
  * Transcription on this computer: Parakeet Ultra, the server's own default model and the same
  * pinned files, run by sherpa-onnx. The audio is cut into windows as the server cuts it
  * (`apps/api/app/transcription/chunking.py`), and the model's pieces are made into words and
- * segments by the engine (`tokens.rs`), as on the iPhone; the server's `sherpa.py` mirrors it.
+ * segments by the transcript crate (`apps/engine/transcript`), as on the iPhone; the server's
+ * `sherpa.py` mirrors it.
  */
 import { createWriteStream } from "node:fs";
 import { mkdir, rename, rm, stat } from "node:fs/promises";

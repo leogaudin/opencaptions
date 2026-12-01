@@ -13,6 +13,13 @@ sidebar:
 - **to WebAssembly**, drawing the editor preview over the HTML `<video>`;
 - **as a static library**, for the iOS app.
 
+**The transcript is its own crate.** `apps/engine/transcript` (`opencaptions-transcript`), in the same Cargo
+workspace, is what a transcript is and what is done to one without drawing it: the words and segments the apps and
+the server exchange, how speech pauses (`speech.rs`) and where sentences and clauses end (`text.rs`), a speech
+model's pieces made into words (`tokens.rs`) and subtitle files read into words (`subtitles.rs`). It knows nothing of
+drawing; the engine depends on it for the words it draws and cuts into lines. Both ship in the one library each
+build makes, behind the one C ABI (`src/lib.rs`), so a host links a single file.
+
 **The preview is the export.** It is the same code with the same font files, and its arithmetic is
 deterministic (an integer blur, no platform maths), so every build produces byte-identical frames. That is tested:
 `testdata/frames.json` holds a scene for every look and the fingerprint of its frames, and the native test, the
@@ -41,19 +48,21 @@ The drawing is `src/scene/`:
   none). Between two such breaks the words take as few lines as `words_per_line` allows, as even as they can
   be, each ending on a clause mark (a comma) when one is a word from the even cut. There is no list of words:
   only punctuation and timing decide, in every language alike. A pause is a silence of three times the usual start-to-start time between words in
-  that transcript, so it is judged against the speaker's tempo and not a clock (`model::pauses`; the API's copy is
+  that transcript, so it is judged against the speaker's tempo and not a clock (the transcript crate's
+  `speech::pauses`; the API's copy is
   held to the same cases in `apps/engine/testdata/pauses.json`). A line holds through short gaps and clears in long
   ones. `oc_active_index` is the flat index of the showing line's first word, not its number, because lines are not
   all the same length.
 - **Timing offset.** One global nudge of every caption against the audio (`caption_offset_ms`, positive is later,
   times clamp at zero) is part of the scene, so the preview and the export shift identically. The edit calls take it
   too: they report times as shown and write them back unshifted.
-- **Words from a speech model's pieces.** `tokens.rs` (`oc_words_from_tokens`, `oc_segments_from_words`) makes
+- **Words from a speech model's pieces.** The transcript crate's `tokens.rs` (`oc_words_from_tokens`,
+  `oc_segments_from_words`) makes
   Parakeet's timed SentencePiece pieces into words (a leading space or ▁ starts one; a word's confidence is the
   geometric mean of its pieces'; none overruns the next) and the words into segments ending at sentence ends
-  (`model::ends_sentence`). The iPhone app and the agent run it; the server's `sherpa.py` mirrors it, and both are
+  (`text::ends_sentence`). The iPhone app and the agent run it; the server's `sherpa.py` mirrors it, and both are
   held to `testdata/token-words.json`.
-- **Subtitle files, read.** `subtitles::import` (`oc_import_subtitles`) puts an SRT or WebVTT file's words in a
+- **Subtitle files, read.** The transcript crate's `subtitles::import` (`oc_import_subtitles`) puts an SRT or WebVTT file's words in a
   transcript's place, for captions from subtitles someone already has: UTF-8, UTF-16 by its byte order mark,
   else Latin-1; markup is dropped; each cue is a segment whose words share it by their length, or take the
   starts WebVTT's word tags give (so a file written here comes back with its timing). Cues are read in order,

@@ -8,8 +8,7 @@ use serde::Serialize;
 
 use crate::model::{Segment, Transcript, Word, cut, shifted};
 
-/// The shortest a word may be made by retiming, in seconds.
-pub const MIN_WORD_S: f32 = 0.05;
+pub use opencaptions_transcript::MIN_WORD_S;
 
 /// One caption as the viewer sees it.
 #[derive(Debug, PartialEq, Serialize)]

@@ -134,6 +134,12 @@ fn within(c: char, ranges: &[(u32, u32)]) -> bool {
     ranges.iter().any(|&(a, b)| (a..=b).contains(&(c as u32)))
 }
 
+/// The families a transcript's words need that are not bundled, by its language (see
+/// `fallback_families`): the host fetches and registers them.
+pub fn transcript_fallbacks(t: &crate::model::Transcript) -> Vec<String> {
+    fallback_families(t.words().map(|w| w.text.as_str()), t.language())
+}
+
 /// The families whose letters appear in `texts`, in order of first appearance. Han characters are
 /// drawn in the Japanese face when the text has kana or the language is Japanese, in the Korean
 /// face when it has hangul or the language is Korean, and otherwise in Chinese (Traditional for

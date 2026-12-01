@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 # windows keep an empty or garbled one cheap to decode again.
 WINDOW_S = 20.0
 
-# The engine's rule for the end of a sentence (`model::ends_sentence`), held to the same cases in
+# The transcript crate's rule for the end of a sentence (`text::ends_sentence`), held to the same cases in
 # apps/engine/testdata/token-words.json: its marks, and what may close a quote after one.
 _SENTENCE_END = (".", "!", "?", "…", "。", "！", "？", "؟", "।", "۔", "։", "።")
 _CLOSERS = "\"')]”’»」』）"
@@ -65,7 +65,7 @@ def words_from_tokens(
     A leading space (or the SentencePiece mark ▁) starts a word, and so does a piece of nothing but
     that mark: the piece after it begins the word. An empty piece and a special one (`<blank>`)
     are ignored. A word's confidence is the geometric mean of its pieces' probabilities. The
-    engine's `tokens::words` is the same rule, and both are held to
+    transcript crate's `tokens::words` (apps/engine/transcript) is the same rule, and both are held to
     apps/engine/testdata/token-words.json.
     """
     words: list[list[Any]] = []  # [text, start, end, [log prob, ...]]

@@ -155,7 +155,8 @@ export type Word = Transcript["segments"][number]["words"][number];
 
 /**
  * The words a transducer model's pieces (Parakeet's) make, each ending no later than the next begins:
- * the engine's rule (`tokens::words`), which the server mirrors and the iPhone app runs too.
+ * the transcript crate's rule (`opencaptions_transcript::tokens::words`, shipped in the engine's
+ * WebAssembly), which the server mirrors and the iPhone app runs too.
  */
 export async function wordsFromTokens(tokens: Token[]): Promise<Word[]> {
   const x = await exports();

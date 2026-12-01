@@ -398,12 +398,21 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 name = "opencaptions-engine"
 version = "1.5.0"
 dependencies = [
+ "opencaptions-transcript",
  "rustybuzz",
  "serde",
  "serde_json",
  "tiny-skia",
  "tiny_http",
  "ureq",
+]
+
+[[package]]
+name = "opencaptions-transcript"
+version = "0.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
