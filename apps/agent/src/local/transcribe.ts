@@ -30,7 +30,7 @@ const MIN_RETRY_S = 4;
 const WINDOW_S = 20;
 
 /** The model, as `apps/api/app/services/asr_models.py` pins it. */
-const MODEL = {
+export const MODEL = {
   id: "parakeet-ultra",
   repo: "leogaudin/sherpa-onnx-nemo-parakeet-ultra-int8",
   revision: "f7bc472677ff70be95cdb0ef9df509fee6f5ec0b",

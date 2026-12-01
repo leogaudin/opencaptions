@@ -12,10 +12,16 @@ import { test } from "node:test";
 import type { Word } from "../src/engine.ts";
 import { geometry, localCaptioner } from "../src/local/index.ts";
 import { probe } from "../src/local/media.ts";
-import { decodeWindow, windows } from "../src/local/transcribe.ts";
+import { decodeWindow, MODEL, windows } from "../src/local/transcribe.ts";
 
 const CLIP = new URL("../../web/tests/e2e/fixtures/blank-4s.webm", import.meta.url);
 const quiet = () => {};
+
+test("Parakeet's languages are the shared list the server and the app hold too", async () => {
+  const shared = new URL("../../engine/testdata/parakeet-languages.json", import.meta.url);
+  const languages = JSON.parse(await readFile(shared, "utf8")) as string[];
+  assert.deepEqual([...MODEL.languages].sort(), [...languages].sort());
+});
 
 /** Speech-loud noise, with the quiet stretches given in seconds. */
 function audio(seconds: number, quietAt: [number, number][]): Float32Array {
