@@ -278,6 +278,14 @@ struct SettingsView: View {
                     Label("Source code", systemImage: "chevron.left.forwardslash.chevron.right")
                         .scaledFont(15, weight: .semibold)
                 }
+                Link(destination: URL(string: "https://apps.apple.com/app/id6820548922?action=write-review")!) {
+                    Label("Rate OpenCaptions", systemImage: "star")
+                        .scaledFont(15, weight: .semibold)
+                }
+                Link(destination: URL(string: "mailto:support@opencaptions.app?subject=OpenCaptions%20feedback")!) {
+                    Label("Send feedback", systemImage: "envelope")
+                        .scaledFont(15, weight: .semibold)
+                }
                 Link(destination: URL(string: "https://github.com/leogaudin/opencaptions/blob/main/NOTICE")!) {
                     Label("Licences and credits", systemImage: "doc.text")
                         .scaledFont(15, weight: .semibold)

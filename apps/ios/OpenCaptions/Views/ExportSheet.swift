@@ -42,6 +42,7 @@ struct ExportSheet: View {
         .presentationDragIndicator(.visible)
         .tint(Theme.accent)
         .interactiveDismissDisabled(controller.isRunning)
+        .onDisappear(perform: leave)
         .macSheetWidth(380)
     }
 
@@ -100,18 +101,19 @@ struct ExportSheet: View {
                 .buttonStyle(SecondaryButtonStyle())
             }
             if let photosMessage { Text(photosMessage).font(.footnote).foregroundStyle(.secondary) }
-            Button("Done") { finish() }
+            Button("Done") { dismiss() }
                 .scaledFont(15, weight: .semibold).foregroundStyle(Theme.textSecondary)
                 .padding(.vertical, 2)
         }
         .animation(.default, value: photosMessage)
     }
 
-    /// Leaving a video that worked: the one moment a rating may be asked for.
-    private func finish() {
+    /// Leaving a video that worked, by Done or by swiping the sheet away: the one moment a rating may be
+    /// asked for.
+    private func leave() {
+        guard case .done = controller.state else { return }
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         if ReviewPrompt.finishedVideo(version: version) { requestReview() }
-        dismiss()
     }
 
     #if os(macOS)
