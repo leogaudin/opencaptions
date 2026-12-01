@@ -160,7 +160,7 @@ struct ProjectsView: View {
 
     /// `.current` hands over the video as it is stored; the default may transcode it first,
     /// which is slow for a long clip.
-    private func picker<Label: View>(@ViewBuilder label: () -> Label) -> some View {
+    private func picker<Label: View>(@ViewBuilder label: @Sendable () -> Label) -> some View {
         PhotosPicker(selection: $picked, matching: .videos, preferredItemEncoding: .current, label: label)
     }
 
@@ -369,7 +369,7 @@ struct ProjectCard: View {
                 Text(fraction > 0 ? "Transcribing… \(Int(fraction * 100))%" : "Transcribing…")
                     .foregroundStyle(Theme.textSecondary)
             }
-        } else if let transcript = (app.openEditor(for: project.id)?.project ?? project).transcript {
+        } else if (app.openEditor(for: project.id)?.project ?? project).transcript != nil {
             Text(
                 [bytes.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) },
                     project.createdAt.formatted(date: .abbreviated, time: .omitted)]
