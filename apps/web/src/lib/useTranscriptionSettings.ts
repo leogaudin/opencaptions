@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import * as api from "@/lib/api";
 import { translate } from "@/lib/i18n";
-import type { AppSettingsResponse, WhisperModelOption } from "@/types";
+import type { AppSettingsResponse, ModelOption } from "@/types";
 
 /**
  * The list is the server's, which offers what the iPhone app does. A custom server default
  * (`DEFAULT_MODEL`) outside it is added in front, so the choice shown is the one in force.
  */
-export function productWhisperModelsWithDefault(
-  models: WhisperModelOption[],
+export function modelsWithDefault(
+  models: ModelOption[],
   defaultModel: string,
-): WhisperModelOption[] {
+): ModelOption[] {
   // An empty list is the server saying "no choice here" (hosted mode); a
   // synthetic default entry would turn that into a one-item picker.
   if (models.length === 0) return [];
@@ -51,7 +51,7 @@ export function useTranscriptionSettings() {
     return {
       settings,
       languages: t?.supported_languages ?? [],
-      models: productWhisperModelsWithDefault(t?.available_models ?? [], defaultModel),
+      models: modelsWithDefault(t?.available_models ?? [], defaultModel),
       defaultModel,
     };
   }, [settings]);

@@ -71,7 +71,7 @@ export type AppSettingsResponse = components["schemas"]["AppSettingsResponse"];
 export type SupportedLanguage = components["schemas"]["LanguageOption"];
 
 /** Local Whisper model entry advertised by GET /settings. */
-export type WhisperModelOption = components["schemas"]["ModelOption"];
+export type ModelOption = components["schemas"]["ModelOption"];
 
 /** One video format entry from GET /projects/{id}/exports. */
 export type VideoExportFormat = RequireAll<components["schemas"]["VideoExportOption"]>;

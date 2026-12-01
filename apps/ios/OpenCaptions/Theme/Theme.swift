@@ -23,7 +23,6 @@ enum Theme {
     static let mark = textPrimary
 
     static let radius: CGFloat = 16
-    static let smallRadius: CGFloat = 10
 }
 
 extension Color {

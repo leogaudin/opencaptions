@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { useT } from "@/lib/i18n";
-import type { WhisperModelOption } from "@/types";
+import type { ModelOption } from "@/types";
 
 /**
  * The speech models as a list to pick from, a row each with its note: what the iPhone app shows in
@@ -13,7 +13,7 @@ export function ModelList({
   defaultModel,
   testId,
 }: {
-  models: WhisperModelOption[];
+  models: ModelOption[];
   value: string;
   onChange: (id: string) => void;
   defaultModel: string;
