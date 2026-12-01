@@ -54,6 +54,7 @@ test.describe("A new project from subtitles", () => {
     await page.goto("/upload");
     await page.getByTestId("mode-url").click();
     await page.getByTestId("video-url").fill("https://example.com/talk.mp4");
+    await page.getByTestId("title").fill("Talk");
     await page.getByTestId("next").click();
     await page.getByTestId("language-fr").click();
     await page.getByTestId("subtitles-file").setInputFiles(file("talk.srt", SRT));

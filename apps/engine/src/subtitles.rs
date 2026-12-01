@@ -292,7 +292,8 @@ fn timed(words: Vec<(String, Option<f32>)>, start: f32, end: f32) -> Vec<Word> {
             text,
             start: starts[i],
             end: starts[i + 1].max(starts[i]),
-            rest: Map::new(),
+            // A file's words are as its author wrote them.
+            rest: Map::from_iter([("confidence".to_owned(), json!(1.0))]),
         })
         .collect()
 }
@@ -416,6 +417,11 @@ mod tests {
         assert_eq!(t.rest["language"], "fr");
         assert_eq!(t.duration, 10.0);
         assert!(t.loudness.is_some());
+        assert_eq!(
+            t.words().next().unwrap().rest["confidence"],
+            1.0,
+            "a whole Transcript"
+        );
     }
 
     #[test]

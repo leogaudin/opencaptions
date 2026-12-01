@@ -198,9 +198,9 @@ test("words are read as captioned, and fixed through the engine", async () => {
   const { lines, words } = await readTranscript(client(), result.project_id);
   assert.deepEqual(
     words.map((w) => w.text),
-    ["one", "two", "three", "four"],
+    ["one", "two", "three.", "Four"],
   );
-  assert.equal(lines.map((l) => l.text).join(" "), "one two three four");
+  assert.equal(lines.map((l) => l.text).join(" "), "one two three. Four");
   assert.equal(
     await fixWords(client(), result.project_id, [
       { index: 1, text: "TWO" },
@@ -211,7 +211,7 @@ test("words are read as captioned, and fixed through the engine", async () => {
   const after = await readTranscript(client(), result.project_id);
   assert.deepEqual(
     after.words.map((w) => w.text),
-    ["one", "TWO", "three"],
+    ["one", "TWO", "three."],
   );
 });
 
