@@ -1,0 +1,89 @@
+{
+  "comment": "Audio (tones of 0.1 at 220 Hz and silences, in seconds, at 16 kHz) and the windows the speech models decode it in, as sample ranges: each cut at the quietest moment late in its window. The server (chunking.windows) and the agent (local/transcribe.ts windows) both pass these. Every cut falls in a silence, where both find the same frame.",
+  "cases": [
+    {
+      "name": "two silences, each the end of a window",
+      "audio": [
+        [
+          "tone",
+          7
+        ],
+        [
+          "silence",
+          0.5
+        ],
+        [
+          "tone",
+          9
+        ],
+        [
+          "silence",
+          0.5
+        ],
+        [
+          "tone",
+          8
+        ]
+      ],
+      "max_s": 10,
+      "cuts": [
+        [
+          0,
+          119200
+        ],
+        [
+          119200,
+          271200
+        ],
+        [
+          271200,
+          400000
+        ]
+      ]
+    },
+    {
+      "name": "one silence late in the first window",
+      "audio": [
+        [
+          "tone",
+          8
+        ],
+        [
+          "silence",
+          0.4
+        ],
+        [
+          "tone",
+          8
+        ]
+      ],
+      "max_s": 10,
+      "cuts": [
+        [
+          0,
+          133600
+        ],
+        [
+          133600,
+          262400
+        ]
+      ]
+    },
+    {
+      "name": "short audio is one window",
+      "audio": [
+        [
+          "tone",
+          3
+        ]
+      ],
+      "max_s": 20,
+      "cuts": [
+        [
+          0,
+          48000
+        ]
+      ]
+    }
+  ]
+}

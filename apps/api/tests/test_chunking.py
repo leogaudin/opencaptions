@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+from typing import Any
+
 import numpy as np
+import pytest
 
 from app.transcription.chunking import (
     SAMPLE_RATE,
@@ -37,6 +42,18 @@ def test_windows_are_cut_in_the_quiet_between_words() -> None:
     first = windows(audio, max_s=10)[0]
     silence = (int(8.0 * SAMPLE_RATE), int(8.4 * SAMPLE_RATE))
     assert silence[0] <= first[1] <= silence[1]
+
+
+_SHARED = json.loads(
+    (Path(__file__).resolve().parents[2] / "engine" / "testdata" / "windows.json").read_text()
+)
+
+
+@pytest.mark.parametrize("case", _SHARED["cases"], ids=lambda c: c["name"])
+def test_windows_are_the_shared_cases_the_agent_holds_too(case: dict[str, Any]) -> None:
+    pieces = [_tone(s) if kind == "tone" else _silence(s) for kind, s in case["audio"]]
+    cuts = windows(np.concatenate(pieces), max_s=case["max_s"])
+    assert [list(cut) for cut in cuts] == case["cuts"]
 
 
 def test_short_audio_is_one_window() -> None:

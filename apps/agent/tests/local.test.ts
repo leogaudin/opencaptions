@@ -23,6 +23,30 @@ test("Parakeet's languages are the shared list the server and the app hold too",
   assert.deepEqual([...MODEL.languages].sort(), [...languages].sort());
 });
 
+test("windows are the shared cases, as the server cuts them", async () => {
+  const shared = new URL("../../engine/testdata/windows.json", import.meta.url);
+  const { cases } = JSON.parse(await readFile(shared, "utf8")) as {
+    cases: { name: string; audio: [string, number][]; max_s: number; cuts: number[][] }[];
+  };
+  for (const c of cases) {
+    const parts = c.audio.map(([kind, seconds]) => {
+      const piece = new Float32Array(Math.floor(seconds * 16_000));
+      if (kind === "tone") {
+        for (let i = 0; i < piece.length; i++)
+          piece[i] = 0.1 * Math.sin((2 * Math.PI * 220 * i) / 16_000);
+      }
+      return piece;
+    });
+    const samples = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
+    let at = 0;
+    for (const part of parts) {
+      samples.set(part, at);
+      at += part.length;
+    }
+    assert.deepEqual(windows(samples, c.max_s), c.cuts, c.name);
+  }
+});
+
 /** Speech-loud noise, with the quiet stretches given in seconds. */
 function audio(seconds: number, quietAt: [number, number][]): Float32Array {
   const samples = new Float32Array(seconds * 16_000);
