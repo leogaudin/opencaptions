@@ -17,3 +17,6 @@ find the answer too. Running your own server? Look at [troubleshooting](./self-h
 To get Pro back on a new device, open **OpenCaptions Pro** in Settings and choose **Restore purchases**.
 
 Many questions are answered in the [FAQ](./faq.md).
+
+**Want new looks before everyone else?** [Join the TestFlight beta](https://testflight.apple.com/join/KZg5PYky):
+new versions reach it first, and you can send feedback with a screenshot from inside the app.

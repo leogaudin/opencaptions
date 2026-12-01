@@ -89,7 +89,8 @@ instead, with every language and the web editor. Setup for each is in
 ## Status
 
 The iPhone, iPad and Mac app is on the App Store, and the self-hosted stack has tagged releases. What changed in
-each one is in the [changelog](CHANGELOG.md).
+each one is in the [changelog](CHANGELOG.md). New looks and fixes reach [the TestFlight beta](https://testflight.apple.com/join/KZg5PYky)
+first: join it to try them early and tell us what you think.
 
 ## Why is there a Pro?
 
