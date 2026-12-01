@@ -12,6 +12,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 import pytest
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.models import Job, Project, User
 from app.services.usage import (
@@ -50,16 +51,12 @@ def test_merge_returns_new_dict_not_mutation() -> None:
     assert merged is not original
 
 
-def test_record_job_usage_merges_and_persists_via_sync_session() -> None:
+def test_record_job_usage_merges_and_persists_via_sync_session(
+    sync_sessions: sessionmaker[Session],
+) -> None:
     """Exercises the exact sync write path the Celery tasks use."""
-    from sqlalchemy import create_engine
-    from sqlalchemy.orm import sessionmaker
 
-    from app.models import Base
-
-    engine = create_engine("sqlite://")
-    Base.metadata.create_all(engine)
-    session_local = sessionmaker(engine)
+    session_local = sync_sessions
 
     with session_local() as s:
         owner = User(email="u@example.com", password_hash="x", is_active=True)
@@ -90,15 +87,9 @@ def test_record_job_usage_merges_and_persists_via_sync_session() -> None:
         assert stored.metadata_json["usage"] == {"unit": "render-frames", "amount": 150.0}
 
 
-def test_record_job_usage_missing_job_is_noop() -> None:
-    from sqlalchemy import create_engine
-    from sqlalchemy.orm import sessionmaker
+def test_record_job_usage_missing_job_is_noop(sync_sessions: sessionmaker[Session]) -> None:
 
-    from app.models import Base
-
-    engine = create_engine("sqlite://")
-    Base.metadata.create_all(engine)
-    session_local = sessionmaker(engine)
+    session_local = sync_sessions
     with session_local() as s:
         # Should not raise for an unknown job id.
         record_job_usage(s, uuid4(), UNIT_RENDER_FRAMES, 1.0)
@@ -209,19 +200,15 @@ async def test_sum_is_zero_for_user_with_no_jobs(db_factory: Any) -> None:
         assert await sum_usage_for_user(s, user_a, UNIT_RENDER_FRAMES) == 0.0
 
 
-def test_a_transcription_made_through_the_api_is_counted_for_its_owner() -> None:
+def test_a_transcription_made_through_the_api_is_counted_for_its_owner(
+    sync_sessions: sessionmaker[Session],
+) -> None:
     """transcribe_upload (the phone's job: no project) records the seconds it transcribed."""
     from unittest.mock import MagicMock, patch
 
-    from sqlalchemy import create_engine
-    from sqlalchemy.orm import sessionmaker
-
-    from app.models import Base
     from app.tasks import transcribe
 
-    engine = create_engine("sqlite://")
-    Base.metadata.create_all(engine)
-    session_local = sessionmaker(engine)
+    session_local = sync_sessions
     with session_local() as s:
         owner = User(email="phone@example.com", password_hash="x", is_active=True)
         s.add(owner)

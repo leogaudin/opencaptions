@@ -4,11 +4,23 @@ import SwiftUI
 /// screen publishes the action it can do (nothing, where it cannot) and the menu item reads it.
 extension FocusedValues {
     /// Choose a video file to import (the project list).
-    @Entry var importVideo: (@MainActor () -> Void)?
+    @Entry var importVideo: MenuAction?
     /// Save the captioned video (an open project).
-    @Entry var exportVideo: (@MainActor () -> Void)?
+    @Entry var exportVideo: MenuAction?
     /// Play or pause the video (an open project).
-    @Entry var togglePlayback: (@MainActor () -> Void)?
+    @Entry var togglePlayback: MenuAction?
+}
+
+/// An action a screen offers the menu bar. One is equal to any other: it reaches the screen's state
+/// through references (its `@State`, its models), so a newer copy does what the older one did, and a
+/// screen publishing it again on every update does not make the menu bar redraw. Whether there is
+/// one at all (the item enabled or not) is what changes.
+struct MenuAction: Equatable {
+    let perform: @MainActor () -> Void
+
+    static func == (_: MenuAction, _: MenuAction) -> Bool { true }
+
+    @MainActor func callAsFunction() { perform() }
 }
 
 #if os(macOS)

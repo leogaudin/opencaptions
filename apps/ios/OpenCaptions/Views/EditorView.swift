@@ -58,8 +58,8 @@ struct EditorView: View {
         .hidesTabBar()
         .hidesStatusBar(fullScreen)
         // What the Mac's menus can do here, and the Space bar (when no text field is taking the typing).
-        .focusedSceneValue(\.exportVideo, { showSaveOptions = true })
-        .focusedSceneValue(\.togglePlayback, { playback.toggle() })
+        .focusedSceneValue(\.exportVideo, MenuAction { showSaveOptions = true })
+        .focusedSceneValue(\.togglePlayback, MenuAction { playback.toggle() })
         .focusable()
         .focused($keyboardFocus)
         .focusEffectDisabled()

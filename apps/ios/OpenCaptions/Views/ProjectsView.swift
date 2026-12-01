@@ -528,8 +528,7 @@ private struct VideoFileImport: ViewModifier {
     let load: (URL) -> Void
 
     func body(content: Content) -> some View {
-        var action: (@MainActor () -> Void)?
-        if canImport { action = { show = true } }
+        let action = canImport ? MenuAction { show = true } : nil
         return content
             .fileImporter(isPresented: $show, allowedContentTypes: [.movie]) { result in
                 if case .success(let url) = result { load(url) }

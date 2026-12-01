@@ -15,11 +15,9 @@ from typing import Any
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+from sqlalchemy.orm import Session, sessionmaker
 
-from app.models import Base, Job, Project, User
+from app.models import Job, Project, User
 from app.models.schemas import StyleConfig
 from app.services.render_backend import RenderResult
 from app.services.render_formats import compute_render_hash
@@ -76,16 +74,12 @@ class TestOffsetChangesRenderHash:
 # 3a. Offset reaches the engine request body + output key
 
 
-def _run_render_video(monkeypatch: pytest.MonkeyPatch, offset_ms: int) -> dict[str, Any]:
+def _run_render_video(
+    monkeypatch: pytest.MonkeyPatch, factory: sessionmaker[Session], offset_ms: int
+) -> dict[str, Any]:
     """Run render_video against an in-memory SQLite DB with all I/O stubbed, and
     return the JSON body POSTed to the engine."""
     from app.tasks import render as render_task
-
-    engine = create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
-    )
-    Base.metadata.create_all(engine)
-    factory = sessionmaker(engine, expire_on_commit=False)
 
     with factory() as s:
         owner = User(email="o@example.com", password_hash="x", is_active=True)
@@ -138,9 +132,9 @@ def _run_render_video(monkeypatch: pytest.MonkeyPatch, offset_ms: int) -> dict[s
 
 
 def test_render_request_carries_the_stored_transcript_and_the_offset(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, sync_sessions: sessionmaker[Session]
 ) -> None:
-    body = _run_render_video(monkeypatch, 1000)
+    body = _run_render_video(monkeypatch, sync_sessions, 1000)
     # The engine applies the offset; the transcript goes as stored.
     w0 = body["transcript"]["segments"][0]["words"][0]
     assert (w0["start"], w0["end"]) == (1.0, 1.5)
@@ -153,17 +147,19 @@ def test_render_request_carries_the_stored_transcript_and_the_offset(
 
 
 def test_render_request_names_where_the_engine_reads_its_fallback_fonts(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, sync_sessions: sessionmaker[Session]
 ) -> None:
     """The engine works the families out itself: the request only says where to read them."""
-    body = _run_render_video(monkeypatch, 0)
+    body = _run_render_video(monkeypatch, sync_sessions, 0)
     assert "/api/v1/jobs/" in body["font_base_url"] and body["font_base_url"].endswith("/fonts")
     assert body["progress_token"] == "tok"
     assert "fallback_fonts" not in body and "fallback_font_urls" not in body
 
 
-def test_render_request_zero_offset(monkeypatch: pytest.MonkeyPatch) -> None:
-    body = _run_render_video(monkeypatch, 0)
+def test_render_request_zero_offset(
+    monkeypatch: pytest.MonkeyPatch, sync_sessions: sessionmaker[Session]
+) -> None:
+    body = _run_render_video(monkeypatch, sync_sessions, 0)
     assert body["caption_offset_ms"] == 0
     assert body["output_key"].endswith(f"{_expected_hash(0)}.mp4")
 

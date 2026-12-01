@@ -55,14 +55,14 @@ const demoPage: Plugin = {
 };
 
 export default defineConfig({
-  root: __dirname,
+  root: import.meta.dirname,
   publicDir: "demo-public",
   plugins: [demoAsIndex, demoPage, react(), tailwindcss()],
-  resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
   server: { host: true, port: 5174 },
   build: {
     outDir: "dist-demo",
     sourcemap: false,
-    rollupOptions: { input: path.resolve(__dirname, "demo.html") },
+    rollupOptions: { input: path.resolve(import.meta.dirname, "demo.html") },
   },
 });

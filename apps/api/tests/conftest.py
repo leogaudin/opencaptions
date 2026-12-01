@@ -13,14 +13,17 @@ isolation can be asserted directly.
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Iterator
 from typing import Any
 from uuid import UUID, uuid4
 
 import fakeredis.aioredis
+import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import create_engine
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.api.deps import db_session
@@ -44,6 +47,19 @@ _MINIMAL_TRANSCRIPT: dict[str, Any] = {
         }
     ],
 }
+
+
+@pytest.fixture
+def sync_sessions() -> Iterator[sessionmaker[Session]]:
+    """In-memory SQLite on the synchronous path the Celery tasks write through, for one test."""
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    Base.metadata.create_all(engine)
+    try:
+        yield sessionmaker(engine, expire_on_commit=False)
+    finally:
+        engine.dispose()
 
 
 @pytest_asyncio.fixture

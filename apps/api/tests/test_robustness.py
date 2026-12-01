@@ -9,7 +9,7 @@ from uuid import UUID
 
 import pytest
 from sqlalchemy import select
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.core import task_limits
 from app.models import Job, Project, User
@@ -76,18 +76,11 @@ def test_a_task_carries_its_own_limits() -> None:
 
 
 @pytest.mark.parametrize("final", ["cancelled", "failed", "completed"])
-def test_a_finished_job_is_not_brought_back_by_its_task(final: str) -> None:
+def test_a_finished_job_is_not_brought_back_by_its_task(
+    final: str, sync_sessions: sessionmaker[Session]
+) -> None:
     """A task that was cancelled still reports 'running' and 'completed' as it winds down."""
-    from sqlalchemy import create_engine
-    from sqlalchemy.pool import StaticPool
-
-    from app.models import Base
-
-    engine = create_engine(
-        "sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False}
-    )
-    Base.metadata.create_all(engine)
-    sessions = sessionmaker(engine, expire_on_commit=False)
+    sessions = sync_sessions
     with sessions() as s:
         user = User(email="t@example.com", password_hash="x", is_active=True)
         s.add(user)
