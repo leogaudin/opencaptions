@@ -7,10 +7,7 @@ import type { AppSettingsResponse, ModelOption } from "@/types";
  * The list is the server's, which offers what the iPhone app does. A custom server default
  * (`DEFAULT_MODEL`) outside it is added in front, so the choice shown is the one in force.
  */
-export function modelsWithDefault(
-  models: ModelOption[],
-  defaultModel: string,
-): ModelOption[] {
+export function modelsWithDefault(models: ModelOption[], defaultModel: string): ModelOption[] {
   // An empty list is the server saying "no choice here" (hosted mode); a
   // synthetic default entry would turn that into a one-item picker.
   if (models.length === 0) return [];
