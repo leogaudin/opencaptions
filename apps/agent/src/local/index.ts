@@ -89,12 +89,10 @@ export function geometry(
   source: Pick<VideoInfo, "width" | "height" | "fps">,
   save: Pick<SaveOptions, "resolution" | "frame_rate">,
 ): { width: number; height: number; fps: number } {
-  let { width, height } = source;
+  // The source's own size is made even too: an encoder refuses an odd one (a 1001-wide clip).
   const target = SHORT_SIDES[save.resolution ?? "original"];
-  const short = Math.min(width, height);
-  if (target && target !== short) {
-    [width, height] = [even((width * target) / short), even((height * target) / short)];
-  }
+  const scale = target ? target / Math.min(source.width, source.height) : 1;
+  const [width, height] = [even(source.width * scale), even(source.height * scale)];
   const fps = FRAME_RATES[save.frame_rate ?? "original"] ?? Math.max(1, Math.min(60, source.fps));
   return { width, height, fps: round(fps) };
 }

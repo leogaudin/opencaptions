@@ -252,10 +252,10 @@ def resolve_render_inputs(
     """
     options = options or RenderOptions()
     width, height, fps = _source_geometry(project)
+    # The source's own size is made even too: an encoder refuses an odd one (a 1001-wide clip).
     target = _SHORT_SIDES.get(options.resolution)
-    if target and target != min(width, height):
-        scale = target / min(width, height)
-        width, height = _even(width * scale), _even(height * scale)
+    scale = target / min(width, height) if target else 1.0
+    width, height = _even(width * scale), _even(height * scale)
     fps = _FRAME_RATES.get(options.frame_rate, fps)
 
     style_config = (

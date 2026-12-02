@@ -119,14 +119,22 @@ extension EngineSuites {
             #expect(ExportKey.hash(for: p, options: ExportOptions(codec: .h264)) == ExportKey.hash(for: p, options: ExportOptions(codec: .hevc)))
         }
 
-        @Test func anySizeCanBeAskedForAndIsAlwaysEven() {
-            let options = { (r: ExportOptions.Resolution) in ExportOptions(resolution: r) }
-            #expect(options(.original).outputSize(width: 1080, height: 1920) == (1080, 1920))
-            #expect(options(.p720).outputSize(width: 1080, height: 1920) == (720, 1280))
-            #expect(options(.p720).outputSize(width: 1920, height: 1080) == (1280, 720), "sideways")
-            #expect(options(.p1080).outputSize(width: 720, height: 1280) == (1080, 1920), "upscaled")
-            #expect(options(.p2160).outputSize(width: 256, height: 144) == (3840, 2160), "a 144p video at 4K")
-            #expect(options(.p720).outputSize(width: 1000, height: 1777) == (720, 1278), "even")
+        private struct Sizes: Decodable {
+            struct Case: Decodable {
+                let name: String
+                let source: [Double]
+                let resolution: String
+                let expected: [Int]
+            }
+            let cases: [Case]
+        }
+
+        @Test func anySizeCanBeAskedForAndIsAlwaysEvenAsTheServerHasIt() throws {
+            for c in try Repo.shared("output-sizes.json", as: Sizes.self).cases {
+                let resolution = try #require(ExportOptions.Resolution(rawValue: c.resolution == "original" ? "original" : "p\(c.resolution)"))
+                let size = ExportOptions(resolution: resolution).outputSize(width: Int(c.source[0]), height: Int(c.source[1]))
+                #expect([size.width, size.height] == Array(c.expected.prefix(2)), "\(c.name)")
+            }
             // Smallest first, the video's own size (.original) in its place among the others.
             #expect(ExportOptions.Resolution.available(forShortSide: 1080) == [.p720, .original, .p2160])
             #expect(ExportOptions.Resolution.available(forShortSide: 2160) == [.p720, .p1080, .original])

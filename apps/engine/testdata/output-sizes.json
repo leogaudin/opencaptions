@@ -1,0 +1,18 @@
+{
+  "about": "The size and frame rate a video is saved at, from its own (width, height, fps) and the choices: the size is the short side asked for with the other scaled to match, or the source's own, and both sides are made even, as 4:2:0 encoders need; the frame rate is the one asked for, or the source's within 1 to 60, whole. The server, the agent and the app (its size: its frames keep the source's own timing) are held to it.",
+  "cases": [
+    { "name": "landscape 4K at 1080", "source": [3840, 2160, 59.94], "resolution": "1080", "frame_rate": "original", "expected": [1920, 1080, 60] },
+    { "name": "upright at 720", "source": [1080, 1920, 30], "resolution": "720", "frame_rate": "original", "expected": [720, 1280, 30] },
+    { "name": "upright made larger", "source": [1080, 1920, 30], "resolution": "2160", "frame_rate": "original", "expected": [2160, 3840, 30] },
+    { "name": "a size it already is", "source": [1080, 1080, 30], "resolution": "1080", "frame_rate": "original", "expected": [1080, 1080, 30] },
+    { "name": "small, made 4K", "source": [640, 360, 24], "resolution": "2160", "frame_rate": "original", "expected": [3840, 2160, 24] },
+    { "name": "odd at its own size", "source": [1001, 1335, 30], "resolution": "original", "frame_rate": "original", "expected": [1000, 1334, 30] },
+    { "name": "odd at 720", "source": [1001, 1335, 30], "resolution": "720", "frame_rate": "original", "expected": [720, 960, 30] },
+    { "name": "odd made larger", "source": [1001, 1335, 30], "resolution": "1080", "frame_rate": "original", "expected": [1080, 1440, 30] },
+    { "name": "odd width only", "source": [853, 480, 30], "resolution": "original", "frame_rate": "original", "expected": [852, 480, 30] },
+    { "name": "a higher frame rate", "source": [1920, 1080, 25], "resolution": "original", "frame_rate": "60", "expected": [1920, 1080, 60] },
+    { "name": "a lower frame rate", "source": [1920, 1080, 59.94], "resolution": "original", "frame_rate": "30", "expected": [1920, 1080, 30] },
+    { "name": "NTSC kept, whole", "source": [1920, 1080, 29.97], "resolution": "original", "frame_rate": "original", "expected": [1920, 1080, 30] },
+    { "name": "too fast a source", "source": [1920, 1080, 120], "resolution": "original", "frame_rate": "original", "expected": [1920, 1080, 60] }
+  ]
+}

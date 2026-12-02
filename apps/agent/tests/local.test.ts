@@ -9,6 +9,7 @@ import { copyFile, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import type { SaveOptions } from "../src/captions.ts";
 import { Scene, type Word } from "../src/engine.ts";
 import { geometry, localCaptioner } from "../src/local/index.ts";
 import { probe } from "../src/local/media.ts";
@@ -89,21 +90,22 @@ test("a window that comes back empty though it is not quiet is decoded again in 
   );
 });
 
-test("the output's size and frame rate are decided as the API decides them", () => {
-  const uhd = { width: 3840, height: 2160, fps: 59.94 };
-  assert.deepEqual(geometry(uhd, { resolution: "1080" }), { width: 1920, height: 1080, fps: 60 });
-  const vertical = { width: 1080, height: 1920, fps: 30 };
-  assert.equal(geometry(vertical, { resolution: "720" }).width, 720);
-  assert.deepEqual(geometry(vertical, { resolution: "2160" }), {
-    width: 2160,
-    height: 3840,
-    fps: 30,
-  });
-  const odd = geometry({ width: 1001, height: 1335, fps: 30 }, { resolution: "720" });
-  assert.ok(odd.width % 2 === 0 && odd.height % 2 === 0);
-  assert.equal(geometry(uhd, { frame_rate: "30" }).fps, 30);
-  assert.equal(geometry({ ...vertical, fps: 25 }, { frame_rate: "60" }).fps, 60);
-  assert.deepEqual(geometry(vertical, {}), vertical, "original is the source's own");
+test("the output's size and frame rate are the shared cases, as the server decides them", async () => {
+  const shared = new URL("../../engine/testdata/output-sizes.json", import.meta.url);
+  const { cases } = JSON.parse(await readFile(shared, "utf8")) as {
+    cases: {
+      name: string;
+      source: [number, number, number];
+      resolution: SaveOptions["resolution"];
+      frame_rate: SaveOptions["frame_rate"];
+      expected: [number, number, number];
+    }[];
+  };
+  for (const c of cases) {
+    const [width, height, fps] = c.source;
+    const out = geometry({ width, height, fps }, c);
+    assert.deepEqual([out.width, out.height, out.fps], c.expected, c.name);
+  }
 });
 
 test("a video is captioned on this computer, fixed and saved again, beside the source", async () => {

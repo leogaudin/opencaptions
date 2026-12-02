@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 from uuid import UUID
@@ -35,23 +37,22 @@ class _Project:
         self.transcript = self.transcript or _TRANSCRIPT
 
 
-def test_the_size_is_the_short_side_and_may_be_larger_than_the_source() -> None:
-    p = _Project()
-    out = resolve_render_inputs(p, RenderOptions(resolution="1080"))
-    assert (out.width, out.height) == (1920, 1080)
-    vertical = _Project(video_width=1080, video_height=1920)
-    assert (resolve_render_inputs(vertical, RenderOptions(resolution="720")).width) == 720
-    larger = resolve_render_inputs(vertical, RenderOptions(resolution="2160"))
-    assert (larger.width, larger.height) == (2160, 3840), "a larger size scales the picture up"
-    odd = resolve_render_inputs(
-        _Project(video_width=1001, video_height=1335), RenderOptions(resolution="720")
+_SIZES = json.loads(
+    (Path(__file__).resolve().parents[2] / "engine" / "testdata" / "output-sizes.json").read_text()
+)
+
+
+@pytest.mark.parametrize("case", _SIZES["cases"], ids=lambda c: c["name"])
+def test_the_size_and_frame_rate_are_the_shared_cases(case: dict[str, Any]) -> None:
+    width, height, fps = case["source"]
+    options = RenderOptions(resolution=case["resolution"], frame_rate=case["frame_rate"])
+    out = resolve_render_inputs(
+        _Project(video_width=width, video_height=height, video_fps=fps), options
     )
-    assert odd.width % 2 == 0 and odd.height % 2 == 0
+    assert [out.width, out.height, out.fps] == case["expected"]
 
 
-def test_the_frame_rate_may_be_above_the_sources() -> None:
-    assert resolve_render_inputs(_Project(), RenderOptions(frame_rate="30")).fps == 30
-    assert resolve_render_inputs(_Project(video_fps=25), RenderOptions(frame_rate="60")).fps == 60
+def test_the_choices_are_the_sources_own_and_the_others() -> None:
     assert available_frame_rates(_Project(video_fps=59.94)) == ["original", "30"]
     assert available_frame_rates(_Project(video_fps=29.97)) == ["original", "60"]
     assert available_frame_rates(_Project(video_fps=24)) == ["original", "30", "60"]
