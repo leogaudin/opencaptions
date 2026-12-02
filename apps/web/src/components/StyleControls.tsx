@@ -1,14 +1,14 @@
 /**
  * StyleControls: the caption's look, in tabs as on iOS so that no one page is long: the
- * presets, the text, the background and the animation (each a row of tiles the engine drew,
- * in the caption's current look), the outline and shadow, and the timing.
+ * presets, the text, the background, the animation and the blend (each a row of tiles the engine
+ * drew, in the caption's current look), the outline and shadow, and the timing.
  *
  * Continuous controls (colours, most sliders) route through a rAF-throttled
  * setter so dragging re-lays out the preview at most once a frame.
  * Discrete controls dispatch immediately: there is nothing to coalesce.
  */
 
-import { Clock, PenLine, Sparkles, Square, Type, Wand2 } from "lucide-react";
+import { Blend, Clock, PenLine, Sparkles, Square, Type, Wand2 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { CaptionOffsetControl } from "@/components/CaptionOffsetControl";
 import { FontPicker } from "@/components/FontPicker";
@@ -28,6 +28,8 @@ import {
   ANIMATIONS,
   BACKGROUND_NAMES,
   BACKGROUNDS,
+  BLEND_NAMES,
+  BLENDS,
   CASE_NAMES,
   CASES,
   MAX_HIGHLIGHT_COLORS,
@@ -43,6 +45,7 @@ const TABS = [
   { id: "background", label: msg("Background"), icon: Square },
   { id: "animation", label: msg("Animation"), icon: Wand2 },
   { id: "outline", label: msg("Outline"), icon: PenLine },
+  { id: "blend", label: msg("Blend"), icon: Blend },
   { id: "timing", label: msg("Timing"), icon: Clock },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -95,6 +98,7 @@ export function StyleControls() {
       {tab === "outline" && (
         <OutlinePanel style={style} setStyle={setStyle} throttled={setStyleThrottled} />
       )}
+      {tab === "blend" && <BlendPanel style={style} setStyle={setStyle} />}
       {tab === "timing" && <CaptionOffsetControl />}
     </div>
   );
@@ -337,6 +341,35 @@ function AnimationPanel({ style, setStyle }: { style: StyleConfig; setStyle: Set
           if (animation) setStyle({ animation });
         }}
       />
+    </Panel>
+  );
+}
+
+function BlendPanel({ style, setStyle }: { style: StyleConfig; setStyle: Setter }) {
+  const t = useT();
+  const tiles = useLookPreviews(
+    BLENDS.map((blend) => ({ id: blend, config: { ...style, blend } })),
+    lookKey(style, "blend"),
+  );
+  return (
+    <Panel>
+      <TileStrip
+        testIdPrefix="blend"
+        tiles={BLENDS.map((b) => ({
+          id: b,
+          label: t(BLEND_NAMES[b]),
+          image: tiles?.[b],
+          swatch: { ...style, blend: b },
+        }))}
+        activeId={style.blend}
+        onPick={(id) => {
+          const blend = BLENDS.find((b) => b === id);
+          if (blend) setStyle({ blend });
+        }}
+      />
+      <p className="text-muted-foreground">
+        {t("The captions' colours mix with the video's. A video saved with a blend is SDR.")}
+      </p>
     </Panel>
   );
 }

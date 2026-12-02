@@ -1,32 +1,23 @@
 /**
  * What each preset looks like, drawn by the engine: the code that draws the preview and the
  * export, so a tile cannot disagree with the result, in the preset's own font, colours and
- * highlight. The same approach as the iOS app's preset tiles.
- *
- * A sample caption is laid out in a phone-shaped frame (style sizes are tuned to a tall frame,
- * so a short one would make the text tiny) and the band around the caption is kept. Every tile
- * is drawn at one size: applying a preset keeps the user's own size, so the tiles compare looks.
+ * highlight. The engine draws the iOS app's tiles too, so both show the same one.
  */
 import { useEffect, useState } from "react";
 import { type CaptionRenderer, createCaptionRenderer } from "@/lib/engine";
 import type { BuiltinPreset } from "@/lib/presets";
-import { STEP, sample, WORDS } from "@/lib/tileSample";
 import type { StyleConfig } from "@/types";
 
 /**
  * The plain card a tile sits on, the same dark in light and dark mode: captions are mostly white,
- * so they need a dark ground to be seen in both. (Paper, which has dark text, brings its own pill.)
+ * so they need a dark ground to be seen in both. (Paper, which has dark text, brings its own pill;
+ * a look that blends is drawn over the card and a light half, by the engine.)
  */
 export const TILE_CARD = "#232736";
-/** The light half of an inverting look's tile. */
-const INVERT_GROUND = "#F2EEE6";
 
-const FRAME = { width: 540, height: 960 };
-const CROP = { x: 90, y: 380, width: 360, height: 200 };
-const TILE_FONT_SIZE = 64;
 let shared: Promise<CaptionRenderer> | null = null;
 
-/** One engine for every tile; the scenes it draws are set and drawn without waiting in between. */
+/** One engine for every tile. */
 function renderer(): Promise<CaptionRenderer> {
   shared ??= createCaptionRenderer();
   shared.catch(() => {
@@ -39,62 +30,22 @@ function renderer(): Promise<CaptionRenderer> {
 export interface Look {
   id: string;
   config: StyleConfig;
-  /** The words: the tile's three by default. */
-  words?: readonly string[];
 }
 
-/** Tiles for any looks, by id: a sample caption drawn in each by the engine. */
+/** Tiles for any looks, by id, as image URLs. */
 export async function drawLooks(looks: readonly Look[]): Promise<Record<string, string>> {
   const engine = await renderer();
   await Promise.all([...new Set(looks.map((l) => l.config.font))].map((f) => engine.loadFont(f)));
-  const full = document.createElement("canvas");
-  full.width = FRAME.width;
-  full.height = FRAME.height;
-  const crop = document.createElement("canvas");
-  crop.width = CROP.width;
-  crop.height = CROP.height;
-  const fullCtx = full.getContext("2d");
-  const cropCtx = crop.getContext("2d");
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
   const out: Record<string, string> = {};
-  if (!fullCtx || !cropCtx) return out;
+  if (!ctx) return out;
   for (const look of looks) {
-    const words = look.words ?? WORDS;
-    // The middle word is being spoken: the highlight and the animation are in view.
-    const at = STEP * (words.length / 2);
-    engine.setScene({
-      transcript: sample(words),
-      style: {
-        ...look.config,
-        font_size: TILE_FONT_SIZE,
-        position_x: 0.5,
-        position_y: 0.5,
-        // A tile shows the look, centred in its frame: a block held by its left or right edge would
-        // start at the middle of it and run off the side.
-        align: look.config.align === "justify" ? "justify" : "center",
-        words_per_line: words.length,
-      },
-      width: FRAME.width,
-      height: FRAME.height,
-      caption_offset_ms: 0,
-    });
-    // A new scene's first frame is the whole frame.
-    const update = engine.render(at);
-    if (!update) continue;
-    fullCtx.clearRect(0, 0, FRAME.width, FRAME.height);
-    fullCtx.putImageData(update.image, 0, update.top);
-    cropCtx.clearRect(0, 0, CROP.width, CROP.height);
-    const inverts = look.config.blend === "invert";
-    if (inverts) {
-      // A look that inverts what is under it is shown over something to invert: light, then dark.
-      cropCtx.fillStyle = TILE_CARD;
-      cropCtx.fillRect(0, 0, CROP.width, CROP.height);
-      cropCtx.fillStyle = INVERT_GROUND;
-      cropCtx.fillRect(0, 0, CROP.width / 2, CROP.height);
-      cropCtx.globalCompositeOperation = "difference";
-    }
-    cropCtx.drawImage(full, CROP.x, CROP.y, CROP.width, CROP.height, 0, 0, CROP.width, CROP.height);
-    cropCtx.globalCompositeOperation = "source-over";
-    out[look.id] = crop.toDataURL("image/png");
+    const tile = engine.tile(look.config);
+    canvas.width = tile.width;
+    canvas.height = tile.height;
+    ctx.putImageData(tile, 0, 0);
+    out[look.id] = canvas.toDataURL("image/png");
   }
   return out;
 }

@@ -207,6 +207,27 @@ remove, on both editors).
 - A single shape (the sliding box, the bar) is the primary.
 - A sweep runs through all of them as a gradient across the line.
 
+### Blend
+
+- `blend` is how the caption's colours mix with the video under it: Photoshop's layer blend modes (Darken,
+  Multiply, Lighten, Screen, Color Dodge, Overlay, Hard Light, Difference, Exclusion), by the W3C's
+  formulas, in gamma-encoded sRGB. The engine draws the caption the same whatever the blend; every host lays it
+  down: the render server and the agent with FFmpeg (`encode::plan`: the band of the video is cropped, blended
+  with the caption's colours by FFmpeg's `blend` filter, and laid back through the caption's coverage), the app's
+  export with Core Image (`CIImage.laid(over:blend:)`), and the previews with CSS `mix-blend-mode` and a layer's
+  `compositingFilter`.
+- `testdata/blends.json` gives what each mode makes of a caption pixel over a video pixel. The engine's tile
+  blending (tiny-skia), FFmpeg (the agent's tests run the real plan), and Core Image and Core Animation (the
+  Kit's tests) are held to it. Soft Light is left out because FFmpeg's differs from the W3C's, Color Burn
+  because Core Animation's darkens a half-covered pixel far past it, and Hue, Saturation, Color and
+  Luminosity because FFmpeg has none.
+- A blend is laid in SDR: an HDR source is tone-mapped for it, as for a codec that cannot carry HDR. Over a
+  green screen the caption is drawn as usual. The app never blends a video that carries the free tier's mark,
+  which Multiply would hide, so the blends are Pro there.
+- Normal compositing is in gamma-encoded sRGB too, everywhere: a caption's half-transparent box is the same
+  grey on the server, in the browser and in the app's export (Core Image works in linear light, so the export
+  converts the frame and the caption around the compositing).
+
 ### Presets and tiles
 
 - **Presets** are data (see [Data](./architecture.md#data)). Among them: Purple Punch (a box that slides between
@@ -214,10 +235,12 @@ remove, on both editors).
   extrusion with a little shading), Boom (the word being said grows and is drawn over its neighbours), Plain,
   Typewriter, Handwritten (a marker stroke laid under the words as they are said), Poster (a stack of rows scaled to
   one width) and Title Card (condensed bold serif capitals flush left on a sharp black box).
-- **Tiles.** The preset tiles, and the choices in the Background and Animation tabs, are drawn by the engine
-  (`CaptionEngine.samples`: the same drawing as the preview and the export, in a phone-shaped frame, cropped to the
-  band around the caption), so each shows its real font, colours and highlight, each in a scene of its own, so the
-  preview's is not disturbed. A background with no opacity is given a visible one when chosen.
+- **Tiles.** The preset tiles, and the choices in the Background, Animation and Blend tabs, are drawn by the
+  engine in one call (`tile::tile`, `oc_tile`) for the web and the app alike: a sample caption at one size,
+  centred in a phone-shaped frame and cropped to the band around it, while its middle word is said. Each shows its
+  real font, colours and highlight, and the preview's scene is not touched. A look that blends is laid over the
+  card the editors show tiles on and a light half beside it, so the tile shows what it does to lights and darks.
+  A background with no opacity is given a visible one when chosen.
 
 ## Fonts
 
@@ -242,8 +265,8 @@ One C ABI for every caller, prefixed `oc_` and declared in `include/opencaptions
 and the exports in step.
 
 - Inputs are byte buffers from `oc_alloc`; outputs land in a result buffer.
-- Fonts are one book per process and a scene is a handle, so a preview, the tiles and the word card (one
-  WebAssembly module on the web page) each hold their own.
+- Fonts are one book per process and a scene is a handle, so a preview and the word card (one WebAssembly
+  module on the web page) each hold their own; a tile is drawn in a call of its own.
 - Calls may come from any thread (a Swift actor hops between them) but the caller serializes them.
 
 ## The render server

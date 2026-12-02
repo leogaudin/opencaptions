@@ -212,41 +212,18 @@ public actor CaptionEngine {
         use(try newScene(ptr, len))
     }
 
-    /// One frame per style of `words`, as they look while the middle word is spoken: what a style
-    /// picker shows. The same drawing as the preview and the export, so a tile cannot disagree with
-    /// the result. Each is drawn in a scene of its own, so a preview open at the same time carries on
-    /// unaffected. Fonts must have been made available (`ensureFont`) already.
-    public func samples(
-        of styles: [StyleConfig], words: [String], width: Int, height: Int
-    ) -> [CaptionFrame?] {
-        let step = 0.4
-        let spoken = words.enumerated().map { i, text in
-            Word(text: text, start: Double(i) * step, end: Double(i + 1) * step)
-        }
-        let transcript = Transcript(
-            language: "en", languageDetection: .manual, duration: Double(words.count) * step,
-            segments: [
-                TranscriptSegment(
-                    id: "sample", words: spoken, start: 0, end: Double(words.count) * step,
-                    text: words.joined(separator: " "))
-            ])
-        let middle = (Double(words.count) / 2).rounded(.down) * step + step / 2
+    /// A tile per style: a sample caption in it, as the engine draws the web's too, and a look that
+    /// blends laid over the card and its light half (`tile::tile`). The same drawing as the preview and the
+    /// export, so a tile cannot disagree with the result, and no scene of the editor's is touched. Fonts must
+    /// have been made available (`ensureFont`) already.
+    public func tiles(of styles: [StyleConfig]) -> [CaptionFrame?] {
+        struct Input: Encodable { let style: StyleConfig }
         return styles.map { style in
-            var style = style
-            style.positionX = 0.5
-            style.positionY = 0.5
-            // A tile shows the look centred in its frame: a block held by its left or right edge would
-            // start at the middle of it and run off the side.
-            if style.align != .justify { style.align = .center }
-            style.wordsPerLine = max(style.wordsPerLine, words.count)
-            guard
-                let tile = try? newScene(
-                    SceneInput(
-                        transcript: transcript, style: style, width: width, height: height, captionOffsetMs: 0,
-                        watermark: nil))
-            else { return nil }
-            defer { oc_scene_free(tile) }
-            return frame(of: tile, at: middle)
+            guard let (ptr, len) = try? put(json: Input(style: style)) else { return nil }
+            let width = Int(oc_tile(ptr, len))
+            guard width > 0 else { return nil }
+            let rgba = result()
+            return CaptionFrame(width: width, height: rgba.count / 4 / width, rgba: rgba)
         }
     }
 

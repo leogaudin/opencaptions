@@ -127,17 +127,6 @@ pub(super) fn overlaps(a: IntRect, b: IntRect) -> bool {
     a.intersect(&b).is_some()
 }
 
-/// Every covered pixel of `r` in straight-alpha `out` made white, its coverage kept.
-pub(super) fn whiten(out: &mut [u8], r: IntRect, width: u32) {
-    for span in rows(r, width) {
-        for p in out[span].as_chunks_mut::<4>().0 {
-            if p[3] > 0 {
-                p[..3].fill(255);
-            }
-        }
-    }
-}
-
 /// Copies `r` of a premultiplied frame into straight-alpha RGBA.
 pub(super) fn unpremultiply(src: &[u8], out: &mut [u8], r: IntRect, width: u32) {
     for span in rows(r, width) {

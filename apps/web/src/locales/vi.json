@@ -406,5 +406,16 @@
   "Embers": "Than hồng",
   "Shatter": "Vỡ vụn",
   "Spray": "Phun sơn",
-  "Resolve": "Hiện rõ"
+  "Resolve": "Hiện rõ",
+  "Blend": "Hòa trộn",
+  "Darken": "Tối hơn",
+  "Multiply": "Nhân",
+  "Lighten": "Sáng hơn",
+  "Screen": "Màn hình",
+  "Color Dodge": "Né màu",
+  "Overlay": "Phủ",
+  "Hard Light": "Ánh sáng gắt",
+  "Difference": "Hiệu số",
+  "Exclusion": "Loại trừ",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Màu của phụ đề hòa với màu của video. Video được lưu khi có hòa trộn sẽ ở dạng SDR."
 }

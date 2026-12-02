@@ -20,6 +20,9 @@ test.describe("Caption style tabs", () => {
 
     await page.getByTestId("style-tab-timing").click();
     await expect(page.getByTestId("caption-offset-control")).toBeVisible();
+
+    await page.getByTestId("style-tab-blend").click();
+    await expect(page.getByTestId("blend-strip")).toBeVisible();
   });
 
   test("a background and an animation are picked from tiles", async ({ page }) => {
@@ -35,5 +38,19 @@ test.describe("Caption style tabs", () => {
     const pop = page.getByTestId("animation-word_pop");
     await pop.click();
     await expect(pop).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("a blend is picked from tiles, and the preview is laid over the video with it", async ({
+    page,
+  }) => {
+    const canvas = page.getByTestId("caption-preview").locator("canvas");
+    await expect(canvas).toHaveCSS("mix-blend-mode", "normal");
+    await page.getByTestId("style-tab-blend").click();
+    await expect(page.getByTestId("blend-normal")).toHaveAttribute("aria-pressed", "true");
+    const dodge = page.getByTestId("blend-color_dodge");
+    await dodge.click();
+    await expect(dodge).toHaveAttribute("aria-pressed", "true");
+    // CSS names the engine's modes in kebab case.
+    await expect(canvas).toHaveCSS("mix-blend-mode", "color-dodge");
   });
 });

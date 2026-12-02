@@ -17,17 +17,16 @@ extension EngineSuites {
                 captionOffsetMs: offsetMs)
         }
 
-        @Test func sampleFramesDrawEachStyleAndLeaveTheSceneInUseAlone() async throws {
+        @Test func tilesDrawEachStyleAndLeaveTheSceneInUseAlone() async throws {
             try await scene()
             let before = try #require(await engine.render(at: 1.0))
             let plain = try Repo.defaultStyle()
-            var big = plain
-            big.highlightColors = ["#FF0000"]
-            big.fontSize = 90
-            let frames = await engine.samples(of: [plain, big], words: ["Make", "it", "pop"], width: 600, height: 300)
+            var red = plain
+            red.highlightColors = ["#FF0000"]
+            let frames = await engine.tiles(of: [plain, red])
             #expect(frames.count == 2)
             let (a, b) = (try #require(frames[0]), try #require(frames[1]))
-            #expect(a.width == 600 && a.height == 300)
+            #expect(a.width == 360 && a.height == 200)
             #expect(a.rgba != b.rgba, "different styles draw differently")
             #expect(a.rgba.contains { $0 != 0 }, "something is drawn")
             // The editor's scene was never touched: the same time is unchanged since its last frame,
@@ -50,20 +49,20 @@ extension EngineSuites {
             #expect(back.loudness == loudness, "it survives saving the project")
         }
 
-        @Test func aSampleOfALeftAlignedLookIsDrawnCentredInItsFrame() async throws {
+        @Test func aTileOfALeftAlignedLookIsDrawnCentredAtOneSize() async throws {
             let centred = try Repo.defaultStyle()
             var left = centred
             left.align = .left
             left.positionX = 0.06
-            let frames = await engine.samples(of: [centred, left], words: ["Make", "it", "pop"], width: 600, height: 300)
+            left.fontSize = 120
+            let frames = await engine.tiles(of: [centred, left])
             #expect(try #require(frames[0]).rgba == (try #require(frames[1])).rgba, "a tile is not held by an edge")
         }
 
         @Test func everyPresetDrawsAndEachIsADifferentLook() async throws {
             try await engine.registerBundledFonts(in: Repo.fonts)
             let presets = try Presets.load(from: Repo.presets)
-            let frames = await engine.samples(
-                of: presets.map(\.config), words: ["Make", "it", "pop"], width: 600, height: 300)
+            let frames = await engine.tiles(of: presets.map(\.config))
             #expect(frames.count == presets.count)
             for (preset, frame) in zip(presets, frames) {
                 #expect(frame?.rgba.contains { $0 != 0 } == true, "\(preset.id) draws something")

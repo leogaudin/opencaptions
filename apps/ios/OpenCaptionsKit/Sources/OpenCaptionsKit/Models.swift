@@ -200,12 +200,44 @@ public enum TextCase: String, Codable, CaseIterable, Sendable {
     case upper
 }
 
-/// How the captions are laid over the video (the engine's `Blend`).
+/// How the captions' colours mix with the video under them: Photoshop's layer blend modes, in its order
+/// (the engine's `Blend`, which says why these and no others). Laid in gamma-encoded sRGB, as
+/// `testdata/blends.json` holds every host to.
 public enum CaptionBlend: String, Codable, CaseIterable, Sendable {
-    /// Drawn over it.
     case normal
-    /// A window in which the video's colours are inverted: the letters' own colours do not count.
-    case invert
+    case darken
+    case multiply
+    case lighten
+    case screen
+    case colorDodge = "color_dodge"
+    case overlay
+    case hardLight = "hard_light"
+    case difference
+    case exclusion
+
+    /// The Core Image filter that lays a picture over another this way.
+    public var coreImageFilter: String {
+        switch self {
+        case .normal: "CISourceOverCompositing"
+        case .darken: "CIDarkenBlendMode"
+        case .multiply: "CIMultiplyBlendMode"
+        case .lighten: "CILightenBlendMode"
+        case .screen: "CIScreenBlendMode"
+        case .colorDodge: "CIColorDodgeBlendMode"
+        case .overlay: "CIOverlayBlendMode"
+        case .hardLight: "CIHardLightBlendMode"
+        case .difference: "CIDifferenceBlendMode"
+        case .exclusion: "CIExclusionBlendMode"
+        }
+    }
+
+    /// The same, as a layer's `compositingFilter`: Core Animation names its filters as Core Image does,
+    /// without the prefix. None for `normal`, a layer's own way.
+    public var compositingFilter: String? {
+        guard self != .normal else { return nil }
+        let name = coreImageFilter.dropFirst(2)
+        return name.prefix(1).lowercased() + name.dropFirst()
+    }
 }
 
 public enum Background: String, Codable, CaseIterable, Sendable {

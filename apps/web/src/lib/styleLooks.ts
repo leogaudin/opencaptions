@@ -1,5 +1,5 @@
 /**
- * The choices of the style panel's Background and Animation tabs, and how each is applied.
+ * The choices of the style panel's Background, Animation and Blend tabs, and how each is applied.
  * The iOS app's counterpart is `StyleConfig.withBackground` in OpenCaptionsKit.
  */
 import { msg } from "@/lib/i18n";
@@ -76,6 +76,31 @@ export const CASE_NAMES: Record<StyleConfig["text_case"], string> = {
   none: msg("Normal"),
   upper: msg("Uppercase"),
 };
+
+export type Blend = StyleConfig["blend"];
+
+/** The blends, named and ordered as Photoshop's layer blend modes are. */
+export const BLEND_NAMES: Record<Blend, string> = {
+  normal: msg("Normal"),
+  darken: msg("Darken"),
+  multiply: msg("Multiply"),
+  lighten: msg("Lighten"),
+  screen: msg("Screen"),
+  color_dodge: msg("Color Dodge"),
+  overlay: msg("Overlay"),
+  hard_light: msg("Hard Light"),
+  difference: msg("Difference"),
+  exclusion: msg("Exclusion"),
+};
+
+export const BLENDS = Object.keys(BLEND_NAMES) as Blend[];
+
+type Kebab<S extends string> = S extends `${infer A}_${infer B}` ? `${A}-${Kebab<B>}` : S;
+
+/** A blend as CSS's `mix-blend-mode` names it: the same W3C mode, in kebab case. */
+export function cssBlend(blend: Blend): Kebab<Blend> {
+  return blend.replaceAll("_", "-") as Kebab<Blend>;
+}
 
 /** A background with no opacity would show nothing, so choosing one gives it a visible opacity. */
 export const VISIBLE_BACKGROUND_OPACITY = 0.7;

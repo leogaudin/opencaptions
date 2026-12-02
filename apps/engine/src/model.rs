@@ -226,17 +226,40 @@ impl Animation {
     ];
 }
 
-/// How the caption is laid over the video.
+/// How the caption's colours mix with the video under it: Photoshop's layer blend modes, in its
+/// order, as the W3C defines them for CSS and PDF, in gamma-encoded sRGB. The engine draws the
+/// caption the same whatever the blend; each host lays it down this way (FFmpeg on the server and in
+/// the agent, Core Image in the app's export, the browser and Core Animation in the previews), and
+/// over a green screen, where there is no video to mix with, it is drawn over it.
+/// `testdata/blends.json` holds what each gives, for every host's tests.
+///
+/// The modes every one of those hosts computes alike. Soft Light is not one: FFmpeg's differs from
+/// the W3C's over a light caption. Nor is Color Burn: Core Animation's darkens a half-covered pixel
+/// far past the W3C's. Nor are Hue, Saturation, Color and Luminosity: FFmpeg has none.
 #[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum Blend {
     /// Drawn over it.
     #[default]
     Normal,
-    /// A window in which the video's colours are inverted: only where the caption covers counts,
-    /// not its colours, so the engine hands it out white (`Renderer::rgba`) and every host lays it
-    /// down as the video's negative through that coverage. Over a green screen, it is drawn over it.
-    Invert,
+    /// The darker of the two, channel by channel.
+    Darken,
+    /// Darkens: white leaves the video as it is.
+    Multiply,
+    /// The lighter of the two.
+    Lighten,
+    /// Lightens: black leaves the video as it is.
+    Screen,
+    /// Brightens the video by the caption's lightness, saturating it.
+    ColorDodge,
+    /// Multiply over the video's darks and Screen over its lights, its contrast kept.
+    Overlay,
+    /// Multiply where the caption is dark and Screen where it is light.
+    HardLight,
+    /// The difference of the two: white inverts the video, black leaves it.
+    Difference,
+    /// Difference with less contrast: white inverts, mid-grey greys.
+    Exclusion,
 }
 
 #[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]

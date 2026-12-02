@@ -17,6 +17,7 @@ import { previewQueryForSource, probePlaybackSupport } from "@/lib/mediaSupport"
 import { useAttachVideo, useVideo } from "@/lib/playback";
 import { blockAnchor, EDGE_MARGIN } from "@/lib/presets";
 import { videoSource } from "@/lib/sources";
+import { cssBlend } from "@/lib/styleLooks";
 import { useThrottledPatch } from "@/lib/useThrottledPatch";
 import { useEditorStore } from "@/store/editorStore";
 import type { StyleConfig, Transcript } from "@/types";
@@ -294,9 +295,9 @@ function CaptionCanvas({
     <>
       <canvas
         ref={canvas}
-        // An inverting look's picture is white where it covers (the engine's `Blend::Invert`): laid
-        // down as a difference, the video under it is inverted there, as the export does it.
-        style={{ mixBlendMode: scene.style.blend === "invert" ? "difference" : undefined }}
+        // Laid over the video with the look's blend, as the export lays it: CSS names the W3C's
+        // modes as the engine does, in kebab case.
+        style={{ mixBlendMode: cssBlend(scene.style.blend) }}
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
       {guides.x !== null && (

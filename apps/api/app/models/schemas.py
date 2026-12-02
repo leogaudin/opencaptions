@@ -357,10 +357,22 @@ class StyleConfig(BaseModel):
         le=2.0,
         description="How much wider (or narrower, below 1) the letters are drawn than the face",
     )
-    blend: Literal["normal", "invert"] = Field(
+    blend: Literal[
+        "normal",
+        "darken",
+        "multiply",
+        "lighten",
+        "screen",
+        "color_dodge",
+        "overlay",
+        "hard_light",
+        "difference",
+        "exclusion",
+    ] = Field(
         default="normal",
-        description="How the captions are laid over the video: drawn over it, or (invert) as a "
-        "window in which its colours are inverted, the letters' own colours not counting",
+        description="How the captions' colours mix with the video under them, as Photoshop's "
+        "layer blend modes do (white in difference inverts it). A video made with a blend is SDR, "
+        "and a green screen draws the captions over it",
     )
 
     @model_validator(mode="before")

@@ -406,5 +406,16 @@
   "Embers": "Braises",
   "Shatter": "Éclats",
   "Spray": "Bombe",
-  "Resolve": "Netteté"
+  "Resolve": "Netteté",
+  "Blend": "Fusion",
+  "Darken": "Obscurcir",
+  "Multiply": "Produit",
+  "Lighten": "Éclaircir",
+  "Screen": "Superposition",
+  "Color Dodge": "Densité couleur -",
+  "Overlay": "Incrustation",
+  "Hard Light": "Lumière crue",
+  "Difference": "Différence",
+  "Exclusion": "Exclusion",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Les couleurs des sous-titres se mêlent à celles de la vidéo. Une vidéo enregistrée avec une fusion est en SDR."
 }

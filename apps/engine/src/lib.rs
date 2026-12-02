@@ -13,6 +13,7 @@ pub mod model;
 pub mod scene;
 pub mod scripts;
 pub mod subtitles;
+pub mod tile;
 
 pub use fonts::FontBook;
 
@@ -209,6 +210,28 @@ mod abi {
                     handle
                 }
             },
+        }
+    }
+
+    /// A look's tile (`tile::tile`) from a `tile::TileInput` as JSON: its pixels, straight-alpha
+    /// RGBA, left in the result buffer. Returns the tile's width (its height is what the bytes make
+    /// of it), or 0 with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_tile(ptr: *mut u8, len: usize) -> u32 {
+        let drawn = unsafe { read_json::<crate::tile::TileInput>(ptr, len) }
+            .and_then(|input| crate::tile::tile(&lock(&BOOK), input));
+        match drawn {
+            Ok((width, rgba)) => {
+                set_result(rgba);
+                width
+            }
+            Err(reason) => {
+                set_result(reason.into_bytes());
+                0
+            }
         }
     }
 
@@ -739,7 +762,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 34);
+        assert_eq!(exported.len(), 35);
         assert_eq!(exported, declared);
     }
 }

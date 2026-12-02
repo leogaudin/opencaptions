@@ -406,5 +406,16 @@
   "Embers": "Glut",
   "Shatter": "Scherben",
   "Spray": "Spraydose",
-  "Resolve": "Schärfen"
+  "Resolve": "Schärfen",
+  "Blend": "Füllmethode",
+  "Darken": "Abdunkeln",
+  "Multiply": "Multiplizieren",
+  "Lighten": "Aufhellen",
+  "Screen": "Negativ multiplizieren",
+  "Color Dodge": "Farbig abwedeln",
+  "Overlay": "Ineinanderkopieren",
+  "Hard Light": "Hartes Licht",
+  "Difference": "Differenz",
+  "Exclusion": "Ausschluss",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Die Farben der Untertitel mischen sich mit denen des Videos. Ein mit einer Füllmethode gespeichertes Video ist SDR."
 }

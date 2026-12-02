@@ -406,5 +406,16 @@
   "Embers": "불씨",
   "Shatter": "산산조각",
   "Spray": "스프레이",
-  "Resolve": "선명하게"
+  "Resolve": "선명하게",
+  "Blend": "혼합 모드",
+  "Darken": "어둡게 하기",
+  "Multiply": "곱하기",
+  "Lighten": "밝게 하기",
+  "Screen": "스크린",
+  "Color Dodge": "색상 닷지",
+  "Overlay": "오버레이",
+  "Hard Light": "하드 라이트",
+  "Difference": "차이",
+  "Exclusion": "제외",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "자막의 색이 동영상의 색과 섞입니다. 혼합 모드로 저장한 동영상은 SDR입니다."
 }

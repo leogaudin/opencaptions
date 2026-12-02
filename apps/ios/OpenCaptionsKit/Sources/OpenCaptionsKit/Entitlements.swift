@@ -32,6 +32,10 @@ public struct Entitlements: Equatable, Sendable {
 
     public func locks(preset: Preset) -> Bool { !isPro && preset.pro }
 
+    /// Whether a blend is Pro: every one but normal is. A free video carries the mark, which a blend
+    /// could hide, so it is never blended (`ExportOptions.plan`).
+    public func locks(blend: CaptionBlend) -> Bool { !isPro && blend != .normal }
+
     /// Whether saving at this size is Pro: its short side is above 1080 pixels.
     public func locks(resolution: ExportOptions.Resolution, for project: Project) -> Bool {
         guard !isPro, let width = project.videoWidth, let height = project.videoHeight else { return false }

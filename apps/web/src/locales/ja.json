@@ -406,5 +406,16 @@
   "Embers": "残り火",
   "Shatter": "粉砕",
   "Spray": "スプレー",
-  "Resolve": "解像"
+  "Resolve": "解像",
+  "Blend": "描画モード",
+  "Darken": "比較（暗）",
+  "Multiply": "乗算",
+  "Lighten": "比較（明）",
+  "Screen": "スクリーン",
+  "Color Dodge": "覆い焼きカラー",
+  "Overlay": "オーバーレイ",
+  "Hard Light": "ハードライト",
+  "Difference": "差の絶対値",
+  "Exclusion": "除外",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "字幕の色が動画の色と混ざります。描画モードを使って保存した動画は SDR になります。"
 }

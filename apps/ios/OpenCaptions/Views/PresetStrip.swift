@@ -82,12 +82,16 @@ struct ChoiceStrip<Value: Hashable>: View {
     let selection: Value
     let title: (Value) -> LocalizedStringKey
     let images: [Value: CGImage]
+    /// Whether a choice is Pro's, and shown locked.
+    var locked: (Value) -> Bool = { _ in false }
     let pick: (Value) -> Void
 
     var body: some View {
         LazyVGrid(columns: tileColumns, spacing: 10) {
             ForEach(options, id: \.self) { option in
-                StyleTile(title: title(option), image: images[option], active: option == selection) { pick(option) }
+                StyleTile(title: title(option), image: images[option], active: option == selection, locked: locked(option)) {
+                    pick(option)
+                }
             }
         }
     }

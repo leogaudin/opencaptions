@@ -406,5 +406,16 @@
   "Embers": "余烬",
   "Shatter": "碎裂",
   "Spray": "喷漆",
-  "Resolve": "清晰化"
+  "Resolve": "清晰化",
+  "Blend": "混合模式",
+  "Darken": "变暗",
+  "Multiply": "正片叠底",
+  "Lighten": "变亮",
+  "Screen": "滤色",
+  "Color Dodge": "颜色减淡",
+  "Overlay": "叠加",
+  "Hard Light": "强光",
+  "Difference": "差值",
+  "Exclusion": "排除",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "字幕的颜色会与视频的颜色混合。使用混合模式保存的视频为 SDR。"
 }

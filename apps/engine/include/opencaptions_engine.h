@@ -40,10 +40,14 @@ uint32_t oc_has_font(uint8_t *name_ptr, size_t name_len);
 uint32_t oc_add_requested_font(uint8_t *name_ptr, size_t name_len, uint8_t *ptr, size_t len);
 
 /* Drawing. A scene is a handle: oc_scene_new lays one out from JSON and returns it, or 0 with the reason
- * in the result buffer, so a preview, a tile and an export each hold their own. The scene calls below take
+ * in the result buffer, so a preview and an export each hold their own. The scene calls below take
  * it. Fonts are one book for the process. */
 uint32_t oc_scene_new(uint8_t *json_ptr, size_t json_len);
 void oc_scene_free(uint32_t scene);
+/* A look's tile, the sample caption the editors show for a preset or a choice, from JSON {style}:
+ * straight-alpha RGBA left in the result buffer. Returns its width (its height is what the bytes make of
+ * it), or 0 with the reason. */
+uint32_t oc_tile(uint8_t *json_ptr, size_t json_len);
 /* Draws the scene's frame at t seconds; 1 if it changed since the last call. */
 uint32_t oc_render(uint32_t scene, float t);
 /* frame_width x frame_height x 4 bytes of straight-alpha RGBA, valid until the scene is freed. */

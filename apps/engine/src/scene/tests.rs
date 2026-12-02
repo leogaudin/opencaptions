@@ -2084,26 +2084,3 @@ fn weight_shapes_a_variable_face_at_three_weights() {
         "heavier is wider"
     );
 }
-
-#[test]
-fn an_inverting_look_is_handed_out_white_with_its_coverage_kept() {
-    let draw = |patch: serde_json::Value| {
-        let mut r = Renderer::new(Scene::new(&book(), styled("word_highlight", WORDS, patch)));
-        assert!(r.render(0.3));
-        r.rgba().to_vec()
-    };
-    let normal = draw(serde_json::json!({ "text_color": "#FF3300" }));
-    let inverted = draw(serde_json::json!({ "text_color": "#FF3300", "blend": "invert" }));
-    assert!(inverted.iter().any(|&b| b != 0), "something was drawn");
-    for (p, q) in normal
-        .as_chunks::<4>()
-        .0
-        .iter()
-        .zip(inverted.as_chunks::<4>().0)
-    {
-        assert_eq!(p[3], q[3], "the same coverage");
-        if q[3] > 0 {
-            assert_eq!(q[..3], [255, 255, 255], "white wherever it covers");
-        }
-    }
-}

@@ -406,5 +406,16 @@
   "Embers": "Brasas",
   "Shatter": "Añicos",
   "Spray": "Aerosol",
-  "Resolve": "Nitidez"
+  "Resolve": "Nitidez",
+  "Blend": "Fusión",
+  "Darken": "Oscurecer",
+  "Multiply": "Multiplicar",
+  "Lighten": "Aclarar",
+  "Screen": "Trama",
+  "Color Dodge": "Sobreexponer color",
+  "Overlay": "Superponer",
+  "Hard Light": "Luz fuerte",
+  "Difference": "Diferencia",
+  "Exclusion": "Exclusión",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Los colores de los subtítulos se mezclan con los del vídeo. Un vídeo guardado con una fusión es SDR."
 }

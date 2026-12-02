@@ -135,9 +135,9 @@ mounted at a time, so there is one `<video>` and one engine whatever the width.
   never passes through React state: the timeline, playhead and timecode follow the
   element each frame and write to the DOM directly.
 - **Autosave.** Edits are saved 800 ms after the last one; there is no Save button.
-- **Style panel.** In tabs (Presets, Text, Background, Animation, Outline, Timing) so that no
+- **Style panel.** In tabs (Presets, Text, Background, Animation, Outline, Blend, Timing) so that no
   page is long, on iOS and the web alike. The preset tiles are a grid that fills the width and
-  wraps.
+  wraps; the engine draws every tile, for both.
 
 **Look.** The web app and the iOS app share one look (`apps/web/src/index.css` holds the web's
 tokens, `Theme` the iOS app's): a white or near-black page, a surface for cards, a stronger one for

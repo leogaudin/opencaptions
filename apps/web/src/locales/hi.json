@@ -406,5 +406,16 @@
   "Embers": "अंगारे",
   "Shatter": "चकनाचूर",
   "Spray": "स्प्रे",
-  "Resolve": "साफ़ होना"
+  "Resolve": "साफ़ होना",
+  "Blend": "मिश्रण",
+  "Darken": "गहरा करें",
+  "Multiply": "गुणा",
+  "Lighten": "हल्का करें",
+  "Screen": "स्क्रीन",
+  "Color Dodge": "कलर डॉज",
+  "Overlay": "ओवरले",
+  "Hard Light": "हार्ड लाइट",
+  "Difference": "अंतर",
+  "Exclusion": "बहिष्करण",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "कैप्शन के रंग वीडियो के रंगों के साथ मिल जाते हैं। मिश्रण के साथ सहेजा गया वीडियो SDR होता है।"
 }

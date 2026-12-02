@@ -36,82 +36,33 @@ extension EngineSuites {
             ProjectStore(root: FileManager.default.temporaryDirectory.appendingPathComponent("oc-\(UUID().uuidString)"))
         }
 
-        /// The brightest luma in a block of the first frame, as the 10-bit code value.
-        func peakLuma(_ url: URL, rows: Range<Int>, columns: Range<Int>) async throws -> Int {
+        /// The brightest luma in a block of any frame, as a code value of `bits` (10, or 8 for an SDR file): the
+        /// caption fades in, so the first frame is not its brightest.
+        func peakLuma(_ url: URL, rows: Range<Int>, columns: Range<Int>, bits: Int = 10) async throws -> Int {
             let asset = AVURLAsset(url: url)
             let track = try #require(try await asset.loadTracks(withMediaType: .video).first)
             let reader = try AVAssetReader(asset: asset)
+            let format = bits == 10 ? kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
             let output = AVAssetReaderTrackOutput(
-                track: track,
-                outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange])
+                track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: format])
             reader.add(output)
             reader.startReading()
-            let sample = try #require(output.copyNextSampleBuffer())
-            let buffer = try #require(CMSampleBufferGetImageBuffer(sample))
-            CVPixelBufferLockBaseAddress(buffer, .readOnly)
-            defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
-            let stride = CVPixelBufferGetBytesPerRowOfPlane(buffer, 0)
-            let base = CVPixelBufferGetBaseAddressOfPlane(buffer, 0)!
             var peak = 0
-            for y in rows {
-                for x in columns {
-                    let value = base.advanced(by: y * stride + x * 2).loadUnaligned(as: UInt16.self)
-                    peak = max(peak, Int(value >> 6))  // 10 bits, stored left-aligned
+            while let sample = output.copyNextSampleBuffer() {
+                let buffer = try #require(CMSampleBufferGetImageBuffer(sample))
+                CVPixelBufferLockBaseAddress(buffer, .readOnly)
+                defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+                let stride = CVPixelBufferGetBytesPerRowOfPlane(buffer, 0)
+                let base = CVPixelBufferGetBaseAddressOfPlane(buffer, 0)!
+                for y in rows {
+                    for x in columns {
+                        let value = bits == 10
+                            ? Int(base.advanced(by: y * stride + x * 2).loadUnaligned(as: UInt16.self) >> 6)  // stored left-aligned
+                            : Int(base.advanced(by: y * stride + x).load(as: UInt8.self))
+                        peak = max(peak, value)
+                    }
                 }
             }
-            return peak
-        }
-
-        @Test(arguments: [("hlg", HDRTransfer.hlg, 945), ("pq", HDRTransfer.pq, 730)])
-        func anHDRSourceStaysHDRWithTheCaptionsNearItsPeak(
-            name: String, transfer: HDRTransfer, captionWhite: Int
-        ) async throws {
-            let store = store()
-            let p = try await project(from: fixture(name), store: store)
-            #expect(p.hdrTransfer == transfer, "the probe recognises the source as \(name)")
-
-            let url = try await CaptionExporter(fonts: fonts).export(
-                project: p, source: store.sourceURL(for: p.id)!,
-                in: FileManager.default.temporaryDirectory.appendingPathComponent("oc-\(UUID())"), progress: { _ in })
-
-            let info = try await VideoProbe.probe(url)
-            #expect(info.hdr == transfer, "the file is tagged \(name)")
-            #expect((info.width, info.height) == (270, 480))
-            let track = try #require(try await AVURLAsset(url: url).loadTracks(withMediaType: .video).first)
-            let format = try #require(try await track.load(.formatDescriptions).first)
-            #expect(CMFormatDescriptionGetMediaSubType(format) == kCMVideoCodecType_HEVC, "HEVC, as 10-bit needs")
-            let primaries = CMFormatDescriptionGetExtension(format, extensionKey: kCMFormatDescriptionExtension_ColorPrimaries) as? String
-            #expect(primaries == kCMFormatDescriptionColorPrimaries_ITU_R_2020 as String)
-
-            // A saved caption's white is at five times reference white (PQ: 203 nits is code 573 and
-            // about 1000 nits about 730; HLG: 721, and 945 at the top of its range). A real clip's
-            // walls sit at about one and a half times reference white (code ~780 in HLG).
-            let peak = try await peakLuma(url, rows: 380..<430, columns: 30..<240)
-            #expect(abs(peak - captionWhite) < 20, "caption white is code \(peak); expected about \(captionWhite)")
-            #expect(peak <= 940 + 8, "not past the top of the range")
-            // The background (a grey of the source) is still there, darker than the caption.
-            let corner = try await peakLuma(url, rows: 10..<20, columns: 10..<20)
-            #expect(corner < peak - 100)
-        }
-
-        /// The brightest 8-bit luma in a block of the first frame of an SDR file.
-        func peakLuma8(_ url: URL, rows: Range<Int>, columns: Range<Int>) async throws -> Int {
-            let asset = AVURLAsset(url: url)
-            let track = try #require(try await asset.loadTracks(withMediaType: .video).first)
-            let reader = try AVAssetReader(asset: asset)
-            let output = AVAssetReaderTrackOutput(
-                track: track,
-                outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])
-            reader.add(output)
-            reader.startReading()
-            let sample = try #require(output.copyNextSampleBuffer())
-            let buffer = try #require(CMSampleBufferGetImageBuffer(sample))
-            CVPixelBufferLockBaseAddress(buffer, .readOnly)
-            defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
-            let stride = CVPixelBufferGetBytesPerRowOfPlane(buffer, 0)
-            let base = CVPixelBufferGetBaseAddressOfPlane(buffer, 0)!
-            var peak = 0
-            for y in rows { for x in columns { peak = max(peak, Int(base.advanced(by: y * stride + x).load(as: UInt8.self))) } }
             return peak
         }
 
@@ -133,8 +84,8 @@ extension EngineSuites {
             #expect(CMFormatDescriptionGetMediaSubType(format) == kCMVideoCodecType_H264)
             // White captions are white in SDR (video-range luma tops out at 235), over a picture that
             // is darker than them and still there.
-            let caption = try await peakLuma8(url, rows: 380..<430, columns: 30..<240)
-            let corner = try await peakLuma8(url, rows: 10..<20, columns: 10..<20)
+            let caption = try await peakLuma(url, rows: 380..<430, columns: 30..<240, bits: 8)
+            let corner = try await peakLuma(url, rows: 10..<20, columns: 10..<20, bits: 8)
             #expect(caption > 200, "caption luma \(caption)")
             #expect(corner < caption - 40, "the picture is not blown out: corner \(corner)")
         }
@@ -144,20 +95,26 @@ extension EngineSuites {
                 title: "x", transcript: try Repo.transcript(), styleConfig: try Repo.defaultStyle(), videoWidth: 1080,
                 videoHeight: 1920, videoFps: 30, videoDuration: 10)
             // An SDR project: the codec is the user's.
-            #expect(ExportOptions(codec: .hevc).plan(for: p) == .init(transfer: nil, codec: .hevc))
-            #expect(ExportOptions().plan(for: p) == .init(transfer: nil, codec: .h264))
+            #expect(ExportOptions(codec: .hevc).plan(for: p) == .init(transfer: nil, codec: .hevc, blend: .normal))
+            #expect(ExportOptions().plan(for: p) == .init(transfer: nil, codec: .h264, blend: .normal))
             // An HDR one kept as HDR is HEVC whatever codec was chosen, and SDR when asked.
             p.hdrTransfer = .hlg
-            #expect(ExportOptions(codec: .h264).plan(for: p) == .init(transfer: .hlg, codec: .hevc))
-            #expect(ExportOptions(codec: .h264, keepHDR: false).plan(for: p) == .init(transfer: nil, codec: .h264))
+            #expect(ExportOptions(codec: .h264).plan(for: p) == .init(transfer: .hlg, codec: .hevc, blend: .normal))
+            #expect(ExportOptions(codec: .h264, keepHDR: false).plan(for: p) == .init(transfer: nil, codec: .h264, blend: .normal))
             let names = [
                 ExportOptions(), ExportOptions(codec: .hevc, keepHDR: false), ExportOptions(frameRate: .fps30),
                 ExportOptions(resolution: .p720), ExportOptions(keepHDR: false),
             ].map { ExportKey.hash(for: p, options: $0) }
             #expect(Set(names).count == names.count, "each choice is a different file")
             // Green is never HDR, and is its own file.
-            #expect(ExportOptions(greenScreen: true).plan(for: p) == .init(transfer: nil, codec: .h264))
+            #expect(ExportOptions(greenScreen: true).plan(for: p) == .init(transfer: nil, codec: .h264, blend: .normal))
             #expect(ExportKey.hash(for: p, options: ExportOptions(greenScreen: true)) != ExportKey.hash(for: p, options: ExportOptions()))
+            // A look that blends is laid in SDR, as the server lays it; over green, or with the mark, it is not blended.
+            p.styleConfig.blend = .difference
+            #expect(ExportOptions(codec: .h264).plan(for: p) == .init(transfer: nil, codec: .h264, blend: .difference))
+            #expect(ExportOptions(greenScreen: true).plan(for: p).blend == .normal)
+            #expect(ExportOptions(watermark: "Made with OpenCaptions").plan(for: p).blend == .normal, "a blend could hide the mark")
+            p.styleConfig.blend = .normal
             // A choice that changes nothing for this source does not make another file: codec is moot in HDR.
             #expect(ExportKey.hash(for: p, options: ExportOptions(codec: .h264)) == ExportKey.hash(for: p, options: ExportOptions(codec: .hevc)))
         }

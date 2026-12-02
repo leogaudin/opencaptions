@@ -406,5 +406,16 @@
   "Embers": "Bara",
   "Shatter": "Pecahan",
   "Spray": "Semprot",
-  "Resolve": "Ketajaman"
+  "Resolve": "Ketajaman",
+  "Blend": "Campuran",
+  "Darken": "Gelapkan",
+  "Multiply": "Kalikan",
+  "Lighten": "Terangkan",
+  "Screen": "Layar",
+  "Color Dodge": "Hindari warna",
+  "Overlay": "Tumpuk",
+  "Hard Light": "Cahaya keras",
+  "Difference": "Selisih",
+  "Exclusion": "Pengecualian",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Warna teks bercampur dengan warna video. Video yang disimpan dengan campuran berformat SDR."
 }

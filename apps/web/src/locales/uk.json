@@ -406,5 +406,16 @@
   "Embers": "Жарини",
   "Shatter": "Уламки",
   "Spray": "Балончик",
-  "Resolve": "Різкість"
+  "Resolve": "Різкість",
+  "Blend": "Накладання",
+  "Darken": "Заміна темним",
+  "Multiply": "Множення",
+  "Lighten": "Заміна світлим",
+  "Screen": "Екран",
+  "Color Dodge": "Освітлення основи",
+  "Overlay": "Перекриття",
+  "Hard Light": "Жорстке світло",
+  "Difference": "Різниця",
+  "Exclusion": "Виключення",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Кольори субтитрів змішуються з кольорами відео. Відео, збережене з накладанням, буде в SDR."
 }

@@ -96,11 +96,18 @@ public struct ExportOptions: Codable, Equatable, Sendable {
     public struct Plan: Equatable, Sendable {
         public var transfer: HDRTransfer?
         public var codec: Codec
+        /// How the captions are laid over the video.
+        public var blend: CaptionBlend
     }
 
     public func plan(for project: Project) -> Plan {
-        if let transfer = project.hdrTransfer, keepHDR, !greenScreen { return Plan(transfer: transfer, codec: .hevc) }
-        return Plan(transfer: nil, codec: codec)
+        // Over green there is no video to mix with, and a marked video is never blended: a blend could
+        // hide the mark (multiply leaves white unseen).
+        let blend = greenScreen || watermark != nil ? .normal : project.styleConfig.blend
+        if keepHDR, !greenScreen, blend == .normal, let transfer = project.hdrTransfer {
+            return Plan(transfer: transfer, codec: .hevc, blend: blend)
+        }
+        return Plan(transfer: nil, codec: codec, blend: blend)
     }
 
     /// The picture's size for a source of `width` × `height`, even in both (encoders need it).

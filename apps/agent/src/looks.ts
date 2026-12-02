@@ -34,6 +34,7 @@ export function describeLook(look: Look): string {
   const c = look.config;
   const parts = [c.animation, c.font, ...(c.text_case === "upper" ? ["capitals"] : [])];
   if (c.background && c.background !== "none") parts.push(`${c.background} background`);
+  if (c.blend && c.blend !== "normal") parts.push(`${c.blend} blend`);
   parts.push(`highlight ${(c.highlight_colors ?? []).join(" ")}`);
   return `${look.name}: ${parts.join(", ")}`;
 }

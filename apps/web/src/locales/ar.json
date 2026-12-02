@@ -406,5 +406,16 @@
   "Embers": "جمر",
   "Shatter": "تحطّم",
   "Spray": "رذاذ",
-  "Resolve": "وضوح"
+  "Resolve": "وضوح",
+  "Blend": "المزج",
+  "Darken": "تعتيم",
+  "Multiply": "ضرب",
+  "Lighten": "تفتيح",
+  "Screen": "شاشة",
+  "Color Dodge": "تفادي اللون",
+  "Overlay": "تراكب",
+  "Hard Light": "ضوء قوي",
+  "Difference": "الفرق",
+  "Exclusion": "استبعاد",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "تمتزج ألوان التسميات التوضيحية بألوان الفيديو. يُحفظ الفيديو الممزوج بنطاق SDR."
 }

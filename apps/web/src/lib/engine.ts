@@ -24,6 +24,7 @@ interface Exports {
   oc_add_requested_font(namePtr: number, nameLen: number, ptr: number, len: number): number;
   oc_scene_new(ptr: number, len: number): number;
   oc_scene_free(scene: number): void;
+  oc_tile(ptr: number, len: number): number;
   oc_render(scene: number, t: number): number;
   oc_frame_ptr(scene: number): number;
   oc_frame_width(scene: number): number;
@@ -195,6 +196,11 @@ export interface CaptionRenderer {
   activeIndex(): number;
   /** The caption showing now, in frame pixels, or null when none shows. */
   activeCaption(): ActiveCaption | null;
+  /**
+   * A look's tile, as the engine draws it for the app too: a sample caption in it, and a look that
+   * blends laid over the card and its light half. Its fonts must be loaded.
+   */
+  tile(style: StyleConfig): ImageData;
   /** Releases the scene this renderer holds. Call it when the renderer is no longer used. */
   dispose(): void;
 }
@@ -446,6 +452,13 @@ export async function createCaptionRenderer(): Promise<CaptionRenderer> {
         words.push({ x: flat[i]!, y: flat[i + 1]!, w: flat[i + 2]!, h: flat[i + 3]! });
       }
       return { bounds: { x: bx!, y: by!, w: bw!, h: bh! }, index, words };
+    },
+    tile(style) {
+      const input = encoder.encode(JSON.stringify({ style }));
+      const width = x.oc_tile(...copyIn(x, input));
+      if (!width) throw new Error(`caption engine could not draw a tile: ${result(x)}`);
+      const pixels = new Uint8ClampedArray(x.memory.buffer, x.oc_result_ptr(), x.oc_result_len());
+      return new ImageData(pixels.slice(), width, pixels.length / 4 / width);
     },
     dispose() {
       if (scene) x.oc_scene_free(scene);

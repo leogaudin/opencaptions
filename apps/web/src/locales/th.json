@@ -406,5 +406,16 @@
   "Embers": "ถ่านไฟ",
   "Shatter": "แตกกระจาย",
   "Spray": "สเปรย์",
-  "Resolve": "คมชัดขึ้น"
+  "Resolve": "คมชัดขึ้น",
+  "Blend": "การผสม",
+  "Darken": "มืดลง",
+  "Multiply": "คูณ",
+  "Lighten": "สว่างขึ้น",
+  "Screen": "สกรีน",
+  "Color Dodge": "ดอดจ์สี",
+  "Overlay": "ซ้อนทับ",
+  "Hard Light": "แสงจ้า",
+  "Difference": "ผลต่าง",
+  "Exclusion": "ยกเว้น",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "สีของคำบรรยายจะผสมกับสีของวิดีโอ วิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR"
 }

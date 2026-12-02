@@ -406,5 +406,16 @@
   "Embers": "Kor",
   "Shatter": "Kırık",
   "Spray": "Sprey",
-  "Resolve": "Netlik"
+  "Resolve": "Netlik",
+  "Blend": "Karışım",
+  "Darken": "Koyulaştır",
+  "Multiply": "Çarp",
+  "Lighten": "Açıklaştır",
+  "Screen": "Ekran",
+  "Color Dodge": "Renk soldurma",
+  "Overlay": "Bindirme",
+  "Hard Light": "Sert ışık",
+  "Difference": "Fark",
+  "Exclusion": "Hariç tutma",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Altyazıların renkleri videonun renkleriyle karışır. Karışımla kaydedilen video SDR olur."
 }

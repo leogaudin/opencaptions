@@ -406,5 +406,16 @@
   "Embers": "Угли",
   "Shatter": "Осколки",
   "Spray": "Баллончик",
-  "Resolve": "Резкость"
+  "Resolve": "Резкость",
+  "Blend": "Наложение",
+  "Darken": "Замена тёмным",
+  "Multiply": "Умножение",
+  "Lighten": "Замена светлым",
+  "Screen": "Экран",
+  "Color Dodge": "Осветление основы",
+  "Overlay": "Перекрытие",
+  "Hard Light": "Жёсткий свет",
+  "Difference": "Разница",
+  "Exclusion": "Исключение",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Цвета субтитров смешиваются с цветами видео. Видео, сохранённое с наложением, будет в SDR."
 }

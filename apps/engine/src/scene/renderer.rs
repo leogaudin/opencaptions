@@ -56,13 +56,9 @@ impl Renderer {
         self.publish(mark.rect);
     }
 
-    /// Copies `rect` of the canvas into the RGBA the host reads: straight alpha, and white where the
-    /// caption inverts the video under it, only its coverage counting then (`Blend::Invert`).
+    /// Copies `rect` of the canvas into the RGBA the host reads, in straight alpha.
     fn publish(&mut self, rect: IntRect) {
         unpremultiply(self.canvas.data(), &mut self.rgba, rect, self.scene.width);
-        if self.scene.style.blend == Blend::Invert {
-            whiten(&mut self.rgba, rect, self.scene.width);
-        }
     }
 
     /// Clears the watermark's place, to draw it again once what overlapped it is drawn.

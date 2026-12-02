@@ -218,6 +218,8 @@ export interface EncodePlan {
 export interface EncodeOutput {
   source: string;
   output: string;
+  /** Options FFmpeg takes before opening the source. */
+  source_options?: string[];
   source_transfer: string;
   duration: number;
   fps: number;

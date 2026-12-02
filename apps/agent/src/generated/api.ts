@@ -1538,11 +1538,11 @@ export interface components {
             stretch: number;
             /**
              * Blend
-             * @description How the captions are laid over the video: drawn over it, or (invert) as a window in which its colours are inverted, the letters' own colours not counting
+             * @description How the captions' colours mix with the video under them, as Photoshop's layer blend modes do (white in difference inverts it). A video made with a blend is SDR, and a green screen draws the captions over it
              * @default normal
              * @enum {string}
              */
-            blend: "normal" | "invert";
+            blend: "normal" | "darken" | "multiply" | "lighten" | "screen" | "color_dodge" | "overlay" | "hard_light" | "difference" | "exclusion";
         };
         /**
          * SubtitleExportLinks

@@ -1,6 +1,6 @@
 ---
 title: "Styling captions"
-description: "The thirty-seven caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline and timing."
+description: "The thirty-nine caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline, blend and timing."
 sidebar:
   order: 3
 ---
@@ -42,6 +42,8 @@ redraws as you move a control, and the export uses exactly the same drawing.
 | **Pulse** | The captions hear the voice: the word being said swells with how loudly it is spoken, a shout shakes, and a waveform draws the voice. It needs a transcription made since this look arrived (on the server or the phone); with an older one, the word swells on its timing alone. |
 | **Knockout** | The word being said is cut out of a white block, so the picture shows through it. |
 | **Inverted** | Big capitals that slam in and invert the video under them: dark over the light parts of the picture, light over the dark. |
+| **Highlighter** | Dark words over strokes of highlighter ink that tint the picture as ink tints paper. For light footage. |
+| **Projector** | Warm capitals that focus in and add their light to the picture, like a projection on it. For dark footage. |
 | **Embers** | Each word comes in out of a heat haze and burns away into sparks when the next one starts. |
 | **Shatter** | One big word at a time, punching in; the word before cracks and its shards fall away. |
 | **Spray** | Each word is sprayed on through a stencil, a new paint colour each time, with overspray and drips. |
@@ -97,6 +99,17 @@ Each tile shows the animation on your own caption.
 **Stroke width** for the outline around the letters, a **Shadow** (blur, and how far down and to the
 right it falls) and a **Glow** with its own colour. With a shadow that falls but is not blurred (a solid, 3D look),
 **Extrusion shading** darkens it with depth. The glow is drawn beneath the shadow, so with both it surrounds the extrusion too.
+
+## Blend
+
+How the caption's colours mix with the video under it, as a layer's blend mode does in Photoshop:
+**Normal**, **Darken**, **Multiply**, **Lighten**, **Screen**, **Color Dodge**, **Overlay**,
+**Hard Light**, **Difference** and **Exclusion**. Multiply and the darkening modes only darken,
+so white leaves the video as it was; Screen and the lightening modes only lighten, so black does; Difference
+in white inverts the video. Each tile shows your caption blended over a light and a dark ground.
+
+A video saved with a blend is SDR, even from an HDR source, and a green-screen file draws the captions as
+usual, for your editor to blend. In the iPhone app the blends are part of Pro.
 
 ## Timing
 

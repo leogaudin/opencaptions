@@ -406,5 +406,16 @@
   "Embers": "Braci",
   "Shatter": "Schegge",
   "Spray": "Bomboletta",
-  "Resolve": "Nitidezza"
+  "Resolve": "Nitidezza",
+  "Blend": "Fusione",
+  "Darken": "Scurisci",
+  "Multiply": "Moltiplica",
+  "Lighten": "Schiarisci",
+  "Screen": "Scolora",
+  "Color Dodge": "Scherma colore",
+  "Overlay": "Sovrapponi",
+  "Hard Light": "Luce intensa",
+  "Difference": "Differenza",
+  "Exclusion": "Esclusione",
+  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "I colori dei sottotitoli si fondono con quelli del video. Un video salvato con una fusione è in SDR."
 }

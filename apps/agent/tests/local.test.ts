@@ -9,10 +9,11 @@ import { copyFile, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import type { Word } from "../src/engine.ts";
+import { Scene, type Word } from "../src/engine.ts";
 import { geometry, localCaptioner } from "../src/local/index.ts";
 import { probe } from "../src/local/media.ts";
 import { decodeWindow, MODEL, windows } from "../src/local/transcribe.ts";
+import { LOOKS, type Look } from "../src/looks.ts";
 
 const CLIP = new URL("../../web/tests/e2e/fixtures/blank-4s.webm", import.meta.url);
 const quiet = () => {};
@@ -160,6 +161,71 @@ test("a video is captioned on this computer, fixed and saved again, beside the s
   const srt = await captioner.exportSubtitles(result.project_id, "srt");
   assert.equal(srt, join(folder, "clip.captioned.srt"), "named as the server names it");
   assert.match(await readFile(srt, "utf8"), /threefour/);
+});
+
+test("a look that blends is laid over the video as the shared cases say, through FFmpeg", async () => {
+  const shared = new URL("../../engine/testdata/blends.json", import.meta.url);
+  const { cases } = JSON.parse(await readFile(shared, "utf8")) as {
+    cases: {
+      blend: Look["config"]["blend"];
+      video: number[];
+      caption: number[];
+      expected: number[];
+    }[];
+  };
+  const folder = await mkdtemp(join(tmpdir(), "opencaptions-blend-"));
+  const output = join(folder, "out.mp4");
+  const hex = (rgb: number[]) => rgb.map((v) => v.toString(16).padStart(2, "0")).join("");
+  for (const c of cases) {
+    const scene = await Scene.create({
+      transcript: {
+        schema_version: 1,
+        language: "en",
+        language_detection: "manual",
+        duration: 1,
+        segments: [
+          {
+            id: "s",
+            start: 0,
+            end: 1,
+            text: "blend",
+            words: [{ text: "blend", start: 0, end: 1, confidence: 1 }],
+          },
+        ],
+      },
+      style: { ...LOOKS[0]!.config, blend: c.blend },
+      width: 64,
+      height: 64,
+      caption_offset_ms: 0,
+    });
+    // The plan the server runs, over a picture of one colour, with every pixel of its band the case's
+    // caption pixel: what is tested is how the captions are laid, not how they are drawn.
+    const plan = scene.plan({
+      source: `color=c=0x${hex(c.video)}:s=64x64:r=1,format=gbrp`,
+      source_options: ["-f", "lavfi"],
+      output,
+      source_transfer: "",
+      duration: 1,
+      fps: 1,
+      codec: "h264",
+      crf: 15,
+      pro_res_profile: null,
+      green_screen: false,
+    });
+    scene.free();
+    const [bx, by, bw, bh] = plan.band;
+    const band = Buffer.alloc(bw * bh * 4);
+    for (let i = 0; i < band.length; i += 4) band.set(c.caption, i);
+    execFileSync("ffmpeg", plan.args, { input: band });
+    const frame = execFileSync("ffmpeg", [
+      ...["-v", "error", "-i", output, "-frames:v", "1"],
+      ...["-vf", "scale=in_color_matrix=bt709:in_range=tv,format=rgb24", "-f", "rawvideo", "-"],
+    ]);
+    const at = ((by + (bh >> 1)) * 64 + bx + (bw >> 1)) * 3;
+    const got = [...frame.subarray(at, at + 3)];
+    const off = Math.max(...got.map((v, i) => Math.abs(v - c.expected[i]!)));
+    assert.ok(off <= 4, `${c.blend} ${c.video} ${c.caption}: ${got}, not ${c.expected}`);
+  }
 });
 
 test("without a server a link is refused, and a model it does not have is named", async () => {

@@ -9,14 +9,15 @@ struct StylePanel: View {
     @State private var choosingFont = false
     @State private var tab = Tab.presets
     @State private var showPro = false
-    /// The background and animation choices, each drawn in the caption's current look.
+    /// The background, animation and blend choices, each drawn in the caption's current look.
     @State private var backgroundTiles: [Background: CGImage] = [:]
     @State private var animationTiles: [CaptionAnimation: CGImage] = [:]
+    @State private var blendTiles: [CaptionBlend: CGImage] = [:]
     @Environment(AppModel.self) private var app
 
     /// The style sheet's pages, so that no one page is long and the video stays in view.
     private enum Tab: String, CaseIterable, Identifiable {
-        case presets, text, background, animation, outline, timing
+        case presets, text, background, animation, outline, blend, timing
         var id: Self { self }
         var title: LocalizedStringKey {
             switch self {
@@ -25,6 +26,7 @@ struct StylePanel: View {
             case .background: "Background"
             case .animation: "Animation"
             case .outline: "Outline"
+            case .blend: "Blend"
             case .timing: "Timing"
             }
         }
@@ -35,6 +37,7 @@ struct StylePanel: View {
             case .background: "rectangle.inset.filled"
             case .animation: "wand.and.stars"
             case .outline: "pencil.and.outline"
+            case .blend: "circle.lefthalf.filled"
             case .timing: "clock"
             }
         }
@@ -158,6 +161,15 @@ struct StylePanel: View {
                     Row("Glow color") { ColorPicker("Glow color", selection: color(\.glowColor), supportsOpacity: false).labelsHidden() }
                 }
             }
+        case .blend:
+            section(footer: "The captions' colors mix with the video's. A video saved with a blend is SDR.") {
+                ChoiceStrip(
+                    options: CaptionBlend.allCases, selection: style.blend, title: blendName, images: blendTiles,
+                    locked: { app.entitlements.locks(blend: $0) },
+                    pick: { choice in
+                        if app.entitlements.locks(blend: choice) { showPro = true } else { model.updateStyle { $0.blend = choice } }
+                    })
+            }
         case .timing:
             section(footer: "Moves every caption against the audio, without transcribing again.") {
                 OffsetControl(model: model)
@@ -198,6 +210,7 @@ struct StylePanel: View {
         look.fontSize = 0
         if tab == .background { look.background = .none }
         if tab == .animation { look.animation = .wordHighlight }
+        if tab == .blend { look.blend = .normal }
         return look
     }
 
@@ -224,6 +237,15 @@ struct StylePanel: View {
             let drawn = await PresetPreviews.draw(looks, fonts: app.fontCache)
             animationTiles = Dictionary(uniqueKeysWithValues: CaptionAnimation.allCases.compactMap { c in
                 drawn["an-\(c.rawValue)"].map { (c, $0) } })
+        case .blend:
+            let looks = CaptionBlend.allCases.map { choice -> (String, StyleConfig) in
+                var look = base
+                look.blend = choice
+                return ("bl-\(choice.rawValue)", look)
+            }
+            let drawn = await PresetPreviews.draw(looks, fonts: app.fontCache)
+            blendTiles = Dictionary(uniqueKeysWithValues: CaptionBlend.allCases.compactMap { c in
+                drawn["bl-\(c.rawValue)"].map { (c, $0) } })
         default: break
         }
     }
@@ -246,6 +268,22 @@ struct StylePanel: View {
     private var fonts: [String] {
         var seen = Set<String>()
         return (["Inter"] + presets.map(\.config.font) + [style.font]).filter { seen.insert($0).inserted }
+    }
+
+    /// Named as Photoshop names its layer blend modes.
+    private func blendName(_ blend: CaptionBlend) -> LocalizedStringKey {
+        switch blend {
+        case .normal: "Normal"
+        case .darken: "Darken"
+        case .multiply: "Multiply"
+        case .lighten: "Lighten"
+        case .screen: "Screen"
+        case .colorDodge: "Color Dodge"
+        case .overlay: "Overlay"
+        case .hardLight: "Hard Light"
+        case .difference: "Difference"
+        case .exclusion: "Exclusion"
+        }
     }
 
     private func backgroundName(_ background: Background) -> LocalizedStringKey {
