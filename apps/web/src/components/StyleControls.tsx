@@ -368,7 +368,7 @@ function BlendPanel({ style, setStyle }: { style: StyleConfig; setStyle: Setter 
         }}
       />
       <p className="text-muted-foreground">
-        {t("The captions' colours mix with the video's. A video saved with a blend is SDR.")}
+        {t("The captions' colors mix with the video's. A video saved with a blend is SDR.")}
       </p>
     </Panel>
   );
