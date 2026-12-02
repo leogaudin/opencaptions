@@ -331,11 +331,12 @@ extension EngineSuites {
         }
         #expect(reason.contains("stopped making progress"))
 
-        // One that keeps reporting is left alone, however long it takes.
-        let slow = ExportController(stallLimit: .milliseconds(300)) { _, _, progress in
-            for step in 1...8 {
+        // One that keeps reporting is left alone, however long it takes: twice the limit here, with a report
+        // every sixth of it (a busy machine's sleeps run long).
+        let slow = ExportController(stallLimit: .milliseconds(600)) { _, _, progress in
+            for step in 1...12 {
                 try await Task.sleep(for: .milliseconds(100))
-                progress(Double(step) / 8)
+                progress(Double(step) / 12)
             }
             return URL(fileURLWithPath: "/done")
         }
