@@ -518,26 +518,21 @@ is shared; what differs is small and lives in a few places:
   chosen file for as long as it is asked for) and then imported as a picked video is.
 - **Saving** offers Save… first (the save panel, named after the project, which also grants the sandbox the right
   to write there), then Share and Photos.
-- **No background jobs.** `BackgroundJob` is the phone's; the Mac keeps the machine awake instead, and a save
-  carries on whether or not the window is in front.
+- **Saving in the background.** The Mac keeps the machine awake during a save, which carries on whether or
+  not the window is in front.
 - **Release.** `make mac-build`, `make mac-archive` and `make mac-upload` (with the same API key as the
   iPhone's) build, archive and send it to TestFlight for the same app record. The sandbox entitlements
   (`Config/OpenCaptions-macOS.entitlements`) are the user-selected files, the network and Photos.
 
 ### Long jobs
 
-The app keeps the screen awake during a download, a transcription or a save. On iOS 26 a save the user started
-goes on when they leave the app: `BackgroundJob` (the Kit) submits a
-`BGContinuedProcessingTaskRequest` as the job begins, under an identifier permitted in the Info.plist by its
-prefix (`org.leogaudin.opencaptions.job.*`, one fresh suffix per job), reports the job's fraction to the task's
-`Progress`, and ends it with the job. The system draws the card on the lock screen and in the Dynamic Island,
-and its cancel button, or the system running short of time or memory, reaches the job as `onStop`. Where it
-is refused, or before iOS 26, the job is inert and works as it always has: the sheet asks the user to keep the
-app open, and a save is stopped with a message when the app leaves the screen, since the system takes the
-hardware encoder away from an app that is not in front. `ExportController.continuesInBackground` is what
-tells the screen not to stop a save that the system is keeping alive. A transcription is not one of these jobs:
-the speech models run on the Neural Engine, which the system takes from an app that is not in front (FluidAudio
-then fails with "AsrManager not initialized"), so it needs the app on the screen. Editor models belong to the app, not to
+The app keeps the screen awake during a download, a transcription or a save, and both need the app on the
+screen. A save draws with the GPU and writes with the hardware encoder, which the system takes from an app
+that is not in front, so the sheet asks the user to keep the app open, and a save is stopped with a message
+when the app leaves the screen rather than ending abruptly. (iOS 26 can keep a job running with a card on the
+lock screen; the app had one for saves and took it out, for simplicity and safety.) The speech
+models run on the Neural Engine, which the system also takes from an app that is not in front (FluidAudio then
+fails with "AsrManager not initialized"). Editor models belong to the app, not to
 a screen, so a transcription or an autosave in progress carries on when the user goes back to the
 project list, where the project's row shows its progress.
 

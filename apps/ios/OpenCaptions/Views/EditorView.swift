@@ -148,7 +148,7 @@ struct EditorView: View {
             if phase != .active { Task { await model.flush() } }
             // The system takes the hardware encoder from an app that leaves the screen, which ends a
             // save abruptly. Stopping it ourselves leaves a clear message instead of a dead app.
-            if phase == .background, exporter?.continuesInBackground != true {
+            if phase == .background {
                 exporter?.interrupt(String(localized: "The save stopped because OpenCaptions left the screen. Keep it open while it saves, then try again."))
             }
         }
