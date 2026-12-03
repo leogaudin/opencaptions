@@ -16,7 +16,7 @@ The privacy policy is `PRIVACY.md` in the repository root, at <https://github.co
 
 **Keywords:** transcribe,reels,tiktok,shorts,speech to text,offline,whisper,video,animated,karaoke,srt,podcast
 
-**What's new:** Four new looks: Embers burns each word away, Shatter breaks it into pieces, Spray paints it on, and Resolve sharpens it out of pixels. We also cleared out the looks that weren't pulling their weight, and Rays is now free. Long 4K exports no longer quit halfway.
+**What's new:** Morph, a new look: each line of captions melts into the next. Blend modes as in Photoshop, and three looks made with them: Highlighter, Projector and Inverted. Replace a word everywhere it is said in one go, save the captions alone on a transparent background to lay over any video, or start from a subtitle file you already have. Captions now end at the end of sentences, glows and soft shadows look as they should (on HDR videos too), and the app now speaks Arabic, Hindi, Vietnamese, Thai and Traditional Chinese.
 
 **Description:**
 
@@ -50,7 +50,7 @@ OpenCaptions is open source (AGPL-3.0). Read the code, build it yourself, or hos
 
 **Keywords:** légendes,transcription,reels,tiktok,shorts,parole en texte,hors ligne,whisper,vidéo,animés,captions
 
-**What's new:** Quatre nouveaux styles : Braises brûle chaque mot, Éclats le brise en morceaux, Bombe le peint au spray et Netteté le fait sortir des pixels. On a aussi fait le tri dans les styles qui ne servaient pas à grand-chose, et Rayons est désormais gratuit. Les longs exports en 4K ne s'arrêtent plus en plein milieu.
+**What's new:** Métamorphose, un nouveau style : chaque ligne de sous-titres se fond dans la suivante. Des modes de fusion comme dans Photoshop, et trois styles qui s'en servent : Highlighter, Projector et Inverted. Remplacez un mot partout où il est dit en une fois, enregistrez les sous-titres seuls sur fond transparent pour les poser sur n'importe quelle vidéo, ou partez d'un fichier de sous-titres que vous avez déjà. Les sous-titres s'arrêtent désormais à la fin des phrases, les lueurs et les ombres douces s'affichent comme il faut (y compris sur les vidéos HDR), et l'app parle maintenant arabe, hindi, vietnamien, thaï et chinois traditionnel.
 
 **Description:**
 
@@ -84,7 +84,7 @@ OpenCaptions est open source (AGPL-3.0). Lisez le code, compilez-le vous-même o
 
 **Keywords:** transcribir,reels,tiktok,shorts,voz a texto,sin conexión,whisper,vídeo,animados,karaoke,srt,captions
 
-**What's new:** Cuatro estilos nuevos: Brasas quema cada palabra, Añicos la rompe en pedazos, Aerosol la pinta con spray y Nitidez la saca de los píxeles. También quitamos los estilos que no aportaban mucho, y Rayos ahora es gratis. Las exportaciones largas en 4K ya no se cortan a la mitad.
+**What's new:** Metamorfosis, un estilo nuevo: cada línea de subtítulos se funde con la siguiente. Modos de fusión como en Photoshop, y tres estilos hechos con ellos: Highlighter, Projector e Inverted. Reemplaza de una vez una palabra en todos los lugares donde se dice, guarda los subtítulos solos sobre fondo transparente para ponerlos sobre cualquier vídeo, o empieza desde un archivo de subtítulos que ya tengas. Ahora los subtítulos terminan al final de las frases, los brillos y las sombras suaves se ven como deben (también en vídeos HDR), y la app ya habla árabe, hindi, vietnamita, tailandés y chino tradicional.
 
 **Description:**
 
@@ -118,7 +118,7 @@ OpenCaptions es de código abierto (AGPL-3.0). Lee el código, compílalo tú mi
 
 **Keywords:** Transkription,Reels,TikTok,Shorts,Sprache zu Text,offline,Whisper,Video,animiert,SRT,Captions
 
-**What's new:** Vier neue Stile: Glut lässt jedes Wort verbrennen, Scherben zerbricht es, Spraydose sprüht es auf und Schärfen holt es aus den Pixeln. Außerdem haben wir Stile aussortiert, die wenig gebracht haben, und Strahlen ist jetzt kostenlos. Lange 4K-Exporte brechen nicht mehr mittendrin ab.
+**What's new:** Verwandlung, ein neuer Stil: Jede Untertitelzeile geht fließend in die nächste über. Füllmethoden wie in Photoshop und drei Stile, die sie nutzen: Highlighter, Projector und Inverted. Ersetze ein Wort überall, wo es gesagt wird, auf einmal, speichere die Untertitel allein mit transparentem Hintergrund, um sie über jedes Video zu legen, oder starte mit einer Untertiteldatei, die du schon hast. Untertitel enden jetzt am Satzende, Leuchten und weiche Schatten sehen aus, wie sie sollen (auch bei HDR-Videos), und die App spricht jetzt Arabisch, Hindi, Vietnamesisch, Thai und traditionelles Chinesisch.
 
 **Description:**
 
@@ -152,7 +152,7 @@ OpenCaptions ist Open Source (AGPL-3.0). Lies den Code, baue ihn selbst oder hos
 
 **Keywords:** transkrypcja,reels,tiktok,shorts,mowa na tekst,offline,whisper,wideo,animowane,karaoke,srt,captions
 
-**What's new:** Cztery nowe style: Żar spala każde słowo, Odłamki rozbijają je na kawałki, Spray maluje je sprayem, a Wyostrzenie wyłania je z pikseli. Usunęliśmy też style, które niewiele wnosiły, a Promienie są teraz darmowe. Długie eksporty w 4K już nie przerywają się w połowie.
+**What's new:** Przemiana, nowy styl: każda linia napisów płynnie przechodzi w następną. Tryby mieszania jak w Photoshopie i trzy style, które z nich korzystają: Highlighter, Projector i Inverted. Zamień słowo wszędzie, gdzie pada, za jednym razem, zapisz same napisy na przezroczystym tle, by położyć je na dowolnym filmie, albo zacznij od pliku z napisami, który już masz. Napisy kończą się teraz na końcu zdań, poświaty i miękkie cienie wyglądają tak, jak powinny (także w filmach HDR), a aplikacja mówi teraz po arabsku, w hindi, po wietnamsku, po tajsku i po chińsku tradycyjnym.
 
 **Description:**
 
@@ -186,7 +186,7 @@ OpenCaptions jest open source (AGPL-3.0). Czytaj kod, zbuduj go sam albo uruchom
 
 **Keywords:** transcrever,reels,tiktok,shorts,fala para texto,offline,whisper,vídeo,animadas,karaoke,srt,captions
 
-**What's new:** Quatro estilos novos: Brasas queima cada palavra, Estilhaços quebra em pedaços, Spray pinta com tinta e Nitidez faz a palavra surgir dos pixels. Também tiramos os estilos que não faziam muita diferença, e Raios agora é grátis. Exportações longas em 4K não param mais no meio.
+**What's new:** Metamorfose, um estilo novo: cada linha de legenda se derrete na seguinte. Modos de mesclagem como no Photoshop e três estilos feitos com eles: Highlighter, Projector e Inverted. Substitua de uma vez uma palavra em todos os lugares em que ela é dita, salve só as legendas com fundo transparente para colocar sobre qualquer vídeo ou comece de um arquivo de legendas que você já tem. Agora as legendas terminam no fim das frases, os brilhos e as sombras suaves aparecem como deveriam (também em vídeos HDR) e o app agora fala árabe, hindi, vietnamita, tailandês e chinês tradicional.
 
 **Description:**
 
@@ -220,7 +220,7 @@ O OpenCaptions é código aberto (AGPL-3.0). Leia o código, compile você mesmo
 
 **Keywords:** trascrizione,reels,tiktok,shorts,voce in testo,offline,whisper,video,animati,karaoke,srt,captions
 
-**What's new:** Quattro nuovi stili: Braci brucia ogni parola, Schegge la manda in pezzi, Bomboletta la dipinge a spruzzo e Nitidezza la fa emergere dai pixel. Abbiamo anche tolto gli stili che servivano a poco, e Raggi ora è gratis. Le esportazioni lunghe in 4K non si fermano più a metà.
+**What's new:** Metamorfosi, un nuovo stile: ogni riga di sottotitoli si fonde nella successiva. Metodi di fusione come in Photoshop e tre stili che li usano: Highlighter, Projector e Inverted. Sostituisci in un colpo solo una parola ovunque venga detta, salva solo i sottotitoli su sfondo trasparente per sovrapporli a qualsiasi video, oppure parti da un file di sottotitoli che hai già. Ora i sottotitoli finiscono alla fine delle frasi, bagliori e ombre morbide si vedono come devono (anche nei video HDR) e l'app ora parla arabo, hindi, vietnamita, thailandese e cinese tradizionale.
 
 **Description:**
 
@@ -254,7 +254,7 @@ OpenCaptions è open source (AGPL-3.0). Leggi il codice, compilalo da solo o osp
 
 **Keywords:** транскрибация,reels,tiktok,shorts,речь в текст,офлайн,whisper,видео,анимация,караоке,srt,captions
 
-**What's new:** Четыре новых стиля: «Угли» сжигают каждое слово, «Осколки» разбивают его на куски, «Баллончик» рисует его краской, а «Резкость» проявляет его из пикселей. Ещё мы убрали стили, от которых было мало толку, а «Лучи» теперь бесплатны. Длинный экспорт в 4K больше не обрывается на полпути.
+**What's new:** Новый стиль «Превращение»: каждая строка субтитров перетекает в следующую. Режимы наложения как в Photoshop и три стиля на их основе: Highlighter, Projector и Inverted. Заменяйте слово сразу везде, где оно звучит, сохраняйте одни субтитры на прозрачном фоне, чтобы наложить их на любое видео, или начинайте с готового файла субтитров. Теперь субтитры заканчиваются в конце предложений, свечение и мягкие тени выглядят как надо (в том числе на HDR-видео), а приложение теперь говорит на арабском, хинди, вьетнамском, тайском и традиционном китайском.
 
 **Description:**
 
@@ -288,7 +288,7 @@ OpenCaptions — проект с открытым кодом (AGPL-3.0). Чит�
 
 **Keywords:** deşifre,reels,tiktok,shorts,konuşmayı metne,çevrimdışı,whisper,video,animasyonlu,srt,captions,metin
 
-**What's new:** Dört yeni stil: Kor her kelimeyi yakıp bitirir, Kırık onu parçalara ayırır, Sprey boyayla yazar, Netlik ise pikseller arasından belirginleştirir. Pek işe yaramayan stilleri de kaldırdık, Işınlar artık ücretsiz. Uzun 4K dışa aktarmalar artık yarıda kesilmiyor.
+**What's new:** Yeni stil Dönüşüm: her altyazı satırı bir sonrakine akarak dönüşür. Photoshop'taki gibi karışım modları ve bunlarla yapılmış üç stil: Highlighter, Projector ve Inverted. Bir kelimeyi söylendiği her yerde tek seferde değiştirin, yalnızca altyazıları şeffaf arka planla kaydedip istediğiniz videonun üzerine koyun ya da elinizdeki bir altyazı dosyasıyla başlayın. Altyazılar artık cümle sonunda bitiyor, parlamalar ve yumuşak gölgeler olması gerektiği gibi görünüyor (HDR videolarda da) ve uygulama artık Arapça, Hintçe, Vietnamca, Tayca ve Geleneksel Çince konuşuyor.
 
 **Description:**
 
@@ -322,7 +322,7 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 **Keywords:** 文字起こし,テロップ,リール,tiktok,ショート,音声認識,オフライン,whisper,動画,キャプション,アニメーション,カラオケ,srt,ポッドキャスト,動画編集
 
-**What's new:** 新しいスタイルを4つ追加:「残り火」は言葉を燃やし、「粉砕」は粉々に砕き、「スプレー」は吹き付けて描き、「解像」はピクセルからくっきり浮かび上がらせます。あまり使われないスタイルは整理し、「光線」は無料になりました。長い4Kの書き出しが途中で止まることもなくなりました。
+**What's new:** 新しいスタイル「モーフ」：字幕の各行が溶けるように次の行へ変わります。Photoshopのような描画モードと、それを使った3つのスタイル（Highlighter、Projector、Inverted）を追加しました。話されているすべての箇所の単語を一度に置き換えたり、字幕だけを透明な背景で保存してどんな動画にも重ねたり、手持ちの字幕ファイルから始めたりできます。字幕は文の終わりで区切られるようになり、光彩や柔らかい影も正しく表示されます（HDR動画でも）。アラビア語、ヒンディー語、ベトナム語、タイ語、繁体字中国語にも対応しました。
 
 **Description:**
 
@@ -356,7 +356,7 @@ OpenCaptionsはオープンソース（AGPL-3.0）です。コードを読む、
 
 **Keywords:** 받아쓰기,릴스,틱톡,쇼츠,음성 텍스트,오프라인,whisper,동영상,캡션,애니메이션,노래방,srt,팟캐스트,영상 편집,자막 생성
 
-**What's new:** 새 스타일 네 가지: 불씨는 단어를 태우고, 산산조각은 조각내고, 스프레이는 뿌려서 그리고, 선명하게는 픽셀 속에서 또렷하게 떠오르게 합니다. 별로 쓸모없던 스타일은 정리했고, 광선은 이제 무료입니다. 긴 4K 내보내기가 중간에 멈추지 않습니다.
+**What's new:** 새 스타일 모핑: 자막의 각 줄이 녹아들듯 다음 줄로 바뀝니다. 포토샵 같은 혼합 모드와 이를 활용한 세 가지 스타일(Highlighter, Projector, Inverted)이 추가되었습니다. 말한 모든 곳의 단어를 한 번에 바꾸고, 자막만 투명 배경으로 저장해 어떤 영상 위에든 올리거나, 이미 있는 자막 파일로 시작할 수 있습니다. 이제 자막은 문장 끝에서 끝나고, 빛 번짐과 부드러운 그림자가 제대로 보이며(HDR 영상에서도), 앱이 아랍어, 힌디어, 베트남어, 태국어, 번체 중국어를 지원합니다.
 
 **Description:**
 
@@ -390,7 +390,7 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 
 **Keywords:** 转录,短视频,tiktok,reels,语音转文字,离线,whisper,视频,captions,动画,卡拉OK,srt,播客,视频编辑,加字幕,语音识别
 
-**What's new:** 四种新样式:「余烬」让每个词燃烧殆尽,「碎裂」把它摔成碎片,「喷漆」把它喷涂上去,「清晰化」让它从像素中逐渐清晰。我们还删掉了一些用处不大的样式,「光束」现在免费。较长的 4K 导出不会再中途停止。
+**What's new:** 新样式「变形」：每一行字幕都会像融化一样变成下一行。新增类似 Photoshop 的混合模式，以及用它们做成的三种样式：Highlighter、Projector 和 Inverted。可以一次替换某个词出现的每一处，把字幕单独存成透明背景、叠加到任何视频上，或者直接从已有的字幕文件开始。字幕现在会在句末结束，光晕和柔和阴影也显示正常了（HDR 视频同样如此），App 还新增了阿拉伯语、印地语、越南语、泰语和繁体中文。
 
 **Description:**
 
@@ -424,7 +424,7 @@ OpenCaptions 是开源软件（AGPL-3.0）。你可以阅读代码、自行构�
 
 **Keywords:** teks,transkripsi,reels,tiktok,shorts,ucapan ke teks,offline,whisper,video,animasi,karaoke,caption
 
-**What's new:** Empat gaya baru: Bara membakar setiap kata, Pecahan memecahkannya, Semprot melukisnya dengan cat semprot, dan Ketajaman memunculkannya dari piksel. Kami juga membuang gaya yang kurang berguna, dan Sinar sekarang gratis. Ekspor 4K yang panjang tidak lagi berhenti di tengah jalan.
+**What's new:** Metamorfosis, gaya baru: setiap baris teks meleleh menjadi baris berikutnya. Mode campuran seperti di Photoshop, dan tiga gaya yang memakainya: Highlighter, Projector, dan Inverted. Ganti sebuah kata di semua tempat kata itu diucapkan sekaligus, simpan teksnya saja dengan latar transparan untuk ditempel di video apa pun, atau mulai dari file subtitle yang sudah kamu punya. Teks kini berakhir di ujung kalimat, cahaya dan bayangan lembut tampil sebagaimana mestinya (juga di video HDR), dan aplikasi ini kini tersedia dalam bahasa Arab, Hindi, Vietnam, Thai, dan Mandarin Tradisional.
 
 **Description:**
 
@@ -458,7 +458,7 @@ OpenCaptions adalah perangkat lunak sumber terbuka (AGPL-3.0). Baca kodenya, ban
 
 **Keywords:** транскрипція,reels,tiktok,shorts,голос у текст,офлайн,whisper,відео,анімація,караоке,srt,captions
 
-**What's new:** Чотири нові стилі: «Жарини» спалюють кожне слово, «Уламки» розбивають його на шматки, «Балончик» малює його фарбою, а «Різкість» проявляє його з пікселів. А ще ми прибрали стилі, від яких було мало користі, а «Промені» тепер безкоштовні. Довгий експорт у 4K більше не обривається на півдорозі. І тепер застосунок розмовляє українською.
+**What's new:** Новий стиль «Перетворення»: кожен рядок субтитрів перетікає в наступний. Режими накладання як у Photoshop і три стилі на їхній основі: Highlighter, Projector та Inverted. Замінюйте слово відразу всюди, де воно звучить, зберігайте лише субтитри на прозорому тлі, щоб накласти їх на будь-яке відео, або починайте з наявного файлу субтитрів. Тепер субтитри завершуються в кінці речень, світіння й м'які тіні мають належний вигляд (зокрема на HDR-відео), а застосунок тепер розмовляє арабською, гінді, в'єтнамською, тайською та традиційною китайською.
 
 **Description:**
 
@@ -492,7 +492,7 @@ OpenCaptions — проєкт із відкритим кодом (AGPL-3.0). Ч�
 
 **Keywords:** 影片字幕,語音轉文字,轉錄,聽打,reels,tiktok,shorts,離線,whisper,卡拉OK,srt,動態字幕,字幕製作,podcast,vlog
 
-**What's new:** OpenCaptions 現在支援繁體中文。已經有字幕了？直接匯入 SRT 或 WebVTT 檔案，不必再轉錄。字幕會在句子結束時換行，每行字數更平均，讀起來更順暢。
+**What's new:** OpenCaptions 現在支援繁體中文。新樣式「變形」：每一行字幕都會像融化一樣變成下一行。新增類似 Photoshop 的混合模式，以及用它們做成的三種樣式：Highlighter、Projector 和 Inverted。可以一次取代某個字詞出現的每一處，把字幕單獨存成透明背景、疊加到任何影片上，或直接從已有的 SRT 或 WebVTT 字幕檔開始。字幕現在會在句末結束，光暈和柔和陰影也正確顯示了（HDR 影片也一樣）。
 
 **Description:**
 
@@ -527,7 +527,7 @@ OpenCaptions 是開源軟體（AGPL-3.0）。閱讀程式碼、自行建置，�
 
 **Keywords:** كتابة على الفيديو,تحويل الصوت إلى نص,تفريغ صوتي,reels,tiktok,shorts,whisper,srt,كاريوكي,بودكاست
 
-**What's new:** أصبح OpenCaptions متاحًا باللغة العربية. لديك ترجمة بالفعل؟ استورد ملف SRT أو WebVTT مباشرة دون تحويل الكلام إلى نص. وتنتقل التسميات التوضيحية إلى سطر جديد عند نهاية الجملة، بعدد كلمات متوازن، فتصبح قراءتها أسهل.
+**What's new:** أصبح OpenCaptions متاحًا باللغة العربية. نمط جديد باسم «تحوّل»: كل سطر من التسميات التوضيحية يذوب في السطر التالي. أوضاع مزج كما في Photoshop، وثلاثة أنماط مبنية عليها: Highlighter وProjector وInverted. استبدل كلمة في كل مكان تُقال فيه دفعة واحدة، واحفظ التسميات وحدها بخلفية شفافة لتضعها فوق أي فيديو، أو ابدأ من ملف ترجمة لديك بالفعل. وتنتهي التسميات الآن عند نهاية الجمل، ويظهر التوهج والظلال الناعمة كما ينبغي (حتى في فيديوهات HDR).
 
 **Description:**
 
@@ -562,7 +562,7 @@ OpenCaptions مفتوح المصدر (AGPL-3.0). اقرأ الشيفرة، أو 
 
 **Keywords:** कैप्शन,सबटाइटल,वीडियो कैप्शन,ट्रांसक्राइब,आवाज़ से टेक्स्ट,reels,tiktok,shorts,whisper,srt,हिंदी
 
-**What's new:** OpenCaptions अब हिंदी में है। पहले से सबटाइटल हैं? SRT या WebVTT फ़ाइल सीधे इंपोर्ट करें, ट्रांसक्राइब करने की ज़रूरत नहीं। कैप्शन अब वाक्य खत्म होने पर नई लाइन लेते हैं और हर लाइन में शब्द बराबर बँटते हैं, ताकि पढ़ना आसान हो।
+**What's new:** OpenCaptions अब हिंदी में है। नया स्टाइल रूपांतरण: कैप्शन की हर लाइन घुलकर अगली लाइन बन जाती है। Photoshop जैसे मिश्रण मोड, और उनसे बने तीन स्टाइल: Highlighter, Projector और Inverted। कोई शब्द जहाँ-जहाँ बोला गया है, उसे एक बार में हर जगह बदलें, सिर्फ़ कैप्शन को पारदर्शी बैकग्राउंड के साथ सेव करके किसी भी वीडियो पर लगाएँ, या अपनी मौजूदा सबटाइटल फ़ाइल से शुरुआत करें। कैप्शन अब वाक्य के अंत में खत्म होते हैं, और ग्लो व नरम छायाएँ सही दिखती हैं (HDR वीडियो में भी)।
 
 **Description:**
 
@@ -597,7 +597,7 @@ OpenCaptions ओपन सोर्स है (AGPL-3.0)। कोड पढ़�
 
 **Keywords:** phụ đề,chèn chữ video,giọng nói thành văn bản,chép lời,reels,tiktok,shorts,whisper,srt,karaoke
 
-**What's new:** OpenCaptions giờ đã có tiếng Việt. Đã có phụ đề? Nhập thẳng tệp SRT hoặc WebVTT, không cần chép lời. Phụ đề xuống dòng ở cuối câu và chia số từ mỗi dòng đều hơn, dễ đọc hơn.
+**What's new:** OpenCaptions giờ đã có tiếng Việt. Kiểu mới Biến hình: mỗi dòng phụ đề tan dần thành dòng tiếp theo. Chế độ hòa trộn như trong Photoshop, cùng ba kiểu dùng chúng: Highlighter, Projector và Inverted. Thay một từ ở mọi chỗ nó được nói chỉ trong một lần, lưu riêng phụ đề trên nền trong suốt để đặt lên bất kỳ video nào, hoặc bắt đầu từ tệp phụ đề bạn đã có. Phụ đề giờ kết thúc ở cuối câu, còn ánh sáng tỏa và bóng mềm hiển thị đúng như mong đợi (cả trên video HDR).
 
 **Description:**
 
@@ -632,7 +632,7 @@ OpenCaptions là phần mềm mã nguồn mở (AGPL-3.0). Đọc mã, tự buil
 
 **Keywords:** ซับ,ซับไตเติ้ล,ใส่ซับวิดีโอ,ถอดเสียง,เสียงเป็นข้อความ,reels,tiktok,shorts,whisper,srt,คาราโอเกะ
 
-**What's new:** OpenCaptions พร้อมใช้งานเป็นภาษาไทยแล้ว มีคำบรรยายอยู่แล้ว? นำเข้าไฟล์ SRT หรือ WebVTT ได้ทันที ไม่ต้องถอดเสียง คำบรรยายจะขึ้นบรรทัดใหม่เมื่อจบประโยค และแบ่งคำในแต่ละบรรทัดให้เท่าๆ กัน อ่านง่ายขึ้น
+**What's new:** OpenCaptions พร้อมใช้งานเป็นภาษาไทยแล้ว สไตล์ใหม่ แปรสภาพ: คำบรรยายแต่ละบรรทัดจะละลายกลายเป็นบรรทัดถัดไป โหมดการผสมแบบใน Photoshop และสามสไตล์ที่ใช้โหมดเหล่านี้: Highlighter, Projector และ Inverted แทนที่คำในทุกที่ที่มีการพูดได้ในครั้งเดียว บันทึกเฉพาะคำบรรยายบนพื้นหลังโปร่งใสเพื่อวางทับวิดีโอใดก็ได้ หรือเริ่มจากไฟล์คำบรรยายที่คุณมีอยู่แล้ว ตอนนี้คำบรรยายจะจบที่ท้ายประโยค และแสงเรืองกับเงานุ่มก็แสดงผลได้อย่างถูกต้อง (รวมถึงในวิดีโอ HDR)
 
 **Description:**
 
