@@ -417,5 +417,5 @@
   "Hard Light": "ضوء قوي",
   "Difference": "الفرق",
   "Exclusion": "استبعاد",
-  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "تمتزج ألوان التسميات التوضيحية بألوان الفيديو. يُحفظ الفيديو الممزوج بنطاق SDR."
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "تعرض كل بطاقة الوضع بألوان نموذجية فوق الفاتح والداكن. تمتزج ألوان التسميات التوضيحية بألوان الفيديو، ويُحفظ الفيديو الممزوج بنطاق SDR."
 }

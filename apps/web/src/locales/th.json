@@ -417,5 +417,5 @@
   "Hard Light": "แสงจ้า",
   "Difference": "ผลต่าง",
   "Exclusion": "ยกเว้น",
-  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "สีของคำบรรยายจะผสมกับสีของวิดีโอ วิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR"
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "แต่ละช่องแสดงโหมดด้วยสีตัวอย่าง บนพื้นสว่างและมืด สีคำบรรยายของคุณจะผสมกับสีของวิดีโอ และวิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR"
 }

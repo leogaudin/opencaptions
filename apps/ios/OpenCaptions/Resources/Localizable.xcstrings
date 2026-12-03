@@ -37131,115 +37131,115 @@
         }
       }
     },
-    "The captions' colors mix with the video's. A video saved with a blend is SDR.": {
+    "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les couleurs des sous-titres se mêlent à celles de la vidéo. Une vidéo enregistrée avec une fusion est en SDR."
+            "value": "Chaque vignette montre le mode sur des couleurs d'exemple, sur du clair et du sombre. Les couleurs de vos sous-titres se mêlent à celles de la vidéo, et une vidéo enregistrée avec une fusion est en SDR."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los colores de los subtítulos se mezclan con los del vídeo. Un vídeo guardado con una fusión es SDR."
+            "value": "Cada miniatura muestra el modo con colores de ejemplo, sobre claro y oscuro. Los colores de tus subtítulos se mezclan con los del vídeo, y un vídeo guardado con una fusión es SDR."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Farben der Untertitel mischen sich mit denen des Videos. Ein mit einer Füllmethode gespeichertes Video ist SDR."
+            "value": "Jede Kachel zeigt die Füllmethode an Beispielfarben, über Hell und Dunkel. Die Farben Ihrer Untertitel mischen sich mit denen des Videos, und ein mit einer Füllmethode gespeichertes Video ist SDR."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kolory napisów mieszają się z kolorami wideo. Wideo zapisane z mieszaniem jest w SDR."
+            "value": "Każdy kafelek pokazuje tryb na przykładowych kolorach, na jasnym i ciemnym tle. Kolory Twoich napisów mieszają się z kolorami wideo, a wideo zapisane z mieszaniem jest w SDR."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As cores das legendas se misturam às do vídeo. Um vídeo salvo com mesclagem fica em SDR."
+            "value": "Cada miniatura mostra o modo com cores de exemplo, sobre claro e escuro. As cores das suas legendas se misturam às do vídeo, e um vídeo salvo com mesclagem fica em SDR."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I colori dei sottotitoli si fondono con quelli del video. Un video salvato con una fusione è in SDR."
+            "value": "Ogni riquadro mostra il metodo su colori di esempio, sul chiaro e sullo scuro. I colori dei tuoi sottotitoli si fondono con quelli del video, e un video salvato con una fusione è in SDR."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Цвета субтитров смешиваются с цветами видео. Видео, сохранённое с наложением, будет в SDR."
+            "value": "Каждая плитка показывает режим на образцовых цветах, на светлом и тёмном. Цвета ваших субтитров смешиваются с цветами видео, а видео, сохранённое с наложением, будет в SDR."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Altyazıların renkleri videonun renkleriyle karışır. Karışımla kaydedilen video SDR olur."
+            "value": "Her kutu, modu örnek renklerle, açık ve koyu üzerinde gösterir. Altyazılarınızın renkleri videonun renkleriyle karışır ve karışımla kaydedilen video SDR olur."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "字幕の色が動画の色と混ざります。描画モードを使って保存した動画は SDR になります。"
+            "value": "各タイルはサンプルの色で、明るい部分と暗い部分に描画モードを適用した様子を示します。字幕の色は動画の色と混ざり、描画モードを使って保存した動画は SDR になります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "자막의 색이 동영상의 색과 섞입니다. 혼합 모드로 저장한 동영상은 SDR입니다."
+            "value": "각 타일은 밝은 곳과 어두운 곳 위에서 샘플 색으로 모드를 보여 줍니다. 자막의 색은 동영상의 색과 섞이며, 혼합 모드로 저장한 동영상은 SDR입니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "字幕的颜色会与视频的颜色混合。使用混合模式保存的视频为 SDR。"
+            "value": "每个缩略图用示例颜色，在明暗之上展示该模式。字幕的颜色会与视频的颜色混合，使用混合模式保存的视频为 SDR。"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warna teks bercampur dengan warna video. Video yang disimpan dengan campuran berformat SDR."
+            "value": "Setiap ubin menunjukkan mode pada warna contoh, di atas terang dan gelap. Warna teks Anda bercampur dengan warna video, dan video yang disimpan dengan campuran berformat SDR."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кольори субтитрів змішуються з кольорами відео. Відео, збережене з накладанням, буде в SDR."
+            "value": "Кожна плитка показує режим на зразкових кольорах, на світлому й темному. Кольори ваших субтитрів змішуються з кольорами відео, а відео, збережене з накладанням, буде в SDR."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "字幕的顏色會與影片的顏色混合。使用混合模式儲存的影片為 SDR。"
+            "value": "每個縮圖以範例顏色，在明暗之上展示該模式。字幕的顏色會與影片的顏色混合，使用混合模式儲存的影片為 SDR。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تمتزج ألوان التسميات التوضيحية بألوان الفيديو. يُحفظ الفيديو الممزوج بنطاق SDR."
+            "value": "تعرض كل بطاقة الوضع بألوان نموذجية فوق الفاتح والداكن. تمتزج ألوان التسميات التوضيحية بألوان الفيديو، ويُحفظ الفيديو الممزوج بنطاق SDR."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कैप्शन के रंग वीडियो के रंगों के साथ मिल जाते हैं। मिश्रण के साथ सहेजा गया वीडियो SDR होता है।"
+            "value": "हर टाइल नमूना रंगों में, हल्के और गहरे पर, मोड दिखाती है। आपके कैप्शन के रंग वीडियो के रंगों के साथ मिल जाते हैं, और मिश्रण के साथ सहेजा गया वीडियो SDR होता है।"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Màu của phụ đề hòa với màu của video. Video được lưu khi có hòa trộn sẽ ở dạng SDR."
+            "value": "Mỗi ô hiển thị chế độ trên màu mẫu, trên nền sáng và tối. Màu phụ đề của bạn hòa với màu của video, và video được lưu khi có hòa trộn sẽ ở dạng SDR."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สีของคำบรรยายจะผสมกับสีของวิดีโอ วิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR"
+            "value": "แต่ละช่องแสดงโหมดด้วยสีตัวอย่าง บนพื้นสว่างและมืด สีคำบรรยายของคุณจะผสมกับสีของวิดีโอ และวิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR"
           }
         }
       }

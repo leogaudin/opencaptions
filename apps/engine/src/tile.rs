@@ -6,13 +6,18 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 use tiny_skia::{BlendMode, ColorU8, Pixmap, PixmapPaint, Transform};
 
-use crate::model::{Align, Blend, SceneInput, Segment, Style, Transcript, Word};
+use crate::model::{Align, Blend, Rgba, SceneInput, Segment, Style, Transcript, Word};
 use crate::{FontBook, Renderer, Scene};
 
-/// What a tile is drawn from: a look.
+/// What a tile is drawn from: a look, and whether its letters are in the sample colours.
 #[derive(Deserialize)]
 pub struct TileInput {
     pub style: Style,
+    /// The letters in the sample colours, vivid and mid-toned, for a tile that shows a blend: white
+    /// letters show nothing in Darken or Multiply, and black ones nothing in Lighten or Screen, so a
+    /// look's own colours would leave some of those tiles blank.
+    #[serde(default)]
+    pub sample: bool,
 }
 
 /// The sample caption's words.
@@ -27,14 +32,18 @@ const TILE: (u32, u32) = (360, 200);
 const FONT_SIZE: f32 = 64.0;
 /// How long each sample word is spoken, in seconds.
 const STEP: f32 = 0.4;
-/// The card the editors show a tile on, and the light half beside it that a look which blends is
-/// shown over: blended with both, it shows what it does to the lights and the darks of a video.
+/// The card the editors show a tile on, and the light a look which blends is shown over, from one
+/// side of the tile to the other: it shows what the look does to every shade of a video.
 const CARD: [u8; 3] = [0x23, 0x27, 0x36];
 const LIGHT: [u8; 3] = [0xF2, 0xEE, 0xE6];
+/// The sample colours: a warm yellow running to a pink, and a cyan highlight. Each is bright but not
+/// white and saturated, so every blend does something visible to it over lights and darks alike.
+const SAMPLE_FILL: [Rgba; 2] = [Rgba([0xFF, 0xC8, 0x3D, 255]), Rgba([0xFF, 0x3D, 0x7F, 255])];
+const SAMPLE_HIGHLIGHT: Rgba = Rgba([0x2E, 0xC4, 0xFF, 255]);
 
 /// The tile: its width, and its pixels as straight-alpha RGBA. The middle word is being spoken,
-/// so the highlight and the animation are in view. A look that blends is laid over the card and
-/// its light half (and is opaque); any other is clear around the caption.
+/// so the highlight and the animation are in view. A look that blends is laid over a ground from
+/// light to the card (and is opaque); any other is clear around the caption.
 pub fn tile(book: &FontBook, input: TileInput) -> Result<(u32, Vec<u8>), String> {
     let count = WORDS.len();
     let words = (WORDS.iter().enumerate())
@@ -51,7 +60,7 @@ pub fn tile(book: &FontBook, input: TileInput) -> Result<(u32, Vec<u8>), String>
         loudness: None,
         rest: Map::from_iter([("language".into(), Value::from("en"))]),
     };
-    let style = Style {
+    let mut style = Style {
         font_size: FONT_SIZE,
         position_x: 0.5,
         position_y: 0.5,
@@ -64,6 +73,11 @@ pub fn tile(book: &FontBook, input: TileInput) -> Result<(u32, Vec<u8>), String>
         words_per_line: count as u32,
         ..input.style
     };
+    if input.sample {
+        style.text_color = SAMPLE_FILL[0];
+        style.fill_colors = SAMPLE_FILL.to_vec();
+        style.highlight_colors = vec![SAMPLE_HIGHLIGHT];
+    }
     let blend = style.blend;
     let scene = SceneInput {
         transcript,
@@ -107,12 +121,15 @@ fn paint_mode(blend: Blend) -> Option<BlendMode> {
     })
 }
 
-/// The tile's caption (straight-alpha RGBA) laid with `mode` over the card, its left half light.
+/// The tile's caption (straight-alpha RGBA) laid with `mode` over a ground from light, on the left,
+/// to the card, on the right.
 fn blended(caption: &[u8], mode: BlendMode) -> Vec<u8> {
     let (w, h) = TILE;
     let mut ground = Pixmap::new(w, h).expect("a tile has a size");
     for (i, px) in ground.pixels_mut().iter_mut().enumerate() {
-        let [r, g, b] = if (i as u32 % w) < w / 2 { LIGHT } else { CARD };
+        let k = (i as u32 % w) as f32 / (w - 1) as f32;
+        let [r, g, b] = [0, 1, 2]
+            .map(|c| (LIGHT[c] as f32 + (CARD[c] as f32 - LIGHT[c] as f32) * k).round() as u8);
         *px = ColorU8::from_rgba(r, g, b, 255).premultiply();
     }
     lay(&mut ground, caption, mode);
@@ -173,17 +190,54 @@ mod tests {
     }
 
     #[test]
-    fn a_blending_look_is_shown_over_the_card_and_its_light_half() {
+    fn a_blending_look_is_shown_over_a_ground_from_light_to_dark() {
         let (_, tile) = tile(&book(), input(json!({ "blend": "difference" }))).unwrap();
         let at = |x: usize, y: usize| &tile[(y * 360 + x) * 4..][..4];
         assert_eq!(at(0, 0), [LIGHT[0], LIGHT[1], LIGHT[2], 255]);
         assert_eq!(at(359, 199), [CARD[0], CARD[1], CARD[2], 255]);
-        // White over the light half differs from it by its inverse: it is dark where the letters are.
+        // White over the light side differs from it by its inverse: darker than any of it where the
+        // letters are.
         let darkest = (0..200 * 180)
             .map(|i| at(i % 180, i / 180)[1])
             .min()
             .unwrap();
-        assert!(darkest < 40, "{darkest}");
+        assert!(darkest < 100, "{darkest}");
+    }
+
+    #[test]
+    fn in_the_sample_colours_every_blend_shows_white_letters_something() {
+        let white = json!({ "text_color": "#FFFFFF", "highlight_colors": ["#FFFFFF"] });
+        // What the ground is, with nothing laid over it: a look in Lighten whose letters are black.
+        let (_, ground) = tile(
+            &book(),
+            input(json!({ "blend": "lighten", "text_color": "#000000",
+            "highlight_colors": ["#000000"] })),
+        )
+        .unwrap();
+        for blend in [
+            "darken",
+            "multiply",
+            "lighten",
+            "screen",
+            "color_dodge",
+            "overlay",
+            "hard_light",
+            "difference",
+            "exclusion",
+        ] {
+            let mut look = white.clone();
+            look["blend"] = json!(blend);
+            let mut sample: TileInput = input(look);
+            sample.sample = true;
+            let (_, tile) = tile(&book(), sample).unwrap();
+            let changed = (tile.iter().zip(&ground))
+                .filter(|(a, b)| a.abs_diff(**b) > 24)
+                .count();
+            assert!(
+                changed > 2_000,
+                "{blend}: {changed} values differ from the ground"
+            );
+        }
     }
 
     #[test]

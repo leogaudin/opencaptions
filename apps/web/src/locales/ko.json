@@ -417,5 +417,5 @@
   "Hard Light": "하드 라이트",
   "Difference": "차이",
   "Exclusion": "제외",
-  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "자막의 색이 동영상의 색과 섞입니다. 혼합 모드로 저장한 동영상은 SDR입니다."
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "각 타일은 밝은 곳과 어두운 곳 위에서 샘플 색으로 모드를 보여 줍니다. 자막의 색은 동영상의 색과 섞이며, 혼합 모드로 저장한 동영상은 SDR입니다."
 }

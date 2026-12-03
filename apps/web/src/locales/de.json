@@ -417,5 +417,5 @@
   "Hard Light": "Hartes Licht",
   "Difference": "Differenz",
   "Exclusion": "Ausschluss",
-  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Die Farben der Untertitel mischen sich mit denen des Videos. Ein mit einer Füllmethode gespeichertes Video ist SDR."
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Jede Kachel zeigt die Füllmethode an Beispielfarben, über Hell und Dunkel. Die Farben Ihrer Untertitel mischen sich mit denen des Videos, und ein mit einer Füllmethode gespeichertes Video ist SDR."
 }

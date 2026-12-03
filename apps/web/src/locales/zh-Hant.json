@@ -417,5 +417,5 @@
   "Hard Light": "實光",
   "Difference": "差異化",
   "Exclusion": "排除",
-  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "字幕的顏色會與影片的顏色混合。使用混合模式儲存的影片為 SDR。"
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "每個縮圖以範例顏色，在明暗之上展示該模式。字幕的顏色會與影片的顏色混合，使用混合模式儲存的影片為 SDR。"
 }

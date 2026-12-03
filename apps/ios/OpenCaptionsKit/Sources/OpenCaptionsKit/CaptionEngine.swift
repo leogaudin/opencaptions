@@ -216,10 +216,14 @@ public actor CaptionEngine {
     /// blends laid over the card and its light half (`tile::tile`). The same drawing as the preview and the
     /// export, so a tile cannot disagree with the result, and no scene of the editor's is touched. Fonts must
     /// have been made available (`ensureFont`) already.
-    public func tiles(of styles: [StyleConfig]) -> [CaptionFrame?] {
-        struct Input: Encodable { let style: StyleConfig }
+    /// `sample` draws the letters in the sample colours, which every blend shows something of.
+    public func tiles(of styles: [StyleConfig], sample: Bool = false) -> [CaptionFrame?] {
+        struct Input: Encodable {
+            let style: StyleConfig
+            let sample: Bool
+        }
         return styles.map { style in
-            guard let (ptr, len) = try? put(json: Input(style: style)) else { return nil }
+            guard let (ptr, len) = try? put(json: Input(style: style, sample: sample)) else { return nil }
             let width = Int(oc_tile(ptr, len))
             guard width > 0 else { return nil }
             let rgba = result()

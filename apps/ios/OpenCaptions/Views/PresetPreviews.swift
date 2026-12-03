@@ -21,9 +21,11 @@ final class PresetPreviews {
         images.merge(drawn) { _, new in new }
     }
 
-    /// Tiles for any looks, by id: the engine draws a sample caption in each, as it does the web's.
+    /// Tiles for any looks, by id: the engine draws a sample caption in each, as it does the web's. `sample`
+    /// draws the letters in the sample colours, as a blend's tile has them.
     static func draw(
-        _ looks: [(id: String, config: StyleConfig)], fonts: FontCache, engine: CaptionEngine = .shared
+        _ looks: [(id: String, config: StyleConfig)], sample: Bool = false, fonts: FontCache,
+        engine: CaptionEngine = .shared
     ) async -> [String: CGImage] {
         // Downloaded side by side (and kept), then registered one after another.
         let families = Set(looks.map(\.config.font))
@@ -31,7 +33,7 @@ final class PresetPreviews {
             for family in families { group.addTask { _ = await fonts.data(for: family) } }
         }
         for family in families { await engine.ensureFont(family, cache: fonts) }
-        let tiles = await engine.tiles(of: looks.map(\.config))
+        let tiles = await engine.tiles(of: looks.map(\.config), sample: sample)
         var images: [String: CGImage] = [:]
         for (look, tile) in zip(looks, tiles) {
             images[look.id] = tile?.cgImage(using: context)

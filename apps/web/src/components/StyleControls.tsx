@@ -348,7 +348,7 @@ function AnimationPanel({ style, setStyle }: { style: StyleConfig; setStyle: Set
 function BlendPanel({ style, setStyle }: { style: StyleConfig; setStyle: Setter }) {
   const t = useT();
   const tiles = useLookPreviews(
-    BLENDS.map((blend) => ({ id: blend, config: { ...style, blend } })),
+    BLENDS.map((blend) => ({ id: blend, config: { ...style, blend }, sample: true })),
     lookKey(style, "blend"),
   );
   return (
@@ -368,7 +368,9 @@ function BlendPanel({ style, setStyle }: { style: StyleConfig; setStyle: Setter 
         }}
       />
       <p className="text-muted-foreground">
-        {t("The captions' colors mix with the video's. A video saved with a blend is SDR.")}
+        {t(
+          "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.",
+        )}
       </p>
     </Panel>
   );

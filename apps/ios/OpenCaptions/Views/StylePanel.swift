@@ -162,7 +162,7 @@ struct StylePanel: View {
                 }
             }
         case .blend:
-            section(footer: "The captions' colors mix with the video's. A video saved with a blend is SDR.") {
+            section(footer: "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.") {
                 ChoiceStrip(
                     options: CaptionBlend.allCases, selection: style.blend, title: blendName, images: blendTiles,
                     locked: { app.entitlements.locks(blend: $0) },
@@ -243,7 +243,7 @@ struct StylePanel: View {
                 look.blend = choice
                 return ("bl-\(choice.rawValue)", look)
             }
-            let drawn = await PresetPreviews.draw(looks, fonts: app.fontCache)
+            let drawn = await PresetPreviews.draw(looks, sample: true, fonts: app.fontCache)
             blendTiles = Dictionary(uniqueKeysWithValues: CaptionBlend.allCases.compactMap { c in
                 drawn["bl-\(c.rawValue)"].map { (c, $0) } })
         default: break

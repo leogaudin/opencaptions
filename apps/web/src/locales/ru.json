@@ -417,5 +417,5 @@
   "Hard Light": "Жёсткий свет",
   "Difference": "Разница",
   "Exclusion": "Исключение",
-  "The captions' colors mix with the video's. A video saved with a blend is SDR.": "Цвета субтитров смешиваются с цветами видео. Видео, сохранённое с наложением, будет в SDR."
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Каждая плитка показывает режим на образцовых цветах, на светлом и тёмном. Цвета ваших субтитров смешиваются с цветами видео, а видео, сохранённое с наложением, будет в SDR."
 }

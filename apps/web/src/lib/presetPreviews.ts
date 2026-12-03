@@ -30,6 +30,8 @@ function renderer(): Promise<CaptionRenderer> {
 export interface Look {
   id: string;
   config: StyleConfig;
+  /** The letters in the sample colours, as a blend's tile has them. */
+  sample?: boolean;
 }
 
 /** Tiles for any looks, by id, as image URLs. */
@@ -41,7 +43,7 @@ export async function drawLooks(looks: readonly Look[]): Promise<Record<string, 
   const out: Record<string, string> = {};
   if (!ctx) return out;
   for (const look of looks) {
-    const tile = engine.tile(look.config);
+    const tile = engine.tile(look.config, look.sample);
     canvas.width = tile.width;
     canvas.height = tile.height;
     ctx.putImageData(tile, 0, 0);

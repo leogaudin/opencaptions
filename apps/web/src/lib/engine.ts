@@ -198,9 +198,10 @@ export interface CaptionRenderer {
   activeCaption(): ActiveCaption | null;
   /**
    * A look's tile, as the engine draws it for the app too: a sample caption in it, and a look that
-   * blends laid over the card and its light half. Its fonts must be loaded.
+   * blends laid over a ground from light to dark. `sample` draws the letters in the sample colours,
+   * which every blend shows something of. Its fonts must be loaded.
    */
-  tile(style: StyleConfig): ImageData;
+  tile(style: StyleConfig, sample?: boolean): ImageData;
   /** Releases the scene this renderer holds. Call it when the renderer is no longer used. */
   dispose(): void;
 }
@@ -453,8 +454,8 @@ export async function createCaptionRenderer(): Promise<CaptionRenderer> {
       }
       return { bounds: { x: bx!, y: by!, w: bw!, h: bh! }, index, words };
     },
-    tile(style) {
-      const input = encoder.encode(JSON.stringify({ style }));
+    tile(style, sample = false) {
+      const input = encoder.encode(JSON.stringify({ style, sample }));
       const width = x.oc_tile(...copyIn(x, input));
       if (!width) throw new Error(`caption engine could not draw a tile: ${result(x)}`);
       const pixels = new Uint8ClampedArray(x.memory.buffer, x.oc_result_ptr(), x.oc_result_len());
