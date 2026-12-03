@@ -37786,7 +37786,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "العدد: %lld"
+            "value": "تم العثور على: %lld"
           }
         },
         "hi": {
@@ -37899,7 +37899,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "العدد: %lld. إذا استُبدلت بلا شيء فستُحذف."
+            "value": "تم العثور على: %lld. إذا استُبدلت بلا شيء فستُحذف."
           }
         },
         "hi": {
@@ -37928,37 +37928,37 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remplacés : %lld. Annuler les rétablit."
+            "value": "Remplacés : %lld. Annuler pour les rétablir."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reemplazadas: %lld. Deshacer las restaura."
+            "value": "Reemplazadas: %lld. Deshaz para recuperarlas."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ersetzt: %lld. Rückgängig stellt sie wieder her."
+            "value": "Ersetzt: %lld. Mit „Rückgängig“ kommen sie zurück."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zamieniono: %lld. Cofnij je przywraca."
+            "value": "Zamieniono: %lld. Cofnięcie je przywraca."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substituídas: %lld. Desfazer as traz de volta."
+            "value": "Substituídas: %lld. Desfaça para recuperá-las."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sostituite: %lld. Annulla le ripristina."
+            "value": "Sostituite: %lld. Annulla per ripristinarle."
           }
         },
         "ru": {
@@ -37970,7 +37970,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Değiştirilen: %lld. Geri al onları geri getirir."
+            "value": "Değiştirilen: %lld. Geri alarak geri getirebilirsiniz."
           }
         },
         "ja": {
@@ -38267,19 +38267,19 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seulement les sous-titres, sur rien : posez-les sur n'importe quoi dans votre logiciel de montage, bords doux compris."
+            "value": "Les sous-titres seuls, sans fond : posez-les sur n'importe quoi dans votre logiciel de montage, bords doux compris."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo los subtítulos, sobre nada: colócalos sobre cualquier cosa en tu editor, con sus bordes suaves."
+            "value": "Solo los subtítulos, sin fondo: colócalos sobre cualquier cosa en tu editor, con sus bordes suaves."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nur die Untertitel, über nichts: Legen Sie sie in Ihrem Schnittprogramm über alles, weiche Kanten inklusive."
+            "value": "Nur die Untertitel, ohne Hintergrund: Legen Sie sie in Ihrem Schnittprogramm über alles, weiche Kanten inklusive."
           }
         },
         "pl": {
@@ -38291,13 +38291,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Só as legendas, sobre nada: coloque-as sobre qualquer coisa no seu editor, com as bordas suaves."
+            "value": "Só as legendas, sem fundo: coloque-as sobre qualquer coisa no seu editor, com as bordas suaves."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo i sottotitoli, sopra niente: mettili sopra qualsiasi cosa nel tuo editor, con i bordi morbidi intatti."
+            "value": "Solo i sottotitoli, senza sfondo: mettili sopra qualsiasi cosa nel tuo editor, con i bordi morbidi intatti."
           }
         },
         "ru": {
@@ -38470,7 +38470,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "और %lld"
+            "value": "%lld और"
           }
         },
         "vi": {

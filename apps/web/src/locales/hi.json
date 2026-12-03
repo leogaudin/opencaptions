@@ -427,7 +427,7 @@
   "Replaced: {count}. Undo puts them back.": "बदले गए: {count}। पूर्ववत करने से वे वापस आ जाते हैं।",
   "Transparent": "पारदर्शी",
   "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "सिर्फ़ कैप्शन, बिना पृष्ठभूमि के: इन्हें अपने एडिटर में किसी भी चीज़ पर रखें, नरम किनारों के साथ।",
-  "And {count} more": "और {count}",
+  "And {count} more": "{count} और",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "हर टाइल नमूना रंगों में, हल्के और गहरे पर, मोड दिखाती है। आपके कैप्शन के रंग वीडियो के रंगों के साथ मिल जाते हैं, और मिश्रण के साथ सहेजा गया वीडियो SDR होता है।",
   "Match case": "अक्षरों का केस मिलाएँ",
   "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "जहाँ भी ये शब्द बोले गए हैं, आसपास के विराम चिह्नों की परवाह किए बिना। हर नया शब्द उस शब्द का समय बनाए रखता है जिसकी जगह वह लेता है।"

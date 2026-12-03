@@ -424,7 +424,7 @@
   "Not in the captions.": "Altyazılarda yok.",
   "Found: {count}": "Bulunan: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Bulunan: {count}. Hiçbir şeyle değiştirilirse kaldırılır.",
-  "Replaced: {count}. Undo puts them back.": "Değiştirilen: {count}. Geri al onları geri getirir.",
+  "Replaced: {count}. Undo puts them back.": "Değiştirilen: {count}. Geri alarak geri getirebilirsiniz.",
   "Transparent": "Şeffaf",
   "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Yalnızca altyazılar, arka plansız: düzenleyicinizde her şeyin üzerine yerleştirin, yumuşak kenarlar dahil.",
   "And {count} more": "Ve {count} tane daha",

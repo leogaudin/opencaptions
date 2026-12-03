@@ -424,7 +424,7 @@
   "Not in the captions.": "Nie ma tego w napisach.",
   "Found: {count}": "Znaleziono: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Znaleziono: {count}. Zamienione na nic zostaną usunięte.",
-  "Replaced: {count}. Undo puts them back.": "Zamieniono: {count}. Cofnij je przywraca.",
+  "Replaced: {count}. Undo puts them back.": "Zamieniono: {count}. Cofnięcie je przywraca.",
   "Transparent": "Przezroczyste",
   "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Same napisy, bez tła: połóż je na czymkolwiek w swoim edytorze, z miękkimi krawędziami.",
   "And {count} more": "I jeszcze {count}",
