@@ -1,6 +1,62 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.6.0 (2026-12-03)
+
+### Changes
+- The in-flight and finished job states are named once, beside the Job model, and an unused header constant is gone
+- Parakeet's pieces become words and segments in the engine, for the agent and the iPhone alike
+- One field component for the sign-in forms, shared classes for fields, errors and submit buttons, and dead code gone (Disclosure, clipVideoUrl, the agent's styleFor)
+- Two compiler warnings in the project list gone: the photo picker's label is Sendable, and an unused binding is a test
+- The server's captioner is its own module (server.ts), beside local/, and captions.ts holds only what both share
+- The bar a new password is held to is written once, for registration, reset and change
+- A model option is no longer called a Whisper one on the web (Parakeet is offered too), and an unused theme radius is gone
+- Both transcription tasks fetch, extract and transcribe through one function, and finish the same way
+- The engine reads text handed to it through one helper, and the web's autosave reads the editor's snapshot
+- The transcript is its own crate, apart from the drawing
+- No background saving on iPhone: a save needs the app on the screen
+
+### Documentation
+- The public TestFlight beta, in the README and on the support page
+- The agents guide links to the server's listing on Glama
+
+### Features
+- The app and its App Store listing in Ukrainian
+- Rate the app and send feedback from Settings, and a finished video counts toward the rating prompt however its sheet is closed
+- Captions end at sentence ends, share their words evenly, and end on a comma when one is near
+- Captions from a subtitle file you already have, on every app
+- The app and the web in Arabic, Hindi, Vietnamese, Thai and Traditional Chinese, and the web in Ukrainian
+- Inverted, a look whose letters invert the video under them
+- Blend modes as Photoshop has them, laid alike by every app, and two looks made with them
+- Replace words, to put a word or phrase right everywhere it is said in one go
+- Exports with a transparent background: the captions alone, their soft edges kept
+- Morph, a look in which each line melts into the next
+
+### Fixes
+- Imported words carry their confidence as every transcript's do, and the tests read the shared fixture's new words
+- The account page's buttons and messages are translated, as every other screen's are
+- The OK of the app's alerts is translated, as the system's own is
+- The warnings left in the builds and the tests are gone: the Mac's menu actions compare equal, Vite's config uses import.meta.dirname, and the server's tests close the databases they open
+- The web image builds the engine's WebAssembly with the transcript crate beside it
+- A video of an odd size is saved at its own size by the server and the agent, as the app saves it
+- The Blend tab's note is the text its translations are kept under
+- The Blend tab's tiles show each mode on sample colours, over a ground from light to dark
+- Clearer translations of Undo, of a transparent background and of found words
+- Glows and soft shadows fade smoothly instead of in rings, and Rays' beams fade out before their box ends
+- Glows, soft shadows and smooth edges at their real brightness, and over HDR only the letters brightened
+- Rays' dark rim wraps every corner of the letters instead of leaving a notch
+
+### Maintenance
+- The App Store slides' words in Ukrainian
+
+### Tests
+- The timeline test waits for the playhead to follow the seek, which it does on the next frame
+- Parakeet's languages are held to the shared list, as the server's and the app's are
+- The server's and the agent's audio windows are held to the same shared cases
+- The export that keeps reporting reports well within the stall limit, so a busy runner does not stall it
+
+### Style
+- Format the renamed model helper
 ## 1.5.0 (2026-11-30)
 
 ### Changes
@@ -29,6 +85,7 @@ Every change to OpenCaptions, from its commit messages.
 - The iPad slides leave the style sheet closed: the presets are beside the video there, and the sheet covered the caption
 - A script turns a clip into a promo reel: 9:16, captioned in one of the striking looks, with an outro for the app
 - Remove the promo script from the repository, it is personal tooling
+- Release 1.5.0
 
 ### Tests
 - The sitemap test expects the alternatives page beside one page per language
