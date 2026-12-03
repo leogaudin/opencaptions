@@ -425,6 +425,8 @@
   "Found: {count}": "Encontradas: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Encontradas: {count}. Substituídas por nada, são removidas.",
   "Replaced: {count}. Undo puts them back.": "Substituídas: {count}. Desfazer as traz de volta.",
+  "Transparent": "Transparente",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Só as legendas, sobre nada: coloque-as sobre qualquer coisa no seu editor, com as bordas suaves.",
   "And {count} more": "E mais {count}",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Cada miniatura mostra o modo com cores de exemplo, sobre claro e escuro. As cores das suas legendas se misturam às do vídeo, e um vídeo salvo com mesclagem fica em SDR.",
   "Match case": "Diferenciar maiúsculas e minúsculas",

@@ -107,12 +107,13 @@ extension EngineSuites {
             ].map { ExportKey.hash(for: p, options: $0) }
             #expect(Set(names).count == names.count, "each choice is a different file")
             // Green is never HDR, and is its own file.
-            #expect(ExportOptions(greenScreen: true).plan(for: p) == .init(transfer: nil, codec: .h264, blend: .normal))
-            #expect(ExportKey.hash(for: p, options: ExportOptions(greenScreen: true)) != ExportKey.hash(for: p, options: ExportOptions()))
+            #expect(ExportOptions(background: .green).plan(for: p) == .init(transfer: nil, codec: .h264, blend: .normal))
+            #expect(ExportKey.hash(for: p, options: ExportOptions(background: .green)) != ExportKey.hash(for: p, options: ExportOptions()))
             // A look that blends is laid in SDR, as the server lays it; over green, or with the mark, it is not blended.
             p.styleConfig.blend = .difference
             #expect(ExportOptions(codec: .h264).plan(for: p) == .init(transfer: nil, codec: .h264, blend: .difference))
-            #expect(ExportOptions(greenScreen: true).plan(for: p).blend == .normal)
+            #expect(ExportOptions(background: .green).plan(for: p).blend == .normal)
+            #expect(ExportOptions(background: .transparent).plan(for: p) == .init(transfer: nil, codec: .hevc, blend: .normal, alpha: true))
             #expect(ExportOptions(watermark: "Made with OpenCaptions").plan(for: p).blend == .normal, "a blend could hide the mark")
             p.styleConfig.blend = .normal
             // A choice that changes nothing for this source does not make another file: codec is moot in HDR.

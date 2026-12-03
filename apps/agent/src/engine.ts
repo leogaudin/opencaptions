@@ -253,7 +253,7 @@ export interface EncodeOutput {
   codec: string;
   crf: number | null;
   pro_res_profile: string | null;
-  green_screen: boolean;
+  background: "video" | "green" | "transparent";
 }
 
 /** A scene laid out once and drawn frame by frame, as the render server draws an export. */

@@ -31,6 +31,11 @@ export interface SaveOptions {
   frame_rate?: RenderRequest["frame_rate"];
   /** The captions alone, over green, with no sound: for compositing in an editor or Remotion. */
   captions_only?: boolean;
+  /**
+   * The captions alone over nothing, their transparency kept in the file (MOV, as ProRes 4444, or
+   * WebM), with no sound: laid over anything in an editor, soft edges and all. Implies captions_only.
+   */
+  transparent?: boolean;
   /** Where the video goes; next to the source (or in the working folder) when left out. */
   output?: string;
 }
@@ -72,6 +77,16 @@ export const isUrl = (source: string) => /^https?:\/\//i.test(source);
  * Where a save writes when no output is given: next to the source, marked as captioned, without
  * the extension, which is the format's.
  */
+/** What a save lays the captions over: the video, green (captions only), or nothing (transparent). */
+export function backgroundOf(save: SaveOptions): RenderRequest["background"] {
+  return save.transparent ? "transparent" : save.captions_only ? "green" : "video";
+}
+
+/** The format a save is made in: the one asked for, else MP4, or MOV when transparent (MP4 has no alpha). */
+export function formatOf(save: SaveOptions): string {
+  return save.format ?? (save.transparent ? "mov" : "mp4");
+}
+
 export function defaultOutput(source: string, captionsOnly = false): string {
   const name = isUrl(source)
     ? basename(new URL(source).pathname) || "video"

@@ -76,7 +76,7 @@ export type ModelOption = components["schemas"]["ModelOption"];
 /** One video format entry from GET /projects/{id}/exports. */
 export type VideoExportFormat = RequireAll<components["schemas"]["VideoExportOption"]>;
 
-/** How a video is saved beside its format: size, quality and frame rate. */
+/** How a video is saved beside its format: size, frame rate and background. */
 export type RenderOptions = Omit<RequireAll<components["schemas"]["RenderRequest"]>, "format">;
 
 /** The sizes and frame rates a project's video offers: its own, and lower ones. */

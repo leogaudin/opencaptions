@@ -63,6 +63,7 @@ router = APIRouter(prefix="/projects", tags=["projects"])
         **ApiError.docs(
             ApiError.PROJECT_NOT_FOUND,
             ApiError.UNKNOWN_FORMAT,
+            ApiError.FORMAT_NOT_TRANSPARENT,
             ApiError.NO_VIDEO,
             ApiError.NO_TRANSCRIPT,
         ),
@@ -100,6 +101,8 @@ async def request_download(
 
     # Compute the content-addressed hash for this render configuration
     options = RenderOptions.model_validate(body.model_dump(exclude={"format"}))
+    if options.background == "transparent" and not fmt.transparent:
+        raise ApiError.FORMAT_NOT_TRANSPARENT.exc()
     inputs = resolve_render_inputs(proj, options)
     render_hash = inputs.hash_for(fmt.id)
 
@@ -199,6 +202,10 @@ async def download_render(
     if proj.transcript is None:
         raise ApiError.NOT_RENDERED.exc("No transcript, cannot have a render")
 
+    # How a client from before backgrounds (the npm package up to 1.5) names the green file it asked
+    # for, outside the schema, which names it `background`.
+    if request.query_params.get("green_screen") == "true" and options.background == "video":
+        options = options.model_copy(update={"background": "green"})
     render_hash = resolve_render_inputs(proj, options).hash_for(fmt.id)
 
     output_key = render_object_key(str(project_id), fmt.id, render_hash, fmt.extension)
@@ -312,6 +319,7 @@ async def get_project_exports(
                 ready=exists,
                 download_url=f"{base}/download/{fmt.id}",
                 note=fmt.note,
+                transparent=fmt.transparent,
             )
         )
 

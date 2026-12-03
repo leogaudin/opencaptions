@@ -212,7 +212,7 @@ test("a look that blends is laid over the video as the shared cases say, through
       codec: "h264",
       crf: 15,
       pro_res_profile: null,
-      green_screen: false,
+      background: "video",
     });
     scene.free();
     const [bx, by, bw, bh] = plan.band;
@@ -228,6 +228,40 @@ test("a look that blends is laid over the video as the shared cases say, through
     const off = Math.max(...got.map((v, i) => Math.abs(v - c.expected[i]!)));
     assert.ok(off <= 4, `${c.blend} ${c.video} ${c.caption}: ${got}, not ${c.expected}`);
   }
+});
+
+test("transparent captions are saved alone with their alpha, in every format that carries one", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "opencaptions-clear-"));
+  const source = join(folder, "clip.webm");
+  await copyFile(CLIP, source);
+  const given = join(folder, "given.srt");
+  await writeFile(given, "1\n00:00:00,000 --> 00:00:03,000\nclear\n");
+  const captioner = localCaptioner();
+  const done = await captioner.caption(
+    { source, look: "Bold", transcript: given, language: "en", transparent: true },
+    quiet,
+  );
+  assert.ok(done.done);
+  assert.equal(done.output, join(folder, "clip.captions.mov"), "MOV, as MP4 has no alpha");
+  const webm = await captioner.save(done.project_id, { transparent: true, format: "webm" }, quiet);
+  assert.ok(webm.done);
+  for (const file of [done.output, webm.output]) {
+    const alpha = execFileSync("ffmpeg", [
+      ...["-v", "error", ...(file.endsWith(".webm") ? ["-c:v", "libvpx-vp9"] : []), "-i", file],
+      ...["-ss", "1", "-frames:v", "1", "-vf", "alphaextract,format=gray", "-f", "rawvideo", "-"],
+    ]);
+    assert.equal(alpha[0], 0, `${file}: clear in the corner`);
+    assert.ok(Math.max(...alpha) > 200, `${file}: the captions are there`);
+    assert.ok(
+      alpha.length > 0 &&
+        !execFileSync("ffprobe", ["-v", "error", "-show_streams", file]).includes(
+          "codec_type=audio",
+        ),
+    );
+  }
+  await assert.rejects(
+    captioner.save(done.project_id, { transparent: true, format: "mp4" }, quiet),
+  );
 });
 
 test("without a server a link is refused, and a model it does not have is named", async () => {

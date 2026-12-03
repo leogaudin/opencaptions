@@ -1,10 +1,12 @@
 /**
- * Size, frame rate and background for a video download, the choices of the iOS Save sheet:
+ * Size, frame rate and background for a video download, the choices of the iOS Save sheet (a
+ * transparent background only in a format that carries one):
  * only what this video can offer (its own size and rate, and the others) is
  * shown, smallest first and each by its number (never "original"), and a row with a single
  * choice is left out. There is no quality
  * choice: a download is made as good as each format does well.
  */
+import { useEffect } from "react";
 import { Segmented } from "@/components/StyleFields";
 import { setDownloadOptions, useDownloadOptions } from "@/lib/downloadOptions";
 import { useT } from "@/lib/i18n";
@@ -27,9 +29,25 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-export function DownloadOptions({ choices }: { choices: ExportChoices }) {
+export function DownloadOptions({
+  choices,
+  transparent,
+}: {
+  choices: ExportChoices;
+  /** Whether the chosen format carries an alpha channel, so the captions can be saved over nothing. */
+  transparent: boolean;
+}) {
   const t = useT();
   const options = useDownloadOptions();
+  // A format without an alpha channel cannot be saved clear: it is saved over the video.
+  useEffect(() => {
+    if (!transparent && options.background === "transparent") {
+      setDownloadOptions({ background: "video" });
+    }
+  }, [transparent, options.background]);
+  const backgrounds = transparent
+    ? (["video", "green", "transparent"] as const)
+    : (["video", "green"] as const);
   // A remembered choice this video cannot offer is saved at the video's own.
   const resolution = choices.resolutions.includes(options.resolution)
     ? options.resolution
@@ -67,14 +85,23 @@ export function DownloadOptions({ choices }: { choices: ExportChoices }) {
       )}
       <Row label={t("Background")}>
         <Segmented
-          options={["video", "green"] as const}
-          value={options.green_screen ? "green" : "video"}
-          onChange={(v) => setDownloadOptions({ green_screen: v === "green" })}
-          label={(v) => (v === "green" ? t("Green screen") : t("Video"))}
+          options={backgrounds}
+          value={options.background}
+          onChange={(background) => setDownloadOptions({ background })}
+          label={(v) =>
+            v === "green" ? t("Green screen") : v === "transparent" ? t("Transparent") : t("Video")
+          }
         />
-        {options.green_screen && (
+        {options.background === "green" && (
           <p className="text-[11px] text-muted-foreground">
             {t("Only the captions, on green, to key out in your editor.")}
+          </p>
+        )}
+        {options.background === "transparent" && (
+          <p className="text-[11px] text-muted-foreground">
+            {t(
+              "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.",
+            )}
           </p>
         )}
       </Row>

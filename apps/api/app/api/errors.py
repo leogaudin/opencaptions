@@ -70,6 +70,11 @@ class ApiError(Enum):
     # Rendering and files
     UNKNOWN_FORMAT = (400, "unknown_format", "Unknown render format")
     FORMAT_NOT_FOUND = (404, "unknown_format", "Unknown render format")
+    FORMAT_NOT_TRANSPARENT = (
+        400,
+        "format_not_transparent",
+        "This format has no alpha channel: a transparent background needs MOV or WebM",
+    )
     NOT_RENDERED = (404, "not_rendered", "Render not available for this format and content")
     ENGINE_UNAVAILABLE = (503, "engine_unavailable", "The caption engine did not answer")
 

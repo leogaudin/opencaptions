@@ -89,11 +89,11 @@ also pushed over a WebSocket at `/ws/v1/projects/{id}`, which is what the web ap
 | `format` | `mp4` (H.264), `mp4-hevc` (H.265), `webm` (VP9) or `mov` (ProRes). |
 | `resolution` | The short side in pixels, as a string: `"720"`, `"1080"`, `"2160"`, or `"original"` (the default). |
 | `frame_rate` | `"30"`, `"60"` or `"original"` (the default). |
-| `green_screen` | `true` for only the captions, on green, with no sound. |
+| `background` | `"video"` (the default), `"green"` for only the captions on green, or `"transparent"` for only the captions over nothing, their transparency kept (`mov`, as ProRes 4444, or `webm`; another format is refused). Over green or nothing, with no sound. `green_screen: true`, the older way to ask for green, still works. |
 
 The result is addressed by its content, so the same request is answered at once from the saved file:
 `200` with `ready: true` and a `download_url`, or `202` with `ready: false` and a `job_id` to poll. Then
-`GET /projects/{id}/download/{format}` with the same `resolution`, `frame_rate` and `green_screen` as query
+`GET /projects/{id}/download/{format}` with the same `resolution`, `frame_rate` and `background` as query
 parameters returns the file. `GET /projects/{id}/exports` lists what a project offers, including its own
 size and frame rate.
 

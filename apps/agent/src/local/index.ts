@@ -11,9 +11,11 @@ import type { Captioner } from "../captioner.ts";
 import {
   applyFixes,
   applyReplacement,
+  backgroundOf,
   type CaptionRequest,
   captionsFromFile,
   defaultOutput,
+  formatOf,
   type Outcome,
   type Progress,
   type SaveOptions,
@@ -114,13 +116,14 @@ async function saveVideo(
   progress: Progress,
 ): Promise<string> {
   if (!project.transcript) throw new OpenCaptionsError("This project has no captions yet.");
-  const fmt = format(options.format);
+  const fmt = format(formatOf(options));
   const info = await probe(project.source);
   const { width, height, fps } = geometry(info, options);
   const style = project.style_config ?? (LOOKS[0]?.config as StyleConfig);
   if (style.font) await ensureFont(style.font);
   const output =
-    options.output ?? `${defaultOutput(project.source, options.captions_only)}${fmt.extension}`;
+    options.output ??
+    `${defaultOutput(project.source, backgroundOf(options) !== "video")}${fmt.extension}`;
   const partial = `${output}.part${fmt.extension}`;
   const scene = await Scene.create({
     transcript: project.transcript,
@@ -139,7 +142,7 @@ async function saveVideo(
       codec: fmt.codec,
       crf: fmt.crf,
       pro_res_profile: fmt.pro_res_profile,
-      green_screen: options.captions_only ?? false,
+      background: backgroundOf(options),
     });
     const [, , bw, bh] = plan.band;
     await encode(plan.args, async (stdin) => {

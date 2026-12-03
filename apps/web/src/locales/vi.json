@@ -425,6 +425,8 @@
   "Found: {count}": "Tìm thấy: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Tìm thấy: {count}. Thay bằng khoảng trống sẽ xóa chúng.",
   "Replaced: {count}. Undo puts them back.": "Đã thay: {count}. Hoàn tác để khôi phục.",
+  "Transparent": "Trong suốt",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Chỉ có phụ đề, không có nền: đặt lên bất cứ thứ gì trong trình chỉnh sửa, giữ nguyên viền mềm.",
   "And {count} more": "Và {count} chỗ khác",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Mỗi ô hiển thị chế độ trên màu mẫu, trên nền sáng và tối. Màu phụ đề của bạn hòa với màu của video, và video được lưu khi có hòa trộn sẽ ở dạng SDR.",
   "Match case": "Phân biệt chữ hoa/thường",

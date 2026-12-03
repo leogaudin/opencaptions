@@ -7,6 +7,7 @@
     "mime": "video/mp4",
     "crf": 15,
     "pro_res_profile": null,
+    "transparent": false,
     "note": null
   },
   {
@@ -17,6 +18,7 @@
     "mime": "video/mp4",
     "crf": 20,
     "pro_res_profile": null,
+    "transparent": false,
     "note": null
   },
   {
@@ -27,6 +29,7 @@
     "mime": "video/webm",
     "crf": 24,
     "pro_res_profile": null,
+    "transparent": true,
     "note": "VP9 encoding is very slow, expect 5-10x real-time on a modern CPU."
   },
   {
@@ -37,6 +40,7 @@
     "mime": "video/quicktime",
     "crf": null,
     "pro_res_profile": "hq",
+    "transparent": true,
     "note": "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video)."
   }
 ]

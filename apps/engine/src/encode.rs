@@ -82,6 +82,21 @@ pub fn encoding(
     })
 }
 
+/// The encoder for `codec` keeping the captions' transparency: ProRes 4444 (whatever profile the
+/// format names, as only 4444 has an alpha channel) and VP9 carry one; H.264 and H.265 cannot.
+pub fn encoding_with_alpha(codec: &str, crf: Option<u32>) -> Result<Encoding, String> {
+    let (enc, pix_fmt) = match codec {
+        "prores" => (encoding(codec, None, Some("4444"))?, "yuva444p10le"),
+        "vp9" => (encoding(codec, crf, None)?, "yuva420p"),
+        _ => return Err("a transparent background needs MOV (ProRes) or WebM (VP9)".into()),
+    };
+    Ok(Encoding {
+        pix_fmt,
+        hdr_pix_fmt: None,
+        ..enc
+    })
+}
+
 pub fn audio_args(codec: &str) -> &'static [&'static str] {
     match codec {
         "vp9" => &["-c:a", "libopus", "-b:a", "160k"],
@@ -141,15 +156,23 @@ impl Colour {
     /// and are laid over the video there with `blend`: a blend other than `Normal` is laid as a window
     /// onto the band of the video blended with the captions' colours, through their coverage, which
     /// is what blending one layer over another is. It is laid in SDR only: `plan` tone-maps an HDR
-    /// video for it, and over a green screen the captions are drawn over it.
+    /// video for it, and over a green screen the captions are drawn over it. Over no background at
+    /// all, the band is only placed in a clear frame, its alpha kept for `sdr_pix_fmt` to carry.
     pub fn filter(
         &self,
         (w, h, fps): (u32, u32, u32),
         (bx, by, bw, bh): (u32, u32, u32, u32),
         sdr_pix_fmt: &str,
-        green_screen: bool,
+        background: Background,
         blend: Blend,
     ) -> String {
+        if background == Background::Transparent {
+            return format!(
+                "[1:v]setpts=PTS-STARTPTS,pad={w}:{h}:{bx}:{by}:color=black@0,\
+                 scale=out_color_matrix=bt709:out_range=tv,format={sdr_pix_fmt}[v]"
+            );
+        }
+        let green_screen = background == Background::Green;
         let at = format!("x={bx}:y={by}");
         let base = if green_screen {
             format!("color=c=0x00FF00:s={w}x{h}:r={fps},setsar=1")
@@ -236,6 +259,21 @@ fn ffmpeg_blend(blend: Blend) -> Option<(&'static str, bool)> {
     })
 }
 
+/// What the captions are laid over.
+#[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum Background {
+    /// The source video, with its sound.
+    #[default]
+    Video,
+    /// Solid chroma green, to key out in an editor, with no sound.
+    Green,
+    /// Nothing: the captions alone with their coverage as the file's alpha channel, for an editor
+    /// to lay over anything as they are (soft shadows and glows included, which keying spoils), with
+    /// no sound. Only codecs with an alpha channel carry it (`encoding_with_alpha`).
+    Transparent,
+}
+
 /// What a file is made from: the source, where it goes, and how it is encoded.
 #[derive(Deserialize)]
 pub struct Output {
@@ -254,9 +292,9 @@ pub struct Output {
     pub codec: String,
     pub crf: Option<u32>,
     pub pro_res_profile: Option<String>,
-    /// Captions over solid chroma green instead of the video, with no sound.
+    /// What the captions are laid over: the video by default.
     #[serde(default)]
-    pub green_screen: bool,
+    pub background: Background,
 }
 
 /// The FFmpeg command for a scene, and what to pipe into it: `frames` pictures of `band`
@@ -273,7 +311,10 @@ pub fn plan(scene: &Scene, out: &Output) -> Result<Plan, String> {
     if !(1..=120).contains(&out.fps) {
         return Err("fps must be between 1 and 120".into());
     }
-    let enc = encoding(&out.codec, out.crf, out.pro_res_profile.as_deref())?;
+    let enc = match out.background {
+        Background::Transparent => encoding_with_alpha(&out.codec, out.crf)?,
+        _ => encoding(&out.codec, out.crf, out.pro_res_profile.as_deref())?,
+    };
     let duration = out.duration.max(1.0 / out.fps as f32);
     let (w, h) = (scene.width(), scene.height());
     // Only the box the captions can ever be in is sent for each frame, and laid over the
@@ -281,18 +322,18 @@ pub fn plan(scene: &Scene, out: &Output) -> Result<Plan, String> {
     let (bx, by, bw, bh) = scene.overlay_bounds();
     // Composited in RGB so the overlay blends at full chroma, then converted once
     // with an explicit BT.709 matrix rather than FFmpeg's BT.601 default.
-    // Green is plain SDR whatever the video was, so there is nothing to probe or tone-map.
+    // Green, or nothing, is plain SDR whatever the video was, so there is nothing to probe or tone-map.
     // A blend is laid in SDR: blending a caption with an HDR signal has no agreed meaning
     // (Photoshop offers few modes on HDR pictures), so the video is tone-mapped for it.
     let blend = scene.blend();
-    let colour = if out.green_screen {
+    let colour = if out.background != Background::Video {
         Colour::Sdr
     } else {
         let hdr = enc.hdr_pix_fmt.filter(|_| blend == Blend::Normal);
         Colour::of(&out.source_transfer, hdr)
     };
     let band = (bx, by, bw, bh);
-    let filter = colour.filter((w, h, out.fps), band, enc.pix_fmt, out.green_screen, blend);
+    let filter = colour.filter((w, h, out.fps), band, enc.pix_fmt, out.background, blend);
     let fps = out.fps.to_string();
     let size = format!("{bw}x{bh}");
     let length = format!("{duration:.3}");
@@ -302,7 +343,7 @@ pub fn plan(scene: &Scene, out: &Output) -> Result<Plan, String> {
     args.extend(["-f", "rawvideo", "-pix_fmt", "rgba", "-s", &size]);
     args.extend(["-framerate", &fps, "-i", "pipe:0"]);
     args.extend(["-filter_complex", &filter, "-map", "[v]"]);
-    args.extend(if out.green_screen {
+    args.extend(if out.background != Background::Video {
         &["-an"][..]
     } else {
         &["-map", "0:a?"][..]
@@ -388,7 +429,7 @@ mod tests {
         let plan = plan(
             &scene(),
             &output(json!({
-                "source_options": ["-rw_timeout", "5"], "green_screen": true,
+                "source_options": ["-rw_timeout", "5"], "background": "green",
                 "source_transfer": "smpte2084", "codec": "prores", "crf": null
             })),
         )
@@ -416,7 +457,13 @@ mod tests {
     fn a_blending_look_is_a_window_onto_the_band_blended_with_it_but_not_over_green() {
         let band = (64, 1500, 952, 300);
         for colour in [Colour::Sdr, Colour::ToneMapped] {
-            let graph = colour.filter((1080, 1920, 30), band, "yuv420p", false, Blend::Multiply);
+            let graph = colour.filter(
+                (1080, 1920, 30),
+                band,
+                "yuv420p",
+                Background::Video,
+                Blend::Multiply,
+            );
             assert!(graph.contains("split[base][under]"), "{graph}");
             assert!(graph.contains("[coverage]alphaextract[mask]"), "{graph}");
             assert!(
@@ -430,17 +477,35 @@ mod tests {
             assert!(graph.contains("[blended][mask]alphamerge[cap]"), "{graph}");
             assert!(graph.contains("[base][cap]overlay=x=64:y=1500:"), "{graph}");
         }
-        let dodge = Colour::Sdr.filter((1080, 1920, 30), band, "yuv420p", false, Blend::ColorDodge);
+        let dodge = Colour::Sdr.filter(
+            (1080, 1920, 30),
+            band,
+            "yuv420p",
+            Background::Video,
+            Blend::ColorDodge,
+        );
         assert!(
             dodge.contains("[ink][backdrop]blend=all_mode=dodge"),
             "FFmpeg's dodge divides by its top: {dodge}"
         );
-        let green = Colour::Sdr.filter((1080, 1920, 30), band, "yuv420p", true, Blend::Multiply);
+        let green = Colour::Sdr.filter(
+            (1080, 1920, 30),
+            band,
+            "yuv420p",
+            Background::Green,
+            Blend::Multiply,
+        );
         assert!(
             !green.contains("blend="),
             "over green the captions are drawn: {green}"
         );
-        let normal = Colour::Sdr.filter((1080, 1920, 30), band, "yuv420p", false, Blend::Normal);
+        let normal = Colour::Sdr.filter(
+            (1080, 1920, 30),
+            band,
+            "yuv420p",
+            Background::Video,
+            Blend::Normal,
+        );
         assert!(!normal.contains("blend="), "{normal}");
     }
 
@@ -471,7 +536,7 @@ mod tests {
                 (1080, 1920, 30),
                 (0, 0, 100, 50),
                 "yuv420p",
-                false,
+                Background::Video,
                 Blend::Normal
             )
             .contains("t=arib-std-b67")
@@ -480,12 +545,36 @@ mod tests {
     }
 
     #[test]
+    fn a_transparent_background_is_the_band_in_a_clear_frame_with_its_alpha_and_no_sound() {
+        let at = |codec: &str| {
+            let out = output(json!({ "background": "transparent", "codec": codec, "crf": 24 }));
+            plan(&styled(json!({ "blend": "multiply" })), &out)
+        };
+        let prores = at("prores").unwrap().args.join(" ");
+        assert!(prores.contains("pad=270:480:"), "{prores}");
+        assert!(prores.contains("color=black@0,"), "{prores}");
+        assert!(prores.contains("format=yuva444p10le[v]"), "{prores}");
+        assert!(
+            prores.contains("-profile:v 4 "),
+            "ProRes 4444, the profile with alpha: {prores}"
+        );
+        assert!(prores.contains("-map [v] -an -t"), "{prores}");
+        assert!(
+            !prores.contains("blend=") && !prores.contains("overlay"),
+            "{prores}"
+        );
+        let vp9 = at("vp9").unwrap().args.join(" ");
+        assert!(vp9.contains("format=yuva420p[v]"), "{vp9}");
+        assert!(at("h264").is_err(), "H.264 has no alpha channel");
+    }
+
+    #[test]
     fn green_screen_replaces_the_video_with_solid_green() {
         let green = Colour::Sdr.filter(
             (1080, 1920, 30),
             (0, 0, 100, 50),
             "yuv420p",
-            true,
+            Background::Green,
             Blend::Normal,
         );
         assert!(green.starts_with("color=c=0x00FF00:s=1080x1920:r=30"));
@@ -495,7 +584,7 @@ mod tests {
             (1080, 1920, 30),
             (0, 0, 100, 50),
             "yuv420p",
-            false,
+            Background::Video,
             Blend::Normal,
         );
         assert!(plain.starts_with("[0:v]") && !plain.contains("0x00FF00"));
@@ -512,7 +601,7 @@ mod tests {
                 (1080, 1920, 30),
                 (64, 1500, 952, 300),
                 "yuv420p",
-                false,
+                Background::Video,
                 Blend::Normal,
             );
             assert!(graph.contains("overlay=x=64:y=1500:"), "{graph}");

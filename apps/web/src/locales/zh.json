@@ -425,6 +425,8 @@
   "Found: {count}": "找到：{count}",
   "Found: {count}. Replaced with nothing, they are removed.": "找到：{count}。替换为空即删除。",
   "Replaced: {count}. Undo puts them back.": "已替换：{count}。撤销可恢复。",
+  "Transparent": "透明",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "只有字幕，没有背景：在剪辑软件里叠加到任何画面上，柔和的边缘也保留。",
   "And {count} more": "另有 {count} 处",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "每个缩略图用示例颜色，在明暗之上展示该模式。字幕的颜色会与视频的颜色混合，使用混合模式保存的视频为 SDR。",
   "Match case": "区分大小写",

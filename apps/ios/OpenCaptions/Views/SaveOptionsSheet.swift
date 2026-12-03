@@ -14,7 +14,7 @@ struct SaveOptionsSheet: View {
     @AppStorage("export.resolution") private var resolution = ExportOptions.Resolution.original
     @AppStorage("export.keepHDR") private var keepHDR = true
     @AppStorage("export.fps") private var frameRate = ExportOptions.FrameRate.original
-    @State private var greenScreen = false
+    @State private var background = ExportOptions.Background.video
     @State private var choicesHeight: CGFloat = 440
     @State private var buttonsHeight: CGFloat = 60
     @State private var freeBytes = DiskSpace.available()
@@ -24,7 +24,7 @@ struct SaveOptionsSheet: View {
 
     private var isHDR: Bool { project.hdrTransfer != nil }
     private var options: ExportOptions {
-        ExportOptions(codec: codec, resolution: resolution, keepHDR: keepHDR, frameRate: frameRate, greenScreen: greenScreen)
+        ExportOptions(codec: codec, resolution: resolution, keepHDR: keepHDR, frameRate: frameRate, background: background)
     }
 
     /// The sizes this video can be saved at: its own, and every other, larger ones too.
@@ -42,8 +42,9 @@ struct SaveOptionsSheet: View {
                         Spacer()
                         subtitlesMenu
                     }
-                    if isHDR && !greenScreen { hdrSection }
-                    if !isHDR || !keepHDR || greenScreen { formatSection }
+                    if isHDR && background == .video { hdrSection }
+                    // Over nothing, the file is HEVC with alpha whatever the format chosen.
+                    if background != .transparent && (!isHDR || !keepHDR || background == .green) { formatSection }
                     sizeSection
                     if rates.count > 1 { frameRateSection }
                     backgroundSection
@@ -87,8 +88,24 @@ struct SaveOptionsSheet: View {
     }
 
     private var backgroundSection: some View {
-        section("Background", note: greenScreen ? "Only the captions, on green, to key out in your editor." : "The video, with the captions on it.") {
-            SegmentedPills(options: [false, true], selection: $greenScreen, label: { $0 ? "Green screen" : "Video" })
+        section("Background", note: backgroundNote) {
+            SegmentedPills(
+                options: ExportOptions.Background.allCases, selection: $background,
+                label: { choice in
+                    switch choice {
+                    case .video: "Video"
+                    case .green: "Green screen"
+                    case .transparent: "Transparent"
+                    }
+                })
+        }
+    }
+
+    private var backgroundNote: LocalizedStringKey {
+        switch background {
+        case .video: "The video, with the captions on it."
+        case .green: "Only the captions, on green, to key out in your editor."
+        case .transparent: "Only the captions, over nothing: lay them on anything in your editor, soft edges and all."
         }
     }
 

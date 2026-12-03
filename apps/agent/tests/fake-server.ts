@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
+import formats from "../src/generated/render_formats.json" with { type: "json" };
 
 export const KEY = "oc_test";
 
@@ -45,6 +46,8 @@ export interface Fake {
   patches: { id: string; body: Record<string, unknown> }[];
   /** How many polls a job takes (set before the call), and an error to fail them with. */
   jobs: { takes: number; fails?: string };
+  /** Answers as a server from before backgrounds did: no transparent formats. */
+  older: { server: boolean };
   close(): Promise<void>;
 }
 
@@ -53,6 +56,7 @@ export async function startFake(): Promise<Fake> {
   const jobs = new Map<string, Job>();
   const patches: Fake["patches"] = [];
   const settings = { takes: 2 } as Fake["jobs"];
+  const older = { server: false };
   let next = 0;
 
   const send = (res: ServerResponse, status: number, body: unknown, headers = {}) => {
@@ -125,6 +129,18 @@ export async function startFake(): Promise<Fake> {
       await body(req);
       return send(res, 202, status(job("transcription", project.id)));
     }
+    if (project && parts[2] === "exports") {
+      // The formats as the API lists them; a server before transparent backgrounds had no such flag.
+      const video = formats.map((f) => ({
+        format: f.id,
+        label: f.label,
+        ready: false,
+        download_url: `/api/v1/projects/${project.id}/download/${f.id}`,
+        note: f.note,
+        ...(!older.server && { transparent: f.transparent }),
+      }));
+      return send(res, 200, { video, choices: {}, subtitles: {} });
+    }
     if (project && parts[2] === "download" && req.method === "POST") {
       await body(req);
       return send(res, 202, {
@@ -134,9 +150,11 @@ export async function startFake(): Promise<Fake> {
       });
     }
     if (project && parts[2] === "download" && parts[3]) {
+      // Named as the API names it: with the format's own extension.
+      const format = formats.find((f) => f.id === parts[3]);
       res.writeHead(200, {
-        "content-type": "video/mp4",
-        "content-disposition": `attachment; filename="opencaptions-${project.id}.mp4"`,
+        "content-type": format?.mime ?? "video/mp4",
+        "content-disposition": `attachment; filename="opencaptions-${project.id}${format?.extension ?? ".mp4"}"`,
       });
       return res.end(`VIDEO ${parts[3]} ${url.search}`);
     }
@@ -165,6 +183,7 @@ export async function startFake(): Promise<Fake> {
     projects,
     patches,
     jobs: settings,
+    older,
     close: () => new Promise((done) => server.close(() => done())),
   };
 }

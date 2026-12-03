@@ -330,11 +330,16 @@
         "description": "Frames per second, or the source's rate",
         "default": "original"
       },
-      "green_screen": {
-        "type": "boolean",
-        "title": "Green Screen",
-        "description": "Captions only, over solid green to key out, with no sound",
-        "default": false
+      "background": {
+        "type": "string",
+        "enum": [
+          "video",
+          "green",
+          "transparent"
+        ],
+        "title": "Background",
+        "description": "What the captions are laid over: the video, solid green to key out, or nothing, the captions alone with their transparency (formats that carry it); over green or nothing, with no sound",
+        "default": "video"
       },
       "format": {
         "type": "string",

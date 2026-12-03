@@ -45,15 +45,16 @@ public struct CaptionExporter: Sendable {
         guard let transcript = project.transcript, let key = ExportKey.hash(for: project, options: options) else {
             throw ExportError.nothingToExport
         }
-        let final = directory.appendingPathComponent("\(key).mp4")
+        let ext = options.plan(for: project).fileExtension
+        let final = directory.appendingPathComponent("\(key).\(ext)")
         if FileManager.default.fileExists(atPath: final.path) { return final }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         // A save that was killed leaves its partial file behind; none of them is any use.
         for stale in (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
-        where stale.hasSuffix(".partial.mp4") {
+        where stale.hasSuffix(".partial.mp4") || stale.hasSuffix(".partial.mov") {
             try? FileManager.default.removeItem(at: directory.appendingPathComponent(stale))
         }
-        let partial = directory.appendingPathComponent("\(key).partial.mp4")
+        let partial = directory.appendingPathComponent("\(key).partial.\(ext)")
 
         Diagnostics.log("export start \(key) \(options.signature(for: project)) mem=\(Diagnostics.footprintMB())MB")
         do {
@@ -71,7 +72,8 @@ public struct CaptionExporter: Sendable {
         }
     }
 
-    /// How frames are decoded, composited and encoded. SDR is 8-bit H.264. An HDR source
+    /// How frames are decoded, composited and encoded. SDR is 8-bit H.264 (or HEVC, with alpha for captions
+    /// saved over nothing). An HDR source
     /// stays HDR: decoded to 10 bits so nothing is clipped, and written as 10-bit HEVC
     /// with the source's BT.2020 primaries and transfer function. Core Image works in
     /// light relative to reference white, so the sRGB captions land at `CaptionFrame.hdrExportWhiteScale`
@@ -90,12 +92,21 @@ public struct CaptionExporter: Sendable {
         var overlayGain = 1.0
 
         static func make(
-            for transfer: HDRTransfer?, codec: ExportOptions.Codec = .h264, width: Int, height: Int, bitrate: Int,
-            fps: Double
+            for transfer: HDRTransfer?, codec: ExportOptions.Codec = .h264, alpha: Bool = false, width: Int,
+            height: Int, bitrate: Int, fps: Double
         ) -> Encoding {
             var compression: [String: Any] = [
                 AVVideoAverageBitRateKey: bitrate, AVVideoExpectedSourceFrameRateKey: fps,
             ]
+            // The captions alone, their coverage kept as the file's alpha. Core Image hands the frame over
+            // premultiplied, and the encoder is told so.
+            if alpha {
+                return Encoding(
+                    pixelFormat: kCVPixelFormatType_32BGRA,
+                    settings: [AVVideoCodecKey: AVVideoCodecType.hevcWithAlpha, AVVideoWidthKey: width, AVVideoHeightKey: height],
+                    compression: compression, colorSpace: CGColorSpace(name: CGColorSpace.sRGB),
+                    attachments: [kCVImageBufferAlphaChannelModeKey: kCVImageBufferAlphaChannelMode_PremultipliedAlpha])
+            }
             guard let transfer else {
                 let hevc = codec == .hevc
                 compression[AVVideoProfileLevelKey] =
@@ -161,8 +172,13 @@ public struct CaptionExporter: Sendable {
         let orientation = VideoOrientation.from(transform)
         let plan = options.plan(for: project)
         // An HDR source made into an SDR video is tone-mapped down before the captions go on.
-        let toneMap = project.hdrTransfer != nil && plan.transfer == nil && !options.greenScreen
-        let green = CIImage(color: CIColor(red: 0, green: 1, blue: 0, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)!).cropped(to: CGRect(x: 0, y: 0, width: width, height: height))
+        let toneMap = project.hdrTransfer != nil && plan.transfer == nil && options.background == .video
+        // What the captions go over when it is not the video: solid green, or nothing.
+        let ground = CIImage(
+            color: options.background == .green
+                ? CIColor(red: 0, green: 1, blue: 0, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)!
+                : .clear
+        ).cropped(to: CGRect(x: 0, y: 0, width: width, height: height))
 
         let fallbacks = await engine.ensureFonts(for: transcript, style: project.styleConfig, cache: fonts)
         try await engine.setScene(
@@ -171,7 +187,8 @@ public struct CaptionExporter: Sendable {
 
         let bitrate = options.bitrate(width: width, height: height, fps: fps, plan: plan)
         let encoding = Encoding.make(
-            for: plan.transfer, codec: plan.codec, width: width, height: height, bitrate: bitrate, fps: fps)
+            for: plan.transfer, codec: plan.codec, alpha: plan.alpha, width: width, height: height, bitrate: bitrate,
+            fps: fps)
         // What the reader hands over: an HDR source is read at 10 bits, so nothing is clipped on the
         // way to either an HDR file or a tone-mapped SDR one.
         let decodeFormat =
@@ -181,10 +198,10 @@ public struct CaptionExporter: Sendable {
         let videoOut = AVAssetReaderTrackOutput(
             track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: decodeFormat])
         reader.add(videoOut)
-        // A green screen is the captions alone: no sound either.
-        let audio = options.greenScreen ? nil : try await audioPipeline(asset: asset, reader: reader)
+        // Over green or nothing, the captions are alone: no sound either.
+        let audio = options.background != .video ? nil : try await audioPipeline(asset: asset, reader: reader)
 
-        let writer = try AVAssetWriter(outputURL: output, fileType: .mp4)
+        let writer = try AVAssetWriter(outputURL: output, fileType: plan.alpha ? .mov : .mp4)
         var settings = encoding.settings
         settings[AVVideoCompressionPropertiesKey] = encoding.compression
         let videoIn = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
@@ -228,9 +245,10 @@ public struct CaptionExporter: Sendable {
             // Each frame holds tens of megabytes of pixel buffers; a pool per frame returns them
             // at once instead of whenever the long-running task next unwinds.
             try autoreleasepool {
-                // Green screen: the frame only sets the timing; the picture is solid green.
-                var picture = options.greenScreen ? green : CIImage(cvPixelBuffer: decoded).oriented(orientation)
-                if scale < 1 && !options.greenScreen { picture = picture.downscaled(by: scale).cropped(to: bounds) }
+                // Over green or nothing, the frame only sets the timing; the picture is the ground.
+                let video = options.background == .video
+                var picture = video ? CIImage(cvPixelBuffer: decoded).oriented(orientation) : ground
+                if scale < 1 && video { picture = picture.downscaled(by: scale).cropped(to: bounds) }
                 if toneMap { picture = picture.toneMappedToSDR() }
                 var buffer: CVPixelBuffer?
                 CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)

@@ -61,7 +61,7 @@ process (`core/events.py`).
    every transcript edit is one of the engine's (see below). Words are edited on
    the preview, captions are retimed on the timeline, and nothing else changes
    the transcript.
-4. **Render.** `POST /projects/{id}/download {format, resolution, frame_rate, green_screen}`
+4. **Render.** `POST /projects/{id}/download {format, resolution, frame_rate, background}`
    computes a hash of everything that decides the output (transcript, timing offset, style,
    format and its encoder settings, size, fps, and the engine's render revision: a number in
    `apps/engine/src/render_revision.txt` bumped with any change to what the engine draws, which the golden-frame test
@@ -76,15 +76,18 @@ process (`core/events.py`).
      above the source's repeats the picture's frames, but the captions are drawn at every
      output frame, so their animation is smoother. `resolve_render_inputs` alone turns options
      into the output's size and rate, for every caller.
-   - **Green screen.** `green_screen` draws the captions over solid chroma green instead of the
-     picture, with no sound, to key out in an editor. It is part of the hash, and the engine
-     does not use the video at all.
+   - **Background.** `background` is the video, solid chroma green (the captions alone, to key
+     out in an editor) or nothing (`transparent`: the band placed in a clear frame, its coverage the
+     file's alpha, for formats whose `transparent` flag in `render_formats.json` says they carry one:
+     ProRes, saved as 4444, and VP9). Over green or nothing there is no sound and the engine does not
+     use the video at all. It is part of the hash, under the `green_screen` key renders were always
+     named with, plus a key of its own for transparent, so no render made before was renamed.
    - **No quality choice.** A download is a second encoding of the source, so each format is
      made as good as its codec does well (a CRF in `render_formats.json`; ProRes takes a
      profile). The size is chosen with the resolution and frame rate.
    - The web editor has one Download button that opens a dialog (format, size, frame rate,
      background), as the iOS Save sheet does.
-5. **Download.** `GET /projects/{id}/download/{format}?resolution=…&frame_rate=…&green_screen=…`.
+5. **Download.** `GET /projects/{id}/download/{format}?resolution=…&frame_rate=…&background=…`.
    Subtitles are not rendered: the API asks the engine (`POST /subtitles`, behind the same token) for SRT and VTT, whose cues are the caption lines (`edit::lines`) with the caption offset applied (`engine/src/subtitles.rs`, also `oc_subtitles` for the apps), and JSON is the transcript as stored, without its loudness.
 
 ## The caption engine
@@ -449,8 +452,9 @@ Save opens a sheet first:
   frames; a higher one repeats them while the captions are drawn at each, so they animate smoother.
 - **HDR source:** whether it stays HDR (10-bit HEVC) or is tone-mapped to an ordinary SDR video
   before the captions go on.
-- **Background:** the video, or a green screen (only the captions over solid green, always SDR, for
-  an editor to key out). It is not remembered, so a later save is not captions-only by surprise.
+- **Background:** the video, a green screen (only the captions over solid green, always SDR, for
+  an editor to key out), or transparent (only the captions, HEVC with alpha in a `.mov`). It is not
+  remembered, so a later save is not captions-only by surprise.
 
 The other choices are remembered. An estimate of the size is shown (from bits per pixel, with HEVC
 needing two thirds of H.264's; there is no quality choice, a saved video is made as good as it can

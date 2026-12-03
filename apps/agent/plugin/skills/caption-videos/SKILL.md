@@ -32,7 +32,8 @@ it. The computer's model covers 25 European languages; for another, the user nee
 - For a change of style ("higher up", "yellow", "bigger"), use `set_style` with only the settings
   that change (`describe_style` lists them), then `save_video`. `position_y` is 0 at the top and 1
   at the bottom.
-- For Remotion, After Effects or another editor, `captions_only` saves the captions over green
+- For Remotion, After Effects or another editor, `transparent` saves the captions alone with their
+  transparency (MOV or WebM), which keeps soft shadows and glows; `captions_only` saves them over green
   with no sound, to key out; `format: "mov"` keeps the edges sharp.
 - `export_subtitles` writes SRT or VTT for platforms that take a subtitle file.
 

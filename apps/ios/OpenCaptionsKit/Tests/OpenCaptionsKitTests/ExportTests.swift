@@ -41,6 +41,12 @@ extension EngineSuites {
 
         /// The pixel at (`x`, `y`) of the frame at `seconds`, as RGB 0...255.
         func pixel(_ url: URL, at seconds: Double, x: Int, y: Int) async throws -> (r: Int, g: Int, b: Int) {
+            let (r, g, b, _) = try await pixelWithAlpha(url, at: seconds, x: x, y: y)
+            return (r, g, b)
+        }
+
+        /// The pixel at (`x`, `y`) of the frame at `seconds`, premultiplied, with its alpha.
+        func pixelWithAlpha(_ url: URL, at seconds: Double, x: Int, y: Int) async throws -> (r: Int, g: Int, b: Int, a: Int) {
             let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
             generator.requestedTimeToleranceBefore = .zero
             generator.requestedTimeToleranceAfter = .zero
@@ -51,7 +57,7 @@ extension EngineSuites {
                 data: &rgba, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
                 space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
             context.draw(image, in: CGRect(x: -x, y: -(image.height - 1 - y), width: image.width, height: image.height))
-            return (Int(rgba[0]), Int(rgba[1]), Int(rgba[2]))
+            return (Int(rgba[0]), Int(rgba[1]), Int(rgba[2]), Int(rgba[3]))
         }
 
         func codec(of url: URL) async throws -> FourCharCode {
@@ -79,7 +85,7 @@ extension EngineSuites {
             let p = try await project(for: try await clip(width: 270, height: 480, audio: true, seconds: 2), in: store)
             let url = try await CaptionExporter(fonts: fonts).export(
                 project: p, source: store.sourceURL(for: p.id)!, in: directory(),
-                options: ExportOptions(greenScreen: true), progress: { _ in })
+                options: ExportOptions(background: .green), progress: { _ in })
             let (r, g, b) = try await pixel(url, at: 0.5, x: 8, y: 8)
             // Green to a keyer. A clip this small is untagged and decoded with another matrix than the
             // encoder used, so the red and blue are not exactly zero.
@@ -87,6 +93,27 @@ extension EngineSuites {
             let asset = AVURLAsset(url: url)
             #expect(try await asset.loadTracks(withMediaType: .audio).isEmpty, "no sound")
             #expect(abs(try await asset.load(.duration).seconds - 2) < 0.3)
+        }
+
+        @Test func transparentCaptionsAreSavedAloneWithTheirAlphaAsHEVCInAQuickTimeFile() async throws {
+            let store = store()
+            let p = try await project(for: try await clip(width: 270, height: 480, audio: true, seconds: 2), in: store)
+            let url = try await CaptionExporter(fonts: fonts).export(
+                project: p, source: store.sourceURL(for: p.id)!, in: directory(),
+                options: ExportOptions(background: .transparent), progress: { _ in })
+            #expect(url.pathExtension == "mov")
+            let format = try #require(
+                try await AVURLAsset(url: url).loadTracks(withMediaType: .video).first?.load(.formatDescriptions).first)
+            #expect(CMFormatDescriptionGetMediaSubType(format) == kCMVideoCodecType_HEVC)
+            #expect(CMFormatDescriptionGetExtension(format, extensionKey: kCMFormatDescriptionExtension_ContainsAlphaChannel) as? Bool == true)
+            #expect(try await pixelWithAlpha(url, at: 0.5, x: 8, y: 8).a == 0, "clear where there is no caption")
+            // The caption, low in the frame: somewhere along its row, the letters are opaque.
+            var peak = 0
+            for x in stride(from: 20, to: 250, by: 6) {
+                peak = max(peak, try await pixelWithAlpha(url, at: 0.5, x: x, y: Int(0.84 * 480)).a)
+            }
+            #expect(peak > 200, "the captions are there, opaque: \(peak)")
+            #expect(try await AVURLAsset(url: url).loadTracks(withMediaType: .audio).isEmpty, "no sound")
         }
 
         @Test func savingSmallerDoesNotGrowMemoryFrameAfterFrame() async throws {

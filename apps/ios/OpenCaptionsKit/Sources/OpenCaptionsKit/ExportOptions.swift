@@ -69,19 +69,30 @@ public struct ExportOptions: Codable, Equatable, Sendable {
     public var frameRate: FrameRate
     /// A mark drawn in a corner of the video (a free tier's); nil for none.
     public var watermark: String?
-    /// Only the captions, drawn over solid green to key out in an editor, with no sound.
-    public var greenScreen: Bool
+    /// What the captions are laid over.
+    public var background: Background
+
+    /// What the captions are laid over, as the server names it.
+    public enum Background: String, Codable, CaseIterable, Sendable {
+        /// The video, with its sound.
+        case video
+        /// Solid green, to key out in an editor, with no sound.
+        case green
+        /// Nothing: the captions alone with their transparency kept in the file (HEVC with alpha, in a
+        /// QuickTime file), to lay over anything in an editor with soft edges intact, with no sound.
+        case transparent
+    }
 
     public init(
         codec: Codec = .h264, resolution: Resolution = .original, keepHDR: Bool = true,
-        frameRate: FrameRate = .original, watermark: String? = nil, greenScreen: Bool = false
+        frameRate: FrameRate = .original, watermark: String? = nil, background: Background = .video
     ) {
         self.codec = codec
         self.resolution = resolution
         self.keepHDR = keepHDR
         self.frameRate = frameRate
         self.watermark = watermark
-        self.greenScreen = greenScreen
+        self.background = background
     }
 
     /// The saved video's frame rate for a source at `source`.
@@ -98,13 +109,19 @@ public struct ExportOptions: Codable, Equatable, Sendable {
         public var codec: Codec
         /// How the captions are laid over the video.
         public var blend: CaptionBlend
+        /// Whether the file keeps the captions' transparency: HEVC with alpha, in a QuickTime file.
+        public var alpha = false
+
+        /// The file's extension.
+        public var fileExtension: String { alpha ? "mov" : "mp4" }
     }
 
     public func plan(for project: Project) -> Plan {
-        // Over green there is no video to mix with, and a marked video is never blended: a blend could
-        // hide the mark (multiply leaves white unseen).
-        let blend = greenScreen || watermark != nil ? .normal : project.styleConfig.blend
-        if keepHDR, !greenScreen, blend == .normal, let transfer = project.hdrTransfer {
+        // Over green or nothing there is no video to mix with, and a marked video is never blended: a
+        // blend could hide the mark (multiply leaves white unseen).
+        let blend = background != .video || watermark != nil ? .normal : project.styleConfig.blend
+        if background == .transparent { return Plan(transfer: nil, codec: .hevc, blend: blend, alpha: true) }
+        if keepHDR, background == .video, blend == .normal, let transfer = project.hdrTransfer {
             return Plan(transfer: transfer, codec: .hevc, blend: blend)
         }
         return Plan(transfer: nil, codec: codec, blend: blend)
@@ -144,10 +161,10 @@ public struct ExportOptions: Codable, Equatable, Sendable {
         let format = switch (plan.transfer, plan.codec) {
         case (.pq?, _): "hevc10-pq"
         case (.hlg?, _): "hevc10-hlg"
-        case (nil, .hevc): "hevc"
+        case (nil, .hevc): plan.alpha ? "hevc-alpha" : "hevc"
         case (nil, .h264): "h264"
         }
         let rate = frameRate == .original ? "" : "-\(frameRate.rawValue)"
-        return "\(format)-\(resolution.rawValue)\(rate)\(watermark == nil ? "" : "-marked")\(greenScreen ? "-green" : "")"
+        return "\(format)-\(resolution.rawValue)\(rate)\(watermark == nil ? "" : "-marked")\(background == .green ? "-green" : "")"
     }
 }

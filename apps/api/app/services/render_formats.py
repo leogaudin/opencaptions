@@ -34,6 +34,9 @@ class RenderFormat:
     # resolution and frame rate. The scale differs per codec; ProRes takes a profile.
     crf: int | None
     pro_res_profile: str | None
+    # Whether it carries an alpha channel, so the captions can be saved alone over nothing
+    # (ProRes is saved as 4444 then, the profile that has one).
+    transparent: bool
     note: str | None
 
 
@@ -85,7 +88,7 @@ def compute_render_hash(
     width: int,
     height: int,
     fps: int,
-    green_screen: bool = False,
+    background: str = "video",
 ) -> str:
     """Digest of every render-affecting input, as 16 hex characters.
 
@@ -93,25 +96,26 @@ def compute_render_hash(
     ordering (changing that, or the keys, makes every cached render again). Its keys:
     `transcript`, `style_config`, `caption_offset_ms`, `format_id`, `encoder` (the format's CRF
     and ProRes profile, so a changed setting makes a new file), `width`, `height`, `fps`,
-    `green_screen` and `engine_revision` (what the engine draws with, `ENGINE_RENDER_REVISION`).
+    `green_screen` (the background is green) and `engine_revision` (what the engine draws with,
+    `ENGINE_RENDER_REVISION`), and `background` only when it is transparent: renders made before a
+    transparent one could be asked for keep their names.
     """
     fmt = get_format(format_id)
-    canonical = json.dumps(
-        {
-            "transcript": transcript,
-            "style_config": style_config,
-            "caption_offset_ms": caption_offset_ms,
-            "format_id": format_id,
-            "encoder": {"crf": fmt.crf, "pro_res_profile": fmt.pro_res_profile} if fmt else {},
-            "width": width,
-            "height": height,
-            "fps": fps,
-            "green_screen": green_screen,
-            "engine_revision": ENGINE_RENDER_REVISION,
-        },
-        sort_keys=True,
-        separators=(",", ":"),
-    )
+    inputs: dict[str, object] = {
+        "transcript": transcript,
+        "style_config": style_config,
+        "caption_offset_ms": caption_offset_ms,
+        "format_id": format_id,
+        "encoder": {"crf": fmt.crf, "pro_res_profile": fmt.pro_res_profile} if fmt else {},
+        "width": width,
+        "height": height,
+        "fps": fps,
+        "green_screen": background == "green",
+        "engine_revision": ENGINE_RENDER_REVISION,
+    }
+    if background == "transparent":
+        inputs["background"] = background
+    canonical = json.dumps(inputs, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode()).hexdigest()[:16]
     logger.debug("render hash: %s (format=%s, %dx%d@%dfps)", digest, format_id, width, height, fps)
     return digest
@@ -186,7 +190,7 @@ class RenderInputs:
     width: int
     height: int
     fps: int
-    green_screen: bool = False
+    background: str = "video"
 
     def hash_for(self, format_id: str) -> str:
         return compute_render_hash(
@@ -197,7 +201,7 @@ class RenderInputs:
             width=self.width,
             height=self.height,
             fps=self.fps,
-            green_screen=self.green_screen,
+            background=self.background,
         )
 
     def object_key_for(self, project_id: str, fmt: RenderFormat) -> str:
@@ -269,5 +273,5 @@ def resolve_render_inputs(
         width=width,
         height=height,
         fps=int(round(fps)),
-        green_screen=options.green_screen,
+        background=options.background,
     )

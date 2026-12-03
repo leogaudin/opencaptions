@@ -425,6 +425,8 @@
   "Found: {count}": "العدد: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "العدد: {count}. إذا استُبدلت بلا شيء فستُحذف.",
   "Replaced: {count}. Undo puts them back.": "تم الاستبدال: {count}. التراجع يعيدها.",
+  "Transparent": "شفاف",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "التسميات التوضيحية وحدها، بلا خلفية: ضعها فوق أي شيء في محرر الفيديو، مع حوافها الناعمة.",
   "And {count} more": "و{count} أخرى",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "تعرض كل بطاقة الوضع بألوان نموذجية فوق الفاتح والداكن. تمتزج ألوان التسميات التوضيحية بألوان الفيديو، ويُحفظ الفيديو الممزوج بنطاق SDR.",
   "Match case": "مطابقة حالة الأحرف",

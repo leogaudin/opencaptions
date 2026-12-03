@@ -106,7 +106,8 @@ For a server, add `"env": { "OPENCAPTIONS_KEY": "oc_...", "OPENCAPTIONS_URL": "h
 | `export_subtitles` | SRT, VTT, or the transcript as JSON. |
 
 A video is saved as `<name>.captioned.mp4` beside the source, unless the agent is told where.
-`captions_only` saves the captions alone over green, with no sound, to key out in Remotion or a video
+`transparent` saves the captions alone with their transparency kept (MOV, as ProRes 4444, or WebM), to lay over
+anything with no keying; `captions_only` saves them over green, with no sound, to key out in Remotion or a video
 editor: see [Exporting](./exporting.md).
 
 ## The command line
@@ -115,6 +116,7 @@ editor: see [Exporting](./exporting.md).
 npx opencaptions caption reel.mp4 --look Bold --language fr
 npx opencaptions caption talk.mp4 --style '{"position_y": 0.7, "font_size": 90}' --subtitles srt
 npx opencaptions caption intro.mp4 --captions-only --format mov -o intro-captions.mov
+npx opencaptions caption intro.mp4 --transparent   # intro.captions.mov, ProRes 4444 with alpha
 npx opencaptions looks     # the looks
 npx opencaptions style     # every style setting
 ```

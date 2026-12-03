@@ -425,6 +425,8 @@
   "Found: {count}": "พบ: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "พบ: {count} หากแทนที่ด้วยค่าว่าง คำเหล่านั้นจะถูกลบ",
   "Replaced: {count}. Undo puts them back.": "แทนที่แล้ว: {count} เลิกทำเพื่อนำกลับมา",
+  "Transparent": "โปร่งใส",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "เฉพาะคำบรรยาย ไม่มีพื้นหลัง: วางทับอะไรก็ได้ในโปรแกรมตัดต่อ ขอบนุ่มก็ยังคงอยู่",
   "And {count} more": "และอีก {count} แห่ง",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "แต่ละช่องแสดงโหมดด้วยสีตัวอย่าง บนพื้นสว่างและมืด สีคำบรรยายของคุณจะผสมกับสีของวิดีโอ และวิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR",
   "Match case": "ตรงตามตัวพิมพ์ใหญ่-เล็ก",

@@ -425,6 +425,8 @@
   "Found: {count}": "찾은 수: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "찾은 수: {count}. 빈칸으로 바꾸면 삭제됩니다.",
   "Replaced: {count}. Undo puts them back.": "바꾼 수: {count}. 실행 취소하면 되돌아옵니다.",
+  "Transparent": "투명",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "배경 없이 자막만: 편집 앱에서 어떤 영상 위에도 올릴 수 있고, 부드러운 가장자리도 그대로입니다.",
   "And {count} more": "외 {count}개",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "각 타일은 밝은 곳과 어두운 곳 위에서 샘플 색으로 모드를 보여 줍니다. 자막의 색은 동영상의 색과 섞이며, 혼합 모드로 저장한 동영상은 SDR입니다.",
   "Match case": "대소문자 구분",

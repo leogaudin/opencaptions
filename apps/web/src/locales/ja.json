@@ -425,6 +425,8 @@
   "Found: {count}": "見つかった数: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "見つかった数: {count}。空欄で置換すると削除されます。",
   "Replaced: {count}. Undo puts them back.": "置換した数: {count}。取り消すと元に戻ります。",
+  "Transparent": "透明",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "字幕だけを背景なしで書き出します。編集ソフトでどんな映像にも重ねられ、柔らかい縁もそのまま残ります。",
   "And {count} more": "ほか {count} 件",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "各タイルはサンプルの色で、明るい部分と暗い部分に描画モードを適用した様子を示します。字幕の色は動画の色と混ざり、描画モードを使って保存した動画は SDR になります。",
   "Match case": "大文字と小文字を区別",

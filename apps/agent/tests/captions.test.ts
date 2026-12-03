@@ -12,6 +12,7 @@ import {
   readTranscript,
   replaceWords,
   resume,
+  saveVideo,
   setStyle,
 } from "../src/server.ts";
 import { type Fake, KEY, startFake } from "./fake-server.ts";
@@ -49,7 +50,7 @@ test("a video is sent, transcribed, styled and saved next to itself", async () =
   assert.equal(result.output, join(folder, "reel.captioned.mp4"));
   assert.match(
     await readFile(result.output, "utf8"),
-    /^VIDEO mp4 \?resolution=original&frame_rate=original&green_screen=false/,
+    /^VIDEO mp4 \?resolution=original&frame_rate=original&background=video/,
   );
   const project = fake.projects.get(result.project_id);
   assert.deepEqual(project?.upload, { name: "reel.mp4", size: 18 });
@@ -72,8 +73,33 @@ test("captions only, in another format and at another size, go where they are as
   assert.equal(result.output, output);
   assert.match(
     await readFile(output, "utf8"),
-    /^VIDEO mov \?resolution=1080&frame_rate=original&green_screen=true/,
+    /^VIDEO mov \?resolution=1080&frame_rate=original&background=green/,
   );
+});
+
+test("transparent captions are saved alone, as MOV unless another format is asked for", async () => {
+  const result = await captionVideo(client(), { source: video, transparent: true }, quiet);
+  assert.ok(result.done);
+  assert.equal(result.output, join(folder, "reel.captions.mov"));
+  assert.match(
+    await readFile(result.output, "utf8"),
+    /^VIDEO mov \?resolution=original&frame_rate=original&background=transparent/,
+  );
+});
+
+test("an older server is asked for green as it knows, and is not asked for what it cannot do", async () => {
+  const result = await captionVideo(client(), { source: video, captions_only: true }, quiet);
+  assert.ok(result.done);
+  assert.match(await readFile(result.output, "utf8"), /green_screen=true/);
+  fake.older.server = true;
+  try {
+    await assert.rejects(
+      saveVideo(client(), result.project_id, { transparent: true, stem: "x" }, quiet),
+      /over nothing as mov/,
+    );
+  } finally {
+    fake.older.server = false;
+  }
 });
 
 test("a given transcript is used instead of transcribing", async () => {

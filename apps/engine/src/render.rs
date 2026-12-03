@@ -7,7 +7,7 @@ use std::process::{Command, Stdio};
 use std::sync::{Condvar, Mutex};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
-use opencaptions_engine::encode::{self, Output};
+use opencaptions_engine::encode::{self, Background, Output};
 use opencaptions_engine::{FontBook, Renderer, Scene, SceneInput};
 use serde::Deserialize;
 use serde_json::json;
@@ -34,10 +34,11 @@ pub(crate) struct RenderRequest {
     pub(crate) codec: String,
     pub(crate) crf: Option<u32>,
     pub(crate) pro_res_profile: Option<String>,
-    /// Draw the captions over solid chroma green instead of the video, to key out in an editor.
-    /// The file has neither the video's picture nor its sound.
+    /// What the captions are laid over: the video, solid chroma green to key out in an editor, or
+    /// nothing (their coverage as the file's alpha). Over green or nothing, the file has neither
+    /// the video's picture nor its sound.
     #[serde(default)]
-    pub(crate) green_screen: bool,
+    pub(crate) background: Background,
     pub(crate) progress_url: Option<String>,
     pub(crate) progress_token: Option<String>,
 }
@@ -154,8 +155,8 @@ pub(crate) fn render(
             ]
             .map(String::from)
             .to_vec(),
-            // Green is plain SDR whatever the video was, so there is nothing to probe.
-            source_transfer: if req.green_screen {
+            // Green, or nothing, is plain SDR whatever the video was, so there is nothing to probe.
+            source_transfer: if req.background != Background::Video {
                 String::new()
             } else {
                 probe_transfer(&req.video_url)
@@ -165,7 +166,7 @@ pub(crate) fn render(
             codec: req.codec.clone(),
             crf: req.crf,
             pro_res_profile: req.pro_res_profile.clone(),
-            green_screen: req.green_screen,
+            background: req.background,
         },
     )?;
     let frames = plan.frames;

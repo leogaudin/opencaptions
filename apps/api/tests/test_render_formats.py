@@ -195,7 +195,7 @@ def test_the_hash_is_the_digest_of_one_sorted_json_object() -> None:
     }
     style = {"font": "Inter", "font_size": 48.5, "outline": {"width": 2, "color": "#000"}}
     for format_id in ("mp4", "mp4-hevc", "webm", "mov", "not-a-format"):
-        for green_screen in (False, True):
+        for background in ("video", "green", "transparent"):
             inputs = {
                 "transcript": transcript,
                 "style_config": style,
@@ -204,10 +204,14 @@ def test_the_hash_is_the_digest_of_one_sorted_json_object() -> None:
                 "width": 1080,
                 "height": 1920,
                 "fps": 30,
-                "green_screen": green_screen,
             }
-            expected = _expected_hash(**inputs)
-            assert compute_render_hash(**inputs) == expected
+            # The key a render was named with before a transparent background could be asked for,
+            # and one for that alone, so the names already made stay.
+            by_hand = {**inputs, "green_screen": background == "green"}
+            if background == "transparent":
+                by_hand["background"] = background
+            expected = _expected_hash(**by_hand)
+            assert compute_render_hash(**inputs, background=background) == expected
             shared = RenderInputs(
                 transcript=transcript,
                 style_config=style,
@@ -215,7 +219,7 @@ def test_the_hash_is_the_digest_of_one_sorted_json_object() -> None:
                 width=1080,
                 height=1920,
                 fps=30,
-                green_screen=green_screen,
+                background=background,
             )
             assert shared.hash_for(format_id) == expected
 

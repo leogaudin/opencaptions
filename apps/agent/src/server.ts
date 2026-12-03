@@ -13,10 +13,12 @@ import type { Captioner } from "./captioner.ts";
 import {
   applyFixes,
   applyReplacement,
+  backgroundOf,
   type CaptionRequest,
   captionsFromFile,
   type Destination,
   defaultOutput,
+  formatOf,
   isUrl,
   type Outcome,
   type Progress,
@@ -179,13 +181,27 @@ export async function replaceWords(
   return count;
 }
 
-function renderRequest(save: SaveOptions): RenderRequest {
+function renderRequest(save: SaveOptions): RenderRequest & { green_screen: boolean } {
+  const background = backgroundOf(save);
   return {
-    format: save.format ?? "mp4",
+    format: formatOf(save),
     resolution: save.resolution ?? "original",
     frame_rate: save.frame_rate ?? "original",
-    green_screen: save.captions_only ?? false,
+    background,
+    // How a server from before backgrounds (1.5 and older) is asked for green; a newer one ignores it.
+    green_screen: background === "green",
   };
+}
+
+/** Whether the server saves `format` over nothing: one from before transparent backgrounds would
+ * save the video in its place, so it is asked first. */
+async function savesTransparent(client: Api, projectId: string, format: string): Promise<boolean> {
+  const { video } = unwrap(
+    await client.GET("/api/v1/projects/{project_id}/exports", {
+      params: { path: { project_id: projectId } },
+    }),
+  );
+  return video.some((f) => f.format === format && f.transparent === true);
 }
 
 /** Asks for the video; it comes back at once when an identical one was made before. */
@@ -194,6 +210,15 @@ export async function requestVideo(
   projectId: string,
   save: SaveOptions,
 ): Promise<string | undefined> {
+  if (
+    backgroundOf(save) === "transparent" &&
+    !(await savesTransparent(client, projectId, formatOf(save)))
+  ) {
+    throw new OpenCaptionsError(
+      `This server cannot save the captions over nothing as ${formatOf(save)}: that needs MOV or WebM, ` +
+        "on a server recent enough to offer it.",
+    );
+  }
   const answer = unwrap(
     await client.POST("/api/v1/projects/{project_id}/download", {
       params: { path: { project_id: projectId } },
@@ -201,6 +226,12 @@ export async function requestVideo(
     }),
   );
   return answer.ready ? undefined : (answer.job_id ?? undefined);
+}
+
+/** The file's query: its options, with the flag an older server reads green by. */
+function downloadQuery(request: ReturnType<typeof renderRequest>) {
+  const { resolution, frame_rate, background, green_screen } = request;
+  return { resolution, frame_rate, background, green_screen };
 }
 
 /**
@@ -218,11 +249,7 @@ export async function downloadVideo(
     {
       params: {
         path: { project_id: projectId, format_id: request.format },
-        query: {
-          resolution: request.resolution,
-          frame_rate: request.frame_rate,
-          green_screen: request.green_screen,
-        },
+        query: downloadQuery(request),
       },
       parseAs: "stream",
     },
@@ -301,7 +328,7 @@ export async function captionVideo(
   const projectId = await openProject(client, request.source);
   const save = {
     ...request,
-    stem: defaultOutput(request.source, request.captions_only),
+    stem: defaultOutput(request.source, backgroundOf(request) !== "video"),
   };
   if (request.look !== undefined || request.style !== undefined) {
     await setStyle(client, projectId, request.look, request.style);
@@ -329,8 +356,8 @@ export async function captionVideo(
 }
 
 export function saveOnly(save: Destination): Destination {
-  const { format, resolution, frame_rate, captions_only, output, stem } = save;
-  return { format, resolution, frame_rate, captions_only, output, stem };
+  const { format, resolution, frame_rate, captions_only, transparent, output, stem } = save;
+  return { format, resolution, frame_rate, captions_only, transparent, output, stem };
 }
 
 /** Carries on from where a ticket was left. */
@@ -360,7 +387,10 @@ export function serverCaptioner(client: Api): Captioner {
     replaceWords: (id, find, replacement, matchCase) =>
       replaceWords(client, id, find, replacement, matchCase),
     save: async (id, options, progress, deadline) => {
-      const stem = defaultOutput((await getProject(client, id)).title, options.captions_only);
+      const stem = defaultOutput(
+        (await getProject(client, id)).title,
+        backgroundOf(options) !== "video",
+      );
       return saveVideo(client, id, { ...options, stem }, progress, deadline);
     },
     exportSubtitles: async (id, kind, output) =>

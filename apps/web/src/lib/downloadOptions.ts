@@ -10,7 +10,7 @@ import type { RenderOptions } from "@/types";
 export const DEFAULT_RENDER_OPTIONS: RenderOptions = {
   resolution: "original",
   frame_rate: "original",
-  green_screen: false,
+  background: "video",
 };
 
 const KEY = "opencaptions:download-options";
@@ -22,7 +22,7 @@ function read(): RenderOptions {
       resolution: saved.resolution ?? DEFAULT_RENDER_OPTIONS.resolution,
       frame_rate: saved.frame_rate ?? DEFAULT_RENDER_OPTIONS.frame_rate,
       // Never remembered: a forgotten green screen would turn a later download into captions only.
-      green_screen: false,
+      background: "video",
     };
   } catch {
     return DEFAULT_RENDER_OPTIONS;

@@ -506,10 +506,20 @@ class RenderOptions(BaseModel):
     frame_rate: ExportFrameRate = Field(
         default="original", description="Frames per second, or the source's rate"
     )
-    green_screen: bool = Field(
-        default=False,
-        description="Captions only, over solid green to key out, with no sound",
+    background: Literal["video", "green", "transparent"] = Field(
+        default="video",
+        description="What the captions are laid over: the video, solid green to key out, or "
+        "nothing, the captions alone with their transparency (formats that carry it); "
+        "over green or nothing, with no sound",
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _green_screen_is_a_green_background(cls, data: Any) -> Any:
+        """Older clients (the npm package up to 1.5) ask for green with `green_screen: true`."""
+        if isinstance(data, dict) and data.get("green_screen") is True and "background" not in data:
+            return {**data, "background": "green"}
+        return data
 
 
 class RenderRequest(RenderOptions):
@@ -724,6 +734,9 @@ class VideoExportOption(BaseModel):
     ready: bool = Field(description="Whether the rendered file is already cached in storage")
     download_url: str = Field(description="Relative URL to download the rendered file")
     note: str | None = Field(default=None, description="Optional note about the format")
+    transparent: bool = Field(
+        default=False, description="Whether the captions can be saved alone over nothing in it"
+    )
 
 
 class ExportChoices(BaseModel):

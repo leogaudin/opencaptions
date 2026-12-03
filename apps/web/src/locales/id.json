@@ -425,6 +425,8 @@
   "Found: {count}": "Ditemukan: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Ditemukan: {count}. Jika diganti dengan kosong, kata itu dihapus.",
   "Replaced: {count}. Undo puts them back.": "Diganti: {count}. Urungkan untuk mengembalikannya.",
+  "Transparent": "Transparan",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Hanya teks, tanpa latar: letakkan di atas apa pun di editor Anda, tepi lembut tetap utuh.",
   "And {count} more": "Dan {count} lagi",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Setiap ubin menunjukkan mode pada warna contoh, di atas terang dan gelap. Warna teks Anda bercampur dengan warna video, dan video yang disimpan dengan campuran berformat SDR.",
   "Match case": "Cocokkan huruf besar/kecil",

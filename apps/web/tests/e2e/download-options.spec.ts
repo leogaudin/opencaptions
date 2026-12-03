@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { MOCK_PROJECT_ID, mockTranscribedProject } from "./helpers/mockProject";
 
-const format = (id: string, label: string) => ({
+const format = (id: string, label: string, transparent = false) => ({
   format: id,
   label,
   ready: false,
   download_url: `/api/v1/projects/${MOCK_PROJECT_ID}/download/${id}`,
   note: null,
+  transparent,
 });
 
 test.describe("Download options", () => {
@@ -16,7 +17,7 @@ test.describe("Download options", () => {
     await page.route(`**/api/v1/projects/${MOCK_PROJECT_ID}/exports`, (route) =>
       route.fulfill({
         json: {
-          video: [format("mp4", "MP4 (H.264)"), format("mov", "MOV (ProRes)")],
+          video: [format("mp4", "MP4 (H.264)"), format("mov", "MOV (ProRes)", true)],
           choices: {
             resolutions: ["original", "720"],
             frame_rates: ["original", "60"],
@@ -69,13 +70,13 @@ test.describe("Download options", () => {
       format: "mp4",
       resolution: "720",
       frame_rate: "60",
-      green_screen: false,
+      background: "video",
     });
     const query = new URL(download.url()).searchParams;
     expect(Object.fromEntries(query)).toEqual({
       resolution: "720",
       frame_rate: "60",
-      green_screen: "false",
+      background: "video",
     });
 
     await page.reload();
@@ -107,8 +108,8 @@ test.describe("Download options", () => {
     await page.getByTestId("download-confirm").click();
     const download = await saved;
 
-    expect(requested[0]?.green_screen).toBe(true);
-    expect(new URL(download.url()).searchParams.get("green_screen")).toBe("true");
+    expect(requested[0]?.background).toBe("green");
+    expect(new URL(download.url()).searchParams.get("background")).toBe("green");
 
     // Not remembered: a later save must not be captions only by surprise.
     await page.reload();
@@ -116,5 +117,31 @@ test.describe("Download options", () => {
     await expect(
       page.getByTestId("download-options").getByRole("button", { name: "Video" }),
     ).toHaveClass(/bg-primary/);
+  });
+
+  test("a transparent background is offered in a format that carries one, and asked for", async ({
+    page,
+  }) => {
+    const requested: Record<string, unknown>[] = [];
+    await page.route(`**/api/v1/projects/${MOCK_PROJECT_ID}/download`, async (route) => {
+      requested.push(route.request().postDataJSON() as Record<string, unknown>);
+      await route.fulfill({ status: 202, json: { ready: false, job_id: null } });
+    });
+    await page.goto(`/projects/${MOCK_PROJECT_ID}`);
+    await page.getByTestId("download-open").click();
+    const options = page.getByTestId("download-options");
+    await page.getByRole("radio", { name: /MP4 \(H\.264\)/ }).check({ force: true });
+    await expect(options.getByRole("button", { name: "Transparent" })).toHaveCount(0);
+    await page.getByRole("radio", { name: /MOV \(ProRes\)/ }).check({ force: true });
+    await options.getByRole("button", { name: "Transparent" }).click();
+    await expect(options.getByText(/soft edges/)).toBeVisible();
+    // MP4 has no alpha channel: choosing it puts the video back.
+    await page.getByRole("radio", { name: /MP4 \(H\.264\)/ }).check({ force: true });
+    await expect(options.getByRole("button", { name: "Video" })).toHaveClass(/bg-primary/);
+    await page.getByRole("radio", { name: /MOV \(ProRes\)/ }).check({ force: true });
+    await options.getByRole("button", { name: "Transparent" }).click();
+    await page.getByTestId("download-confirm").click();
+    await expect.poll(() => requested[0]?.background).toBe("transparent");
+    expect(requested[0]?.format).toBe("mov");
   });
 });

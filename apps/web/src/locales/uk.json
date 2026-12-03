@@ -425,6 +425,8 @@
   "Found: {count}": "Знайдено: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Знайдено: {count}. Якщо замінити порожнечею, їх буде видалено.",
   "Replaced: {count}. Undo puts them back.": "Замінено: {count}. Скасування поверне їх.",
+  "Transparent": "Прозорий",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Лише субтитри, без тла: накладайте їх на будь-що у своєму редакторі, з м'якими краями.",
   "And {count} more": "І ще {count}",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Кожна плитка показує режим на зразкових кольорах, на світлому й темному. Кольори ваших субтитрів змішуються з кольорами відео, а відео, збережене з накладанням, буде в SDR.",
   "Match case": "З урахуванням регістру",

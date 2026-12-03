@@ -39,7 +39,7 @@ captions a video on your computer with no server, or on yours. See
 - **A real editor**: fix a misheard word right on the video or replace it everywhere at once, retime
   captions on a timeline, undo and redo.
 - **Export** a captioned MP4, WebM or ProRes video, SRT, VTT or JSON subtitles, or only the captions
-  on a green screen to key out in your video editor.
+  on a green screen or with a transparent background, for your video editor.
 - **An HTTP API** for everything the app does, with API keys, to put it in a pipeline.
 - **From Claude and other agents**: an MCP server and a command line, `npx opencaptions`.
 - **Private by design**: no tracking, accounts are local to your instance, and audio leaves your

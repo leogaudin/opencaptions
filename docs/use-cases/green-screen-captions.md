@@ -18,6 +18,10 @@ over solid chroma green and with no sound. Key the green out in your editor and 
 
 The result has the same timing and the same animation as the preview, because one engine draws both.
 
+If your editor reads video with transparency (ProRes 4444 is the usual way, which Premiere Pro, Final Cut Pro,
+DaVinci Resolve and After Effects read), choose **Transparent** instead: there is nothing to key, and soft
+shadows and glows stay soft. See [captions with a transparent background](../guides/exporting.md#captions-with-a-transparent-background).
+
 ## Questions
 
 **Why not subtitle files?**

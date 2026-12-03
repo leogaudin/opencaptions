@@ -13,8 +13,18 @@ import type { RenderOptions } from "@/types";
 interface Pending {
   projectId: string;
   format: string;
-  // Absent in a wait saved before the options existed.
-  options?: RenderOptions;
+  // Absent in a wait saved before the options existed, and with `green_screen` in one saved before
+  // the background was one of three.
+  options?: Partial<RenderOptions> & { green_screen?: boolean };
+}
+
+/** A wait's options as it saved them, in today's shape. */
+function savedOptions(saved: Pending["options"]): RenderOptions {
+  return {
+    ...DEFAULT_RENDER_OPTIONS,
+    ...saved,
+    background: saved?.background ?? (saved?.green_screen ? "green" : "video"),
+  };
 }
 
 const KEY = "opencaptions:pending-downloads";
@@ -74,7 +84,7 @@ async function poll(): Promise<void> {
         commit(without(jobId));
       } else if (job.status === "completed" && pending[jobId]) {
         commit(without(jobId));
-        saveVideo(projectId, format, options ?? DEFAULT_RENDER_OPTIONS);
+        saveVideo(projectId, format, savedOptions(options));
       }
     }),
   );

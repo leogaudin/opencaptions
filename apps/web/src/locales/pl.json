@@ -425,6 +425,8 @@
   "Found: {count}": "Znaleziono: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Znaleziono: {count}. Zamienione na nic zostaną usunięte.",
   "Replaced: {count}. Undo puts them back.": "Zamieniono: {count}. Cofnij je przywraca.",
+  "Transparent": "Przezroczyste",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Same napisy, bez tła: połóż je na czymkolwiek w swoim edytorze, z miękkimi krawędziami.",
   "And {count} more": "I jeszcze {count}",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Każdy kafelek pokazuje tryb na przykładowych kolorach, na jasnym i ciemnym tle. Kolory Twoich napisów mieszają się z kolorami wideo, a wideo zapisane z mieszaniem jest w SDR.",
   "Match case": "Uwzględniaj wielkość liter",

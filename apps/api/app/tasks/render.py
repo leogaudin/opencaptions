@@ -141,7 +141,7 @@ def render_video(
             # ProRes takes a profile instead of a CRF; the engine reads whichever is set.
             "crf": fmt.crf,
             "pro_res_profile": fmt.pro_res_profile,
-            "green_screen": inputs.green_screen,
+            "background": inputs.background,
             # Lets the engine push live progress back while it renders.
             "progress_url": f"http://api:8000/api/v1/jobs/{job_id}/progress",
             # Per-job token authorizing that callback: the engine is a service

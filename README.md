@@ -30,7 +30,7 @@ Nothing leaves your machine unless you say so.
 - **A real editor**: a timeline to retime captions, fix a misheard word right on the video or
   replace it everywhere at once
 - **Export** a burned-in MP4, WebM or ProRes, SRT, VTT and JSON, or just the captions on a green
-  screen to key out in your video editor
+  screen or with a transparent background, for your video editor
 - **The preview is the export**: one Rust engine draws both, so what you see is what you get
 - **[iPhone, iPad and Mac app](https://apps.apple.com/app/id6820548922)** with on-device Whisper, Parakeet and Apple Speech, no
   server and no account. One purchase covers all three

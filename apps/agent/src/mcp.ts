@@ -42,6 +42,12 @@ const saveProperties = {
     description:
       "The captions alone over solid green, with no sound, to key out in Remotion or a video editor",
   },
+  transparent: {
+    type: "boolean",
+    description:
+      "The captions alone over nothing, their transparency kept in the file (mov, as ProRes 4444, " +
+      "the default then, or webm), with no sound: laid over anything in an editor with soft edges intact",
+  },
   output: {
     type: "string",
     description: "Where to write the file. Default: next to the source, named <name>.captioned",
@@ -236,6 +242,7 @@ function saveArgs(args: Args): SaveOptions {
     resolution: args.resolution as SaveOptions["resolution"],
     frame_rate: args.frame_rate as SaveOptions["frame_rate"],
     captions_only: args.captions_only as boolean | undefined,
+    transparent: args.transparent as boolean | undefined,
     output: args.output as string | undefined,
   };
 }

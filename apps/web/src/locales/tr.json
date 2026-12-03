@@ -425,6 +425,8 @@
   "Found: {count}": "Bulunan: {count}",
   "Found: {count}. Replaced with nothing, they are removed.": "Bulunan: {count}. Hiçbir şeyle değiştirilirse kaldırılır.",
   "Replaced: {count}. Undo puts them back.": "Değiştirilen: {count}. Geri al onları geri getirir.",
+  "Transparent": "Şeffaf",
+  "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": "Yalnızca altyazılar, arka plansız: düzenleyicinizde her şeyin üzerine yerleştirin, yumuşak kenarlar dahil.",
   "And {count} more": "Ve {count} tane daha",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Her kutu, modu örnek renklerle, açık ve koyu üzerinde gösterir. Altyazılarınızın renkleri videonun renkleriyle karışır ve karışımla kaydedilen video SDR olur.",
   "Match case": "Büyük/küçük harf eşleştir",

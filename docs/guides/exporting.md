@@ -1,6 +1,6 @@
 ---
 title: "Exporting"
-description: "Save a captioned MP4, WebM or ProRes video, SRT, VTT or JSON subtitles, or only the captions on a green screen, in the size and frame rate you choose."
+description: "Save a captioned MP4, WebM or ProRes video, SRT, VTT or JSON subtitles, or only the captions on a green screen or with a transparent background, in the size and frame rate you choose."
 sidebar:
   order: 4
 ---
@@ -16,7 +16,7 @@ Select **Download**, and choose:
 | **Format** | MP4 (H.264), MP4 (H.265), WebM (VP9), MOV (ProRes) |
 | **Size** | 720p, 1080p or 4K (the short side), with the video's own size named by its number. It may be above the original's. |
 | **Frame rate** | 30 or 60 fps, with the video's own named by its number. |
-| **Background** | **Video** (the captions on the picture), or **Green screen** |
+| **Background** | **Video** (the captions on the picture), **Green screen**, or **Transparent** (MOV and WebM) |
 
 There is no quality slider. A download is a second encoding of your video, so each format is made as good
 as its codec does well, and you choose the size with the size and frame rate.
@@ -40,6 +40,16 @@ or the frame rate) is a new file.
 Choose **Green screen** as the background to get only the captions, over solid chroma green and with no
 sound. Key the green out in your video editor and lay the captions over any footage. Use ProRes or
 H.264 for it.
+
+## Captions with a transparent background
+
+Choose **Transparent** to get only the captions over nothing, with no sound: the file keeps their
+transparency, so your editor lays them over any footage as they are, with no keying. Soft shadows, glows
+and half-transparent boxes come through intact, which a key cannot give back. On the web it is offered for
+MOV (saved as ProRes 4444, the ProRes with an alpha channel, which the major editors read) and WebM (VP9 with
+alpha, which browsers and Remotion read); in the iPhone app the file is HEVC with alpha in a `.mov`, which
+Apple's apps and Premiere Pro on a Mac read. A look that blends with the video is drawn as usual: set the
+blend mode on the layer in your editor.
 
 ## Subtitle files
 

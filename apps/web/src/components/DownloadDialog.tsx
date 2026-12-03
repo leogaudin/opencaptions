@@ -69,7 +69,12 @@ export function DownloadDialog({
                 ))}
               </fieldset>
             </div>
-            {exports && formats.length > 0 && <DownloadOptions choices={exports.choices} />}
+            {exports && formats.length > 0 && (
+              <DownloadOptions
+                choices={exports.choices}
+                transparent={format?.transparent ?? false}
+              />
+            )}
           </div>
 
           <button

@@ -1325,11 +1325,12 @@ export interface components {
              */
             frame_rate: "original" | "30" | "60";
             /**
-             * Green Screen
-             * @description Captions only, over solid green to key out, with no sound
-             * @default false
+             * Background
+             * @description What the captions are laid over: the video, solid green to key out, or nothing, the captions alone with their transparency (formats that carry it); over green or nothing, with no sound
+             * @default video
+             * @enum {string}
              */
-            green_screen: boolean;
+            background: "video" | "green" | "transparent";
             /**
              * Format
              * @description Format id from the format registry (mp4, mp4-hevc, webm, mov)
@@ -1842,6 +1843,12 @@ export interface components {
              * @description Optional note about the format
              */
             note?: string | null;
+            /**
+             * Transparent
+             * @description Whether the captions can be saved alone over nothing in it
+             * @default false
+             */
+            transparent: boolean;
         };
         /**
          * Word
@@ -2609,7 +2616,7 @@ export interface operations {
                     "application/json": components["schemas"]["DownloadResponse"];
                 };
             };
-            /** @description Unknown render format (`error: unknown_format`); Project has no uploaded video (`error: no_video`); Project has no transcript yet (`error: no_transcript`) */
+            /** @description Unknown render format (`error: unknown_format`); This format has no alpha channel: a transparent background needs MOV or WebM (`error: format_not_transparent`); Project has no uploaded video (`error: no_video`); Project has no transcript yet (`error: no_transcript`) */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -2645,8 +2652,8 @@ export interface operations {
                 resolution?: "original" | "2160" | "1080" | "720";
                 /** @description Frames per second, or the source's rate */
                 frame_rate?: "original" | "30" | "60";
-                /** @description Captions only, over solid green to key out, with no sound */
-                green_screen?: boolean;
+                /** @description What the captions are laid over: the video, solid green to key out, or nothing, the captions alone with their transparency (formats that carry it); over green or nothing, with no sound */
+                background?: "video" | "green" | "transparent";
             };
             header?: never;
             path: {

@@ -38148,6 +38148,232 @@
         }
       }
     },
+    "Transparent": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparente"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparent"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przezroczyste"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparente"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trasparente"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прозрачный"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şeffaf"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透明"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "투명"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透明"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transparan"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прозорий"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透明"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شفاف"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पारदर्शी"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong suốt"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โปร่งใส"
+          }
+        }
+      }
+    },
+    "Only the captions, over nothing: lay them on anything in your editor, soft edges and all.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement les sous-titres, sur rien : posez-les sur n'importe quoi dans votre logiciel de montage, bords doux compris."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo los subtítulos, sobre nada: colócalos sobre cualquier cosa en tu editor, con sus bordes suaves."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die Untertitel, über nichts: Legen Sie sie in Ihrem Schnittprogramm über alles, weiche Kanten inklusive."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same napisy, bez tła: połóż je na czymkolwiek w swoim edytorze, z miękkimi krawędziami."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só as legendas, sobre nada: coloque-as sobre qualquer coisa no seu editor, com as bordas suaves."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo i sottotitoli, sopra niente: mettili sopra qualsiasi cosa nel tuo editor, con i bordi morbidi intatti."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только субтитры, без фона: накладывайте их на что угодно в своём редакторе, с мягкими краями."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca altyazılar, arka plansız: düzenleyicinizde her şeyin üzerine yerleştirin, yumuşak kenarlar dahil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字幕だけを背景なしで書き出します。編集ソフトでどんな映像にも重ねられ、柔らかい縁もそのまま残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배경 없이 자막만: 편집 앱에서 어떤 영상 위에도 올릴 수 있고, 부드러운 가장자리도 그대로입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有字幕，没有背景：在剪辑软件里叠加到任何画面上，柔和的边缘也保留。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya teks, tanpa latar: letakkan di atas apa pun di editor Anda, tepi lembut tetap utuh."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише субтитри, без тла: накладайте їх на будь-що у своєму редакторі, з м'якими краями."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有字幕，沒有背景：在剪輯軟體中疊加到任何畫面上，柔和的邊緣也保留。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التسميات التوضيحية وحدها، بلا خلفية: ضعها فوق أي شيء في محرر الفيديو، مع حوافها الناعمة."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ कैप्शन, बिना पृष्ठभूमि के: इन्हें अपने एडिटर में किसी भी चीज़ पर रखें, नरम किनारों के साथ।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ có phụ đề, không có nền: đặt lên bất cứ thứ gì trong trình chỉnh sửa, giữ nguyên viền mềm."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เฉพาะคำบรรยาย ไม่มีพื้นหลัง: วางทับอะไรก็ได้ในโปรแกรมตัดต่อ ขอบนุ่มก็ยังคงอยู่"
+          }
+        }
+      }
+    },
     "And %lld more": {
       "extractionState": "manual",
       "localizations": {

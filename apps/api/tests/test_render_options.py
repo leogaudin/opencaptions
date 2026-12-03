@@ -69,15 +69,26 @@ def test_every_option_changes_the_hash() -> None:
     p = _Project()
     hashes = {
         resolve_render_inputs(p, RenderOptions.model_validate(kw)).hash_for("mp4")
-        for kw in ({}, {"resolution": "720"}, {"frame_rate": "30"}, {"green_screen": True})
+        for kw in (
+            {},
+            {"resolution": "720"},
+            {"frame_rate": "30"},
+            {"background": "green"},
+            {"background": "transparent"},
+        )
     }
-    assert len(hashes) == 4
+    assert len(hashes) == 5
 
 
-def test_green_screen_is_off_unless_asked_for() -> None:
+def test_the_video_is_the_background_unless_another_is_asked_for() -> None:
     p = _Project()
-    assert resolve_render_inputs(p).green_screen is False
-    assert resolve_render_inputs(p, RenderOptions(green_screen=True)).green_screen is True
+    assert resolve_render_inputs(p).background == "video"
+    assert resolve_render_inputs(p, RenderOptions(background="transparent")).background == (
+        "transparent"
+    )
+    # Older clients ask for green with a flag of its own.
+    legacy = RenderOptions.model_validate({"green_screen": True})
+    assert legacy.background == "green"
 
 
 def test_the_encoder_settings_are_part_of_the_hash(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -115,10 +126,12 @@ async def test_a_download_is_requested_and_fetched_with_its_options(
         s3, "list_prefix", lambda prefix: [k for k in stored if k.startswith(prefix)]
     )
 
+    # Which file each download looks for; none is streamed here.
+    opened: list[str] = []
+
     def open_object(key: str, byte_range: str | None = None) -> dict[str, Any]:
-        if key not in stored:
-            raise s3.ObjectNotFoundError(key)
-        raise AssertionError("the test does not stream")
+        opened.append(key)
+        raise s3.ObjectNotFoundError(key)
 
     monkeypatch.setattr(s3, "open_object", open_object)
     monkeypatch.setattr(render_task.render_video, "delay", delay)
@@ -137,7 +150,7 @@ async def test_a_download_is_requested_and_fetched_with_its_options(
     options = {"resolution": "720", "frame_rate": "60"}
     r = await client.post(f"{base}/download", json={"format": "mp4", **options})
     assert r.status_code == 202, r.text
-    full = {**options, "green_screen": False}
+    full = {**options, "background": "video"}
     assert sent[0][2:] == ("mp4", full), "the worker gets the options"
     again = await client.post(f"{base}/download", json={"format": "mp4", **options})
     assert again.json()["job_id"] == r.json()["job_id"], "the same output is not queued twice"
@@ -150,9 +163,22 @@ async def test_a_download_is_requested_and_fetched_with_its_options(
     assert ready["ready"] is True
     query = parse_qs(urlparse(ready["download_url"]).query)
     named = {k: v[0] for k, v in query.items()}
-    assert named == {**options, "green_screen": "False"}, "the link names the same file"
+    assert named == {**options, "background": "video"}, "the link names the same file"
     bad = await client.post(f"{base}/download", json={"format": "mp4", "resolution": "999"})
     assert bad.status_code == 422
+    clear = await client.post(
+        f"{base}/download", json={"format": "mp4", "background": "transparent"}
+    )
+    assert clear.status_code == 400, "MP4 has no alpha channel"
+    assert clear.json()["error"] == "format_not_transparent"
+    queued = await client.post(
+        f"{base}/download", json={"format": "mov", "background": "transparent"}
+    )
+    assert queued.status_code == 202, queued.text
+
+    # An older client asks for green, and fetches it, with a flag of its own.
+    await client.get(f"{base}/download/mp4", params={**options, "green_screen": "true"})
+    assert opened[-1] == resolve_render_key(project_id, {**options, "background": "green"})
 
 
 def resolve_render_key(project_id: UUID, options: dict[str, str]) -> str:

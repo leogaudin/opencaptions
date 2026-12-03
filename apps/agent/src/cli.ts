@@ -29,6 +29,7 @@ Options for caption:
   --resolution <side>      original (default), 2160, 1080 or 720
   --fps <rate>             original (default), 30 or 60
   --captions-only          the captions alone over green, no sound, to key out
+  --transparent            the captions alone over nothing, kept in the file (MOV or WebM)
   --subtitles <kinds>      also write subtitles: srt, vtt, json, comma separated
 
 It runs on this computer, with FFmpeg installed (OPENCAPTIONS_FFMPEG names its folder if it is not
@@ -57,6 +58,7 @@ async function caption(args: string[]): Promise<void> {
       resolution: { type: "string" },
       fps: { type: "string" },
       "captions-only": { type: "boolean" },
+      transparent: { type: "boolean" },
       subtitles: { type: "string" },
     },
   });
@@ -74,6 +76,7 @@ async function caption(args: string[]): Promise<void> {
     resolution: values.resolution as CaptionRequest["resolution"],
     frame_rate: values.fps as CaptionRequest["frame_rate"],
     captions_only: values["captions-only"],
+    transparent: values.transparent,
   };
   const captioner = await captionerFromEnv();
   const result = await captioner.caption(request, report);
