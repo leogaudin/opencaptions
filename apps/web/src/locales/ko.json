@@ -417,5 +417,16 @@
   "Hard Light": "하드 라이트",
   "Difference": "차이",
   "Exclusion": "제외",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "각 타일은 밝은 곳과 어두운 곳 위에서 샘플 색으로 모드를 보여 줍니다. 자막의 색은 동영상의 색과 섞이며, 혼합 모드로 저장한 동영상은 SDR입니다."
+  "Replace words": "단어 바꾸기",
+  "Find": "찾기",
+  "Replace with": "바꿀 내용",
+  "Replace all": "모두 바꾸기",
+  "Not in the captions.": "자막에 없습니다.",
+  "Found: {count}": "찾은 수: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "찾은 수: {count}. 빈칸으로 바꾸면 삭제됩니다.",
+  "Replaced: {count}. Undo puts them back.": "바꾼 수: {count}. 실행 취소하면 되돌아옵니다.",
+  "And {count} more": "외 {count}개",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "각 타일은 밝은 곳과 어두운 곳 위에서 샘플 색으로 모드를 보여 줍니다. 자막의 색은 동영상의 색과 섞이며, 혼합 모드로 저장한 동영상은 SDR입니다.",
+  "Match case": "대소문자 구분",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "앞뒤 문장 부호와 관계없이 그 단어가 나오는 모든 곳을 바꿉니다. 새 단어는 바꾸는 단어의 타이밍을 그대로 유지합니다."
 }

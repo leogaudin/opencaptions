@@ -193,6 +193,19 @@ public final class EditorModel {
         enqueue { try await engine.setWord($0, index: index, text: text) }
     }
 
+    /// Where the runs of the words `find` begin (each one's first word, as an index among all the words), which
+    /// replacing them with `replacement` would change: none for nothing to find.
+    public func replacements(of find: String, with replacement: String, matchCase: Bool = false) async -> [Int] {
+        guard let transcript else { return [] }
+        return (try? await engine.replaceWords(transcript, find: find, with: replacement, matchCase: matchCase).at) ?? []
+    }
+
+    /// Replaces every run of the words `find` with `replacement` (none removes them), as one undo step.
+    public func replaceWords(_ find: String, with replacement: String, matchCase: Bool = false) {
+        let engine = engine
+        enqueue { try await engine.replaceWords($0, find: find, with: replacement, matchCase: matchCase).0 }
+    }
+
     /// The captions as a subtitle file in a temporary folder, named after the project: the cues are the
     /// caption lines on the video, with the caption offset, written by the engine as the server's are.
     public func subtitleFile(_ format: SubtitleFormat) async throws -> URL {

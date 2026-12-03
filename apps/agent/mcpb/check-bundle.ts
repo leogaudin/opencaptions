@@ -66,7 +66,7 @@ try {
   const listed = ((await reply(2)).result?.tools ?? []).map((tool) => tool.name).sort();
   const named = manifest.tools.map((tool) => tool.name).sort();
   assert.deepEqual(listed, named, "the manifest's tools are the server's tools");
-  assert.equal(listed.length, 9);
+  assert.equal(listed.length, 10);
   console.log(`The bundle starts and lists ${listed.length} tools: ${listed.join(", ")}`);
 } finally {
   child.kill();

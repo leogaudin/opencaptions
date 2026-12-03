@@ -12,7 +12,14 @@ import {
   type TranscribeRequest,
   type Transcript,
 } from "./client.ts";
-import { type CaptionLine, captionLines, importSubtitles, mergeWords, setWord } from "./engine.ts";
+import {
+  type CaptionLine,
+  captionLines,
+  importSubtitles,
+  mergeWords,
+  replaceWords,
+  setWord,
+} from "./engine.ts";
 import { findLook, LOOKS } from "./looks.ts";
 
 /** How far a job has got, from 0 to 1, and what it is doing. */
@@ -127,6 +134,18 @@ export async function applyFixes(
         : await setWord(fixed, fix.index, fix.text);
   }
   return fixed;
+}
+
+/** Every run of the words `find` replaced by `replacement` (`replaceWords`), and how many. */
+export async function applyReplacement(
+  transcript: Transcript | null | undefined,
+  find: string,
+  replacement: string,
+  matchCase = false,
+): Promise<{ transcript: Transcript; count: number }> {
+  if (!transcript) throw new OpenCaptionsError("This project has no captions yet.");
+  if (!find.trim()) throw new OpenCaptionsError("Say which words to replace.");
+  return replaceWords(transcript, find, replacement, matchCase);
 }
 
 /**

@@ -417,5 +417,16 @@
   "Hard Light": "Cahaya keras",
   "Difference": "Selisih",
   "Exclusion": "Pengecualian",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Setiap ubin menunjukkan mode pada warna contoh, di atas terang dan gelap. Warna teks Anda bercampur dengan warna video, dan video yang disimpan dengan campuran berformat SDR."
+  "Replace words": "Ganti kata",
+  "Find": "Cari",
+  "Replace with": "Ganti dengan",
+  "Replace all": "Ganti semua",
+  "Not in the captions.": "Tidak ada di teks.",
+  "Found: {count}": "Ditemukan: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "Ditemukan: {count}. Jika diganti dengan kosong, kata itu dihapus.",
+  "Replaced: {count}. Undo puts them back.": "Diganti: {count}. Urungkan untuk mengembalikannya.",
+  "And {count} more": "Dan {count} lagi",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Setiap ubin menunjukkan mode pada warna contoh, di atas terang dan gelap. Warna teks Anda bercampur dengan warna video, dan video yang disimpan dengan campuran berformat SDR.",
+  "Match case": "Cocokkan huruf besar/kecil",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Di setiap tempat kata itu diucapkan, apa pun tanda baca di sekitarnya. Setiap kata baru mempertahankan waktu kata yang digantikannya."
 }

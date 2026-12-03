@@ -45,6 +45,7 @@ test("the tools are listed, each with a schema", async () => {
     "fix_words",
     "get_transcript",
     "list_looks",
+    "replace_words",
     "save_video",
     "set_style",
   ]);

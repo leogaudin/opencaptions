@@ -593,6 +593,41 @@ mod abi {
         )
     }
 
+    /// Replaces every run of the words at `find_ptr` with the words at `with_ptr` (`edit::replace_words`;
+    /// none removes them), both UTF-8, their case matched when `match_case` is 1; left as JSON `{transcript, count, at}`: the runs replaced, and the
+    /// flat index of each one's first word in the transcript given.
+    /// Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// The three pointers must come from `oc_alloc` with their lengths, filled as described.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_replace_words(
+        ptr: *mut u8,
+        len: usize,
+        find_ptr: *mut u8,
+        find_len: usize,
+        with_ptr: *mut u8,
+        with_len: usize,
+        match_case: u32,
+    ) -> u32 {
+        #[derive(Serialize)]
+        struct Replaced {
+            transcript: Transcript,
+            count: usize,
+            at: Vec<usize>,
+        }
+        let (find, with) =
+            unsafe { (take_text(find_ptr, find_len), take_text(with_ptr, with_len)) };
+        respond(unsafe { read_transcript(ptr, len) }.and_then(|t| {
+            let (transcript, at) = edit::replace_words(&t, &find, &with, match_case == 1)?;
+            Ok(Replaced {
+                transcript,
+                count: at.len(),
+                at,
+            })
+        }))
+    }
+
     /// Replaces `count` words from `index` with one word, the UTF-8 at `text_ptr`, spanning them
     /// all; the edited transcript is left as JSON. Returns 0 on failure with the reason.
     ///
@@ -762,7 +797,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 35);
+        assert_eq!(exported.len(), 36);
         assert_eq!(exported, declared);
     }
 }

@@ -12,6 +12,7 @@ import type { ReadableStream as WebStream } from "node:stream/web";
 import type { Captioner } from "./captioner.ts";
 import {
   applyFixes,
+  applyReplacement,
   type CaptionRequest,
   captionsFromFile,
   type Destination,
@@ -158,6 +159,24 @@ export async function fixWords(client: Api, projectId: string, fixes: WordFix[])
   const project = await getProject(client, projectId);
   await update(client, projectId, { transcript: await applyFixes(project.transcript, fixes) });
   return fixes.length;
+}
+
+export async function replaceWords(
+  client: Api,
+  projectId: string,
+  find: string,
+  replacement: string,
+  matchCase = false,
+): Promise<number> {
+  const project = await getProject(client, projectId);
+  const { transcript, count } = await applyReplacement(
+    project.transcript,
+    find,
+    replacement,
+    matchCase,
+  );
+  if (count > 0) await update(client, projectId, { transcript });
+  return count;
 }
 
 function renderRequest(save: SaveOptions): RenderRequest {
@@ -338,6 +357,8 @@ export function serverCaptioner(client: Api): Captioner {
     setStyle: (id, look, changes) => setStyle(client, id, look, changes),
     readTranscript: (id) => readTranscript(client, id),
     fixWords: (id, fixes) => fixWords(client, id, fixes),
+    replaceWords: (id, find, replacement, matchCase) =>
+      replaceWords(client, id, find, replacement, matchCase),
     save: async (id, options, progress, deadline) => {
       const stem = defaultOutput((await getProject(client, id)).title, options.captions_only);
       return saveVideo(client, id, { ...options, stem }, progress, deadline);

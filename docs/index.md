@@ -35,9 +35,9 @@ captions a video on your computer with no server, or on yours. See
 
 - **Word-level transcription** in about 100 languages, with the speech model of your choice.
 - **Animated looks**: thirty-nine presets, and a style panel for fonts, colours, outline, background,
-  animation and position.
-- **A real editor**: fix a misheard word right on the video, retime captions on a timeline, undo
-  and redo.
+  animation, blend mode and position.
+- **A real editor**: fix a misheard word right on the video or replace it everywhere at once, retime
+  captions on a timeline, undo and redo.
 - **Export** a captioned MP4, WebM or ProRes video, SRT, VTT or JSON subtitles, or only the captions
   on a green screen to key out in your video editor.
 - **An HTTP API** for everything the app does, with API keys, to put it in a pipeline.

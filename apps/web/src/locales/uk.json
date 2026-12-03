@@ -417,5 +417,16 @@
   "Hard Light": "Жорстке світло",
   "Difference": "Різниця",
   "Exclusion": "Виключення",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Кожна плитка показує режим на зразкових кольорах, на світлому й темному. Кольори ваших субтитрів змішуються з кольорами відео, а відео, збережене з накладанням, буде в SDR."
+  "Replace words": "Замінити слова",
+  "Find": "Знайти",
+  "Replace with": "Замінити на",
+  "Replace all": "Замінити все",
+  "Not in the captions.": "У субтитрах цього немає.",
+  "Found: {count}": "Знайдено: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "Знайдено: {count}. Якщо замінити порожнечею, їх буде видалено.",
+  "Replaced: {count}. Undo puts them back.": "Замінено: {count}. Скасування поверне їх.",
+  "And {count} more": "І ще {count}",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Кожна плитка показує режим на зразкових кольорах, на світлому й темному. Кольори ваших субтитрів змішуються з кольорами відео, а відео, збережене з накладанням, буде в SDR.",
+  "Match case": "З урахуванням регістру",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Скрізь, де звучать ці слова, незалежно від розділових знаків поруч. Кожне нове слово зберігає таймінг того, яке замінює."
 }

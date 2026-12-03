@@ -417,5 +417,16 @@
   "Hard Light": "Ánh sáng gắt",
   "Difference": "Hiệu số",
   "Exclusion": "Loại trừ",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Mỗi ô hiển thị chế độ trên màu mẫu, trên nền sáng và tối. Màu phụ đề của bạn hòa với màu của video, và video được lưu khi có hòa trộn sẽ ở dạng SDR."
+  "Replace words": "Thay từ",
+  "Find": "Tìm",
+  "Replace with": "Thay bằng",
+  "Replace all": "Thay tất cả",
+  "Not in the captions.": "Không có trong phụ đề.",
+  "Found: {count}": "Tìm thấy: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "Tìm thấy: {count}. Thay bằng khoảng trống sẽ xóa chúng.",
+  "Replaced: {count}. Undo puts them back.": "Đã thay: {count}. Hoàn tác để khôi phục.",
+  "And {count} more": "Và {count} chỗ khác",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Mỗi ô hiển thị chế độ trên màu mẫu, trên nền sáng và tối. Màu phụ đề của bạn hòa với màu của video, và video được lưu khi có hòa trộn sẽ ở dạng SDR.",
+  "Match case": "Phân biệt chữ hoa/thường",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Ở mọi chỗ từ đó được nói, bất kể dấu câu xung quanh. Mỗi từ mới giữ thời gian của từ mà nó thay thế."
 }

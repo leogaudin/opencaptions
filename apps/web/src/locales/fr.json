@@ -417,5 +417,16 @@
   "Hard Light": "Lumière crue",
   "Difference": "Différence",
   "Exclusion": "Exclusion",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Chaque vignette montre le mode sur des couleurs d'exemple, sur du clair et du sombre. Les couleurs de vos sous-titres se mêlent à celles de la vidéo, et une vidéo enregistrée avec une fusion est en SDR."
+  "Replace words": "Remplacer des mots",
+  "Find": "Rechercher",
+  "Replace with": "Remplacer par",
+  "Replace all": "Tout remplacer",
+  "Not in the captions.": "Absent des sous-titres.",
+  "Found: {count}": "Trouvés : {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "Trouvés : {count}. Remplacés par rien, ils sont supprimés.",
+  "Replaced: {count}. Undo puts them back.": "Remplacés : {count}. Annuler les rétablit.",
+  "And {count} more": "Et {count} de plus",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Chaque vignette montre le mode sur des couleurs d'exemple, sur du clair et du sombre. Les couleurs de vos sous-titres se mêlent à celles de la vidéo, et une vidéo enregistrée avec une fusion est en SDR.",
+  "Match case": "Respecter la casse",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Partout où les mots sont prononcés, quelle que soit la ponctuation autour. Chaque nouveau mot garde le minutage de celui qu'il remplace."
 }

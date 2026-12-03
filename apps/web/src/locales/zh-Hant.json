@@ -417,5 +417,16 @@
   "Hard Light": "實光",
   "Difference": "差異化",
   "Exclusion": "排除",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "每個縮圖以範例顏色，在明暗之上展示該模式。字幕的顏色會與影片的顏色混合，使用混合模式儲存的影片為 SDR。"
+  "Replace words": "取代字詞",
+  "Find": "尋找",
+  "Replace with": "取代為",
+  "Replace all": "全部取代",
+  "Not in the captions.": "字幕中沒有。",
+  "Found: {count}": "找到：{count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "找到：{count}。取代為空即刪除。",
+  "Replaced: {count}. Undo puts them back.": "已取代：{count}。復原即可還原。",
+  "And {count} more": "另有 {count} 處",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "每個縮圖以範例顏色，在明暗之上展示該模式。字幕的顏色會與影片的顏色混合，使用混合模式儲存的影片為 SDR。",
+  "Match case": "區分大小寫",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "取代這些字詞出現的每一處，不論前後的標點。每個新字詞保留其所取代字詞的時間。"
 }

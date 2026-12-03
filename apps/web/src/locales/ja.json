@@ -417,5 +417,16 @@
   "Hard Light": "ハードライト",
   "Difference": "差の絶対値",
   "Exclusion": "除外",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "各タイルはサンプルの色で、明るい部分と暗い部分に描画モードを適用した様子を示します。字幕の色は動画の色と混ざり、描画モードを使って保存した動画は SDR になります。"
+  "Replace words": "単語を置換",
+  "Find": "検索",
+  "Replace with": "置換後",
+  "Replace all": "すべて置換",
+  "Not in the captions.": "字幕に見つかりません。",
+  "Found: {count}": "見つかった数: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "見つかった数: {count}。空欄で置換すると削除されます。",
+  "Replaced: {count}. Undo puts them back.": "置換した数: {count}。取り消すと元に戻ります。",
+  "And {count} more": "ほか {count} 件",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "各タイルはサンプルの色で、明るい部分と暗い部分に描画モードを適用した様子を示します。字幕の色は動画の色と混ざり、描画モードを使って保存した動画は SDR になります。",
+  "Match case": "大文字と小文字を区別",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "その単語が話されているすべての箇所を、前後の句読点に関係なく置換します。新しい単語は置き換える単語のタイミングを保ちます。"
 }

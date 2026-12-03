@@ -120,6 +120,12 @@ uint32_t oc_set_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint8_t
  * last one's end and keeping the first one's fields. Leaves the edited transcript. */
 uint32_t oc_merge_words(uint8_t *json_ptr, size_t json_len, uint32_t index, uint32_t count,
                         uint8_t *text_ptr, size_t text_len);
+/* Replaces every run of the words `find` (whatever the punctuation around them, and their case unless
+ * match_case is 1) with the words `with`, each keeping the timing and punctuation of the word it stands for; `with` empty removes
+ * them. Leaves JSON {transcript, count, at}: the runs replaced, and the flat index of each one's first word
+ * in the transcript given. */
+uint32_t oc_replace_words(uint8_t *json_ptr, size_t json_len, uint8_t *find_ptr, size_t find_len,
+                          uint8_t *with_ptr, size_t with_len, uint32_t match_case);
 
 /* How loud the voice is through a video, for the Pulse look: a meter takes the audio (mono, at
  * sample_rate) in buffers of little-endian f32 samples, then is finished, and freed, for the

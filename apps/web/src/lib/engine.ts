@@ -62,6 +62,15 @@ interface Exports {
   ): number;
   oc_set_word(ptr: number, len: number, index: number, textPtr: number, textLen: number): number;
   oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
+  oc_replace_words(
+    ptr: number,
+    len: number,
+    findPtr: number,
+    findLen: number,
+    withPtr: number,
+    withLen: number,
+    matchCase: number,
+  ): number;
 }
 
 /** The rows of the overlay that changed, from `top`, the frame's width. */
@@ -162,6 +171,18 @@ export interface CaptionEditor {
    * spaces inside stay (collapsed to one), so it is still a single word.
    */
   setWord(t: Transcript, index: number, text: string): Transcript;
+  /**
+   * Every run of the words `find`, whatever the punctuation around them and, unless `matchCase`, their
+   * case, replaced by the words `replacement`, each keeping the timing and punctuation of the word it stands for; none
+   * removes them. `count` is how many runs were replaced, and `at` where each began (its first word's
+   * index among all of `t`'s). Throws when `find` has no word in it.
+   */
+  replaceWords(
+    t: Transcript,
+    find: string,
+    replacement: string,
+    matchCase?: boolean,
+  ): { transcript: Transcript; count: number; at: number[] };
   /**
    * The transcript with its words replaced by a subtitle file's (SRT or WebVTT, its bytes), each cue
    * timed across its words. Everything else is the transcript's own, its duration (the video's length,
@@ -494,6 +515,15 @@ export function loadCaptionEditor(): Promise<CaptionEditor> {
         parse(x.oc_retime_word(...json(t), index, edge === "start" ? 0 : 1, time, offsetMs)),
       setWord: (t, index, text) =>
         parse(x.oc_set_word(...json(t), index, ...copyIn(x, encoder.encode(text)))),
+      replaceWords: (t, find, replacement, matchCase = false) =>
+        parse(
+          x.oc_replace_words(
+            ...json(t),
+            ...copyIn(x, encoder.encode(find)),
+            ...copyIn(x, encoder.encode(replacement)),
+            matchCase ? 1 : 0,
+          ),
+        ),
       importSubtitles: (t, file) => parse(x.oc_import_subtitles(...json(t), ...copyIn(x, file))),
       snapAxis: (position, extent, anchor, size, threshold, margin) => {
         x.oc_snap_axis(position, extent, anchor, size, threshold, margin, snapOut);

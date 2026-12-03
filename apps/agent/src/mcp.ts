@@ -155,6 +155,27 @@ const TOOLS: Tool[] = [
     },
   },
   {
+    name: "replace_words",
+    description:
+      "Replaces a word or a run of words everywhere it is said, whatever its capitals and the " +
+      "punctuation around it, each new word keeping the timing of the one it stands for: a name " +
+      "heard wrong throughout, put right in one call. Empty text removes them (a filler word). " +
+      "Then save_video writes the video again.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_id: project,
+        find: { type: "string", description: "The word or words as the captions have them" },
+        text: { type: "string", description: "What they become; empty removes them" },
+        match_case: {
+          type: "boolean",
+          description: "Only where the capitals match too (default: whatever the capitals)",
+        },
+      },
+      required: ["project_id", "find", "text"],
+    },
+  },
+  {
     name: "set_style",
     description:
       "Changes a project's style: a look, settings over it, or settings alone over the style it " +
@@ -246,6 +267,19 @@ async function call(captioner: Captioner, name: string, args: Args, progress: Pr
       return said(
         `Fixed ${await captioner.fixWords(id, args.fixes as WordFix[])} words. Call save_video to write the video again.`,
       );
+    case "replace_words": {
+      const count = await captioner.replaceWords(
+        id,
+        args.find as string,
+        args.text as string,
+        args.match_case as boolean | undefined,
+      );
+      return said(
+        count > 0
+          ? `Replaced in ${count} places. Call save_video to write the video again.`
+          : "Those words are not in the captions; get_transcript shows them as they are.",
+      );
+    }
     case "set_style": {
       const style = await captioner.setStyle(
         id,

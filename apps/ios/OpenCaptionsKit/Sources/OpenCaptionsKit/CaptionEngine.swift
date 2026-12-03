@@ -322,6 +322,24 @@ public actor CaptionEngine {
         return try decoded(oc_set_word(ptr, len, UInt32(index), tp, tl), as: Transcript.self)
     }
 
+    /// Every run of the words `find`, whatever the punctuation around them and, unless `matchCase`, their case,
+    /// replaced by the words `replacement` (`edit::replace_words`), each keeping the timing and punctuation of the word it
+    /// stands for; none removes them. Also where each run replaced began (its first word's index among all of
+    /// `t`'s). Throws when `find` has no word.
+    public func replaceWords(
+        _ t: Transcript, find: String, with replacement: String, matchCase: Bool = false
+    ) throws -> (Transcript, at: [Int]) {
+        struct Replaced: Decodable {
+            let transcript: Transcript
+            let at: [Int]
+        }
+        let (ptr, len) = try put(json: t)
+        let (fp, fl) = put(find)
+        let (wp, wl) = put(replacement)
+        let replaced = try decoded(oc_replace_words(ptr, len, fp, fl, wp, wl, matchCase ? 1 : 0), as: Replaced.self)
+        return (replaced.transcript, replaced.at)
+    }
+
     /// The words a transducer model's pieces make, each ending no later than the next begins (the
     /// transcript crate's `tokens::words`, shipped in the engine library, which the server mirrors).
     public func words(from tokens: [SpeechToken]) throws -> [Word] {

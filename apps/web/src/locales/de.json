@@ -417,5 +417,16 @@
   "Hard Light": "Hartes Licht",
   "Difference": "Differenz",
   "Exclusion": "Ausschluss",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Jede Kachel zeigt die Füllmethode an Beispielfarben, über Hell und Dunkel. Die Farben Ihrer Untertitel mischen sich mit denen des Videos, und ein mit einer Füllmethode gespeichertes Video ist SDR."
+  "Replace words": "Wörter ersetzen",
+  "Find": "Suchen",
+  "Replace with": "Ersetzen durch",
+  "Replace all": "Alle ersetzen",
+  "Not in the captions.": "Nicht in den Untertiteln.",
+  "Found: {count}": "Gefunden: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "Gefunden: {count}. Durch nichts ersetzt, werden sie entfernt.",
+  "Replaced: {count}. Undo puts them back.": "Ersetzt: {count}. Rückgängig stellt sie wieder her.",
+  "And {count} more": "Und {count} weitere",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Jede Kachel zeigt die Füllmethode an Beispielfarben, über Hell und Dunkel. Die Farben Ihrer Untertitel mischen sich mit denen des Videos, und ein mit einer Füllmethode gespeichertes Video ist SDR.",
+  "Match case": "Groß-/Kleinschreibung beachten",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Überall, wo die Wörter gesagt werden, unabhängig von den Satzzeichen daneben. Jedes neue Wort behält das Timing des Wortes, das es ersetzt."
 }

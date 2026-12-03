@@ -417,5 +417,16 @@
   "Hard Light": "ضوء قوي",
   "Difference": "الفرق",
   "Exclusion": "استبعاد",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "تعرض كل بطاقة الوضع بألوان نموذجية فوق الفاتح والداكن. تمتزج ألوان التسميات التوضيحية بألوان الفيديو، ويُحفظ الفيديو الممزوج بنطاق SDR."
+  "Replace words": "استبدال كلمات",
+  "Find": "بحث",
+  "Replace with": "استبدال بـ",
+  "Replace all": "استبدال الكل",
+  "Not in the captions.": "غير موجودة في التسميات التوضيحية.",
+  "Found: {count}": "العدد: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "العدد: {count}. إذا استُبدلت بلا شيء فستُحذف.",
+  "Replaced: {count}. Undo puts them back.": "تم الاستبدال: {count}. التراجع يعيدها.",
+  "And {count} more": "و{count} أخرى",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "تعرض كل بطاقة الوضع بألوان نموذجية فوق الفاتح والداكن. تمتزج ألوان التسميات التوضيحية بألوان الفيديو، ويُحفظ الفيديو الممزوج بنطاق SDR.",
+  "Match case": "مطابقة حالة الأحرف",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "في كل مكان تُقال فيه الكلمات، بصرف النظر عن علامات الترقيم حولها. تحتفظ كل كلمة جديدة بتوقيت الكلمة التي تستبدلها."
 }

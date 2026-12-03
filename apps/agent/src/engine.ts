@@ -21,6 +21,15 @@ interface Exports {
     textPtr: number,
     textLen: number,
   ): number;
+  oc_replace_words(
+    ptr: number,
+    len: number,
+    findPtr: number,
+    findLen: number,
+    withPtr: number,
+    withLen: number,
+    matchCase: number,
+  ): number;
   oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
   oc_words_from_tokens(ptr: number, len: number): number;
   oc_segments_from_words(ptr: number, len: number): number;
@@ -110,6 +119,24 @@ export async function mergeWords(
 ): Promise<Transcript> {
   const x = await exports();
   return result(x, x.oc_merge_words(...json(x, t), index, count, ...text(x, word)));
+}
+
+/**
+ * Every run of the words `find`, whatever the punctuation around them and, unless `matchCase`, their
+ * case, replaced by the words `replacement`, each keeping the timing and punctuation of the word it
+ * stands for (none removes them); `count` is how many runs.
+ */
+export async function replaceWords(
+  t: Transcript,
+  find: string,
+  replacement: string,
+  matchCase = false,
+): Promise<{ transcript: Transcript; count: number }> {
+  const x = await exports();
+  return result(
+    x,
+    x.oc_replace_words(...json(x, t), ...text(x, find), ...text(x, replacement), matchCase ? 1 : 0),
+  );
 }
 
 /**

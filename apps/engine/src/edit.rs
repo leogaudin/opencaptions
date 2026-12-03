@@ -1,8 +1,8 @@
 //! Caption edits, shared by every editor: the web through WebAssembly, the phone
 //! natively. Captions are the transcript's words in reading order, cut exactly as the scene
 //! cuts them (`model::cut`); edits address words by that flat index and rebuild the segments
-//! around them. Text edits are one word
-//! at a time, so no edit ever has to invent a timing.
+//! around them. A text edit puts words in the place of words, each with the timing of the one it
+//! stands for, so no edit ever has to invent a timing.
 
 use serde::Serialize;
 
@@ -181,6 +181,89 @@ pub fn merge_words(
     entries[index].1.text = text;
     entries[index].1.end = end;
     Ok(rebuild(t, entries))
+}
+
+/// Every run of the words `find` (one word or several), whatever the punctuation around them and, unless
+/// `match_case`, their case, replaced by the words `with`, each standing for a word of the run with its timing, its other
+/// fields and the punctuation around it: "jon" for "John" turns "Jon," into "John,". With more words
+/// than the run, the last takes the rest as one word, spaces inside, as `set_word` makes it; with fewer,
+/// the last spans the rest of the run, as `merge_words` does; with none, the run is removed (a filler
+/// word, everywhere). No timing is invented. Returns the transcript and where each run replaced
+/// started, by its first word's flat index in `t`, so an editor can show them before replacing.
+pub fn replace_words(
+    t: &Transcript,
+    find: &str,
+    with: &str,
+    match_case: bool,
+) -> Result<(Transcript, Vec<usize>), String> {
+    let key = |text: &str| key(text, match_case);
+    let find: Vec<String> = find.split_whitespace().map(key).collect();
+    if find.is_empty() || find.iter().any(String::is_empty) {
+        return Err("nothing to find".into());
+    }
+    let with: Vec<&str> = with.split_whitespace().collect();
+    let entries = flatten(t);
+    let mut kept = Vec::with_capacity(entries.len());
+    let (mut at, mut i) = (Vec::new(), 0);
+    while i < entries.len() {
+        let run = entries.get(i..i + find.len()).filter(|run| {
+            run.iter()
+                .map(|(_, w)| key(&w.text))
+                .eq(find.iter().cloned())
+        });
+        match run {
+            Some(run) => {
+                kept.extend(standing_for(run, &with));
+                at.push(i);
+                i += run.len();
+            }
+            None => {
+                kept.push(entries[i].clone());
+                i += 1;
+            }
+        }
+    }
+    Ok((rebuild(t, kept), at))
+}
+
+/// A word as `replace_words` finds it: without the punctuation around it ("Jon," is "Jon"; "don't"
+/// keeps its apostrophe), and in lower case unless the case must match.
+fn key(text: &str, match_case: bool) -> String {
+    let core = text.trim_matches(|c: char| !c.is_alphanumeric());
+    if match_case {
+        core.to_owned()
+    } else {
+        core.to_lowercase()
+    }
+}
+
+/// The words `with` standing for the words of `run`: each for one, the last for the rest.
+fn standing_for(run: &[(usize, Word)], with: &[&str]) -> Vec<(usize, Word)> {
+    let n = with.len().min(run.len());
+    (0..n)
+        .map(|i| {
+            let last = i + 1 == n;
+            let span = if last { &run[i..] } else { &run[i..=i] };
+            let text = if last {
+                with[i..].join(" ")
+            } else {
+                with[i].to_owned()
+            };
+            let ((owner, first), (_, end)) = (&span[0], &span[span.len() - 1]);
+            let around = |w: &Word| {
+                let core = w.text.trim_matches(|c: char| !c.is_alphanumeric());
+                let start = w.text.find(core).unwrap_or(0);
+                (
+                    w.text[..start].to_owned(),
+                    w.text[start + core.len()..].to_owned(),
+                )
+            };
+            let mut word = first.clone();
+            word.text = format!("{}{text}{}", around(first).0, around(end).1);
+            word.end = end.end;
+            (*owner, word)
+        })
+        .collect()
 }
 
 /// Text as one word: spaces inside stay, collapsed to one.
@@ -543,6 +626,83 @@ mod tests {
             ("uno".into(), 0.5, 0.9),
             "one word is a rename"
         );
+    }
+
+    #[test]
+    fn replace_words_puts_the_new_words_in_every_place_keeping_timing_and_punctuation() {
+        let t = said(&["Jon,", "said", "jon.", "Jonathan", "JON's"]);
+        let (out, at) = replace_words(&t, "jon", "John", false).unwrap();
+        assert_eq!(at, [0, 2], "whole words only: not Jonathan, not JON's");
+        assert_eq!(texts(&out), ["John,", "said", "John.", "Jonathan", "JON's"]);
+        assert_eq!(times(&out), times(&t), "each keeps its word's timing");
+        assert_eq!(out.segments[0].words[0].rest, t.segments[0].words[0].rest);
+    }
+
+    #[test]
+    fn replace_words_can_match_the_case_too() {
+        let t = said(&["Will", "will", "WILL,"]);
+        let (out, at) = replace_words(&t, "Will", "Bill", true).unwrap();
+        assert_eq!(
+            (texts(&out), at),
+            (vec!["Bill".into(), "will".into(), "WILL,".into()], vec![0])
+        );
+        assert_eq!(
+            replace_words(&t, "Will", "Bill", false).unwrap().1,
+            [0, 1, 2]
+        );
+    }
+
+    #[test]
+    fn replace_words_matches_runs_and_never_invents_a_timing() {
+        let t = said(&["the", "fun", "guys", "grew", "(fun", "guys)"]);
+        // Fewer words: the last spans the rest of the run.
+        let (merged, at) = replace_words(&t, "fun guys", "fungi", false).unwrap();
+        assert_eq!(at, [1, 4], "where each run starts in the words before");
+        assert_eq!(texts(&merged), ["the", "fungi", "grew", "(fungi)"]);
+        assert_eq!(
+            (
+                merged.words().nth(1).unwrap().start,
+                merged.words().nth(1).unwrap().end
+            ),
+            (1.0, 3.0)
+        );
+        // More words: the last takes the rest, as one word.
+        let (split, _) = replace_words(&said(&["fungi."]), "fungi", "fun guys", false).unwrap();
+        assert_eq!(texts(&split), ["fun guys."]);
+        // None: the run is gone, and a segment left empty with it.
+        let (gone, at) = replace_words(&said(&["um,", "so", "um"]), "UM", "", false).unwrap();
+        assert_eq!((texts(&gone), at.len()), (vec!["so".to_owned()], 2));
+    }
+
+    #[test]
+    fn replace_words_needs_something_to_find_and_finds_nothing_quietly() {
+        assert!(replace_words(&said(&["a"]), " ", "b", false).is_err());
+        assert!(
+            replace_words(&said(&["a"]), "…", "b", false).is_err(),
+            "punctuation alone is no word"
+        );
+        let (same, at) = replace_words(&said(&["a"]), "b", "c", false).unwrap();
+        assert_eq!((texts(&same), at.len()), (vec!["a".to_owned()], 0));
+    }
+
+    /// `words`, a second each from 0, in one segment.
+    fn said(words: &[&str]) -> Transcript {
+        let words: Vec<_> = (words.iter().enumerate())
+            .map(|(i, w)| json!({ "text": w, "start": i as f32, "end": i as f32 + 1.0, "confidence": 0.5 }))
+            .collect();
+        serde_json::from_value(json!({
+            "schema_version": 1, "language": "en", "duration": 9.0,
+            "segments": [{ "id": "a", "words": words }]
+        }))
+        .unwrap()
+    }
+
+    fn texts(t: &Transcript) -> Vec<String> {
+        t.words().map(|w| w.text.clone()).collect()
+    }
+
+    fn times(t: &Transcript) -> Vec<(f32, f32)> {
+        t.words().map(|w| (w.start, w.end)).collect()
     }
 
     #[test]

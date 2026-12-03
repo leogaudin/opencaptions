@@ -417,5 +417,16 @@
   "Hard Light": "Sert ışık",
   "Difference": "Fark",
   "Exclusion": "Hariç tutma",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Her kutu, modu örnek renklerle, açık ve koyu üzerinde gösterir. Altyazılarınızın renkleri videonun renkleriyle karışır ve karışımla kaydedilen video SDR olur."
+  "Replace words": "Kelimeleri değiştir",
+  "Find": "Bul",
+  "Replace with": "Şununla değiştir",
+  "Replace all": "Tümünü değiştir",
+  "Not in the captions.": "Altyazılarda yok.",
+  "Found: {count}": "Bulunan: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "Bulunan: {count}. Hiçbir şeyle değiştirilirse kaldırılır.",
+  "Replaced: {count}. Undo puts them back.": "Değiştirilen: {count}. Geri al onları geri getirir.",
+  "And {count} more": "Ve {count} tane daha",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Her kutu, modu örnek renklerle, açık ve koyu üzerinde gösterir. Altyazılarınızın renkleri videonun renkleriyle karışır ve karışımla kaydedilen video SDR olur.",
+  "Match case": "Büyük/küçük harf eşleştir",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Kelimelerin söylendiği her yerde, çevresindeki noktalamadan bağımsız olarak. Her yeni kelime, yerini aldığı kelimenin zamanlamasını korur."
 }

@@ -36,6 +36,16 @@ extension EngineSuites {
             #expect(before.width == 270)
         }
 
+        @Test func aWordIsReplacedEverywhereKeepingItsTiming() async throws {
+            let t = try Repo.transcript()
+            let first = try #require(t.segments.first?.words.first)
+            let (out, at) = try await engine.replaceWords(t, find: first.text.uppercased(), with: "Zebra")
+            #expect(at.first == 0)
+            let replaced = try #require(out.segments.first?.words.first)
+            #expect(replaced.text.contains("Zebra") && replaced.start == first.start && replaced.end == first.end)
+            await #expect(throws: (any Error).self) { try await engine.replaceWords(t, find: " ", with: "x") }
+        }
+
         @Test func theVoicesLoudnessIsMeasuredAndKeptWithTheTranscript() async throws {
             let transcript = try Repo.transcript()
             // Two seconds of a spoken-pitch tone at 16 kHz.

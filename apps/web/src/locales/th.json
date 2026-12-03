@@ -417,5 +417,16 @@
   "Hard Light": "แสงจ้า",
   "Difference": "ผลต่าง",
   "Exclusion": "ยกเว้น",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "แต่ละช่องแสดงโหมดด้วยสีตัวอย่าง บนพื้นสว่างและมืด สีคำบรรยายของคุณจะผสมกับสีของวิดีโอ และวิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR"
+  "Replace words": "แทนที่คำ",
+  "Find": "ค้นหา",
+  "Replace with": "แทนที่ด้วย",
+  "Replace all": "แทนที่ทั้งหมด",
+  "Not in the captions.": "ไม่มีในคำบรรยาย",
+  "Found: {count}": "พบ: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "พบ: {count} หากแทนที่ด้วยค่าว่าง คำเหล่านั้นจะถูกลบ",
+  "Replaced: {count}. Undo puts them back.": "แทนที่แล้ว: {count} เลิกทำเพื่อนำกลับมา",
+  "And {count} more": "และอีก {count} แห่ง",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "แต่ละช่องแสดงโหมดด้วยสีตัวอย่าง บนพื้นสว่างและมืด สีคำบรรยายของคุณจะผสมกับสีของวิดีโอ และวิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR",
+  "Match case": "ตรงตามตัวพิมพ์ใหญ่-เล็ก",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "ทุกที่ที่มีการพูดคำนั้น ไม่ว่าเครื่องหมายวรรคตอนรอบ ๆ จะเป็นอย่างไร คำใหม่แต่ละคำจะคงจังหวะเวลาของคำที่แทนที่"
 }

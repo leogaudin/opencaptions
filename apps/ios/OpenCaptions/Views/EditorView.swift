@@ -19,6 +19,7 @@ struct EditorView: View {
     @State private var edit: WordEdit?
     @State private var exporter: ExportController?
     @State private var showExport = false
+    @State private var showReplace = false
     @FocusState private var keyboardFocus: Bool
 
     /// What the style sheet rests at: low enough to leave the caption (low in the frame) in view.
@@ -60,6 +61,7 @@ struct EditorView: View {
         // What the Mac's menus can do here, and the Space bar (when no text field is taking the typing).
         .focusedSceneValue(\.exportVideo, MenuAction { showSaveOptions = true })
         .focusedSceneValue(\.togglePlayback, MenuAction { playback.toggle() })
+        .focusedSceneValue(\.replaceWords, model.transcript == nil || model.isTranscribing ? nil : MenuAction { showReplace = true })
         .focusable()
         .focused($keyboardFocus)
         .focusEffectDisabled()
@@ -73,6 +75,9 @@ struct EditorView: View {
         .overlay { wordEditor }
         .sheet(isPresented: $showTranscribe) {
             TranscribeSheet(model: model).presentationBackground(Theme.background).presentationCornerRadius(24)
+        }
+        .sheet(isPresented: $showReplace) {
+            ReplaceWordsSheet(model: model).presentationBackground(Theme.background).presentationCornerRadius(24)
         }
         .sheet(isPresented: $showStyle) {
             VStack(spacing: 0) {
@@ -263,6 +268,8 @@ struct EditorView: View {
                     showTranscribe = true
                 }
                 .disabled(model.isTranscribing || exporter?.isRunning == true)
+                Button("Replace words", systemImage: "text.magnifyingglass") { showReplace = true }
+                    .disabled(model.transcript == nil || model.isTranscribing)
             } label: {
                 Image(systemName: "ellipsis")
             }

@@ -10,6 +10,7 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import type { Captioner } from "../captioner.ts";
 import {
   applyFixes,
+  applyReplacement,
   type CaptionRequest,
   captionsFromFile,
   defaultOutput,
@@ -223,6 +224,17 @@ export function localCaptioner(): Captioner {
       project.transcript = await applyFixes(project.transcript, fixes);
       await write(id, project);
       return fixes.length;
+    },
+    replaceWords: async (id, find, replacement, matchCase) => {
+      const project = await read(id);
+      const { transcript, count } = await applyReplacement(
+        project.transcript,
+        find,
+        replacement,
+        matchCase,
+      );
+      if (count > 0) await write(id, { ...project, transcript });
+      return count;
     },
     save: async (id, options, progress) => {
       const output = await saveVideo(await read(id), options, progress);

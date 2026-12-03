@@ -25,6 +25,13 @@ export interface Captioner {
   ): Promise<StyleConfig>;
   readTranscript(projectId: string): Promise<TranscriptView>;
   fixWords(projectId: string, fixes: WordFix[]): Promise<number>;
+  /** Every run of the words `find` replaced by `replacement` (none removes them); how many runs. */
+  replaceWords(
+    projectId: string,
+    find: string,
+    replacement: string,
+    matchCase?: boolean,
+  ): Promise<number>;
   save(
     projectId: string,
     options: SaveOptions,

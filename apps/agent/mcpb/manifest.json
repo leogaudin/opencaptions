@@ -58,6 +58,10 @@
       "description": "Correct words by index, keeping their timing."
     },
     {
+      "name": "replace_words",
+      "description": "Replace a word heard wrong everywhere, keeping the timing."
+    },
+    {
       "name": "set_style",
       "description": "Change a project's look or style settings."
     },

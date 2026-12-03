@@ -29,6 +29,20 @@ Pause the video and **double-click** a word in the preview. Type the correction 
 - Spaces inside it stay, and it is still one word.
 - Clearing the word and pressing Enter **deletes** it.
 
+## Replace a word everywhere
+
+A name or a term the transcription got wrong is usually wrong every time it is said. **Replace words**
+in the toolbar (in the iPhone app, the **⋯** menu) puts it right everywhere in one go:
+
+- Type the word, or a few words, as the captions have them, and what they should be. The punctuation
+  around a word does not matter, nor do capitals unless you tick **Match case**. The count of places, and
+  the first few with the words around them, show as you type.
+- Each new word keeps the timing of the word it replaces, and its punctuation: replacing "jon" with
+  "John" turns "Jon," into "John,". Fewer words than you find join into one spanning them ("fun guys" to
+  "fungi"); more join the last word, which stays one word.
+- Replacing with nothing removes the words, a filler word everywhere for instance.
+- It is one step, which **Undo** takes back.
+
 ## Move the caption
 
 While the video is paused, drag the caption block in the preview. It is pulled towards the centre lines

@@ -10,6 +10,7 @@ import {
   exportSubtitles,
   fixWords,
   readTranscript,
+  replaceWords,
   resume,
   setStyle,
 } from "../src/server.ts";
@@ -213,6 +214,24 @@ test("words are read as captioned, and fixed through the engine", async () => {
     after.words.map((w) => w.text),
     ["one", "TWO", "three."],
   );
+});
+
+test("a word heard wrong everywhere is put right in one call, and a missing one changes nothing", async () => {
+  const result = await captionVideo(client(), { source: video }, quiet);
+  assert.ok(result.done);
+  assert.equal(await replaceWords(client(), result.project_id, "THREE", "3"), 1);
+  assert.equal(await replaceWords(client(), result.project_id, "zebra", "x"), 0);
+  assert.equal(
+    await replaceWords(client(), result.project_id, "ONE", "1", true),
+    0,
+    "case matched",
+  );
+  const after = await readTranscript(client(), result.project_id);
+  assert.deepEqual(
+    after.words.map((w) => w.text),
+    ["one", "two", "3.", "Four"],
+  );
+  await assert.rejects(replaceWords(client(), result.project_id, " ", "x"), OpenCaptionsError);
 });
 
 test("words heard apart are joined into one that spans them", async () => {

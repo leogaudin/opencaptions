@@ -417,5 +417,16 @@
   "Hard Light": "强光",
   "Difference": "差值",
   "Exclusion": "排除",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "每个缩略图用示例颜色，在明暗之上展示该模式。字幕的颜色会与视频的颜色混合，使用混合模式保存的视频为 SDR。"
+  "Replace words": "替换字词",
+  "Find": "查找",
+  "Replace with": "替换为",
+  "Replace all": "全部替换",
+  "Not in the captions.": "字幕中没有。",
+  "Found: {count}": "找到：{count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "找到：{count}。替换为空即删除。",
+  "Replaced: {count}. Undo puts them back.": "已替换：{count}。撤销可恢复。",
+  "And {count} more": "另有 {count} 处",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "每个缩略图用示例颜色，在明暗之上展示该模式。字幕的颜色会与视频的颜色混合，使用混合模式保存的视频为 SDR。",
+  "Match case": "区分大小写",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "替换这些字词出现的每一处，不论前后的标点。每个新词保留其所替换字词的时间。"
 }

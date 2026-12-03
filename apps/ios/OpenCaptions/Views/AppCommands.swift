@@ -9,6 +9,8 @@ extension FocusedValues {
     @Entry var exportVideo: MenuAction?
     /// Play or pause the video (an open project).
     @Entry var togglePlayback: MenuAction?
+    /// Replace a word everywhere in the captions (an open project with captions).
+    @Entry var replaceWords: MenuAction?
 }
 
 /// An action a screen offers the menu bar. One is equal to any other: it reaches the screen's state
@@ -24,12 +26,14 @@ struct MenuAction: Equatable {
 }
 
 #if os(macOS)
-    /// The Mac's menu bar: File gains Import Video and Export, and the playback has a menu item (the Space bar
+    /// The Mac's menu bar: File gains Import Video and Export, Edit gains Replace Words (where Mac apps keep Find
+    /// and Replace), and the playback has a menu item (the Space bar
     /// does the same, but only where no text field is taking the typing, which a menu shortcut cannot tell).
     struct AppCommands: Commands {
         @FocusedValue(\.importVideo) private var importVideo
         @FocusedValue(\.exportVideo) private var exportVideo
         @FocusedValue(\.togglePlayback) private var togglePlayback
+        @FocusedValue(\.replaceWords) private var replaceWords
 
         var body: some Commands {
             CommandGroup(replacing: .newItem) {
@@ -41,6 +45,11 @@ struct MenuAction: Equatable {
                 Button("Export…") { exportVideo?() }
                     .keyboardShortcut("e")
                     .disabled(exportVideo == nil)
+            }
+            CommandGroup(after: .textEditing) {
+                Button("Replace Words…") { replaceWords?() }
+                    .keyboardShortcut("f", modifiers: [.command, .option])
+                    .disabled(replaceWords == nil)
             }
             CommandMenu("Playback") {
                 Button("Play/Pause") { togglePlayback?() }

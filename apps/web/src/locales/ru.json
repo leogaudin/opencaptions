@@ -417,5 +417,16 @@
   "Hard Light": "Жёсткий свет",
   "Difference": "Разница",
   "Exclusion": "Исключение",
-  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Каждая плитка показывает режим на образцовых цветах, на светлом и тёмном. Цвета ваших субтитров смешиваются с цветами видео, а видео, сохранённое с наложением, будет в SDR."
+  "Replace words": "Заменить слова",
+  "Find": "Найти",
+  "Replace with": "Заменить на",
+  "Replace all": "Заменить все",
+  "Not in the captions.": "В субтитрах этого нет.",
+  "Found: {count}": "Найдено: {count}",
+  "Found: {count}. Replaced with nothing, they are removed.": "Найдено: {count}. Если заменить пустотой, они будут удалены.",
+  "Replaced: {count}. Undo puts them back.": "Заменено: {count}. Отмена вернёт их.",
+  "And {count} more": "И ещё {count}",
+  "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Каждая плитка показывает режим на образцовых цветах, на светлом и тёмном. Цвета ваших субтитров смешиваются с цветами видео, а видео, сохранённое с наложением, будет в SDR.",
+  "Match case": "С учётом регистра",
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Везде, где произносятся эти слова, независимо от знаков препинания рядом. Каждое новое слово сохраняет тайминг того, которое заменяет."
 }
