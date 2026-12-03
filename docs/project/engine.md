@@ -139,7 +139,9 @@ time itself rather than from a word's state (`traits().composed`).
   added (`BlendMode::Plus`) inside the caption layer, which is then laid over the video. Motion blur is a
   shutter: the look drawn at several instants a little apart, summed exactly in integers and averaged. A
   wide blur shrinks the layer, blurs it small with boxes chosen to spread as far as the real blur, and draws
-  it back up. Shadows and lights are worked only round the ink (`cut_out`), which is most of their cost.
+  it back up. Every blur works in 1/256ths of a byte and is rounded to bytes once, against a fixed dither
+  from each pixel's place: rounded at every pass, a glow's faint tail fell into flat steps, rings that an
+  HDR screen made plain. Shadows and lights are worked only round the ink (`cut_out`), which is most of their cost.
   Easing, sines and 2 to a power are written with plain f32 arithmetic (series and folding, no platform
   maths), and noise is an integer hash, so every build draws the same bytes; the WebAssembly check holds them.
 - **Colours** come from the style: letters are `text_color`, the highlight colours are what a look paints in,

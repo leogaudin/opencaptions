@@ -110,9 +110,11 @@ pub(in crate::scene) fn tint(src: &Pixmap, c: Rgba) -> Pixmap {
 
 /// A blur of `sigma` that stays cheap when it is wide: past a few pixels the layer is shrunk (each
 /// block of pixels averaged), blurred small and drawn back up, which a wide blur cannot tell from
-/// the real one.
+/// the real one. All of it is worked in 1/256ths of a byte and rounded once, through the same
+/// dither as `blur`: in bytes, a wide glow's tail fell into flat steps whose edges followed the
+/// small pixels, rings with stairs in them.
 pub(in crate::scene) fn soften(px: &mut Pixmap, sigma: f32) {
-    let f: u32 = if sigma >= 24.0 {
+    let f: usize = if sigma >= 24.0 {
         4
     } else if sigma >= 10.0 {
         2
@@ -125,7 +127,8 @@ pub(in crate::scene) fn soften(px: &mut Pixmap, sigma: f32) {
         }
         return;
     }
-    let Some(mut small) = shrink(px, f) else {
+    let (w, h) = (px.width() as usize, px.height() as usize);
+    let Some((left, top, right, bottom)) = extent_of(px) else {
         return;
     };
     // The small blur's boxes are chosen so the whole spreads as far as the real one would: three
@@ -137,16 +140,68 @@ pub(in crate::scene) fn soften(px: &mut Pixmap, sigma: f32) {
     let small_r = ((-1.0 + (1.0 + 4.0 * target.max(0.0)).sqrt()) / 2.0)
         .round()
         .max(1.0);
-    blur(&mut small, small_r);
+    let radius = blur_radius(small_r);
+    // The part that can change, on the grid of the small pixels: the ink and how far the blur
+    // carries it, with a small pixel to spare each side for the drawing back up.
+    let margin = (3 * radius + 2) * f;
+    let x0 = left.saturating_sub(margin) / f * f;
+    let y0 = top.saturating_sub(margin) / f * f;
+    let x1 = (right + margin).min(w);
+    let y1 = (bottom + margin).min(h);
+    let (sw, sh) = ((x1 - x0).div_ceil(f), (y1 - y0).div_ceil(f));
+    let n = (f * f) as u32;
+    let mut small = vec![0u32; sw * sh * 4];
+    {
+        let src = px.data();
+        for sy in 0..sh {
+            for sx in 0..sw {
+                let mut acc = [0u32; 4];
+                for y in y0 + sy * f..(y0 + (sy + 1) * f).min(y1) {
+                    for x in x0 + sx * f..(x0 + (sx + 1) * f).min(x1) {
+                        let i = (y * w + x) * 4;
+                        for c in 0..4 {
+                            acc[c] += u32::from(src[i + c]) << 8;
+                        }
+                    }
+                }
+                let o = (sy * sw + sx) * 4;
+                for c in 0..4 {
+                    small[o + c] = (acc[c] + n / 2) / n;
+                }
+            }
+        }
+    }
+    boxes(&mut small, sw, sh, radius);
     px.fill(Color::TRANSPARENT);
-    let p = PixmapPaint {
-        quality: FilterQuality::Bilinear,
-        ..PixmapPaint::default()
+    let data = px.data_mut();
+    let at = |sx: i64, sy: i64, c: usize| -> u32 {
+        if sx < 0 || sy < 0 || sx >= sw as i64 || sy >= sh as i64 {
+            0
+        } else {
+            small[(sy as usize * sw + sx as usize) * 4 + c]
+        }
     };
-    // The middle of a small pixel is the middle of the block it was made from.
-    let half = (f as f32 - 1.0) / 2.0;
-    let at = Transform::from_scale(f as f32, f as f32).post_translate(half, half);
-    px.draw_pixmap(0, 0, small.as_ref(), &p, at, None);
+    let fi = f as i64;
+    for y in y0..y1 {
+        // The middle of a small pixel is the middle of the block it was made from: a pixel takes
+        // the two small ones either side of it, weighed by how near it is to each.
+        let ny = (y - y0) as i64 + 1 - fi;
+        let (j, ry) = (ny.div_euclid(fi), ny.rem_euclid(fi) as u32);
+        let row = &mut data[(y * w + x0) * 4..(y * w + x1) * 4];
+        for (k, o) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+            let nx = k as i64 + 1 - fi;
+            let (i, rx) = (nx.div_euclid(fi), nx.rem_euclid(fi) as u32);
+            let (fx, fy) = (f as u32 - rx, f as u32 - ry);
+            let d = dither(x0 + k, y);
+            for (c, o) in o.iter_mut().enumerate() {
+                let v = at(i, j, c) * fx * fy
+                    + at(i + 1, j, c) * rx * fy
+                    + at(i, j + 1, c) * fx * ry
+                    + at(i + 1, j + 1, c) * rx * ry;
+                *o = (((v + n / 2) / n + d) >> 8).min(255) as u8;
+            }
+        }
+    }
 }
 
 /// `px` a `f`th of its size, each block of `f` by `f` pixels averaged.

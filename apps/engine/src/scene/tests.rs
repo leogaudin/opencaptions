@@ -1756,48 +1756,20 @@ fn the_render_revision_is_a_whole_number() {
     assert!(crate::RENDER_REVISION.trim().parse::<u32>().is_ok());
 }
 
-/// The blur as it was first written: every pixel, every pass, a column at a time.
+/// The blur over every pixel of the pixmap, which the blur of only the ink and its reach must equal.
 fn blur_everywhere(px: &mut Pixmap, sigma: f32) {
     let radius = blur_radius(sigma);
     let (w, h) = (px.width() as usize, px.height() as usize);
     let data = px.data_mut();
-    let mut line = vec![0u32; w.max(h) * 4];
-    let span = (2 * radius + 1) as u32;
-    let mut pass = |len: usize, at: &dyn Fn(usize) -> usize| {
-        for i in 0..len {
-            for c in 0..4 {
-                line[i * 4 + c] = u32::from(data[at(i) + c]);
-            }
-        }
-        let mut acc = [0u32; 4];
-        for i in 0..=radius.min(len - 1) {
-            for c in 0..4 {
-                acc[c] += line[i * 4 + c];
-            }
-        }
-        for i in 0..len {
-            for c in 0..4 {
-                data[at(i) + c] = ((acc[c] + span / 2) / span) as u8;
-            }
-            if i + radius + 1 < len {
-                for c in 0..4 {
-                    acc[c] += line[(i + radius + 1) * 4 + c];
-                }
-            }
-            if i >= radius {
-                for c in 0..4 {
-                    acc[c] -= line[(i - radius) * 4 + c];
-                }
-            }
-        }
-    };
-    for _ in 0..3 {
-        for y in 0..h {
-            pass(w, &|x| (y * w + x) * 4);
-        }
-        for x in 0..w {
-            pass(h, &|y| (y * w + x) * 4);
-        }
+    let mut fine: Vec<u32> = data.iter().map(|&v| u32::from(v) << 8).collect();
+    boxes(&mut fine, w, h, radius);
+    for y in 0..h {
+        settle(
+            &fine[y * w * 4..(y + 1) * w * 4],
+            &mut data[y * w * 4..(y + 1) * w * 4],
+            0,
+            y,
+        );
     }
 }
 

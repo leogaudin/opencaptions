@@ -439,16 +439,16 @@ pub(in crate::scene) fn rays(fx: &Fx, canvas: &mut Pixmap) {
             step *= step;
         }
         let mut beams = tint(&beams, mix(fx.s.glow_color, WHITE, 0.3));
-        // Faded out before the edges of the box, so the light ends softly.
-        let (b, edge) = (fx.line.bounds, 0.6 * fs);
+        // Faded out well before the edges of the box, along an eased curve: the beams are long and
+        // bright, and a short fade still read as the light being cut off at a line.
+        let b = fx.line.bounds;
         let (w, h) = (b.width() as f32 / k, b.height() as f32 / k);
-        let soft = edge / k;
-        fade(&mut beams, (0, 0), true, &|x| {
-            (x / soft).min((w - x) / soft)
-        });
-        fade(&mut beams, (0, 0), false, &|y| {
-            (y / soft).min((h - y) / soft)
-        });
+        let ease = |d: f32, over: f32| {
+            let q = (d / over).clamp(0.0, 1.0);
+            q * q * (3.0 - 2.0 * q)
+        };
+        fade(&mut beams, (0, 0), true, &|x| ease(x.min(w - x), 0.3 * w));
+        fade(&mut beams, (0, 0), false, &|y| ease(y.min(h - y), 0.45 * h));
         let up = Transform::from_scale(k, k).post_translate(ox as f32 + 1.5, oy as f32 + 1.5);
         for opacity in [1.0, 0.6] {
             let p = PixmapPaint {

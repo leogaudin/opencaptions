@@ -17,6 +17,10 @@ pub(super) fn blur_reach(sigma: f32) -> usize {
 /// reach of the blur around it. Beyond that the pixels are 0 before and 0 after (a box of
 /// zeros sums to zero), and the pixmap's own edge already counts as 0, so the result is
 /// exactly what blurring every pixel gives.
+///
+/// The boxes work in 1/256ths of a byte and the result is rounded to bytes once, through a fixed
+/// dither (`settle`): rounded at every pass, a soft glow's faint tail fell into a few flat steps
+/// that showed as rings, which a brighter screen (an HDR video's captions) made plain.
 pub(super) fn blur(px: &mut Pixmap, sigma: f32) {
     let radius = blur_radius(sigma);
     let (w, h) = (px.width() as usize, px.height() as usize);
@@ -30,53 +34,110 @@ pub(super) fn blur(px: &mut Pixmap, sigma: f32) {
     let y0 = top.saturating_sub(reach);
     let y1 = (bottom + reach).min(h);
     let (cw, ch) = (x1 - x0, y1 - y0);
+    let mut fine: Vec<u32> = Vec::with_capacity(cw * ch * 4);
+    for y in y0..y1 {
+        fine.extend(
+            data[(y * w + x0) * 4..(y * w + x1) * 4]
+                .iter()
+                .map(|&v| u32::from(v) << 8),
+        );
+    }
+    boxes(&mut fine, cw, ch, radius);
+    for (r, y) in (y0..y1).enumerate() {
+        let row = &mut data[(y * w + x0) * 4..(y * w + x1) * 4];
+        settle(&fine[r * cw * 4..(r + 1) * cw * 4], row, x0, y);
+    }
+}
+
+/// Three box blurs of `radius` across and down `fine`, `cw` by `ch` premultiplied RGBA pixels in
+/// 1/256ths of a byte, with 0 beyond its edges.
+pub(super) fn boxes(fine: &mut [u32], cw: usize, ch: usize, radius: usize) {
     let span = (2 * radius + 1) as u32;
-    let mut src = vec![0u8; cw.max(ch) * 4];
+    let mut src = vec![0u32; cw * 4];
+    let mut rows = vec![0u32; cw * ch * 4];
     let mut sums = vec![0u32; cw * 4];
-    let mut rows = vec![0u8; cw * ch * 4];
     for _ in 0..3 {
-        for y in y0..y1 {
-            let row = &mut data[(y * w + x0) * 4..(y * w + x1) * 4];
-            src[..cw * 4].copy_from_slice(row);
-            slide(&src[..cw * 4], row, radius, span);
+        for row in fine.chunks_exact_mut(cw * 4) {
+            src.copy_from_slice(row);
+            slide_fine(&src, row, radius, span);
         }
-        // Down the columns, a row at a time: the running sums are kept for every column
-        // at once, so memory is read in order.
-        for (r, y) in (y0..y1).enumerate() {
-            rows[r * cw * 4..(r + 1) * cw * 4]
-                .copy_from_slice(&data[(y * w + x0) * 4..(y * w + x1) * 4]);
-        }
+        // Down the columns, a row at a time: the running sums are kept for every column at once,
+        // so memory is read in order.
+        rows.copy_from_slice(fine);
+        let row = |r: usize| &rows[r * cw * 4..(r + 1) * cw * 4];
         sums.fill(0);
         for r in 0..=radius.min(ch - 1) {
-            add_row(&mut sums, &rows[r * cw * 4..(r + 1) * cw * 4]);
+            sums.iter_mut().zip(row(r)).for_each(|(acc, v)| *acc += v);
         }
         for r in 0..ch {
-            let out = &mut data[((y0 + r) * w + x0) * 4..((y0 + r) * w + x1) * 4];
-            for (o, acc) in out.iter_mut().zip(&sums) {
-                *o = ((acc + span / 2) / span) as u8;
+            for (o, acc) in fine[r * cw * 4..(r + 1) * cw * 4].iter_mut().zip(&sums) {
+                *o = (acc + span / 2) / span;
             }
             if r + radius + 1 < ch {
-                add_row(
-                    &mut sums,
-                    &rows[(r + radius + 1) * cw * 4..(r + radius + 2) * cw * 4],
-                );
+                sums.iter_mut()
+                    .zip(row(r + radius + 1))
+                    .for_each(|(acc, v)| *acc += v);
             }
             if r >= radius {
-                for (acc, v) in sums
-                    .iter_mut()
-                    .zip(&rows[(r - radius) * cw * 4..(r - radius + 1) * cw * 4])
-                {
-                    *acc -= u32::from(*v);
-                }
+                sums.iter_mut()
+                    .zip(row(r - radius))
+                    .for_each(|(acc, v)| *acc -= v);
             }
         }
     }
 }
 
-pub(super) fn add_row(sums: &mut [u32], row: &[u8]) {
-    for (acc, v) in sums.iter_mut().zip(row) {
-        *acc += u32::from(*v);
+/// One box blur along a run of RGBA pixels in 1/256ths, as `slide` does with bytes.
+fn slide_fine(src: &[u32], out: &mut [u32], radius: usize, span: u32) {
+    let len = src.len() / 4;
+    let mut acc = [0u32; 4];
+    for px in src.as_chunks::<4>().0.iter().take(radius.min(len - 1) + 1) {
+        for c in 0..4 {
+            acc[c] += px[c];
+        }
     }
+    for i in 0..len {
+        for c in 0..4 {
+            out[i * 4 + c] = (acc[c] + span / 2) / span;
+        }
+        if i + radius + 1 < len {
+            for c in 0..4 {
+                acc[c] += src[(i + radius + 1) * 4 + c];
+            }
+        }
+        if i >= radius {
+            for c in 0..4 {
+                acc[c] -= src[(i - radius) * 4 + c];
+            }
+        }
+    }
+}
+
+/// A row of RGBA in 1/256ths rounded to bytes, at (`x0`, `y`) in its layer: each pixel's four
+/// channels are rounded against the same threshold, a hash of where it is, so the levels between
+/// two bytes become a fine grain instead of a step, and a colour never exceeds its alpha.
+pub(super) fn settle(fine: &[u32], out: &mut [u8], x0: usize, y: usize) {
+    for (i, (px, o)) in fine
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .zip(out.as_chunks_mut::<4>().0.iter_mut())
+        .enumerate()
+    {
+        let d = dither(x0 + i, y);
+        for c in 0..4 {
+            o[c] = ((px[c] + d) >> 8).min(255) as u8;
+        }
+    }
+}
+
+/// A threshold from 0 to 255 for the pixel at (`x`, `y`), spread evenly and without pattern.
+pub(super) fn dither(x: usize, y: usize) -> u32 {
+    let mut n = (x as u32).wrapping_mul(0x9E37_79B1) ^ (y as u32).wrapping_mul(0x85EB_CA77);
+    n ^= n >> 15;
+    n = n.wrapping_mul(0x2C1B_3C6D);
+    n ^= n >> 12;
+    n & 255
 }
 
 /// One box blur along a row of RGBA pixels: each output byte is the rounded mean of the
