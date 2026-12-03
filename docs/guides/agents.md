@@ -90,6 +90,9 @@ Add the server to the client's MCP configuration (`claude_desktop_config.json` f
 
 For a server, add `"env": { "OPENCAPTIONS_KEY": "oc_...", "OPENCAPTIONS_URL": "http://localhost:5173" }`.
 
+The server is also listed on [Glama](https://glama.ai/mcp/servers/leogaudin/opencaptions), the MCP
+directory, which checks that it starts and answers.
+
 ## What an agent can do
 
 | Tool | What it does |
