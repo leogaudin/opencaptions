@@ -1639,6 +1639,18 @@ fn golden_cases() -> Vec<(String, serde_json::Value)> {
             styled_json(anim, WORDS, chunky.clone()),
         ));
     }
+    // Morph turning one line into the next, timed so a saved frame catches it at 0.6 (the second
+    // line starts at 0.55, straight after the first).
+    let change: Words = &[
+        ("one", 0.0, 0.25),
+        ("two", 0.25, 0.5),
+        ("three", 0.55, 0.9),
+        ("four", 0.9, 1.4),
+    ];
+    cases.push((
+        "morph+change".to_string(),
+        styled_json("morph", change, serde_json::json!({ "words_per_line": 2 })),
+    ));
     let poster = serde_json::json!({
         "align": "justify", "words_per_line": 4,
         "stroke_width": 4, "stroke_color": "#000000"

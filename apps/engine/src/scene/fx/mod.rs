@@ -16,6 +16,7 @@ mod exit;
 mod kit;
 mod letters;
 mod light;
+mod morph;
 mod motion;
 mod texture;
 mod voice;
@@ -65,6 +66,8 @@ pub(super) struct Fx<'a> {
     pub(super) words: Vec<Said<'a>>,
     /// The word being said: the last of the line to have started.
     pub(super) act: Option<usize>,
+    /// The line's place among the scene's lines.
+    pub(super) at: usize,
 }
 
 /// A light: how wide it spreads (a share of the font size), its colour and how strongly it is
@@ -89,6 +92,11 @@ impl<'a> Fx<'a> {
             })
             .collect();
         let act = words.iter().rposition(|w| w.a >= 0.0);
+        let at = scene
+            .lines
+            .iter()
+            .position(|l| std::ptr::eq(l, line))
+            .unwrap_or(0);
         Self {
             scene,
             s,
@@ -96,7 +104,15 @@ impl<'a> Fx<'a> {
             t,
             words,
             act,
+            at,
         }
+    }
+
+    /// The line before this one, when it was up until this one started (no pause between them).
+    pub(super) fn before(&self) -> Option<&'a Line> {
+        let i = self.at.checked_sub(1)?;
+        let lines = &self.scene.lines;
+        (leaves(lines, i) >= self.line.start - 0.001).then(|| &lines[i])
     }
 
     /// The words that have started.
@@ -438,8 +454,16 @@ fn span(anim: Animation, w: &Placed) -> Option<f32> {
         Animation::Shatter => exit::BREAK_S,
         Animation::Spray => 1.3,
         Animation::Resolve => 0.45,
+        Animation::Morph => morph::MORPH_S,
         _ => 0.0,
     })
+}
+
+/// When line `i` goes: as the next one starts, or once the gap after it is too long to hold it
+/// (as `Scene::active_line` decides).
+pub(super) fn leaves(lines: &[Line], i: usize) -> f32 {
+    let held = lines[i].end + LINE_GAP_S;
+    lines.get(i + 1).map_or(held, |next| next.start.min(held))
 }
 
 /// Whether a composed look is moving at `t` on `line`: while it is, every frame is drawn; once
@@ -491,6 +515,7 @@ impl Scene {
             Animation::Shatter => exit::shatter(&fx, canvas),
             Animation::Spray => texture::spray(&fx, canvas),
             Animation::Resolve => texture::resolve(&fx, canvas),
+            Animation::Morph => morph::morph(&fx, canvas),
             _ => {}
         }
     }

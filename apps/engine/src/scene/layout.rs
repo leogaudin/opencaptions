@@ -132,7 +132,7 @@ impl Scene {
         let offset = input.caption_offset_ms;
         let words: Vec<_> = input.transcript.words().collect();
         let ranges = cut(&words, style.words_per_line.max(1) as usize);
-        let lines = ranges
+        let mut lines: Vec<Line> = ranges
             .into_iter()
             .map(|range| {
                 let first = range.start;
@@ -430,6 +430,17 @@ impl Scene {
                 }
             })
             .collect();
+        // A Morph line draws the line before it as it turns out of it, so it reaches as far up and
+        // down as that one did.
+        if style.animation == Animation::Morph {
+            for i in 1..lines.len() {
+                let (a, b) = (lines[i - 1].bounds, lines[i].bounds);
+                let (top, bottom) = (a.y().min(b.y()), a.bottom().max(b.bottom()));
+                if let Some(r) = IntRect::from_xywh(b.x(), top, b.width(), (bottom - top) as u32) {
+                    lines[i].bounds = r;
+                }
+            }
+        }
         let block_radius = match style.background {
             Background::Pill => f32::MAX,
             Background::Square => 0.0,

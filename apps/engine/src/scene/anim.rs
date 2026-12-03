@@ -157,7 +157,8 @@ pub(super) fn word_state(anim: Animation, w: &Placed, t: f32) -> WordState {
         | Animation::Embers
         | Animation::Shatter
         | Animation::Spray
-        | Animation::Resolve => WordState {
+        | Animation::Resolve
+        | Animation::Morph => WordState {
             enter: if t >= w.start - LEAD_S { 1.0 } else { 0.0 },
             ..steady
         },
@@ -382,6 +383,7 @@ impl Animation {
             Animation::Shatter => wide(reach_shards, 0.5),
             Animation::Spray => fx(reach_some, 0.0),
             Animation::Resolve => fx(reach_near, 0.0),
+            Animation::Morph => wide(reach_near, 0.0),
         }
     }
 }
