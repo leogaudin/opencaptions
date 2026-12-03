@@ -13,13 +13,21 @@ public struct CaptionFrame: Equatable, Sendable {
         self.rgba = rgba
     }
 
-    /// The overlay as a Core Image image, ready to composite. Core Image works with
-    /// premultiplied alpha, and the engine's frame is straight, so it is converted.
+    /// The overlay as a Core Image image, ready to composite. The engine's frame is straight alpha, which
+    /// a CGImage can say and raw bytes cannot: Core Image takes raw RGBA bytes as premultiplied, so it divided
+    /// a half-clear pixel by its alpha to bring it into linear light and multiplied it back twice. Solid
+    /// letters came through, but every glow, soft shadow and smoothed edge came out many times too bright,
+    /// clipped in SDR and blown out over an HDR video.
     public var ciImage: CIImage {
-        CIImage(
-            bitmapData: rgba, bytesPerRow: width * 4, size: CGSize(width: width, height: height),
-            format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)
-        ).premultiplyingAlpha()
+        guard
+            let provider = CGDataProvider(data: rgba as CFData),
+            let image = CGImage(
+                width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
+                space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue), provider: provider,
+                decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+        else { return CIImage.empty() }
+        return CIImage(cgImage: image)
     }
 }
 
@@ -45,18 +53,45 @@ extension CaptionFrame {
     /// little room it has left.
     public static let hdrExportWhiteScale = 5.0
 
-    /// The overlay for an HDR video's preview: half-float, in extended linear sRGB, with white at
+    /// The overlay for an HDR video's preview: half-float, in extended linear sRGB, with its letters' white at
     /// `whiteScale`, which is `hdrWhiteScale` unless the screen has less room above white than that (a layer
-    /// showing it must set `wantsExtendedDynamicRangeContent`). A channel that goes past what the screen
-    /// can show is cut off, which turns a colour that was bright into one that is only saturated.
+    /// showing it must set `wantsExtendedDynamicRangeContent`), and its soft parts at their own brightness
+    /// (`brightened`). A channel that goes past what the screen can show is cut off, which turns a colour
+    /// that was bright into one that is only saturated.
     public func hdrCGImage(using context: CIContext, whiteScale: Double = hdrWhiteScale) -> CGImage? {
         context.createCGImage(
-            ciImage.scaled(by: whiteScale), from: CGRect(x: 0, y: 0, width: width, height: height),
+            ciImage.brightened(to: whiteScale), from: CGRect(x: 0, y: 0, width: width, height: height),
             format: .RGBAh, colorSpace: CGColorSpace(name: CGColorSpace.extendedLinearSRGB))
     }
 }
 
 extension CIImage {
+    /// Premultiplied colour brightened by how solid each pixel is, in the context's linear working space: by
+    /// `gain` where the caption is opaque (its letters), by `base` where it is nearly clear, and in between
+    /// by the square of its alpha. A glow's and a shadow's soft parts stay as bright as over SDR (`base`):
+    /// brightened as much as the letters, a glow's middle went to white, and its faint edges, whose 8-bit
+    /// steps and stray hues are invisible at SDR brightness, showed as bands and fringes, like a picture
+    /// compressed too hard.
+    func brightened(to gain: Double, from base: Double = 1) -> CIImage {
+        guard gain != base else { return scaled(by: gain) }
+        // Each pixel's alpha as an opaque grey, squared: the share of the full gain it takes.
+        let alpha = applyingFilter(
+            "CIColorMatrix",
+            parameters: [
+                "inputRVector": CIVector(x: 0, y: 0, z: 0, w: 1),
+                "inputGVector": CIVector(x: 0, y: 0, z: 0, w: 1),
+                "inputBVector": CIVector(x: 0, y: 0, z: 0, w: 1),
+                "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0),
+                "inputBiasVector": CIVector(x: 0, y: 0, z: 0, w: 1),
+            ]
+        ).cropped(to: extent)
+        let share = alpha.applyingFilter("CIMultiplyCompositing", parameters: [kCIInputBackgroundImageKey: alpha])
+        return scaled(by: gain).applyingFilter(
+            "CIBlendWithMask",
+            parameters: [kCIInputBackgroundImageKey: scaled(by: base), kCIInputMaskImageKey: share]
+        ).cropped(to: extent)
+    }
+
     /// Premultiplied colour scaled by `gain` (alpha unchanged), in the context's linear working space.
     func scaled(by gain: Double) -> CIImage {
         guard gain != 1 else { return self }

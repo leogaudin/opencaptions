@@ -90,6 +90,9 @@ public struct CaptionExporter: Sendable {
         /// 75% signal in HLG). `HDRExportTests` measures the result, so a change in how
         /// the system maps sRGB into HDR fails there.
         var overlayGain = 1.0
+        /// The same factor for reference white itself: what a caption's soft parts are scaled by
+        /// (`CIImage.brightened`), while its letters take `overlayGain`.
+        var overlayBase = 1.0
 
         static func make(
             for transfer: HDRTransfer?, codec: ExportOptions.Codec = .h264, alpha: Bool = false, width: Int,
@@ -139,7 +142,8 @@ public struct CaptionExporter: Sendable {
                     kCVImageBufferTransferFunctionKey: pq ? kCVImageBufferTransferFunction_SMPTE_ST_2084_PQ : kCVImageBufferTransferFunction_ITU_R_2100_HLG,
                     kCVImageBufferYCbCrMatrixKey: kCVImageBufferYCbCrMatrix_ITU_R_2020,
                 ])
-            encoding.overlayGain = (pq ? 0.277 : 0.282) * CaptionFrame.hdrExportWhiteScale
+            encoding.overlayBase = pq ? 0.277 : 0.282
+            encoding.overlayGain = encoding.overlayBase * CaptionFrame.hdrExportWhiteScale
             return encoding
         }
     }
@@ -254,7 +258,7 @@ public struct CaptionExporter: Sendable {
                 CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
                 guard let buffer else { throw ExportError.failed("out of memory") }
                 for (key, value) in encoding.attachments { CVBufferSetAttachment(buffer, key, value, .shouldPropagate) }
-                let captions = overlay.map { $0.ciImage.scaled(by: encoding.overlayGain) }
+                let captions = overlay.map { $0.ciImage.brightened(to: encoding.overlayGain, from: encoding.overlayBase) }
                 context.render(
                     captions.map { $0.laid(over: picture, blend: plan.blend) } ?? picture, to: buffer, bounds: bounds,
                     colorSpace: encoding.colorSpace)
@@ -404,9 +408,10 @@ public struct CaptionExporter: Sendable {
 extension CIImage {
     /// These captions laid over `picture` with `blend`, in gamma-encoded sRGB as FFmpeg and the browsers lay
     /// them, not in Core Image's linear light (where a half-covered black over white is three quarters white,
-    /// not half). The curve takes the captions' own colours, not their premultiplied ones.
+    /// not half). The tone curve works on the captions' own colours by itself (it takes the alpha out and
+    /// puts it back), so it is given them premultiplied, as `CaptionFrame.ciImage` makes them.
     public func laid(over picture: CIImage, blend: CaptionBlend) -> CIImage {
-        let captions = unpremultiplyingAlpha().applyingFilter("CILinearToSRGBToneCurve").premultiplyingAlpha()
+        let captions = applyingFilter("CILinearToSRGBToneCurve")
         let under = picture.applyingFilter("CILinearToSRGBToneCurve")
         return captions.applyingFilter(blend.coreImageFilter, parameters: [kCIInputBackgroundImageKey: under])
             .applyingFilter("CISRGBToneCurveToLinear")

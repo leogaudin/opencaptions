@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreImage
 import CoreMedia
 import Foundation
 import Testing
@@ -88,6 +89,21 @@ extension EngineSuites {
             let corner = try await peakLuma(url, rows: 10..<20, columns: 10..<20, bits: 8)
             #expect(caption > 200, "caption luma \(caption)")
             #expect(corner < caption - 40, "the picture is not blown out: corner \(corner)")
+        }
+
+        /// Over an HDR video the letters go to four times SDR white, but a glow's or a shadow's soft parts keep
+        /// about the brightness they have over SDR: brightened as much, they turned to banded, fringed blotches.
+        @Test func onlyTheSolidPartsOfACaptionAreBrightenedForHDR() {
+            // Opaque white, then white a tenth opaque (premultiplied, in linear light, a tenth).
+            let frame = CaptionFrame(width: 2, height: 1, rgba: Data([255, 255, 255, 255, 255, 255, 255, 26]))
+            let linear = CGColorSpace(name: CGColorSpace.extendedLinearSRGB)!
+            let context = CIContext(options: [.workingColorSpace: linear])
+            var px = [Float](repeating: 0, count: 8)
+            context.render(
+                frame.ciImage.brightened(to: CaptionFrame.hdrWhiteScale), toBitmap: &px, rowBytes: 2 * 16,
+                bounds: CGRect(x: 0, y: 0, width: 2, height: 1), format: .RGBAf, colorSpace: linear)
+            #expect(abs(px[0] - Float(CaptionFrame.hdrWhiteScale)) < 0.05)
+            #expect(px[4] > 0.09 && px[4] < 0.12, "the faint pixel was brightened to \(px[4])")
         }
 
         @Test func theOptionsDecideTheFormatAndTheNameButNeverGiveHDRToH264() throws {
