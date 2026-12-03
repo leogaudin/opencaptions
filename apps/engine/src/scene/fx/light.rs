@@ -463,14 +463,34 @@ pub(in crate::scene) fn rays(fx: &Fx, canvas: &mut Pixmap) {
     fx.bloom(canvas, &light, &[(0.31, Some(fx.s.glow_color), 0.4)]);
     let d = (0.031 * fs).max(1.0);
     if let Some((piece, x, y)) = extent_of(&ink).and_then(|e| cut_out(&ink, e, 0)) {
-        let rim = tint(&piece, mix(fx.s.glow_color, BLACK, 0.9));
-        for (dx, dy) in [(-d, 0.0), (d, 0.0), (0.0, -d), (0.0, 1.5 * d)] {
+        // The rim is the letters grown by `d` all round (half as much again below): copies of them
+        // in sixteen directions, merged into one shape and laid once. Copies only to the four sides
+        // left every corner uncovered, a notch in the rim, and laid one by one they darkened it
+        // unevenly where they overlapped.
+        let colour = tint(&piece, mix(fx.s.glow_color, BLACK, 0.9));
+        let m = (1.5 * d).ceil() as i32 + 1;
+        if let Some(mut rim) =
+            Pixmap::new(piece.width() + 2 * m as u32, piece.height() + 2 * m as u32)
+        {
+            for k in 0..16 {
+                let turn = k as f32 / 16.0;
+                let (across, down) = (cosine(turn), sine(turn));
+                let down = down * if down > 0.0 { 1.5 } else { 1.0 };
+                rim.draw_pixmap(
+                    m + (d * across).round() as i32,
+                    m + (d * down).round() as i32,
+                    colour.as_ref(),
+                    &PixmapPaint::default(),
+                    Transform::identity(),
+                    None,
+                );
+            }
             fx.put(
                 canvas,
                 &rim,
                 0.6,
                 BlendMode::SourceOver,
-                (dx + x as f32, dy + y as f32),
+                ((x - m) as f32, (y - m) as f32),
             );
         }
         fx.put(
