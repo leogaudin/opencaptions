@@ -1,0 +1,22 @@
+{
+  "name": "opencaptions-blog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The OpenCaptions blog (opencaptions.app/blog): Astro, built into the demo site by the web Dockerfile.",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 4321",
+    "build": "astro check && astro build"
+  },
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "~5.9"
+  }
+}

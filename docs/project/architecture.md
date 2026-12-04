@@ -631,6 +631,17 @@ the same engine (WebAssembly) as in the editor and the download; nothing is draw
   `apps/web/scripts/fetch-demo-fonts.mjs`; a family missing there is drawn in the default face.
 - It offers presets only: no upload, no export, no Pro or account feature exists in it to abuse.
   `npm run dev:demo` puts the engine assets in `demo-public/engine` first (`scripts/demo-engine.sh`: cargo, else Docker).
+- The blog is a folder of the same site, `/blog/`: `apps/blog`, an Astro site whose posts are MDX files in
+  `src/content/posts/` (a post's file name is its address). The web Dockerfile builds it (stage `blog-build`,
+  the named context `blog`) and lays it into the `demo-site` output, so one Worker serves both and the blog
+  needs no address of its own. Its figures are live: they load the engine the site serves at `/engine/`
+  (`apps/blog/src/lib/engine.ts`, the C functions with nothing on top), draw the app's own presets
+  (`apps/web/src/lib/presets.json`), and one runs the engine's golden test (`apps/engine/testdata/frames.json`)
+  in the reader's browser. Those files are read at build time from the same commit as the engine, so the
+  figures cannot fall behind it. It writes its own RSS feed and sitemap (`/blog/sitemap-index.xml`, named in
+  `robots.txt`); the site's `sitemap.xml` lists the pages of the demo only. `npm run dev` in `apps/blog`
+  serves the pages alone, without `/engine/`, so the figures run only in the built site (`make build-demo`,
+  then any static server on `apps/web/dist-demo`).
 
 ## Licence
 

@@ -1,0 +1,146 @@
+/* The blog's look: the site's (opencaptions.app) faces and yellow, set for long reading. The faces
+   are the engine's own files, which the site already serves at /engine/fonts/. */
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/engine/fonts/Inter.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 900;
+  font-display: swap;
+  src: url("/engine/fonts/Montserrat-Black.ttf") format("truetype");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-display: swap;
+  src: url("/demo/fonts/JetBrains-Mono.ttf") format("truetype");
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #121216;
+  --muted: #5c5d67;
+  --line: #e5e5e0;
+  --card: #f6f6f3;
+  --accent: #8a6600;
+  --yellow: #ffe100;
+  --good: #1d7a3b;
+  --bad: #b42318;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Montserrat", "Arial Black", var(--sans);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0d;
+    --fg: #f2f2ee;
+    --muted: #a3a4ac;
+    --line: #26262c;
+    --card: #141418;
+    --accent: #ffe100;
+    --good: #63d48f;
+    --bad: #ff8b80;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 18px/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.site { border-bottom: 1px solid var(--line); }
+header.site .bar {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+header.site a { color: var(--fg); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+.section { color: var(--muted) !important; font-weight: 500; }
+.section::before { content: "/"; margin-right: 12px; color: var(--line); }
+header.site nav { margin-left: auto; display: flex; gap: 18px; font-size: 0.95rem; }
+header.site nav a { color: var(--muted); }
+header.site nav a:hover { color: var(--fg); }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px));
+}
+
+footer.site {
+  border-top: 1px solid var(--line);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+h1, h2, h3 { font-family: var(--display); font-weight: 900; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.12; margin: 0 0 1rem; }
+h2 { font-size: clamp(1.4rem, 3.6vw, 1.75rem); line-height: 1.2; margin: 3rem 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+p, ul, ol { margin: 0 0 1.25rem; }
+li { margin: 0.3rem 0; }
+strong { font-weight: 650; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
+
+:not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+pre code { font-family: inherit; }
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--yellow);
+  color: var(--muted);
+}
+
+.pill {
+  font: 500 0.85rem var(--sans);
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.pill[aria-pressed="true"] { background: var(--yellow); color: #111; border-color: var(--yellow); }
+.pill:disabled { opacity: 0.6; cursor: progress; }
+
+.byline { color: var(--muted); font-size: 0.95rem; margin: 0 0 2.5rem; }
+.lede { font-size: 1.2rem; line-height: 1.6; }

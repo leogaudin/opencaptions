@@ -18,3 +18,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://opencaptions.app/sitemap.xml
+Sitemap: https://opencaptions.app/blog/sitemap-index.xml

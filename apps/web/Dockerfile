@@ -2,8 +2,9 @@
 # Preview assets: the caption engine compiled to WebAssembly, plus its fonts.
 # Builder: vite build. Runtime: nginx serving /usr/share/nginx/html.
 #
-# Needs the engine as a named build context:
+# Needs the engine as a named build context, and the demo site (target demo-site) the blog too:
 #   docker build --build-context engine=apps/engine apps/web
+#   docker build --build-context engine=apps/engine --build-context blog=apps/blog --target demo-site ...
 
 # Both build stages run on the machine that builds, whatever the image is for: what they make
 # (WebAssembly, a script bundle) is the same for every architecture, so a multi-arch build
@@ -52,8 +53,23 @@ FROM builder AS demo-build
 COPY --from=preview-assets / demo-public/engine/
 RUN npm run build:demo
 
+# The blog (opencaptions.app/blog/): apps/blog, an Astro site, as the named context `blog`. It is
+# laid out as in the repository, because its figures read the engine's test data and the app's
+# presets from there, the same commit as the engine the site serves them with.
+FROM --platform=$BUILDPLATFORM node:26-bookworm-slim AS blog-build
+WORKDIR /repo/apps/blog
+COPY --from=blog package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+ENV ASTRO_TELEMETRY_DISABLED=1 ASTRO_DISABLE_UPDATE_CHECK=true
+COPY --from=engine testdata /repo/apps/engine/testdata
+COPY src/lib/presets.json /repo/apps/web/src/lib/presets.json
+COPY --from=blog astro.config.ts tsconfig.json ./
+COPY --from=blog src src
+RUN npm run build
+
 FROM scratch AS demo-site
 COPY --from=demo-build /app/dist-demo /
+COPY --from=blog-build /repo/apps/blog/dist /blog/
 
 FROM nginx:1.31-alpine AS runtime
 # The image lags its own distro: it ships packages Alpine has already patched

@@ -1,0 +1,186 @@
+---
+// A caption drawn live by the engine in the reader's browser, in one or more of the app's own
+// presets (apps/web/src/lib/presets.json), over a backdrop, with a play button and a scrubber.
+import presets from "../../../web/src/lib/presets.json";
+
+interface Props {
+  /** Preset ids, as in presets.json ("builtin:bold"). The first is shown first. */
+  looks: string[];
+  /** The words, as [text, start, end] in seconds. */
+  words: [string, number, number][];
+  /** The clip loops after this many seconds. */
+  length: number;
+  /** Offer a quarter-speed button, for a look that is quick to the eye. */
+  slow?: boolean;
+  caption: string;
+}
+
+const { looks, words, length, slow = false, caption } = Astro.props;
+const WIDTH = 720;
+const HEIGHT = 900;
+const styles = looks.map((id) => {
+  const preset = presets.find((p) => p.id === id);
+  if (!preset) throw new Error(`no preset ${id} in presets.json`);
+  return { id, name: preset.name, style: preset.config };
+});
+const scene = {
+  width: WIDTH,
+  height: HEIGHT,
+  transcript: {
+    duration: length,
+    segments: [{ words: words.map(([text, start, end]) => ({ text, start, end })) }],
+  },
+};
+---
+
+<figure class="live" data-live-caption data-scene={JSON.stringify(scene)} data-looks={JSON.stringify(styles)} data-length={length}>
+  <div class="stage">
+    <canvas width={WIDTH} height={HEIGHT} aria-label="Captions drawn by the engine"></canvas>
+    <p class="loading" data-status>The engine loads when you get here (about 2 MB with its fonts).</p>
+  </div>
+  <div class="controls">
+    <button type="button" class="pill" data-play aria-pressed="false">Play</button>
+    <input type="range" min="0" max={Math.round(length * 1000)} step="10" value="0" data-scrub aria-label="Time" />
+    {slow && <button type="button" class="pill" data-slow aria-pressed="false">¼ speed</button>}
+  </div>
+  {styles.length > 1 && (
+    <div class="looks" role="group" aria-label="Look">
+      {styles.map((s, i) => (
+        <button type="button" class="pill" data-look={i} aria-pressed={i === 0 ? "true" : "false"}>{s.name}</button>
+      ))}
+    </div>
+  )}
+  <figcaption>
+    <span set:html={caption} />
+    <span class="timing" data-timing></span>
+  </figcaption>
+</figure>
+
+<style>
+  .live { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .stage {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-width: 100%;
+    width: min(100%, 460px);
+    margin: 0 auto;
+    border-radius: 14px;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 55% at 30% 25%, #5b3a8f 0%, transparent 70%),
+      radial-gradient(60% 50% at 75% 70%, #0f6c7a 0%, transparent 70%),
+      linear-gradient(160deg, #22252f, #0d0e12);
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .loading {
+    position: absolute; inset: auto 0 0 0; margin: 0; padding: 12px 14px;
+    font-size: 0.8rem; color: #c9cad3; text-align: center;
+  }
+  .controls, .looks {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+    width: min(100%, 460px); margin: 0 auto;
+  }
+  .controls input { flex: 1 1 160px; min-width: 0; accent-color: var(--accent); }
+  figcaption { font-size: 0.9rem; color: var(--muted); text-align: center; max-width: 34rem; margin: 0 auto; }
+  .timing { display: block; font-family: var(--mono); font-size: 0.78rem; margin-top: 0.25rem; }
+</style>
+
+<script>
+  import { Engine, type Scene, siteFonts, whenNear } from "../lib/engine";
+
+  type Look = { id: string; name: string; style: Record<string, unknown> };
+
+  let shared: Promise<Engine> | undefined;
+  const engine = (): Promise<Engine> => {
+    shared ??= siteFonts().then((fonts) => Engine.load(fonts));
+    return shared;
+  };
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const figure of document.querySelectorAll<HTMLElement>("[data-live-caption]")) {
+    const canvas = figure.querySelector("canvas") as HTMLCanvasElement;
+    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
+    const status = figure.querySelector("[data-status]") as HTMLElement;
+    const play = figure.querySelector("[data-play]") as HTMLButtonElement;
+    const scrub = figure.querySelector("[data-scrub]") as HTMLInputElement;
+    const slow = figure.querySelector<HTMLButtonElement>("[data-slow]");
+    const timing = figure.querySelector("[data-timing]") as HTMLElement;
+    const base = JSON.parse(figure.dataset.scene as string) as Record<string, unknown>;
+    const looks = JSON.parse(figure.dataset.looks as string) as Look[];
+    const length = Number(figure.dataset.length);
+
+    let scene: Scene | null = null;
+    let t = 0;
+    let playing = false;
+    let speed = 1;
+    let last = 0;
+    const costs: number[] = [];
+
+    const draw = () => {
+      if (!scene) return;
+      const started = performance.now();
+      if (scene.render(t)) {
+        ctx.putImageData(scene.image(), 0, 0);
+        costs.push(performance.now() - started);
+        if (costs.length > 60) costs.shift();
+        const mean = costs.reduce((a, b) => a + b, 0) / costs.length;
+        timing.textContent = `Drawn in your browser: ${mean.toFixed(1)} ms a frame, when a frame changes`;
+      }
+    };
+    const tick = (now: number) => {
+      if (!playing) return;
+      if (last) t = (t + ((now - last) / 1000) * speed) % length;
+      last = now;
+      scrub.value = String(Math.round(t * 1000));
+      draw();
+      requestAnimationFrame(tick);
+    };
+    const setPlaying = (on: boolean) => {
+      playing = on && scene !== null;
+      play.textContent = playing ? "Pause" : "Play";
+      play.setAttribute("aria-pressed", String(playing));
+      last = 0;
+      if (playing) requestAnimationFrame(tick);
+    };
+    const show = async (i: number) => {
+      const e = await engine();
+      scene?.free();
+      const look = looks[i] as Look;
+      scene = e.scene({ ...base, style: look.style });
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      costs.length = 0;
+      for (const b of figure.querySelectorAll<HTMLButtonElement>("[data-look]")) {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.look) === i));
+      }
+      draw();
+    };
+
+    play.addEventListener("click", () => setPlaying(!playing));
+    scrub.addEventListener("input", () => {
+      setPlaying(false);
+      t = Number(scrub.value) / 1000;
+      draw();
+    });
+    slow?.addEventListener("click", () => {
+      speed = speed === 1 ? 0.25 : 1;
+      slow.setAttribute("aria-pressed", String(speed !== 1));
+    });
+    for (const b of figure.querySelectorAll<HTMLButtonElement>("[data-look]")) {
+      b.addEventListener("click", () => void show(Number(b.dataset.look)));
+    }
+
+    whenNear(figure, () => {
+      show(0)
+        .then(() => {
+          status.remove();
+          t = reduced ? length * 0.3 : 0;
+          scrub.value = String(Math.round(t * 1000));
+          draw();
+          if (!reduced) setPlaying(true);
+        })
+        .catch((err: unknown) => {
+          status.textContent = `The engine could not load here (${String(err)}).`;
+        });
+    });
+  }
+</script>

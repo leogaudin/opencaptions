@@ -1,0 +1,66 @@
+---
+// Every page of the blog: the head a search engine and a link card read, the site's header and
+// footer, and the styles posts and figures share.
+import "../styles/blog.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Article for a post, website for the list. */
+  type?: "article" | "website";
+  /** Structured data for search engines (schema.org), written into the head as is. */
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, type = "website", schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL("/og.png", Astro.site).href;
+const feed = new URL("/blog/rss.xml", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="OpenCaptions blog" href={feed} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="OpenCaptions" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <header class="site">
+      <div class="bar">
+        <a href="/" class="brand"><img src="/favicon.svg" alt="" width="28" height="28" />OpenCaptions</a>
+        <a href="/blog/" class="section">Blog</a>
+        <nav>
+          <a href="/">Try it</a>
+          <a href="https://docs.opencaptions.app/">Docs</a>
+          <a href="https://github.com/leogaudin/opencaptions">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site">
+      <p>
+        OpenCaptions adds animated, word-by-word captions to videos. It is free and open source
+        (AGPL-3.0): get the <a href="/app/blog">iPhone, iPad and Mac app</a>,
+        <a href="https://docs.opencaptions.app/self-hosting/installation/">host it yourself</a>, or
+        <a href="https://github.com/leogaudin/opencaptions">read the code</a>.
+      </p>
+      <p><a href="/blog/rss.xml">RSS feed</a></p>
+    </footer>
+  </body>
+</html>

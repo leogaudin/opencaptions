@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const posts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<Base
+  title="Blog | OpenCaptions"
+  description="Notes from building OpenCaptions, the open-source app for animated, word-by-word captions: the caption engine, the iPhone app and self-hosting."
+  schema={{ "@context": "https://schema.org", "@type": "Blog", name: "OpenCaptions blog", url: new URL("/blog/", Astro.site).href }}
+>
+  <h1>Blog</h1>
+  <p class="lede">Notes from building OpenCaptions: how the captions are drawn, and what broke on the way.</p>
+  <ul class="posts">
+    {posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+        <p>{post.data.description}</p>
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{day(post.data.date)}</time>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .posts { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-direction: column; gap: 2rem; }
+  .posts li { margin: 0; }
+  .posts a { font-family: var(--display); font-weight: 900; font-size: 1.4rem; line-height: 1.25; color: var(--fg); text-decoration: none; }
+  .posts a:hover { color: var(--accent); }
+  .posts p { margin: 0.4rem 0 0.3rem; color: var(--muted); }
+  .posts time { font-size: 0.85rem; color: var(--muted); }
+</style>

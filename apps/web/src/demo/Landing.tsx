@@ -68,10 +68,14 @@ function Nav() {
         <a href={DOCS_URL} {...external} className={linkClass}>
           {t("Docs")}
         </a>
-        <a href="/alternatives/" className={linkClass}>
+        {/* On a phone the header keeps two links; the others are in the footer. */}
+        <a href="/alternatives/" className={`hidden sm:inline ${linkClass}`}>
           {t("Alternatives")}
         </a>
-        <a href={GITHUB_URL} {...external} className={linkClass}>
+        <a href="/blog/" className={linkClass}>
+          {t("Blog")}
+        </a>
+        <a href={GITHUB_URL} {...external} className={`hidden sm:inline ${linkClass}`}>
           GitHub
         </a>
         <ThemeButton />
@@ -331,6 +335,12 @@ function Footer({ credits }: { credits?: ReactNode }) {
         </a>
         <a href={GITHUB_URL} {...external} className={linkClass}>
           GitHub
+        </a>
+        <a href="/alternatives/" className={linkClass}>
+          {t("Alternatives")}
+        </a>
+        <a href="/blog/" className={linkClass}>
+          {t("Blog")}
         </a>
         <a href={PRIVACY_URL} {...external} className={linkClass}>
           {t("Privacy")}

@@ -1,0 +1,152 @@
+---
+// The engine's golden test, run in the reader's browser: the scenes of
+// apps/engine/testdata/frames.json drawn at their five moments with the test's own fonts, and
+// each fingerprint compared with the one the native build wrote. The file and the engine come
+// from the same commit, so they must agree here as they do in CI.
+import frames from "../../../engine/testdata/frames.json?url";
+import anton from "../../../engine/testdata/anton-subset.ttf?url";
+---
+
+<figure class="fingerprint" data-fingerprint data-frames={frames} data-anton={anton}>
+  <div class="strip" data-strip aria-label="The five frames your browser drew"></div>
+  <dl class="result">
+    <div><dt>Your browser drew</dt><dd data-mine>…</dd></div>
+    <div><dt>The native build wrote</dt><dd data-native>…</dd></div>
+  </dl>
+  <p class="verdict" data-verdict>The check runs when you get here.</p>
+  <div class="controls">
+    <label>Look <select data-case aria-label="Which scene to check"></select></label>
+    <button type="button" class="pill" data-all>Check all of them</button>
+  </div>
+  <figcaption>
+    The engine's own test, running in this page: one scene drawn at 0, 0.25, 0.6, 1.2 and 3.2
+    seconds, every byte of the five frames folded into one 64-bit fingerprint, and compared with the
+    fingerprint the native Rust test wrote.
+  </figcaption>
+</figure>
+
+<style>
+  .fingerprint { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 1rem; }
+  .strip {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+    min-height: 120px;
+  }
+  .strip > :global(div) { min-width: 0; }
+  .strip :global(canvas) {
+    width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 8px; display: block;
+    background: #121318;
+  }
+  .strip :global(span) { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-align: center; display: block; margin-top: 4px; }
+  .result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+  .result div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .result dt { font-size: 0.78rem; color: var(--muted); }
+  .result dd { margin: 2px 0 0; font-family: var(--mono); font-size: 1rem; overflow-wrap: anywhere; }
+  .verdict { margin: 0; font-weight: 600; }
+  .verdict.same { color: var(--good); }
+  .verdict.different { color: var(--bad); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .controls label { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--muted); min-width: 0; }
+  .controls select {
+    font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 4px 8px; max-width: 14rem;
+  }
+  figcaption { font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 520px) { .result { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  import { Engine, FNV_START, fingerprint, hex, whenNear } from "../lib/engine";
+
+  interface Case { name: string; fingerprint: string; input: unknown }
+  interface Frames { times: number[]; cases: Case[] }
+
+  for (const figure of document.querySelectorAll<HTMLElement>("[data-fingerprint]")) {
+    const strip = figure.querySelector("[data-strip]") as HTMLElement;
+    const mine = figure.querySelector("[data-mine]") as HTMLElement;
+    const native = figure.querySelector("[data-native]") as HTMLElement;
+    const verdict = figure.querySelector("[data-verdict]") as HTMLElement;
+    const select = figure.querySelector("[data-case]") as HTMLSelectElement;
+    const all = figure.querySelector("[data-all]") as HTMLButtonElement;
+
+    const say = (text: string, kind?: "same" | "different") => {
+      verdict.textContent = text;
+      verdict.className = `verdict ${kind ?? ""}`;
+    };
+
+    const start = async () => {
+      say("Loading the engine and the test's fonts…");
+      const [frames, engine] = await Promise.all([
+        fetch(figure.dataset.frames as string).then((r) => r.json() as Promise<Frames>),
+        // The fonts the native test draws with, in its order (apps/engine/src/scene/tests.rs).
+        Engine.load([
+          figure.dataset.anton as string,
+          "/engine/fonts/Inter.ttf",
+          "/engine/fonts/NotoSansArabic.ttf",
+          "/engine/fonts/NotoSansHebrew.ttf",
+          "/engine/fonts/NotoSansDevanagari.ttf",
+          "/engine/fonts/NotoSansThai.ttf",
+        ]),
+      ]);
+      for (const c of frames.cases) select.add(new Option(c.name.replaceAll("_", " "), c.name));
+
+      /** Draws a case at every time, optionally showing each frame; returns its fingerprint. */
+      const check = (c: Case, show: boolean): string => {
+        const scene = engine.scene(c.input);
+        let h = FNV_START;
+        if (show) strip.replaceChildren();
+        for (const t of frames.times) {
+          scene.render(t);
+          h = fingerprint(scene.pixels(), h);
+          if (show) {
+            const cell = document.createElement("div");
+            const canvas = document.createElement("canvas");
+            canvas.width = scene.width;
+            canvas.height = scene.height;
+            (canvas.getContext("2d") as CanvasRenderingContext2D).putImageData(scene.image(), 0, 0);
+            const label = document.createElement("span");
+            label.textContent = `${t} s`;
+            cell.append(canvas, label);
+            strip.append(cell);
+          }
+        }
+        scene.free();
+        return hex(h);
+      };
+
+      const one = (name: string) => {
+        const c = frames.cases.find((x) => x.name === name) as Case;
+        const got = check(c, true);
+        mine.textContent = got;
+        native.textContent = c.fingerprint;
+        if (got === c.fingerprint) say("Identical, to the last byte.", "same");
+        else say("Different. That would fail the build.", "different");
+      };
+
+      select.addEventListener("change", () => one(select.value));
+      all.addEventListener("click", async () => {
+        all.disabled = true;
+        const differ: string[] = [];
+        for (const [i, c] of frames.cases.entries()) {
+          say(`Drawing ${i + 1} of ${frames.cases.length}: ${c.name.replaceAll("_", " ")}…`);
+          // A breath between scenes, so the page keeps answering.
+          await new Promise((r) => setTimeout(r, 0));
+          if (check(c, false) !== c.fingerprint) differ.push(c.name);
+        }
+        all.disabled = false;
+        const n = frames.cases.length * frames.times.length;
+        if (differ.length === 0) {
+          say(`All ${frames.cases.length} scenes, ${n} frames: identical to the native build.`, "same");
+        } else {
+          say(`${differ.length} of ${frames.cases.length} differ: ${differ.join(", ")}.`, "different");
+        }
+      });
+
+      select.value = "word_highlight";
+      one("word_highlight");
+    };
+
+    whenNear(figure, () => {
+      start().catch((err: unknown) => say(`The check could not run here (${String(err)}).`, "different"));
+    });
+  }
+</script>
