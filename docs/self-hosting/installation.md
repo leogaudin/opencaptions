@@ -27,7 +27,7 @@ The images are published for `amd64` and `arm64`, so a Mac with Apple silicon or
 
 ```bash
 mkdir opencaptions && cd opencaptions
-curl -O https://raw.githubusercontent.com/leogaudin/opencaptions/main/docker-compose.yml
+curl -LO https://github.com/leogaudin/opencaptions/releases/latest/download/docker-compose.yml
 docker compose up -d
 ```
 
@@ -36,8 +36,9 @@ other file to copy and no environment file to write. Every application setting h
 right for this layout; see [Configuration](./configuration.md) for the few you may want to change.
 
 :::note[Which version runs]
-The compose file uses the `edge` images, built from the main branch. To stay on a release, pin it
-(this is the latest): `OPENCAPTIONS_VERSION=1.6.0 docker compose up -d`.
+The compose file runs the latest release. To stay on one, pin it (this is the latest):
+`OPENCAPTIONS_VERSION=1.6.0 docker compose up -d`. The main branch, before it is released, is
+`OPENCAPTIONS_VERSION=edge`: read [Versions](./backups-and-upgrades.md#versions) before trying it.
 :::
 
 ## What runs

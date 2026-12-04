@@ -76,8 +76,34 @@ To stay on a release, pin it (this is the latest):
 OPENCAPTIONS_VERSION=1.6.0 docker compose up -d
 ```
 
-Export the variable in your shell to keep it in force. Without it, the compose file uses `edge`, the
-latest main branch.
+Export the variable in your shell to keep it in force. Without it, the compose file runs `latest`, the
+newest release.
 
 If an upgrade goes wrong, go back to the previous version the same way, and restore the backup if the
 database was changed.
+
+The compose file itself rarely changes between releases, and keeps the settings you added to it, so an
+upgrade does not replace it. When a release changes it, the release notes say what to carry over, and
+each release has its own `docker-compose.yml` attached.
+
+## Versions
+
+OpenCaptions follows [semantic versioning](https://semver.org). Within a major version (1.x), an
+upgrade keeps working with what you have: your projects, styles and database, the settings in your
+compose file, the HTTP API under `/api/v1`, and the `opencaptions` command line and MCP tools. A look
+may be drawn a little differently from one release to the next, and a preset may be retired (a style
+made from it keeps working); a look your projects use is not removed within a major version.
+
+| Image tag | What it is | Security fixes |
+|---|---|---|
+| `latest` (the default) | The newest release | Yes |
+| `X.Y.Z`, `X.Y` | One release, or the newest patch of one minor version | While it is the newest |
+| `edge` | The main branch, published on every push, for amd64 only | No |
+| `sha-…` | One commit of the main branch | No |
+
+`edge` is what the next release will hold, to try before it ships. It is not covered by the
+[security policy](https://github.com/leogaudin/opencaptions/blob/main/SECURITY.md), and on an
+Apple-silicon Mac it runs emulated. Going back from it to a release is safe only until the main branch
+changes the database: `edge` brings the database up to its own schema when it starts, and an older
+release does not know that schema and fails to start. Back up before you try `edge`; to go back, restore
+the backup, or stay on `edge` until the next release.

@@ -14,7 +14,7 @@ one file. No clone, no build, no configuration.
 
 ```bash
 mkdir opencaptions && cd opencaptions
-curl -O https://raw.githubusercontent.com/leogaudin/opencaptions/main/docker-compose.yml
+curl -LO https://github.com/leogaudin/opencaptions/releases/latest/download/docker-compose.yml
 ```
 
 ## 2. Start it

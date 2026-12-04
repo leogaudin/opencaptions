@@ -31,7 +31,7 @@ or you want to change how it works.
 You need Docker Compose and one file:
 
 ```bash
-curl -O https://raw.githubusercontent.com/leogaudin/opencaptions/main/docker-compose.yml
+curl -LO https://github.com/leogaudin/opencaptions/releases/latest/download/docker-compose.yml
 docker compose up -d
 ```
 

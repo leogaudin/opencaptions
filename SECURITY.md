@@ -2,14 +2,20 @@
 
 ## Supported versions
 
-OpenCaptions is pre-1.0 and under active development. Only the **latest
-released version** receives security fixes, there are no backports to older
-tags, and unreleased commits on `main` are not covered.
+OpenCaptions follows semantic versioning, and only the **latest release** receives
+security fixes. There are no backports to older releases, and unreleased code is not
+covered: the `edge` and `sha-*` images, built from every push to `main`, are for trying
+what the next release holds.
 
-| Version         | Supported |
-| --------------- | --------- |
-| Latest release  | ✅        |
-| Older releases  | ❌        |
+| Version                                               | Supported |
+| ----------------------------------------------------- | --------- |
+| Latest release (`latest`, the compose file's default) | ✅         |
+| Older releases                                        | ❌         |
+| `edge` and `sha-*` images (unreleased `main`)         | ❌         |
+
+The same holds for the `opencaptions` npm package, the Claude Desktop extension and
+the iPhone, iPad and Mac app: the newest version on npm, on the GitHub releases page
+and on the App Store is the supported one.
 
 ## Reporting a vulnerability
 

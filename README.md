@@ -46,14 +46,15 @@ Nothing leaves your machine unless you say so.
 You need Docker Compose v2.24 or newer and one file:
 
 ```bash
-curl -O https://raw.githubusercontent.com/leogaudin/opencaptions/main/docker-compose.yml
+curl -LO https://github.com/leogaudin/opencaptions/releases/latest/download/docker-compose.yml
 docker compose up -d
 ```
 
 Open <http://localhost:5173>, create an account, drop a video in.
 
-The compose file runs the `edge` images, which follow the main branch. To stay on a release, pin it:
-`OPENCAPTIONS_VERSION=1.6.0 docker compose up -d`.
+The compose file runs the latest release. To stay on one, pin it:
+`OPENCAPTIONS_VERSION=1.6.0 docker compose up -d`. `OPENCAPTIONS_VERSION=edge` runs the main branch
+before it is released, without support ([versions](https://docs.opencaptions.app/self-hosting/backups-and-upgrades/#versions)).
 
 To build from source instead, clone the repository and run `docker compose up -d --build`
 (or `make up`).

@@ -4,8 +4,9 @@
 #   Develop it:  in a clone, `docker compose up -d --build` builds from source and
 #                `docker compose watch` adds live reload.
 #
-# Images are the latest main (`edge`). Pin a release with
-# OPENCAPTIONS_VERSION=1.6.0. Settings, scaling, GPU and security notes:
+# Images are the latest release (`latest`). Pin one with OPENCAPTIONS_VERSION=1.6.0;
+# OPENCAPTIONS_VERSION=edge runs the unreleased main branch, without support. Settings, scaling, GPU
+# and security notes:
 # https://docs.opencaptions.app/self-hosting/installation/
 
 name: opencaptions
@@ -38,7 +39,7 @@ x-oc-depends: &oc-depends
 
 # The API image, which the api and the workers all run.
 x-oc-api: &oc-api
-  image: ghcr.io/leogaudin/opencaptions-api:${OPENCAPTIONS_VERSION:-edge}
+  image: ghcr.io/leogaudin/opencaptions-api:${OPENCAPTIONS_VERSION:-latest}
   build: { context: apps/api, target: runtime }
   develop:
     watch:
@@ -129,7 +130,7 @@ services:
       <<: *oc-env
       WHISPER_DEVICE: cuda
       WHISPER_COMPUTE_TYPE: float16
-    image: ghcr.io/leogaudin/opencaptions-api:${OPENCAPTIONS_VERSION:-edge}-gpu
+    image: ghcr.io/leogaudin/opencaptions-api:${OPENCAPTIONS_VERSION:-latest}-gpu
     build: { context: apps/api, target: runtime-gpu }
     profiles: ["gpu"]
     command: ["celery", "-A", "app.core.celery_app", "worker", "-Q", "transcription", "--concurrency=1", "--prefetch-multiplier=1", "--max-tasks-per-child=1", "--loglevel=info"]
@@ -161,7 +162,7 @@ services:
 
   # Draws the captions and encodes the export. It holds no storage credentials.
   engine:
-    image: ghcr.io/leogaudin/opencaptions-engine:${OPENCAPTIONS_VERSION:-edge}
+    image: ghcr.io/leogaudin/opencaptions-engine:${OPENCAPTIONS_VERSION:-latest}
     build: apps/engine
     environment:
       ENGINE_TOKEN: ${ENGINE_TOKEN:-opencaptions-dev-engine-token-change-me-for-any-exposed-host}
@@ -173,7 +174,7 @@ services:
     stop_grace_period: 2m
 
   web:
-    image: ghcr.io/leogaudin/opencaptions-web:${OPENCAPTIONS_VERSION:-edge}
+    image: ghcr.io/leogaudin/opencaptions-web:${OPENCAPTIONS_VERSION:-latest}
     build: { context: apps/web, additional_contexts: { engine: apps/engine } }
     develop:
       watch:
