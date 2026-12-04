@@ -1,0 +1,114 @@
+---
+// Error rates (or any measure where less is better) as a dot per model on one line per language:
+// further left is better. Each series has its own colour and shape, so the shapes tell them apart
+// without colour, and the numbers are in a table under the chart.
+interface Props {
+  /** [name, look]: "accent" a yellow dot, "ink" a dark diamond, "muted" a grey ring. */
+  series: [string, "accent" | "ink" | "muted"][];
+  /** [label, a value per series (null where there is none)]. */
+  rows: [string, ...(number | null)[]][];
+  /** A last row set apart, such as the mean. */
+  total?: [string, ...(number | null)[]];
+  /** After each value, such as "%". */
+  unit: string;
+  caption: string;
+}
+
+const { series, rows, total, unit, caption } = Astro.props;
+const all = [...rows, ...(total ? [total] : [])];
+const top = Math.max(...all.flatMap(([, ...values]) => values.filter((v): v is number => v !== null)));
+// About five gridlines, on round numbers.
+const step = [1, 2, 2.5, 5, 10, 20, 25, 50].find((s) => top / s <= 6) ?? 100;
+const max = Math.ceil(top / step) * step;
+const ticks = Array.from({ length: max / step + 1 }, (_, i) => i * step);
+const at = (v: number) => `${(v / max) * 100}%`;
+const lane = (i: number) => `${(i - (series.length - 1) / 2) * 7}px`;
+---
+
+<figure class="dots">
+  <p class="legend">
+    {series.map(([name, look]) => <span><i class={`mark ${look}`} />{name}</span>)}
+  </p>
+  <div class="plot">
+    {
+      all.map(([label, ...values]) => (
+        <div class:list={["row", { total: total && label === total[0] }]}>
+          <span class="label">{label}</span>
+          <span class="track">
+            {ticks.map((t) => <span class="grid" style={`left: ${at(t)}`} />)}
+            {values.map((v, i) =>
+              v === null ? null : (
+                <i
+                  class={`mark ${series[i][1]}`}
+                  style={`left: ${at(v)}; top: calc(50% + ${lane(i)})`}
+                  title={`${series[i][0]}, ${label}: ${v}${unit}`}
+                />
+              ),
+            )}
+          </span>
+        </div>
+      ))
+    }
+    <div class="row axis">
+      <span class="label" />
+      <span class="track">
+        {ticks.map((t) => <span class="tick" style={`left: ${at(t)}`}>{t}{unit}</span>)}
+      </span>
+    </div>
+  </div>
+  <details>
+    <summary>The numbers</summary>
+    <table>
+      <thead>
+        <tr><th />{series.map(([name]) => <th>{name}</th>)}</tr>
+      </thead>
+      <tbody>
+        {all.map(([label, ...values]) => (
+          <tr><th>{label}</th>{values.map((v) => <td>{v === null ? "" : `${v}${unit}`}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .dots { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 0.8rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 0.85rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend .mark { position: static; transform: none; }
+  .legend .mark.ink { transform: rotate(45deg); }
+  .plot { display: flex; flex-direction: column; }
+  .row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  .row.total { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
+  .row.total .label { font-weight: 650; color: var(--fg); }
+  .label { font-size: 0.88rem; color: var(--muted); align-self: center; overflow-wrap: anywhere; }
+  .track { position: relative; height: 32px; margin-right: 14px; }
+  .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .axis .track { height: 22px; }
+  .tick {
+    position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--mono);
+    font-size: 0.72rem; color: var(--muted); white-space: nowrap;
+  }
+  .mark {
+    position: absolute; display: inline-block; width: 12px; height: 12px;
+    transform: translate(-50%, -50%); box-sizing: border-box;
+  }
+  .mark.accent {
+    border-radius: 50%; background: var(--chart-mark); border: 1px solid var(--chart-mark-edge);
+    box-shadow: 0 0 0 2px var(--bg); z-index: 3;
+  }
+  .mark.ink {
+    width: 10px; height: 10px; background: var(--fg); transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 0 2px var(--bg); z-index: 2;
+  }
+  .mark.muted {
+    border-radius: 50%; border: 2px solid var(--chart-other); background: var(--bg); z-index: 1;
+  }
+  .row:not(.axis):hover { background: var(--card); }
+  details { font-size: 0.9rem; }
+  summary { cursor: pointer; color: var(--muted); }
+  details table { margin: 0.75rem 0 0; }
+  figcaption { font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 520px) { .row { grid-template-columns: 4.8rem minmax(0, 1fr); gap: 8px; } }
+</style>
