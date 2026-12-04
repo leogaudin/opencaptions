@@ -217,11 +217,17 @@ jobs:
         with:
           name: demo-site
           path: apps/web/dist-demo
+      - name: List the pages this deploy changes, for search engines
+        if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
+        run: python3 scripts/indexnow.py changed apps/web/dist-demo https://opencaptions.app > "$RUNNER_TEMP/changed.txt"
       - name: Deploy
         if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
         working-directory: apps/web
         # wrangler.jsonc: the built files, and the Worker that answers the clips' Range requests.
         run: npx --yes wrangler@4 deploy
+      - name: Tell search engines what changed (IndexNow)
+        if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
+        run: python3 scripts/indexnow.py submit "$RUNNER_TEMP/changed.txt"
 
   publish-docs:
     name: Publish the documentation site (Cloudflare Worker)
@@ -242,10 +248,16 @@ jobs:
         with:
           name: docs-site
           path: apps/docs/dist
+      - name: List the pages this deploy changes, for search engines
+        if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
+        run: python3 scripts/indexnow.py changed apps/docs/dist https://docs.opencaptions.app > "$RUNNER_TEMP/changed.txt"
       - name: Deploy
         if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
         working-directory: apps/docs
         run: npx --yes wrangler@4 deploy
+      - name: Tell search engines what changed (IndexNow)
+        if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
+        run: python3 scripts/indexnow.py submit "$RUNNER_TEMP/changed.txt"
 
   publish-gpu:
     name: Publish GPU image (api only)

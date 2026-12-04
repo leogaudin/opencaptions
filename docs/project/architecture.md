@@ -598,6 +598,9 @@ one group, and one section in `apps/docs/src/lib/pages.ts` (the build fails with
 - It is deployed as static files, like the demo: `publish-docs` deploys the `docs-site` artifact with
   `wrangler deploy` (`apps/docs/wrangler.jsonc`, a Worker named `opencaptions-docs`, a 404 page) on `main`, only when
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set. The domain is attached to the Worker in the Cloudflare dashboard.
+  Both publish jobs then tell search engines which pages changed (IndexNow, `scripts/indexnow.py`: the pages the built
+  sitemaps list whose HTML differs from what was live, read before the deploy); the key file is in each site's
+  public folder.
 
 ## The public demo
 

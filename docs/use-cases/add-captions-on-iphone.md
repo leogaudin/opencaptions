@@ -54,4 +54,5 @@ B-roll. If you need those, a hosted tool is the better fit: see the
 
 - [The iPhone, iPad and Mac app](../guides/iphone-app.md), in full.
 - [Get it on the App Store](https://apps.apple.com/app/id6820548922).
+- [Add captions on a Mac](./add-captions-on-mac.md).
 - [Captions for Reels, TikTok and Shorts](./captions-for-reels-tiktok-and-shorts.md).

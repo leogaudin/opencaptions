@@ -61,6 +61,27 @@ It is open source and you can run it yourself, so your videos stay with you and 
 iPhone app works on the device, and the preview is the export: one Rust engine draws the captions in the
 browser, on the server and on the phone.
 
+## Is there a free alternative to Submagic, Captions or CapCut's auto captions?
+
+OpenCaptions does the same core job, animated word-by-word captions on a video, for free: the iPhone, iPad and Mac
+app saves up to 1080p with a small mark (a one-time Pro purchase removes it, with no subscription), and hosting it
+yourself costs nothing but your own hardware, with every look and every size. It does not translate, add emoji or
+B-roll, or edit the cut for you, which the hosted tools do. The [comparison](./use-cases/caption-app-alternatives.md)
+puts their pricing pages and what each is ahead on side by side.
+
+## Can Claude or another AI assistant caption my video?
+
+Yes, with the `opencaptions` package: it is an MCP server that gives Claude Desktop, Claude Code, Cursor and other
+MCP clients the tools to transcribe a video, style it, fix a word and save it, on your computer, with no server and
+no account. Ask "caption `reel.mp4` with the Bold look, in French" and it does. On a Mac, Claude Desktop installs it
+from one file. See [From Claude and other agents](./guides/agents.md).
+
+## Does it work offline?
+
+The app does, once a speech model is downloaded: transcription and saving happen on the device. A server you host
+yourself downloads each model the first time someone uses it, then needs no connection to transcribe and save,
+except for the providers that are themselves online: the OpenAI API, or another OpenCaptions server.
+
 ## Can I use it from a script or a pipeline?
 
 Yes. The `opencaptions` package captions a video from the command line and from Claude, Cursor and other

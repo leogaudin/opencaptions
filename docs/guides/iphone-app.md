@@ -30,7 +30,7 @@ the phone does, with the Mac's ways of doing it:
   Photos are there too.
 - **Settings** is a window of its own (⌘,).
 
-One purchase of Pro covers the iPhone and the iPad, with no account, and will cover the Mac too: it is the same App Store app.
+One purchase of Pro covers the iPhone, the iPad and the Mac, with no account: it is the same App Store app.
 
 ## Bring a video in
 

@@ -8,7 +8,15 @@
  */
 import { type LanguageCode, msg, translate } from "@/lib/i18n";
 import { FAQ } from "./faq";
-import { APP_STORE_ID, APP_STORE_URL, DOCS_URL, GITHUB_URL, SITE_URL } from "./links";
+import {
+  APP_STORE_ID,
+  APP_STORE_URL,
+  DOCS_URL,
+  GITHUB_URL,
+  GLAMA_URL,
+  NPM_URL,
+  SITE_URL,
+} from "./links";
 import { HREFLANG, OG_LOCALE, PAGE_LANGUAGES, pageUrl } from "./pages";
 
 /** In English: a page in another language shows these translated (see `titleOf`). */
@@ -23,7 +31,8 @@ const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 const FEATURES = [
   "Word-by-word animated captions with presets and a full style panel",
   "Speech models of your choice: Whisper, Parakeet and Apple Speech",
-  "On-device transcription in the iPhone app",
+  "On-device transcription in the iPhone, iPad and Mac app",
+  "An MCP server and a command line (npx opencaptions) that caption a video for Claude and other AI agents, on the computer",
   "A timeline to retime captions and fix words",
   "Export to MP4, WebM and ProRes video, SRT, VTT and JSON, or captions on a green screen or a transparent background",
   "Self-hosted with Docker Compose",
@@ -43,14 +52,15 @@ export function structuredData(code: LanguageCode): object {
         url,
         description: translate((FAQ[0] as { a: string }).a),
         applicationCategory: "MultimediaApplication",
-        operatingSystem: "iOS, iPadOS, Web, Docker",
+        operatingSystem: "iOS, iPadOS, macOS, Web, Docker, Node.js",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         isAccessibleForFree: true,
         license: LICENSE_URL,
         featureList: FEATURES,
         image: OG_IMAGE,
         softwareHelp: { "@type": "CreativeWork", url: DOCS_URL },
-        sameAs: [GITHUB_URL],
+        // The same product elsewhere, so a search engine or an assistant sees one thing, not four.
+        sameAs: [GITHUB_URL, APP_STORE_URL, NPM_URL, GLAMA_URL],
         downloadUrl: APP_STORE_URL,
       },
       { "@type": "WebSite", "@id": `${SITE_URL}#site`, name: "OpenCaptions", url: SITE_URL },

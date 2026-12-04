@@ -11,14 +11,7 @@
     "url": "git+https://github.com/leogaudin/opencaptions.git",
     "directory": "apps/agent"
   },
-  "keywords": [
-    "captions",
-    "subtitles",
-    "mcp",
-    "video",
-    "transcription",
-    "self-hosted"
-  ],
+  "keywords": ["captions", "subtitles", "auto-captions", "animated-captions", "word-by-word", "subtitle-generator", "burn-subtitles", "srt", "vtt", "transcription", "speech-to-text", "whisper", "parakeet", "ffmpeg", "video", "mcp", "mcp-server", "claude", "self-hosted", "tiktok", "reels", "shorts"],
   "bin": {
     "opencaptions": "dist/cli.js"
   },

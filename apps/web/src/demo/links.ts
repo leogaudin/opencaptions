@@ -8,3 +8,6 @@ export const APP_STORE_ID = "6820548922";
 export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 /** The guide to the npm package: the MCP server and the command line. */
 export const AGENTS_URL = `${DOCS_URL}guides/agents/`;
+/** The npm package, and the MCP server's listing on Glama (what an assistant looking for one finds). */
+export const NPM_URL = "https://www.npmjs.com/package/opencaptions";
+export const GLAMA_URL = "https://glama.ai/mcp/servers/leogaudin/opencaptions";
