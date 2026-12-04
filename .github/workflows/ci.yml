@@ -282,8 +282,12 @@ jobs:
           images: |
             ghcr.io/${{ github.repository_owner }}/opencaptions-api
             docker.io/opencaptions/api,enable=${{ secrets.DOCKERHUB_TOKEN != '' }}
-          # GPU images get a -gpu suffix on every tag
-          flavor: suffix=-gpu
+          # GPU images get a -gpu suffix on every tag. The action's own `latest` (on by default for a
+          # release) takes no suffix, so it would push plain `latest`, the CPU images' tag: off, and the
+          # `latest` line below gives `latest-gpu`.
+          flavor: |
+            latest=false
+            suffix=-gpu
           tags: |
             type=raw,value=edge,enable=${{ github.ref == 'refs/heads/main' }}
             type=semver,pattern={{version}}
