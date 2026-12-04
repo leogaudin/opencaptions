@@ -438,12 +438,14 @@ def release(version: str, platform: str = "IOS") -> int:
 
 
 def cancel_review(platform: str = "IOS") -> int:
-    """Takes back what is waiting for App Review, which returns the version to being prepared."""
+    """Takes back what is waiting for App Review or being reviewed, which returns the version to being
+    prepared. A version in review locks the app's information (name, subtitle, languages), which every
+    platform shares, so taking it back is also how another platform's version gets those edited."""
     app = get(f"/v1/apps?filter[bundleId]={BUNDLE_ID}")["data"][0]["id"]
-    query = f"filter[platform]={platform}&filter[state]=WAITING_FOR_REVIEW"
+    query = f"filter[platform]={platform}&filter[state]=WAITING_FOR_REVIEW,IN_REVIEW"
     waiting = get(f"/v1/apps/{app}/reviewSubmissions?{query}")["data"]
     if len(waiting) != 1:
-        print(f"{len(waiting)} submissions are waiting for review: nothing done")
+        print(f"{len(waiting)} submissions are waiting for or in review: nothing done")
         return 1
     body = {"type": "reviewSubmissions", "id": waiting[0]["id"], "attributes": {"canceled": True}}
     sent = send("PATCH", f"/v1/reviewSubmissions/{waiting[0]['id']}", {"data": body})
