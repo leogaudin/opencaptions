@@ -13,6 +13,7 @@ import type {
   WordFix,
 } from "./captions.ts";
 import { api, connectionFromEnv, type StyleConfig } from "./client.ts";
+import type { SpeechModel } from "./models.ts";
 import { serverCaptioner } from "./server.ts";
 
 export interface Captioner {
@@ -44,6 +45,8 @@ export interface Captioner {
     kind: "srt" | "vtt" | "json",
     output?: string,
   ): Promise<string>;
+  /** The speech models it can transcribe with, each with what was measured of it. */
+  speechModels(): Promise<SpeechModel[]>;
 }
 
 /** Whether the environment names a server; without one, the work is done on this computer. */

@@ -96,6 +96,15 @@ export async function startFake(): Promise<Fake> {
     const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
     const project = parts[0] === "projects" && parts[1] ? projects.get(parts[1]) : undefined;
 
+    if (req.method === "GET" && url.pathname === "/api/v1/transcription/capabilities") {
+      // Large v3 without its facts, as a server older than the measurements sends it.
+      return send(res, 200, {
+        models: [
+          { id: "large-v3-turbo", label: "Large v3", note: "", languages: null, facts: null },
+          { id: "omnilingual", label: "Omnilingual ASR", note: "", languages: null },
+        ],
+      });
+    }
     if (req.method === "POST" && url.pathname === "/api/v1/projects") {
       const raw = await body(req);
       const form = await new Request("http://fake", {

@@ -34,6 +34,7 @@ const WINDOW_S = 20;
 /** A speech model run here: its files, pinned as `apps/api/app/services/asr_models.py` pins them. */
 interface LocalModel {
   id: string;
+  label: string;
   repo: string;
   revision: string;
   files: string[];
@@ -44,6 +45,7 @@ interface LocalModel {
 /** Parakeet Ultra: fast and accurate, for 25 European languages. */
 export const MODEL: LocalModel & { languages: Set<string> } = {
   id: "parakeet-ultra",
+  label: "Parakeet Ultra",
   repo: "leogaudin/sherpa-onnx-nemo-parakeet-ultra-int8",
   revision: "f7bc472677ff70be95cdb0ef9df509fee6f5ec0b",
   files: ["encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt"],
@@ -59,10 +61,14 @@ export const MODEL: LocalModel & { languages: Set<string> } = {
  */
 export const OMNILINGUAL: LocalModel = {
   id: "omnilingual",
+  label: "Omnilingual ASR",
   repo: "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
   revision: "5243e02858d1428b8fbeeb5f7f1cc6fccf4d9433",
   files: ["model.int8.onnx", "tokens.txt"],
 };
+
+/** The models this computer runs, in the order they are offered. */
+export const LOCAL_MODELS: LocalModel[] = [MODEL, OMNILINGUAL];
 
 /** The longest a CTC model's piece is taken to last (the server's `sherpa.LONGEST_PIECE_S`). */
 const LONGEST_PIECE_S = 0.3;

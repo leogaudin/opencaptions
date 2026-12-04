@@ -1142,13 +1142,46 @@ export interface components {
             values: string;
         };
         /**
+         * ModelFacts
+         * @description What was measured of a speech model (docs/project/speech-model-benchmarks.md), to choose one
+         *     for a language.
+         */
+        ModelFacts: {
+            /**
+             * Error Rates
+             * @description Word error rate in percent per ISO 639-1 code (character error rate for ja and zh) on FLEURS test clips, 20 per language; lower is better, and differences under 2 points are noise. A language that is missing was not measured.
+             */
+            error_rates: {
+                [key: string]: number;
+            };
+            /**
+             * Measured On
+             * @description The machine and build the rates were measured on
+             */
+            measured_on: string;
+            /**
+             * Relative Speed
+             * @description Speed against Whisper Large v3 Turbo on the same CPU, on long recordings; approximate
+             */
+            relative_speed: number;
+            /**
+             * Download Mb
+             * @description Its files, downloaded on first use
+             */
+            download_mb: number;
+            /** Strengths */
+            strengths: string;
+            /** Limits */
+            limits: string;
+        };
+        /**
          * ModelOption
-         * @description A single selectable local Whisper model size.
+         * @description A selectable local speech model.
          */
         ModelOption: {
             /**
              * Id
-             * @description faster-whisper model identifier (e.g. large-v3-turbo)
+             * @description The model's identifier (e.g. large-v3-turbo, parakeet-ultra)
              */
             id: string;
             /**
@@ -1166,6 +1199,8 @@ export interface components {
              * @description ISO 639-1 codes the model transcribes; null when it takes any language Whisper does.
              */
             languages?: string[] | null;
+            /** @description What was measured of it, to judge it for a language; null when it was not measured */
+            facts?: components["schemas"]["ModelFacts"] | null;
         };
         /**
          * PasswordResetConfirm

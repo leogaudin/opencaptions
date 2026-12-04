@@ -592,10 +592,29 @@ class LanguageOption(BaseModel):
     label: str = Field(description="Human-readable English label")
 
 
-class ModelOption(BaseModel):
-    """A single selectable local Whisper model size."""
+class ModelFacts(BaseModel):
+    """What was measured of a speech model (docs/project/speech-model-benchmarks.md), to choose one
+    for a language."""
 
-    id: str = Field(description="faster-whisper model identifier (e.g. large-v3-turbo)")
+    error_rates: dict[str, float] = Field(
+        description="Word error rate in percent per ISO 639-1 code (character error rate for ja "
+        "and zh) on FLEURS test clips, 20 per language; lower is better, and differences under 2 "
+        "points are noise. A language that is missing was not measured."
+    )
+    measured_on: str = Field(description="The machine and build the rates were measured on")
+    relative_speed: float = Field(
+        description="Speed against Whisper Large v3 Turbo on the same CPU, on long recordings; "
+        "approximate"
+    )
+    download_mb: int = Field(description="Its files, downloaded on first use")
+    strengths: str
+    limits: str
+
+
+class ModelOption(BaseModel):
+    """A selectable local speech model."""
+
+    id: str = Field(description="The model's identifier (e.g. large-v3-turbo, parakeet-ultra)")
     label: str = Field(description="Human-readable label")
     note: str = Field(
         description="Size/speed tradeoff hint, a bigger model means a larger "
@@ -605,6 +624,11 @@ class ModelOption(BaseModel):
         default=None,
         description="ISO 639-1 codes the model transcribes; null when it takes any language "
         "Whisper does.",
+    )
+    facts: ModelFacts | None = Field(
+        default=None,
+        description="What was measured of it, to judge it for a language; null when it was not "
+        "measured",
     )
 
 

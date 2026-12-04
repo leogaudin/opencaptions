@@ -19,6 +19,7 @@ from app.models.schemas import (
 )
 from app.services.asr_models import all_models
 from app.services.languages import all_languages
+from app.services.model_facts import facts_for
 from app.transcription import remote
 
 router = APIRouter(prefix="/settings", tags=["settings"])
@@ -56,7 +57,13 @@ async def get_settings(
             available_models=[]
             if hosted
             else [
-                ModelOption(id=m.id, label=m.label, note=m.note, languages=m.language_codes)
+                ModelOption(
+                    id=m.id,
+                    label=m.label,
+                    note=m.note,
+                    languages=m.language_codes,
+                    facts=facts_for(m.id),
+                )
                 for m in all_models()
             ],
         ),

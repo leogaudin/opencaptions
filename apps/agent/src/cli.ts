@@ -8,11 +8,13 @@ import { captionerFromEnv } from "./captioner.ts";
 import type { CaptionRequest, Progress } from "./captions.ts";
 import { OpenCaptionsError } from "./client.ts";
 import { describeLook, describeStyle, LOOKS } from "./looks.ts";
+import { compare } from "./models.ts";
 import { VERSION } from "./version.ts";
 
 const HELP = `opencaptions ${VERSION}: animated captions for your videos.
 
   opencaptions caption <video or link> [options]   transcribe, style and save the captioned video
+  opencaptions models <language>                    the speech models here, judged for a language
   opencaptions looks                                the built-in looks
   opencaptions style                                every style setting, for --style
   opencaptions mcp                                  serve these to an agent over MCP (stdio)
@@ -98,11 +100,27 @@ async function caption(args: string[]): Promise<void> {
   }
 }
 
+/** The speech models here, judged for a language: the suggestion and why, then each one's numbers. */
+async function models(language: string | undefined): Promise<void> {
+  if (!language) throw new OpenCaptionsError("Name the video's language: opencaptions models fr");
+  const result = compare(await (await captionerFromEnv()).speechModels(), language.toLowerCase());
+  console.log(result.suggested ? `${result.suggested}: ${result.why}` : result.why);
+  for (const m of result.models) {
+    const rate = m.error_rate === null ? "not measured" : `${m.error_rate}% errors`;
+    const facts = m.takes_language
+      ? `${rate}, ${m.relative_speed ?? "?"}x speed`
+      : "does not take it";
+    console.log(`  ${m.id.padEnd(16)} ${facts}, ${m.runs}`);
+  }
+}
+
 async function main(argv: string[]): Promise<void> {
   const [command, ...rest] = argv;
   switch (command) {
     case "caption":
       return caption(rest);
+    case "models":
+      return models(rest[0]);
     case "looks":
       console.log(LOOKS.map(describeLook).join("\n"));
       return;

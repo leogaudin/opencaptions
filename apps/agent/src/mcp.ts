@@ -21,6 +21,7 @@ import type {
 } from "./captions.ts";
 import { OpenCaptionsError, type StyleConfig } from "./client.ts";
 import { describeLook, describeStyle, LOOKS, SAVE_SCHEMA, STYLE_SCHEMA } from "./looks.ts";
+import { compare } from "./models.ts";
 import { VERSION } from "./version.ts";
 
 /** How long a tool waits for the server before handing back a ticket, in seconds. */
@@ -87,7 +88,7 @@ const TOOLS: Tool[] = [
           description:
             "A speech model id the server offers; its default if left out. Without a server, " +
             "parakeet-ultra (25 European languages), or omnilingual, which is used for any other " +
-            "language given",
+            "language given. speech_models compares them for a language",
         },
         transcript: {
           type: "string",
@@ -108,6 +109,25 @@ const TOOLS: Tool[] = [
       properties: { ticket: { type: "object", description: "The ticket, as it was returned" } },
       required: ["ticket"],
     },
+  },
+  {
+    name: "speech_models",
+    description:
+      "The speech models that can transcribe here (on this computer, or on the OpenCaptions " +
+      "server), judged for a language: the error rate measured in it, speed, download size, " +
+      "strengths and limits, and the one suggested with why. Call it before caption_video when " +
+      "the video is not in English, or when accuracy matters, and pass the suggested `model`.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        language: {
+          type: "string",
+          description: "The video's language, an ISO 639-1 code (fr, ha, ja)",
+        },
+      },
+      required: ["language"],
+    },
+    annotations: READ_ONLY,
   },
   {
     name: "list_looks",
@@ -262,6 +282,16 @@ async function call(captioner: Captioner, name: string, args: Args, progress: Pr
       );
     case "check_progress":
       return outcome(await captioner.resume(args.ticket as Ticket, progress, deadline));
+    case "speech_models": {
+      const language = String(args.language ?? "").toLowerCase();
+      const result = compare(await captioner.speechModels(), language);
+      return said(
+        result.suggested
+          ? `For ${language}: ${result.suggested}. ${result.why}`
+          : `For ${language}: no suggestion. ${result.why}`,
+        result,
+      );
+    }
     case "list_looks":
       return said(LOOKS.map(describeLook).join("\n"));
     case "describe_style":

@@ -48,6 +48,7 @@ test("the tools are listed, each with a schema", async () => {
     "replace_words",
     "save_video",
     "set_style",
+    "speech_models",
   ]);
   const caption = tools.find((t) => t.name === "caption_video");
   assert.deepEqual(caption?.inputSchema.required, ["source"]);
@@ -58,7 +59,20 @@ test("the tools are listed, each with a schema", async () => {
 test("only the tools that change nothing say they are read-only", async () => {
   const { tools } = await client.listTools();
   const readOnly = tools.filter((t) => t.annotations?.readOnlyHint === true).map((t) => t.name);
-  assert.deepEqual(readOnly.sort(), ["describe_style", "get_transcript", "list_looks"]);
+  assert.deepEqual(readOnly.sort(), [
+    "describe_style",
+    "get_transcript",
+    "list_looks",
+    "speech_models",
+  ]);
+});
+
+test("speech_models judges the server's models for a language, with the measurements", async () => {
+  const result = await client.callTool({ name: "speech_models", arguments: { language: "ha" } });
+  const text = (result.content as { text: string }[])[0]?.text ?? "";
+  assert.match(text, /^For ha: omnilingual\./);
+  // The server sent no facts for Large v3: the package's copy stands in.
+  assert.match(text, /"error_rate": 98\.9/);
 });
 
 test("caption_video saves the video and reports progress", async () => {

@@ -26,9 +26,10 @@ import { OpenCaptionsError, type StyleConfig, type Transcript } from "../client.
 import { Scene, subtitles } from "../engine.ts";
 import formats from "../generated/render_formats.json" with { type: "json" };
 import { LOOKS } from "../looks.ts";
+import { factsFor } from "../models.ts";
 import { ensureFont } from "./fonts.ts";
 import { encode, probe, type VideoInfo } from "./media.ts";
-import { transcribe } from "./transcribe.ts";
+import { LOCAL_MODELS, transcribe } from "./transcribe.ts";
 
 interface Project {
   version: 1;
@@ -243,6 +244,14 @@ export function localCaptioner(): Captioner {
       const output = await saveVideo(await read(id), options, progress);
       return { done: true, project_id: id, output };
     },
+    speechModels: async () =>
+      LOCAL_MODELS.map((m) => ({
+        id: m.id,
+        label: m.label,
+        languages: m.languages ? [...m.languages].sort() : null,
+        facts: factsFor(m.id),
+        runs: "on this computer" as const,
+      })),
     exportSubtitles: async (id, kind, output) => {
       const project = await read(id);
       if (!project.transcript) throw new OpenCaptionsError("This project has no captions yet.");

@@ -2,8 +2,18 @@
   "api_version": 1,
   "instance_name": "Home GPU",
   "models": [
-    { "id": "large-v3-turbo", "label": "Large v3 Turbo", "note": "Fast and accurate", "languages": null },
-    { "id": "large-v3", "label": "Large v3", "note": "Most accurate", "languages": ["en", "fr"] }
+    {
+      "id": "large-v3-turbo", "label": "Large v3 Turbo", "note": "Fast and accurate", "languages": null,
+      "facts": {
+        "error_rates": { "en": 5.2, "fr": 7.4, "ha": 98.9 },
+        "measured_on": "4 vCPU Intel Xeon at 2.3 GHz, int8 (faster-whisper)",
+        "relative_speed": 1.0,
+        "download_mb": 1600,
+        "strengths": "The most accurate on most languages measured.",
+        "limits": "Some of the languages it lists come out barely usable."
+      }
+    },
+    { "id": "large-v3", "label": "Large v3", "note": "Most accurate", "languages": ["en", "fr"], "facts": null }
   ],
   "default_model": "large-v3-turbo",
   "languages": [

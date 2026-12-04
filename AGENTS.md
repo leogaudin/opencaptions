@@ -127,6 +127,12 @@ images, which is what an end user does.
     The sample responses in `apps/ios/OpenCaptionsKit/Tests/OpenCaptionsKitTests/Fixtures/`
     are read by both the API and the Swift tests: change the contract in both.
 
+14. **What was measured of each speech model lives only in `apps/api/app/services/speech_model_facts.json`**
+    (served with the models as `facts`, and read by the agent package's `speech_models` tool through its
+    generated copy), and `apps/api/tests/test_model_facts.py` holds it to the tables of
+    `docs/project/speech-model-benchmarks.md`: a new measurement goes in both, and a newly offered model needs its
+    entry.
+
 ## Layout
 
 | Path | Owns |

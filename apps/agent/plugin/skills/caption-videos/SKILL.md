@@ -11,16 +11,22 @@ server).
 
 ## The usual path
 
-1. `caption_video` with the file's path, a `look`, and the `language` when it is known. It saves
+1. When the video is not in English, or the user cares about accuracy, call `speech_models` with its
+   language: it judges the models that can run here by what was measured in that language, and
+   suggests one with why. Tell the user if the best one is weak in their language.
+2. `caption_video` with the file's path, a `look`, the `language` when it is known, and the suggested
+   `model`. It saves
    `<name>.captioned.mp4` next to the source and returns a `project_id`. A direct link works only
    with a server; on the computer, download the video first.
-2. If it returns a ticket instead, the server is still working: call `check_progress` with it until
+3. If it returns a ticket instead, the server is still working: call `check_progress` with it until
    it says where the file was saved.
-3. Tell the user where the file is.
+4. Tell the user where the file is.
 
 On the computer, the first call downloads the speech model (about 700 MB), and FFmpeg must be
 installed: if a tool says it is missing, tell the user how to install it rather than working around
-it. The computer's model covers 25 European languages; for another, the user needs a server.
+it. On the computer, Parakeet Ultra covers 25 European languages and Omnilingual ASR (about 1 GB more)
+the rest, less accurately than Whisper does where Whisper is good: for those languages a server with
+Whisper is better, which `speech_models` shows.
 
 ## Getting it right
 

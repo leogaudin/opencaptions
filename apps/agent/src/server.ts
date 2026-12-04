@@ -38,6 +38,7 @@ import {
   type Transcript,
   unwrap,
 } from "./client.ts";
+import { factsFor, type SpeechModel } from "./models.ts";
 
 /** How often a job is asked about, in milliseconds. */
 const pollMs = () => Number(process.env.OPENCAPTIONS_POLL_MS) || 1000;
@@ -69,6 +70,19 @@ function form(fields: Record<string, string>, file?: [string, Blob, string]): Fo
   for (const [key, value] of Object.entries(fields)) data.append(key, value);
   if (file) data.append(...file);
   return data;
+}
+
+/** The models the server offers, each with what was measured of it (the package's copy if the
+ * server is older than the measurements); none when the server fixes the model. */
+export async function speechModels(client: Api): Promise<SpeechModel[]> {
+  const capabilities = unwrap(await client.GET("/api/v1/transcription/capabilities"));
+  return capabilities.models.map((m) => ({
+    id: m.id,
+    label: m.label,
+    languages: m.languages ?? null,
+    facts: m.facts ?? factsFor(m.id),
+    runs: "on the OpenCaptions server" as const,
+  }));
 }
 
 export async function getProject(client: Api, projectId: string) {
@@ -386,6 +400,7 @@ export function serverCaptioner(client: Api): Captioner {
     fixWords: (id, fixes) => fixWords(client, id, fixes),
     replaceWords: (id, find, replacement, matchCase) =>
       replaceWords(client, id, find, replacement, matchCase),
+    speechModels: () => speechModels(client),
     save: async (id, options, progress, deadline) => {
       const stem = defaultOutput(
         (await getProject(client, id)).title,

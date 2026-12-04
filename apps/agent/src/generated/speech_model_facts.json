@@ -1,0 +1,37 @@
+{
+  "about": "What was measured of each offered speech model, for choosing one by language (docs/project/speech-model-benchmarks.md, which a test holds these numbers to). error_rates: word error rate in percent on FLEURS test clips, 20 per language (15 for sw, ha, ta, yo, am), character error rate for ja and zh; lower is better, and with this few clips differences under 2 points are noise. A language that is missing was not measured. relative_speed: how fast against Whisper Large v3 Turbo on the same CPU, on long recordings, approximate. The API serves these with its models, and the npm package (apps/agent/src/generated) reads its copy.",
+  "models": {
+    "small": {
+      "error_rates": {"en": 7.0, "fr": 15.2, "de": 9.1, "es": 5.2, "it": 7.3, "pt": 6.6, "pl": 15.7, "ru": 11.6, "tr": 19.9, "id": 14.6, "ja": 11.0, "ko": 25.4, "zh": 17.1},
+      "measured_on": "4 vCPU Intel Xeon at 2.3 GHz, int8 (faster-whisper)",
+      "relative_speed": 1.0,
+      "download_mb": 480,
+      "strengths": "A smaller download than Large v3, for the same hundred languages.",
+      "limits": "1.3 to 3 times Large v3's errors, and on a CPU no faster than it."
+    },
+    "large-v3-turbo": {
+      "error_rates": {"en": 5.2, "fr": 7.4, "de": 3.6, "es": 1.9, "it": 2.4, "pt": 4.4, "pl": 6.2, "ru": 5.9, "tr": 8.5, "id": 8.8, "ja": 3.5, "ko": 12.7, "zh": 7.5, "sw": 29.3, "ha": 98.9, "ta": 76.2, "yo": 96.3, "am": 118.8},
+      "measured_on": "4 vCPU Intel Xeon at 2.3 GHz, int8 (faster-whisper)",
+      "relative_speed": 1.0,
+      "download_mb": 1600,
+      "strengths": "The most accurate or level on most languages measured, about a hundred languages, with punctuation; on a GPU, the fast model.",
+      "limits": "Some of the languages it lists come out barely usable: Hausa, Yoruba and Amharic above 95% errors, Tamil 76%."
+    },
+    "parakeet-ultra": {
+      "error_rates": {"en": 4.8, "fr": 7.9, "de": 3.8, "es": 2.5, "it": 2.2, "pt": 4.7, "pl": 8.6, "ru": 8.5},
+      "measured_on": "Apple M1, 4 threads, int8 (sherpa-onnx)",
+      "relative_speed": 2.5,
+      "download_mb": 650,
+      "strengths": "About 2.5 times Large v3's speed on a CPU, and within 2 points of it on six of the eight languages measured.",
+      "limits": "25 European languages only; about 2 points behind Large v3 on Polish and Russian; it runs on the CPU, so on a GPU Whisper is the faster."
+    },
+    "omnilingual": {
+      "error_rates": {"en": 10.5, "fr": 12.8, "de": 8.7, "es": 4.4, "it": 4.3, "pt": 7.1, "pl": 10.2, "ru": 15.4, "tr": 14.9, "id": 9.8, "ja": 16.6, "ko": 35.1, "zh": 21.0, "sw": 11.9, "ha": 23.0, "ta": 37.9, "yo": 52.0, "am": 58.3},
+      "measured_on": "Apple M1, 4 threads (the 13 first languages), and 4 vCPU Intel Xeon (sw, ha, ta, yo, am), int8 (sherpa-onnx)",
+      "relative_speed": 2.0,
+      "download_mb": 1000,
+      "strengths": "About 1,600 languages, and far better than Whisper on the ones Whisper does badly: Hausa 23% against 99%, Swahili 12% against 29%.",
+      "limits": "About twice Whisper's errors where Whisper does well; writes lowercase with no punctuation, so its captions are cut at pauses."
+    }
+  }
+}

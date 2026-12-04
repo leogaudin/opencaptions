@@ -50,6 +50,7 @@ from app.models.schemas import (
 )
 from app.services.asr_models import all_models
 from app.services.languages import all_languages, is_valid_language
+from app.services.model_facts import facts_for
 from app.services.upload import UploadTooLargeError, copy_capped
 from app.services.usage import USAGE_METADATA_KEY
 from app.storage import s3
@@ -100,7 +101,13 @@ async def capabilities(
         models=[]
         if hosted
         else [
-            ModelOption(id=m.id, label=m.label, note=m.note, languages=m.language_codes)
+            ModelOption(
+                id=m.id,
+                label=m.label,
+                note=m.note,
+                languages=m.language_codes,
+                facts=facts_for(m.id),
+            )
             for m in all_models()
         ],
         default_model=None if hosted else settings.default_model,

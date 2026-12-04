@@ -7,6 +7,11 @@ sidebar:
 
 # Speech model benchmarks
 
+These numbers are also data: `apps/api/app/services/speech_model_facts.json` holds each offered model's error
+rates, speed, download size, strengths and limits, served with the models by the API (`facts`) and read by the
+`opencaptions` package's `speech_models` tool, so an agent can choose a model for a language. A test holds that
+file to the tables below: change one, change the other.
+
 The local provider runs Parakeet Ultra (sherpa-onnx), the default for its 25 European languages, and Whisper
 (faster-whisper) for every other. This page holds the measurements behind that choice and behind the
 transcription settings, so the next model is judged the same way.

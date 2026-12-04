@@ -115,7 +115,7 @@ yourself to put a speech model behind a pipeline.
 
 | Call | |
 |---|---|
-| `GET /transcription/capabilities` | The API version, the server's name, its models and languages, its limits and how long results are kept. A client refuses a version it does not know. |
+| `GET /transcription/capabilities` | The API version, the server's name, its models and languages, its limits and how long results are kept. A client refuses a version it does not know. Each model carries `facts`: the error rate measured per language, its speed, download size, strengths and limits, for a client (or an agent) to choose one for a language. |
 | `POST /transcriptions` | Upload audio (anything ffmpeg reads) as `audio`, with a `language` and optionally a `model`. Returns `202` with a `job_id`. |
 | `GET /jobs/{id}` | Progress, as for any job. |
 | `GET /transcriptions/{id}` | The [transcript](./transcript-format.md), once it is completed (`409` before, `404` after it expires). |

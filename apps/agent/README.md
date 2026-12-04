@@ -32,8 +32,9 @@ As an MCP server:
 
 In Claude Code: `/plugin install opencaptions --marketplace leogaudin/opencaptions`.
 
-The tools caption a video, list the looks, change any style setting, read and fix the transcript, save
-again in another format or as captions alone over green, and export SRT or VTT. Setup, every tool and
+The tools caption a video, judge the speech models for its language (by the error rates measured in it),
+list the looks, change any style setting, read and fix the transcript, save again in another format or as
+captions alone over green, and export SRT or VTT. Setup, every tool and
 every option: [docs.opencaptions.app/guides/agents](https://docs.opencaptions.app/guides/agents/).
 
 Needs Node.js 20.10 or later. AGPL-3.0-only.

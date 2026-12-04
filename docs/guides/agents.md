@@ -103,6 +103,7 @@ directory, which checks that it starts and answers.
 |---|---|
 | `caption_video` | Transcribes a video (a file, or with a server a direct link), gives it a look and saves the captioned video next to it. |
 | `check_progress` | With a server, carries on with a long video: past about 45 seconds a tool returns a ticket rather than outlast the client's patience. |
+| `speech_models` | The speech models that can transcribe here, judged for the video's language: the error rate measured in it, speed, download size, strengths and limits, and the one to use, with why. An agent calls it before captioning a video that is not in English. |
 | `list_looks` | The built-in looks. |
 | `describe_style` | Every style setting, with its range and meaning. |
 | `set_style` | A look, or any settings over it: "higher up", "yellow", "bigger". |
@@ -111,6 +112,11 @@ directory, which checks that it starts and answers.
 | `replace_words` | Replaces a word or phrase everywhere it is said, whatever its punctuation (and its capitals, unless `match_case`), each new word keeping the timing of the one it replaces; nothing removes it (a filler word). |
 | `save_video` | Saves again after a change, or in another format, size or frame rate. |
 | `export_subtitles` | SRT, VTT, or the transcript as JSON. |
+
+The measurements behind `speech_models` are the [speech model benchmarks](../project/speech-model-benchmarks.md):
+FLEURS clips, 20 per language, so two models less than 2 points apart are level, and a faster one level with the
+most accurate is the one suggested. A language nobody measured gets the model with the lowest error rates overall,
+with what to try if its transcript is poor. With a server, the server's own models and numbers are used.
 
 A video is saved as `<name>.captioned.mp4` beside the source, unless the agent is told where.
 `transparent` saves the captions alone with their transparency kept (MOV, as ProRes 4444, or WebM), to lay over
@@ -124,6 +130,7 @@ npx opencaptions caption reel.mp4 --look Bold --language fr
 npx opencaptions caption talk.mp4 --style '{"position_y": 0.7, "font_size": 90}' --subtitles srt
 npx opencaptions caption intro.mp4 --captions-only --format mov -o intro-captions.mov
 npx opencaptions caption intro.mp4 --transparent   # intro.captions.mov, ProRes 4444 with alpha
+npx opencaptions models ha # the speech models here, judged for Hausa
 npx opencaptions looks     # the looks
 npx opencaptions style     # every style setting
 ```
