@@ -45,8 +45,8 @@ test.describe("OpenCaptions UI", () => {
     const ids = await list
       .locator("label")
       .evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")?.slice(6)));
-    // What the iPhone app offers, in ascending size.
-    expect(ids).toEqual(["small", "parakeet-ultra", "large-v3-turbo"]);
+    // What the iPhone app offers, in ascending size, then Omnilingual, which the app does not have yet.
+    expect(ids).toEqual(["small", "parakeet-ultra", "large-v3-turbo", "omnilingual"]);
   });
 
   test("nav from home to upload works", async ({ page }) => {
