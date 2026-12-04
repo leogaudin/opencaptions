@@ -24,7 +24,8 @@ build makes, behind the one C ABI (`src/lib.rs`), so a host links a single file.
 deterministic (an integer blur, no platform maths), so every build produces byte-identical frames. That is tested:
 `testdata/frames.json` holds a scene for every look and the fingerprint of its frames, and the native test, the
 WebAssembly build (`make test-engine-wasm`, through the file the browser loads) and the Apple build (`FramesTests`)
-all have to draw them. Nothing else may draw captions. The [architecture](./architecture.md) page says where the engine sits in the whole system.
+all have to draw them. Nothing else may draw captions. The [architecture](./architecture.md) page says where the engine sits in the whole system,
+and [a post on the blog](https://opencaptions.app/blog/the-preview-is-the-export/) tells the story, with this test running in the page.
 
 The drawing is `src/scene/`:
 

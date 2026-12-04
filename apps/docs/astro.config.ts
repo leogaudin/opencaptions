@@ -43,6 +43,7 @@ export default defineConfig({
           label: "Links",
           items: [
             { label: "Try the demo", link: "https://opencaptions.app" },
+            { label: "Blog", link: "https://opencaptions.app/blog/" },
             { label: "Releases", link: `${GITHUB}/releases` },
             { label: "Report a problem", link: `${GITHUB}/issues` },
           ],
