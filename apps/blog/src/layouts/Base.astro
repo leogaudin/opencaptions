@@ -1,20 +1,29 @@
 ---
-// Every page of the blog: the head a search engine and a link card read, the site's header and
-// footer, and the styles posts and figures share.
+// Every page of the blog: the head a search engine, a link card and an agent read, the site's
+// header and footer, and the styles posts and figures share.
 import "../styles/blog.css";
+import { CARD } from "../lib/card";
+import { BLOG, isoDay } from "../lib/posts";
 
 interface Props {
+  /** The page's name, as a link card shows it next to the site's. */
   title: string;
+  /** The browser tab's and the search result's title, when not "<title> | OpenCaptions". */
+  fullTitle?: string;
   description: string;
-  /** Article for a post, website for the list. */
-  type?: "article" | "website";
+  /** The page's card (og:image), a path from the site's root, and what it shows. */
+  image: { path: string; alt: string };
+  /** For a post: what makes it an article to a link card. */
+  article?: { published: Date; modified?: Date; author: string; tags: string[] };
+  /** The page as plain Markdown, a path from the site's root. */
+  markdown?: string;
   /** Structured data for search engines (schema.org), written into the head as is. */
   schema?: Record<string, unknown>;
 }
 
-const { title, description, type = "website", schema } = Astro.props;
+const { title, fullTitle = `${title} | OpenCaptions`, description, image, article, markdown, schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL("/og.png", Astro.site).href;
+const imageUrl = new URL(image.path, Astro.site).href;
 const feed = new URL("/blog/rss.xml", Astro.site).href;
 ---
 
@@ -23,17 +32,37 @@ const feed = new URL("/blog/rss.xml", Astro.site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="OpenCaptions blog" href={feed} />
-    <meta property="og:type" content={type} />
+    <link rel="alternate" type="application/rss+xml" title={BLOG.name} href={feed} />
+    {markdown && <link rel="alternate" type="text/markdown" href={new URL(markdown, Astro.site).href} />}
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content="OpenCaptions" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(CARD.width)} />
+    <meta property="og:image:height" content={String(CARD.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    {
+      article && (
+        <>
+          <meta property="article:published_time" content={isoDay(article.published)} />
+          {article.modified && <meta property="article:modified_time" content={isoDay(article.modified)} />}
+          <meta property="article:author" content={article.author} />
+          {article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+        </>
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={image.alt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
@@ -60,7 +89,7 @@ const feed = new URL("/blog/rss.xml", Astro.site).href;
         <a href="https://docs.opencaptions.app/self-hosting/installation/">host it yourself</a>, or
         <a href="https://github.com/leogaudin/opencaptions">read the code</a>.
       </p>
-      <p><a href="/blog/rss.xml">RSS feed</a></p>
+      <p><a href="/blog/rss.xml">RSS feed</a>{markdown && <> · <a href={markdown}>This page as Markdown</a></>}</p>
     </footer>
   </body>
 </html>

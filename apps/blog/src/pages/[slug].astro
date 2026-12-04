@@ -1,37 +1,59 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
+import { CARD } from "../lib/card";
+import { day, isoDay, markdown, minutes, type Post, posts } from "../lib/posts";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts");
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return (await posts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
-type Props = { post: CollectionEntry<"posts"> };
+type Props = { post: Post };
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, date, author } = post.data;
+const { title, description, date, updated, author, tags } = post.data;
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const day = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const image = { path: `/blog/${post.id}/og.png`, alt: `${title}, on the OpenCaptions blog` };
+const read = minutes(post);
 const schema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title,
   description,
-  datePublished: date.toISOString().slice(0, 10),
-  author: { "@type": "Person", name: author },
+  datePublished: isoDay(date),
+  dateModified: isoDay(updated ?? date),
+  author: { "@type": "Person", name: author, url: "https://github.com/leogaudin" },
   url,
-  image: new URL("/og.png", Astro.site).href,
-  publisher: { "@type": "Organization", name: "OpenCaptions", url: new URL("/", Astro.site).href },
+  mainEntityOfPage: url,
+  image: { "@type": "ImageObject", url: new URL(image.path, Astro.site).href, ...CARD },
+  keywords: tags.join(", "),
+  wordCount: markdown(post).split(/\s+/).length,
+  timeRequired: `PT${read}M`,
+  inLanguage: "en",
+  publisher: {
+    "@type": "Organization",
+    name: "OpenCaptions",
+    url: new URL("/", Astro.site).href,
+    logo: { "@type": "ImageObject", url: new URL("/icon-512.png", Astro.site).href },
+  },
   isPartOf: { "@type": "Blog", name: "OpenCaptions blog", url: new URL("/blog/", Astro.site).href },
 };
 ---
 
-<Base title={`${title} | OpenCaptions blog`} description={description} type="article" schema={schema}>
+<Base
+  title={title}
+  description={description}
+  image={image}
+  article={{ published: date, modified: updated, author, tags }}
+  markdown={`/blog/${post.id}.md`}
+  schema={schema}
+>
   <article>
     <h1>{title}</h1>
-    <p class="byline">{author} · <time datetime={date.toISOString().slice(0, 10)}>{day}</time></p>
+    <p class="byline">
+      {author} · <time datetime={isoDay(date)}>{day(date)}</time> · {read} min read
+    </p>
     <Content />
   </article>
 </Base>

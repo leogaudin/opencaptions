@@ -55,14 +55,17 @@ RUN npm run build:demo
 
 # The blog (opencaptions.app/blog/): apps/blog, an Astro site, as the named context `blog`. It is
 # laid out as in the repository, because its figures read the engine's test data and the app's
-# presets from there, the same commit as the engine the site serves them with.
+# presets from there, the same commit as the engine the site serves them with, and its link cards
+# are drawn with the engine's fonts and the site's icon.
 FROM --platform=$BUILDPLATFORM node:26-bookworm-slim AS blog-build
 WORKDIR /repo/apps/blog
 COPY --from=blog package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 ENV ASTRO_TELEMETRY_DISABLED=1 ASTRO_DISABLE_UPDATE_CHECK=true
 COPY --from=engine testdata /repo/apps/engine/testdata
+COPY --from=engine fonts/Poppins-ExtraBold.ttf fonts/Inter.ttf /repo/apps/engine/fonts/
 COPY src/lib/presets.json /repo/apps/web/src/lib/presets.json
+COPY demo-public/favicon.svg /repo/apps/web/demo-public/favicon.svg
 COPY --from=blog astro.config.ts tsconfig.json ./
 COPY --from=blog src src
 RUN npm run build

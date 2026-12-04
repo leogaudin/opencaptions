@@ -578,12 +578,17 @@ The documentation is plain Markdown in `docs/`, so GitHub shows it as it is, and
 files into a static site with [Starlight](https://starlight.astro.build) (it lives at `docs.opencaptions.app`).
 The site owns no content. Its sidebar is generated from the folders (`apps/docs/astro.config.ts` names a folder's
 group, a page's `sidebar.order` frontmatter orders it), so a new page needs no entry anywhere; a new folder needs
-one group.
+one group, and one section in `apps/docs/src/lib/pages.ts` (the build fails without it).
 
 - A page is plain Markdown that GitHub shows as it is: it starts with its own `# Title`, and links another page with a
   relative `.md` link. `apps/docs/plugins/remark-docs.ts` turns those into what the site needs (the page's URL; the
   title drawn by the theme). Links to the code are absolute GitHub URLs. A broken link or anchor fails the build
   (`starlight-links-validator`, and the plugin for a link to a missing file).
+- Agents read the same pages as Markdown. Each page is also served at its address with `.md`
+  (`src/pages/[...slug].md.ts`, the file as written, whose relative links then lead to the other copies), and its
+  head names that copy (`rel="alternate"`, from `src/routeData.ts`). `/llms.txt` lists the copies by section and
+  `/llms-full.txt` holds them all; both are made from the pages at build time (`src/lib/pages.ts`), so a new page
+  is in them with no edit.
 - Search is Pagefind: an index built with the site and searched in the browser, so no service and no query
   leaves the page. The site sends no telemetry (`ASTRO_TELEMETRY_DISABLED` in the Dockerfile).
 - `apps/docs/Dockerfile` builds it in a container, with the pages as a named context
@@ -638,7 +643,10 @@ the same engine (WebAssembly) as in the editor and the download; nothing is draw
   (`apps/blog/src/lib/engine.ts`, the C functions with nothing on top), draw the app's own presets
   (`apps/web/src/lib/presets.json`), and one runs the engine's golden test (`apps/engine/testdata/frames.json`)
   in the reader's browser. Those files are read at build time from the same commit as the engine, so the
-  figures cannot fall behind it. It writes its own RSS feed and sitemap (`/blog/sitemap-index.xml`, named in
+  figures cannot fall behind it. Each post also gets a link card, `/blog/<post>/og.png`, drawn at build time in
+  the look of the site's card (`src/lib/card.ts`: satori and sharp, with the engine's fonts), and a Markdown copy,
+  `/blog/<post>.md`, with each figure put in words (`src/lib/figures.ts`), which `/blog/llms.txt` lists for agents
+  and the site's `llms.txt` points to. It writes its own RSS feed and sitemap (`/blog/sitemap-index.xml`, named in
   `robots.txt`); the site's `sitemap.xml` lists the pages of the demo only. `npm run dev` in `apps/blog`
   serves the pages alone, without `/engine/`, so the figures run only in the built site (`make build-demo`,
   then any static server on `apps/web/dist-demo`).

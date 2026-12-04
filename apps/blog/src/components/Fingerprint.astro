@@ -5,6 +5,7 @@
 // from the same commit, so they must agree here as they do in CI.
 import frames from "../../../engine/testdata/frames.json?url";
 import anton from "../../../engine/testdata/anton-subset.ttf?url";
+import { FIGURES } from "../lib/figures";
 ---
 
 <figure class="fingerprint" data-fingerprint data-frames={frames} data-anton={anton}>
@@ -18,11 +19,7 @@ import anton from "../../../engine/testdata/anton-subset.ttf?url";
     <label>Look <select data-case aria-label="Which scene to check"></select></label>
     <button type="button" class="pill" data-all>Check all of them</button>
   </div>
-  <figcaption>
-    The engine's own test, running in this page: one scene drawn at 0, 0.25, 0.6, 1.2 and 3.2
-    seconds, every byte of the five frames folded into one 64-bit fingerprint, and compared with the
-    fingerprint the native Rust test wrote.
-  </figcaption>
+  <figcaption>{FIGURES.Fingerprint}</figcaption>
 </figure>
 
 <style>

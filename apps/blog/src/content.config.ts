@@ -11,7 +11,11 @@ export const collections = {
       /** For search results and link cards: about 150 characters. */
       description: z.string().max(200),
       date: z.coerce.date(),
+      /** When the post last changed in substance, if it has since it was published. */
+      updated: z.coerce.date().optional(),
       author: z.string(),
+      /** Topics, for search engines and feed readers (article:tag, keywords, RSS categories). */
+      tags: z.array(z.string()).default([]),
     }),
   }),
 };

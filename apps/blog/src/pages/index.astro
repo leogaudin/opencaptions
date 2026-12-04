@@ -1,24 +1,38 @@
 ---
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import { BLOG, day, isoDay, posts } from "../lib/posts";
 
-const posts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const list = await posts();
+const url = (id: string) => new URL(`/blog/${id}/`, Astro.site).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: BLOG.name,
+  url: new URL("/blog/", Astro.site).href,
+  blogPost: list.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    url: url(post.id),
+    datePublished: isoDay(post.data.date),
+  })),
+};
 ---
 
 <Base
-  title="Blog | OpenCaptions"
+  title={BLOG.name}
+  fullTitle={BLOG.name}
   description="Notes from building OpenCaptions, the open-source app for animated, word-by-word captions: the caption engine, the iPhone app and self-hosting."
-  schema={{ "@context": "https://schema.org", "@type": "Blog", name: "OpenCaptions blog", url: new URL("/blog/", Astro.site).href }}
+  image={{ path: "/blog/og.png", alt: BLOG.title }}
+  schema={schema}
 >
   <h1>Blog</h1>
-  <p class="lede">Notes from building OpenCaptions: how the captions are drawn, and what broke on the way.</p>
+  <p class="lede">{BLOG.summary}</p>
   <ul class="posts">
-    {posts.map((post) => (
+    {list.map((post) => (
       <li>
         <a href={`/blog/${post.id}/`}>{post.data.title}</a>
         <p>{post.data.description}</p>
-        <time datetime={post.data.date.toISOString().slice(0, 10)}>{day(post.data.date)}</time>
+        <time datetime={isoDay(post.data.date)}>{day(post.data.date)}</time>
       </li>
     ))}
   </ul>

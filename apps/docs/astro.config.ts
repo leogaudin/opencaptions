@@ -19,6 +19,7 @@ export default defineConfig({
       social: [{ icon: "github", label: "GitHub", href: GITHUB }],
       editLink: { baseUrl: `${GITHUB}/edit/main/docs/` },
       customCss: ["./src/styles/custom.css"],
+      routeMiddleware: "./src/routeData.ts",
       head: [
         { tag: "link", attrs: { rel: "icon", href: "/img/favicon.ico", sizes: "32x32" } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/img/apple-touch-icon.png" } },

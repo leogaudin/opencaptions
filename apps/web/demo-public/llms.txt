@@ -15,18 +15,21 @@ Key facts:
 ## Docs
 
 - [Alternatives to Submagic, Captions, Zeemo and CapCut](https://opencaptions.app/alternatives/): what each one's pricing page says (24 November 2026), and where each is ahead
-- [The preview is the export](https://opencaptions.app/blog/the-preview-is-the-export/): how one Rust engine draws the same caption bytes in the browser, on the server and in the iPhone app (blog, 4 December 2026)
-- [Documentation site](https://docs.opencaptions.app/): the guides, self-hosting, the HTTP API and the reference (its own llms.txt: https://docs.opencaptions.app/llms.txt)
+- [Documentation site](https://docs.opencaptions.app/llms.txt): the guides, self-hosting, the HTTP API and the reference, every page as Markdown (all of them in one file: https://docs.opencaptions.app/llms-full.txt)
 - [README](https://raw.githubusercontent.com/leogaudin/opencaptions/main/README.md): features and quick start
-- [Quick start](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/getting-started/quick-start.md): run it with one Docker Compose file
-- [Self-hosting](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/self-hosting/installation.md): requirements, services, data, scaling and updates
-- [Configuration](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/self-hosting/configuration.md): every setting and its default
-- [Security](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/self-hosting/security.md): what to change before exposing it
-- [HTTP API](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/reference/api.md): upload, transcribe, export, from a script
-- [From Claude and other agents](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/guides/agents.md): the MCP server and the command line
-- [Design](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/project/architecture.md): the services, the caption engine and the iOS app
-- [Speech models](https://raw.githubusercontent.com/leogaudin/opencaptions/main/docs/project/speech-model-benchmarks.md): the speech models that were measured, and the one chosen
+- [Quick start](https://docs.opencaptions.app/getting-started/quick-start.md): run it with one Docker Compose file
+- [Self-hosting](https://docs.opencaptions.app/self-hosting/installation.md): requirements, services, data, scaling and updates
+- [Configuration](https://docs.opencaptions.app/self-hosting/configuration.md): every setting and its default
+- [Security](https://docs.opencaptions.app/self-hosting/security.md): what to change before exposing it
+- [HTTP API](https://docs.opencaptions.app/reference/api.md): upload, transcribe, export, from a script
+- [From Claude and other agents](https://docs.opencaptions.app/guides/agents.md): the MCP server and the command line
+- [Design](https://docs.opencaptions.app/project/architecture.md): the services, the caption engine and the iOS app
+- [Speech models](https://docs.opencaptions.app/project/speech-model-benchmarks.md): the speech models that were measured, and the one chosen
 - [Privacy policy](https://raw.githubusercontent.com/leogaudin/opencaptions/main/PRIVACY.md)
+
+## Blog
+
+- [OpenCaptions blog](https://opencaptions.app/blog/llms.txt): notes from building OpenCaptions, each post as Markdown
 
 ## Source
 
@@ -58,3 +61,4 @@ Key facts:
 - [हिन्दी](https://opencaptions.app/hi/)
 - [Tiếng Việt](https://opencaptions.app/vi/)
 - [ไทย](https://opencaptions.app/th/)
+

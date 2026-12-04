@@ -3,6 +3,7 @@
 // every pass (the engine before 1.6.0) or counted in 256ths and rounded once against a fixed
 // dither (since). A sketch in JavaScript of apps/engine/src/scene/pixels.rs, one channel: the
 // engine itself no longer has the old rounding to show.
+import { FIGURES } from "../lib/figures";
 ---
 
 <figure class="blur" data-blur-rounding>
@@ -21,11 +22,7 @@
     <input type="range" min="1" max="8" step="0.5" value="4" data-gain />
     <output data-gain-out>4×</output>
   </label>
-  <figcaption>
-    The same faint glow, blurred both ways. Raise the brightness the way an HDR screen raises a
-    caption, and the steps between whole bytes turn into rings. A sketch of the arithmetic in
-    JavaScript, one colour channel.
-  </figcaption>
+  <figcaption>{FIGURES.BlurRounding}</figcaption>
 </figure>
 
 <style>
