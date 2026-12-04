@@ -43,7 +43,12 @@ def main() -> int:
     parser.add_argument("model", help="accuracy: Qwen3-ASR weights for MLX; timing: the forced aligner's")
     parser.add_argument("languages", nargs="?", default="all")
     parser.add_argument("count", nargs="?", type=int, default=20)
+    parser.add_argument("--gap", choices=["silence", "noise"], default="silence", help="timing: what precedes the speech")
     args = parser.parse_args()
+    import mlx.core as mx
+
+    # MLX keeps freed GPU buffers for reuse; on an 8 GB Mac that cache is what runs out of memory.
+    mx.set_cache_limit(0)
     wanted = list(LANGS) if args.languages == "all" else args.languages.split(",")
 
     name = args.model.split("/")[-1]
@@ -57,7 +62,7 @@ def main() -> int:
             items = aligner.align(audio, text, _LANGUAGE_CANONICAL[lang])
             return [(item.text, float(item.start_time)) for item in items]
 
-        report(name, read, wanted, args.count, 3.0)
+        report(name, read, wanted, args.count, 3.0, args.gap)
         return 0
 
     started = time.time()

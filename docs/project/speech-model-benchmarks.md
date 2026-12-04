@@ -199,11 +199,13 @@ and mlx-community's quantised weights). Measured on an **M1 with 8 GB**, 2026-12
 - **5.9x real time** on the M1's GPU, against 2.0x for Whisper Turbo (int8, faster-whisper) on the same Mac's CPU;
   the app's Whisper runs on the Neural Engine through WhisperKit, which this does not compare. The weights are
   2.3 GB on disk, and the aligner 1.7 GB more.
-- **The aligner, English only so far** (Qwen3-ForcedAligner-0.6B given each clip's own text, `timing.py`'s method
-  below): word starts within 0.10 s of Whisper's at the median, 0.30 s at the 90th percentile, and 3 s of silence
-  before the speech moved its first word by 0.04 s (at most 0.12 s), so the first-word defect above did not show
-  after plain silence. It was seen after music and screams on the film, which is not retested yet; the other
-  languages were stopped when the 8 GB Mac ran out of memory with the aligner loaded.
+- **The aligner keeps the first-word defect.** Qwen3-ForcedAligner-0.6B, given each clip's own text (`timing.py`'s
+  method, below), puts words within 0.04 to 0.10 s of Whisper's at the median (0.18 to 0.38 s at the 90th
+  percentile), closer than Omnilingual. But with 3 s before the speech, the first word lands 3 to 5 s early (at the
+  start of the gap) in 8 of 50 clips after silence and 9 of 50 after noise under a chord: Italian 7 of 10 after
+  silence, English 4 of 10 after noise, German and Spanish never. A caption that appears seconds before its word is
+  said rules it out as it is; it would need the speech's onset found (a voice detector) and each stretch trimmed to
+  it before aligning. Running both models on the M1 needs the aligner alone at a time, with MLX's buffer cache off.
 
 **Not offered yet.** It beats Whisper by 2 to 3 points of error on English and French, which does not
 outweigh the sync defect, the 6 to 9 GB, the CPU dependence and the extra dependencies for most
@@ -297,10 +299,10 @@ made the decoder repeat itself. Measure each model before trusting a build.
 - **Candidate, not wired in:** Omnilingual ASR 1B, for the languages Whisper cannot do: its word times measure
   well (above), and the server and the npm package already run sherpa-onnx. The 300M is the phone's size, at a
   clear cost in accuracy.
-- **Candidate on the Mac only:** Qwen3-ASR 1.7B through MLX, 8-bit: level with Whisper Turbo or better on 11 of
-  13 languages (clearly worse on Polish and Turkish), at 3x the speed Turbo has on the same M1's CPU (the app's
-  Whisper runs on the Neural Engine instead, not compared here), pending the aligner's other languages and the
-  music test.
+- **Not offered, on the Mac either, until the first word is fixed:** Qwen3-ASR 1.7B through MLX, 8-bit, is level
+  with Whisper Turbo or better on 11 of 13 languages (clearly worse on Polish and Turkish) at 3x the speed Turbo has
+  on the same M1's CPU (the app's Whisper runs on the Neural Engine instead, not compared here), but its aligner puts
+  the first word after a pause seconds early in about one clip in six (above).
 - **Not offered:** Qwen3-ASR (above), Cohere Transcribe, Canary 180M and SenseVoice (too inaccurate),
   Moonshine (English only).
 
@@ -353,7 +355,7 @@ uv run scripts/asr-bench/fleurs.py omnilingual-300m,omnilingual-1b all 20 --thre
 uv run scripts/asr-bench/timing.py whisper en,fr,de,es,it 10                   # Whisper's word times, the reference
 uv run scripts/asr-bench/timing.py omnilingual-1b en,fr,de,es,it 10            # a model's word times against them
 uv run scripts/asr-bench/qwen3_mlx.py accuracy mlx-community/Qwen3-ASR-1.7B-8bit   # an Apple-silicon Mac's GPU
-uv run scripts/asr-bench/qwen3_mlx.py timing Qwen/Qwen3-ForcedAligner-0.6B en 10   # the aligner, given each clip's text
+uv run scripts/asr-bench/qwen3_mlx.py timing Qwen/Qwen3-ForcedAligner-0.6B en,fr,de,es,it 10 --gap noise   # the aligner
 ```
 
 One engine per process if the memory column matters: the peak is the process's.

@@ -116,10 +116,22 @@ def first_gap(expected: Words, got: Words) -> float | None:
     return abs(expected[0][1] - got[0][1]) if expected and got else None
 
 
-def report(name: str, read, wanted: list[str], count: int, pad: float) -> None:
+def gap_sound(seconds: float, kind: str) -> np.ndarray:
+    """What comes before the speech: silence, or a non-speech sound (noise under a held chord, about
+    -25 dBFS), the closer case to a caption after music or shouting."""
+    n = int(seconds * SR)
+    if kind == "silence":
+        return np.zeros(n, dtype="float32")
+    t = np.arange(n) / SR
+    chord = sum(np.sin(2 * np.pi * f * t) for f in (220.0, 277.2, 329.6)) / 3
+    noise = np.random.default_rng(0).normal(0, 1, n)
+    return (0.05 * chord + 0.03 * noise).astype("float32")
+
+
+def report(name: str, read, wanted: list[str], count: int, pad: float, kind: str = "silence") -> None:
     """Prints, per language, the matched share and the median and 90th percentile start gaps, as read
-    and after `pad` seconds of silence, with the first word's gap after the silence."""
-    silence = np.zeros(int(pad * SR), dtype="float32")
+    and after `pad` seconds of `kind` (gap_sound), with the first word's gap after it."""
+    silence = gap_sound(pad, kind)
     for code in wanted:
         refs = reference(code, count)
         lang = code if code in LANGS else code.split("_")[0]
@@ -142,9 +154,10 @@ def report(name: str, read, wanted: list[str], count: int, pad: float) -> None:
         q = lambda xs, p: statistics.quantiles(xs, n=10)[p] if len(xs) > 9 else float("nan")
         print(f"{name:18s} {code:6s} matched {100 * matched / max(1, total):3.0f}%  "
               f"start gap median {statistics.median(plain or [0]):.2f}s p90 {q(plain, 8):.2f}s  |  "
-              f"after {pad:.0f}s silence: median {statistics.median(padded or [0]):.2f}s p90 {q(padded, 8):.2f}s, "
+              f"after {pad:.0f}s {kind}: median {statistics.median(padded or [0]):.2f}s p90 {q(padded, 8):.2f}s, "
               f"first word median {statistics.median(firsts or [0]):.2f}s max {max(firsts or [0]):.2f}s, "
-              f"moved off by median {statistics.median(moved or [0]):.2f}s max {max(moved or [0]):.2f}s", flush=True)
+              f"moved off by median {statistics.median(moved or [0]):.2f}s max {max(moved or [0]):.2f}s, "
+              f"by over 0.5 s in {sum(m > 0.5 for m in moved)} of {len(moved)} clips", flush=True)
 
 
 def main() -> int:
@@ -152,7 +165,8 @@ def main() -> int:
     parser.add_argument("engine", help="whisper (the reference), or omnilingual-300m / omnilingual-1b")
     parser.add_argument("languages", nargs="?", default="en,fr,de,es,it")
     parser.add_argument("count", nargs="?", type=int, default=10)
-    parser.add_argument("--pad", type=float, default=3.0, help="seconds of silence before each clip")
+    parser.add_argument("--pad", type=float, default=3.0, help="seconds of sound before each clip")
+    parser.add_argument("--gap", choices=["silence", "noise"], default="silence", help="what those seconds hold")
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
     wanted = args.languages.split(",")
@@ -160,7 +174,7 @@ def main() -> int:
         for code in wanted:
             print(code, sum(len(c) for c in reference(code, args.count)), "words", flush=True)
         return 0
-    report(args.engine, sherpa_words(args.engine, args.threads), wanted, args.count, args.pad)
+    report(args.engine, sherpa_words(args.engine, args.threads), wanted, args.count, args.pad, args.gap)
     return 0
 
 
