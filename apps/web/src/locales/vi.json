@@ -432,5 +432,10 @@
   "And {count} more": "Và {count} chỗ khác",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Mỗi ô hiển thị chế độ trên màu mẫu, trên nền sáng và tối. Màu phụ đề của bạn hòa với màu của video, và video được lưu khi có hòa trộn sẽ ở dạng SDR.",
   "Match case": "Phân biệt chữ hoa/thường",
-  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Ở mọi chỗ từ đó được nói, bất kể dấu câu xung quanh. Mỗi từ mới giữ thời gian của từ mà nó thay thế."
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Ở mọi chỗ từ đó được nói, bất kể dấu câu xung quanh. Mỗi từ mới giữ thời gian của từ mà nó thay thế.",
+  "About 2.5x faster than Large v3 on a CPU, nearly as accurate; 25 European languages only; ~0.65 GB download.": "Nhanh hơn Large v3 khoảng 2,5 lần trên CPU, độ chính xác gần tương đương; chỉ 25 ngôn ngữ châu Âu; tải về ~0,65 GB.",
+  "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.": "Kém chính xác hơn, dung lượng tải nhỏ hơn (~480 MB); trên CPU, nhanh xấp xỉ Large v3.",
+  "The most accurate, in about 100 languages; ~1.6 GB download.": "Chính xác nhất, khoảng 100 ngôn ngữ; tải về ~1,6 GB.",
+  "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 mã hóa chậm: trên CPU hiện đại, hãy dự tính mất 5 đến 10 lần thời lượng video.",
+  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "Tệp ProRes rất lớn (~220 Mbps, khoảng 1 GB cho mỗi 40 giây video)."
 }

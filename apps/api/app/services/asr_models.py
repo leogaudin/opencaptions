@@ -44,9 +44,9 @@ _PARAKEET_LANGUAGES = frozenset(
 _SHERPA_MODELS: tuple[AsrModelInfo, ...] = (
     AsrModelInfo(
         id="parakeet-ultra",
-        label="Parakeet Ultra (fast)",
+        label="Parakeet Ultra",
         note=(
-            "About 2.5x faster than Large v3 on CPU, a little less accurate; "
+            "About 2.5x faster than Large v3 on a CPU, nearly as accurate; "
             "25 European languages only; ~0.65 GB download."
         ),
         engine="sherpa-onnx",

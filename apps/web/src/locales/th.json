@@ -432,5 +432,10 @@
   "And {count} more": "และอีก {count} แห่ง",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "แต่ละช่องแสดงโหมดด้วยสีตัวอย่าง บนพื้นสว่างและมืด สีคำบรรยายของคุณจะผสมกับสีของวิดีโอ และวิดีโอที่บันทึกพร้อมการผสมจะเป็น SDR",
   "Match case": "ตรงตามตัวพิมพ์ใหญ่-เล็ก",
-  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "ทุกที่ที่มีการพูดคำนั้น ไม่ว่าเครื่องหมายวรรคตอนรอบ ๆ จะเป็นอย่างไร คำใหม่แต่ละคำจะคงจังหวะเวลาของคำที่แทนที่"
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "ทุกที่ที่มีการพูดคำนั้น ไม่ว่าเครื่องหมายวรรคตอนรอบ ๆ จะเป็นอย่างไร คำใหม่แต่ละคำจะคงจังหวะเวลาของคำที่แทนที่",
+  "About 2.5x faster than Large v3 on a CPU, nearly as accurate; 25 European languages only; ~0.65 GB download.": "เร็วกว่า Large v3 ประมาณ 2.5 เท่าบน CPU และแม่นยำเกือบเท่ากัน รองรับเฉพาะ 25 ภาษายุโรป ดาวน์โหลด ~0.65 GB",
+  "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.": "แม่นยำน้อยกว่า ดาวน์โหลดเล็กกว่า (~480 MB) บน CPU เร็วพอ ๆ กับ Large v3",
+  "The most accurate, in about 100 languages; ~1.6 GB download.": "แม่นยำที่สุด รองรับประมาณ 100 ภาษา ดาวน์โหลด ~1.6 GB",
+  "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 เข้ารหัสช้า บน CPU รุ่นใหม่ใช้เวลาประมาณ 5 ถึง 10 เท่าของความยาววิดีโอ",
+  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ไฟล์ ProRes มีขนาดใหญ่มาก (~220 Mbps หรือประมาณ 1 GB ต่อวิดีโอ 40 วินาที)"
 }

@@ -30,7 +30,7 @@
     "crf": 24,
     "pro_res_profile": null,
     "transparent": true,
-    "note": "VP9 encoding is very slow, expect 5-10x real-time on a modern CPU."
+    "note": "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU."
   },
   {
     "id": "mov",

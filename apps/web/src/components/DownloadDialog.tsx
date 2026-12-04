@@ -64,7 +64,9 @@ export function DownloadDialog({
                     />
                     <span className="font-medium">{f.label}</span>
                     {/* Shown here, not on hover: the ProRes size warning is read before the click. */}
-                    {f.note && <span className="text-[11px] text-muted-foreground">{f.note}</span>}
+                    {f.note && (
+                      <span className="text-[11px] text-muted-foreground">{t(f.note)}</span>
+                    )}
                   </label>
                 ))}
               </fieldset>

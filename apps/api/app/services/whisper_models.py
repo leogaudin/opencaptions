@@ -23,7 +23,12 @@ _ID_TO_META: dict[str, tuple[str, str]] = {
     ),
     "base": ("Base", "Very fast, basic accuracy; ~145 MB download."),
     "small.en": ("Small (English-only)", "Fast, decent accuracy; ~480 MB download. English-only."),
-    "small": ("Small", "Fast, decent accuracy; ~480 MB download."),
+    # Measured on a CPU (docs/project/speech-model-benchmarks.md): about the speed of Large v3, and
+    # far less accurate; what it saves is the download.
+    "small": (
+        "Small",
+        "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.",
+    ),
     "medium.en": (
         "Medium (English-only)",
         "Moderate speed, good accuracy; ~1.5 GB download. English-only.",
@@ -55,7 +60,7 @@ _ID_TO_META: dict[str, tuple[str, str]] = {
     ),
     "large-v3-turbo": (
         "Large v3",
-        "Large-v3 accuracy at a fraction of the runtime; ~1.6 GB download.",
+        "The most accurate, in about 100 languages; ~1.6 GB download.",
     ),
     "turbo": ("Turbo (Large v3)", "Alias for large-v3-turbo; ~1.6 GB download."),
 }

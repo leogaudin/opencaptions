@@ -432,5 +432,10 @@
   "And {count} more": "Ve {count} tane daha",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Her kutu, modu örnek renklerle, açık ve koyu üzerinde gösterir. Altyazılarınızın renkleri videonun renkleriyle karışır ve karışımla kaydedilen video SDR olur.",
   "Match case": "Büyük/küçük harf eşleştir",
-  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Kelimelerin söylendiği her yerde, çevresindeki noktalamadan bağımsız olarak. Her yeni kelime, yerini aldığı kelimenin zamanlamasını korur."
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Kelimelerin söylendiği her yerde, çevresindeki noktalamadan bağımsız olarak. Her yeni kelime, yerini aldığı kelimenin zamanlamasını korur.",
+  "About 2.5x faster than Large v3 on a CPU, nearly as accurate; 25 European languages only; ~0.65 GB download.": "CPU'da Large v3'ten yaklaşık 2,5 kat hızlı, neredeyse aynı doğrulukta; yalnızca 25 Avrupa dili; ~0,65 GB indirme.",
+  "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.": "Daha az doğru, daha küçük bir indirme (~480 MB); CPU'da Large v3 ile hemen hemen aynı hızda.",
+  "The most accurate, in about 100 languages; ~1.6 GB download.": "En doğrusu, yaklaşık 100 dilde; ~1,6 GB indirme.",
+  "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 ile kodlama yavaştır: modern bir CPU'da videonun süresinin 5 ila 10 katı sürmesini bekleyin.",
+  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ProRes dosyaları çok büyüktür (~220 Mbps, her 40 saniyelik video için yaklaşık 1 GB)."
 }

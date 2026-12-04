@@ -432,5 +432,10 @@
   "And {count} more": "Et {count} de plus",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Chaque vignette montre le mode sur des couleurs d'exemple, sur du clair et du sombre. Les couleurs de vos sous-titres se mêlent à celles de la vidéo, et une vidéo enregistrée avec une fusion est en SDR.",
   "Match case": "Respecter la casse",
-  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Partout où les mots sont prononcés, quelle que soit la ponctuation autour. Chaque nouveau mot garde le minutage de celui qu'il remplace."
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Partout où les mots sont prononcés, quelle que soit la ponctuation autour. Chaque nouveau mot garde le minutage de celui qu'il remplace.",
+  "About 2.5x faster than Large v3 on a CPU, nearly as accurate; 25 European languages only; ~0.65 GB download.": "Environ 2,5 fois plus rapide que Large v3 sur un processeur, presque aussi précis ; 25 langues européennes seulement ; ~0,65 Go à télécharger.",
+  "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.": "Moins précis, un téléchargement plus léger (~480 Mo) ; sur un processeur, à peu près aussi rapide que Large v3.",
+  "The most accurate, in about 100 languages; ~1.6 GB download.": "Le plus précis, dans une centaine de langues ; ~1,6 Go à télécharger.",
+  "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "Le VP9 est lent à encoder : comptez 5 à 10 fois la durée de la vidéo sur un processeur récent.",
+  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "Les fichiers ProRes sont très lourds (~220 Mbit/s, environ 1 Go pour 40 secondes de vidéo)."
 }

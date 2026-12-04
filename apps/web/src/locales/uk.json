@@ -432,5 +432,10 @@
   "And {count} more": "І ще {count}",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "Кожна плитка показує режим на зразкових кольорах, на світлому й темному. Кольори ваших субтитрів змішуються з кольорами відео, а відео, збережене з накладанням, буде в SDR.",
   "Match case": "З урахуванням регістру",
-  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Скрізь, де звучать ці слова, незалежно від розділових знаків поруч. Кожне нове слово зберігає таймінг того, яке замінює."
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "Скрізь, де звучать ці слова, незалежно від розділових знаків поруч. Кожне нове слово зберігає таймінг того, яке замінює.",
+  "About 2.5x faster than Large v3 on a CPU, nearly as accurate; 25 European languages only; ~0.65 GB download.": "Приблизно в 2,5 раза швидша за Large v3 на процесорі й майже така ж точна; лише 25 європейських мов; ~0,65 ГБ для завантаження.",
+  "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.": "Менш точна, менше завантаження (~480 МБ); на процесорі приблизно така ж швидка, як Large v3.",
+  "The most accurate, in about 100 languages; ~1.6 GB download.": "Найточніша, близько 100 мов; ~1,6 ГБ для завантаження.",
+  "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 кодується повільно: на сучасному процесорі це триває в 5–10 разів довше, ніж саме відео.",
+  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "Файли ProRes дуже великі (~220 Мбіт/с, приблизно 1 ГБ на 40 секунд відео)."
 }

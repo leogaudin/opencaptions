@@ -56,7 +56,7 @@ export function ModelList({
                 )}
               </span>
               {model.note && (
-                <span className="mt-0.5 block text-xs text-muted-foreground">{model.note}</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">{t(model.note)}</span>
               )}
             </span>
             {selected && <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden />}

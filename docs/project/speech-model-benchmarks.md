@@ -1,15 +1,15 @@
 ---
 title: "Speech model benchmarks"
-description: "Which speech models OpenCaptions measured, how they compare on accuracy and speed across 13 languages, and why Whisper Large v3 Turbo is the default with Parakeet as the fast option."
+description: "Which speech models OpenCaptions measured, how they compare on accuracy and speed across 13 languages, and why Parakeet Ultra is the default for its 25 languages, with Whisper Large v3 Turbo for the others."
 sidebar:
   order: 4
 ---
 
 # Speech model benchmarks
 
-The local provider runs Whisper (faster-whisper) and, as an option, Parakeet Ultra (sherpa-onnx). This page
-holds the measurements behind that choice and behind the transcription settings, so the next model is
-judged the same way.
+The local provider runs Parakeet Ultra (sherpa-onnx), the default for its 25 European languages, and Whisper
+(faster-whisper) for every other. This page holds the measurements behind that choice and behind the
+transcription settings, so the next model is judged the same way.
 
 Everything ran on **4 vCPU of an Intel Xeon @ 2.3 GHz (with AMX and AVX512-BF16), no GPU, no Apple
 hardware**: the case for Docker without a GPU. The models are int8 (ONNX Runtime or CTranslate2), except
@@ -246,11 +246,13 @@ made the decoder repeat itself. Measure each model before trusting a build.
   (the router identifies the language and refuses a model that does not cover it). Ultra is within about a point of
   Turbo on the languages measured and about 11 times faster on a CPU; Turbo is the most accurate or level on most
   languages measured, 99 languages, 1.6 GB, and its speed does not depend on the CPU. Whisper: voice filter off,
-  hallucination guard on, beam 5. On a GPU, where Whisper is the fast one, the default is Whisper
-  (`DEFAULT_MODEL`).
-- **Parakeet Ultra is offered as the fast model** for its 25 languages: about 2.6x faster than Turbo (measured with
-  v3, whose speed Ultra matches) and half the memory, and more accurate than v3 was.
-  A recording in another language is refused, and the person chooses Whisper.
+  hallucination guard on, beam 5. On the whole film Ultra's speed (measured with v3, which it matches) was 2.6x
+  Turbo's through the provider, at half the memory. A recording in another language is refused, and the person
+  chooses Whisper.
+- **On a GPU**, where Whisper is the fast one and Parakeet still runs on the CPU, a self-hoster sets
+  `DEFAULT_MODEL=large-v3-turbo`.
+- **Whisper Small stays listed** for its smaller download (0.5 GB against 1.6): on a CPU it is no faster than
+  Turbo (4.8x against 4.7x) and makes 1.3 to 3 times its errors.
 - **Candidate, not wired in:** Omnilingual ASR 1B, for the languages Whisper cannot do.
 - **Not offered:** Qwen3-ASR (above), Cohere Transcribe, Canary 180M and SenseVoice (too inaccurate),
   Moonshine (English only).

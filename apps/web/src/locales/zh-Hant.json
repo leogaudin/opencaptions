@@ -432,5 +432,10 @@
   "And {count} more": "另有 {count} 處",
   "Each tile shows the mode on sample colors, over light and dark. Your captions' colors mix with the video's, and a video saved with a blend is SDR.": "每個縮圖以範例顏色，在明暗之上展示該模式。字幕的顏色會與影片的顏色混合，使用混合模式儲存的影片為 SDR。",
   "Match case": "區分大小寫",
-  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "取代這些字詞出現的每一處，不論前後的標點。每個新字詞保留其所取代字詞的時間。"
+  "Every place the words are said, whatever the punctuation around them. Each new word keeps the timing of the one it replaces.": "取代這些字詞出現的每一處，不論前後的標點。每個新字詞保留其所取代字詞的時間。",
+  "About 2.5x faster than Large v3 on a CPU, nearly as accurate; 25 European languages only; ~0.65 GB download.": "在 CPU 上比 Large v3 快約 2.5 倍，準確度相近；僅支援 25 種歐洲語言；下載約 0.65 GB。",
+  "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.": "準確度較低，下載較小（約 480 MB）；在 CPU 上速度與 Large v3 相近。",
+  "The most accurate, in about 100 languages; ~1.6 GB download.": "最準確，支援約 100 種語言；下載約 1.6 GB。",
+  "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 編碼很慢：在較新的 CPU 上，預計耗時為影片長度的 5 到 10 倍。",
+  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ProRes 檔案非常大（約 220 Mbps，每 40 秒影片約 1 GB）。"
 }

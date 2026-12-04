@@ -28,8 +28,9 @@ Select **Next**.
 The second step has two parts.
 
 **Transcription provider and speech model.** The default, a model on your own machine, needs no
-account and uploads nothing. Pick a model from the list: bigger ones are more accurate and slower.
-If you are not sure, keep the default, or choose **Whisper Small** for a quick try. The other
+account and uploads nothing. Pick a model from the list, where each says how fast and accurate it is
+and how much it downloads. If you are not sure, keep the default: **Parakeet Ultra** is fast and
+accurate in 25 European languages, and for any other language choose **Large v3** (Whisper). The other
 providers send the audio to the OpenAI API, or to another OpenCaptions server of yours, and the page
 says so whenever one of them is selected. See [Transcription](../guides/transcription.md).
 

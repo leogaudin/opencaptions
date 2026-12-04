@@ -31,7 +31,7 @@ See [The iPhone app](./iphone-app.md).
 | Model | Languages | Good for |
 |---|---|---|
 | **Whisper Large v3** | About 100 | The best all-round accuracy. About 1.6 GB on a server, 627 MB on the iPhone. |
-| **Whisper Small** | About 100 | Smaller and faster, less accurate. About 480 MB, and a fine first try. |
+| **Whisper Small** | About 100 | A smaller download, less accurate: about 480 MB on a server, 217 MB on the iPhone. On a server's CPU it is no faster than Large v3. |
 | **Parakeet Ultra** (default on a server) | 25 European languages | Fast: about 2.5 times quicker than Large v3 on a CPU, a little less accurate. About 0.65 GB. |
 | **Apple Speech** | Those iOS offers | The iPhone only, built into iOS 26, with nothing to download. |
 
