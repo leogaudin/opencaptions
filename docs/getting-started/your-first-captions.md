@@ -76,8 +76,8 @@ that caption's edge is pushed along.
 ## 4. Save the result
 
 Select **Download** and choose a format (MP4 with H.264 or H.265, WebM, or ProRes), a size, a frame
-rate and a background: the video itself, or a green screen with only the captions, to key out in your
-video editor. The file is made on your server and kept, so asking for the same thing twice is instant.
+rate and a background: the video itself, or only the captions, on a green screen or with a transparent
+background, for your video editor. The file is made on your server and kept, so asking for the same thing twice is instant.
 
 Subtitle files (**SRT**, **VTT** and **JSON**) come from the separate **Download subtitles** button
 next to it, and need no processing. See [Exporting](../guides/exporting.md).

@@ -40,7 +40,8 @@ optional and makes transcription faster. See the [quick start](./getting-started
 ## Which formats can I export?
 
 A captioned video as MP4, WebM or ProRes, subtitle files as SRT or VTT, a JSON transcript, or only the
-captions on a green screen to key out in your own video editor. See [Exporting](./guides/exporting.md).
+captions, on a green screen or with a transparent background, for your own video editor. See
+[Exporting](./guides/exporting.md).
 
 ## Which speech model should I use?
 

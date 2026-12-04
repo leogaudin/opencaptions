@@ -40,7 +40,7 @@ export const FAQ: readonly { q: string; a: string }[] = [
   {
     q: msg("Which formats can I export?"),
     a: msg(
-      "A captioned video as MP4, WebM or ProRes, subtitle files as SRT or VTT, a JSON transcript, or only the captions on a green screen to key out in your own video editor.",
+      "A captioned video as MP4, WebM or ProRes, subtitle files as SRT or VTT, a JSON transcript, or only the captions, on a green screen or with a transparent background, for your own video editor.",
     ),
   },
   {

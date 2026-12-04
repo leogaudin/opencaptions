@@ -190,7 +190,7 @@ function Facts() {
       icon: Download,
       title: t("Export what you need"),
       body: t(
-        "A captioned MP4, WebM or ProRes video, SRT or VTT subtitle files, or only the captions on a green screen to key out in your video editor.",
+        "A captioned MP4, WebM or ProRes video, SRT or VTT subtitle files, or only the captions, on a green screen or a transparent background, for your video editor.",
       ),
     },
     {

@@ -25,7 +25,7 @@ const FEATURES = [
   "Speech models of your choice: Whisper, Parakeet and Apple Speech",
   "On-device transcription in the iPhone app",
   "A timeline to retime captions and fix words",
-  "Export to MP4, WebM and ProRes video, SRT, VTT and JSON, or captions on a green screen",
+  "Export to MP4, WebM and ProRes video, SRT, VTT and JSON, or captions on a green screen or a transparent background",
   "Self-hosted with Docker Compose",
   "Open source under AGPL-3.0, with no tracking",
 ];

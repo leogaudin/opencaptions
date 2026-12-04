@@ -1,6 +1,6 @@
 # OpenCaptions
 
-> OpenCaptions is free, open-source software (AGPL-3.0) that adds animated, word-by-word captions to videos. It transcribes speech with the model you choose (Whisper, Parakeet or Apple Speech), on an iPhone, iPad or Mac, on your computer, or on your own server, and exports a captioned video (MP4, WebM or ProRes), SRT or VTT subtitle files, or captions on a green screen.
+> OpenCaptions is free, open-source software (AGPL-3.0) that adds animated, word-by-word captions to videos. It transcribes speech with the model you choose (Whisper, Parakeet or Apple Speech), on an iPhone, iPad or Mac, on your computer, or on your own server, and exports a captioned video (MP4, WebM or ProRes), SRT or VTT subtitle files, or the captions alone on a green screen or a transparent background.
 
 Key facts:
 
