@@ -17,12 +17,14 @@ from app.transcription.sherpa import segments_from_words, words_from_tokens
 
 
 class TestRegistry:
-    def test_the_list_is_the_iphones(self) -> None:
-        """Small, Parakeet and Large v3 (the Turbo build), in ascending size, as on the phone."""
+    def test_the_list_is_the_iphones_and_omnilingual(self) -> None:
+        """Small, Parakeet and Large v3 (the Turbo build), in ascending size, as on the phone; then
+        Omnilingual, which the server and the npm package run and the app does not have yet."""
         assert [m.id for m in asr_models.all_models()] == [
             "small",
             "parakeet-ultra",
             "large-v3-turbo",
+            "omnilingual",
         ]
         whisper = [m for m in asr_models.all_models() if m.engine == "faster-whisper"]
         assert all(m.languages is None for m in whisper)
@@ -36,6 +38,12 @@ class TestRegistry:
         assert {"en", "fr", "de", "es", "ru"} <= parakeet.languages
         # What it was not trained on.
         assert not {"ja", "ko", "zh", "tr", "id"} & parakeet.languages
+
+    def test_omnilingual_takes_any_language_and_is_a_ctc_model(self) -> None:
+        omni = asr_models.find("omnilingual")
+        assert omni is not None
+        assert (omni.engine, omni.kind, omni.languages) == ("sherpa-onnx", "omnilingual-ctc", None)
+        assert omni.repo and omni.revision is not None and len(omni.revision) == 40
 
     def test_parakeet_is_fetched_from_a_pinned_commit(self) -> None:
         parakeet = asr_models.find("parakeet-ultra")
@@ -73,6 +81,12 @@ def test_a_model_is_downloaded_at_its_pinned_commit(monkeypatch: pytest.MonkeyPa
 
 
 class TestTokens:
+    def test_a_ctc_models_pieces_last_until_the_next_one_at_most_a_little(self) -> None:
+        """Omnilingual gives only when each piece starts: a piece lasts until the next one does,
+        at most LONGEST_PIECE_S, so a word does not end where its last character starts."""
+        assert sherpa.spans([0.0, 0.06, 0.12, 2.0]) == pytest.approx([0.06, 0.06, 0.3, 0.3])
+        assert sherpa.spans([]) == []
+
     def test_sentencepiece_tokens_become_timed_words(self) -> None:
         words = words_from_tokens(
             [" C", "ute", " little", "."],
@@ -186,6 +200,19 @@ class TestRouter:
             "a.wav", language="de", model="parakeet-ultra"
         )
         assert transcript.language_detection == "manual"
+
+    def test_a_model_for_any_language_has_it_named_and_is_never_refused(
+        self, engines: dict[str, _FakeEngine], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        _identify(monkeypatch, ("ha", 0.8))
+        transcript = router.LocalProvider().transcribe(
+            "a.wav", language="auto", model="omnilingual"
+        )
+        assert engines["sherpa-onnx"].calls == [{"language": "ha", "model": "omnilingual"}]
+        assert (transcript.language, transcript.language_detection) == ("ha", "auto")
+        _identify(monkeypatch, None)
+        router.LocalProvider().transcribe("a.wav", language="auto", model="omnilingual")
+        assert engines["sherpa-onnx"].calls[-1] == {"language": "auto", "model": "omnilingual"}
 
     def test_an_uncovered_language_is_refused_not_redirected(
         self, engines: dict[str, _FakeEngine], monkeypatch: pytest.MonkeyPatch

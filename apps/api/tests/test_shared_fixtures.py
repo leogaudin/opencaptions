@@ -1,7 +1,8 @@
-"""The server's Parakeet mapping is held to the engine's cases.
+"""The server's mapping of a model's pieces is held to the engine's cases.
 
-`sherpa.words_from_tokens` and `sherpa.ends_sentence` mirror the transcript crate's `tokens::words`
-and `text::ends_sentence` (apps/engine/transcript, which the phone and the agent run), and both read
+`sherpa.words_from_tokens`, `sherpa.ends_sentence` and `sherpa.segments_from_words` mirror the
+transcript crate's `tokens::words`, `text::ends_sentence` and `tokens::segments`
+(apps/engine/transcript, which the phone and the agent run), and both read
 apps/engine/testdata/token-words.json: a case added there must pass in both languages.
 """
 
@@ -15,7 +16,12 @@ from typing import Any
 import pytest
 
 from app.models.schemas import Word
-from app.transcription.sherpa import _separate, ends_sentence, words_from_tokens
+from app.transcription.sherpa import (
+    _separate,
+    ends_sentence,
+    segments_from_words,
+    words_from_tokens,
+)
 
 _FIXTURE = json.loads(
     (Path(__file__).resolve().parents[2] / "engine" / "testdata" / "token-words.json").read_text()
@@ -44,3 +50,16 @@ def test_tokens_make_the_words_the_shared_cases_say(case: dict[str, Any]) -> Non
 @pytest.mark.parametrize("case", _FIXTURE["sentence_ends"], ids=lambda c: c["text"])
 def test_a_sentence_ends_where_the_shared_cases_say(case: dict[str, Any]) -> None:
     assert ends_sentence(case["text"]) is case["ends"]
+
+
+@pytest.mark.parametrize("case", _FIXTURE["pause_segments"], ids=lambda c: c["name"])
+def test_segments_end_where_the_shared_cases_say(case: dict[str, Any]) -> None:
+    tokens = case["tokens"]
+    made = words_from_tokens(
+        [t["text"] for t in tokens],
+        [t["start"] for t in tokens],
+        [t["end"] - t["start"] for t in tokens],
+        [math.log(t["confidence"]) for t in tokens],
+    )
+    words = [Word(text=text, start=s, end=e, confidence=c) for text, s, e, c in made]
+    assert [seg.text for seg in segments_from_words(words)] == case["segments"]

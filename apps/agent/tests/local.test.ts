@@ -13,7 +13,14 @@ import type { SaveOptions } from "../src/captions.ts";
 import { Scene, type Word } from "../src/engine.ts";
 import { geometry, localCaptioner } from "../src/local/index.ts";
 import { probe } from "../src/local/media.ts";
-import { decodeWindow, MODEL, windows } from "../src/local/transcribe.ts";
+import {
+  chooseModel,
+  decodeWindow,
+  MODEL,
+  OMNILINGUAL,
+  spans,
+  windows,
+} from "../src/local/transcribe.ts";
 import { LOOKS, type Look } from "../src/looks.ts";
 
 const CLIP = new URL("../../web/tests/e2e/fixtures/blank-4s.webm", import.meta.url);
@@ -23,6 +30,33 @@ test("Parakeet's languages are the shared list the server and the app hold too",
   const shared = new URL("../../engine/testdata/parakeet-languages.json", import.meta.url);
   const languages = JSON.parse(await readFile(shared, "utf8")) as string[];
   assert.deepEqual([...MODEL.languages].sort(), [...languages].sort());
+});
+
+test("a language Parakeet does not cover goes to Omnilingual, unless Parakeet was named", () => {
+  assert.equal(chooseModel(undefined, "auto"), MODEL);
+  assert.equal(chooseModel(undefined, "fr"), MODEL);
+  assert.equal(chooseModel(undefined, "ha"), OMNILINGUAL);
+  assert.equal(chooseModel("omnilingual", "fr"), OMNILINGUAL);
+  assert.throws(() => chooseModel("parakeet-ultra", "ja"), /covers 25 European languages/);
+  assert.throws(() => chooseModel("large-v3-turbo", "en"), /OPENCAPTIONS_URL/);
+});
+
+test("Omnilingual is the server's, at the same pinned commit", async () => {
+  const models = await readFile(
+    new URL("../../api/app/services/asr_models.py", import.meta.url),
+    "utf8",
+  );
+  assert.ok(models.includes(`repo="${OMNILINGUAL.repo}"`));
+  assert.ok(models.includes(`revision="${OMNILINGUAL.revision}"`));
+});
+
+test("a CTC model's pieces last until the next one starts, at most 0.3 s, as on the server", () => {
+  const got = spans([0, 0.06, 0.12, 2]);
+  assert.deepEqual(
+    got.map((d) => Math.round(d * 100) / 100),
+    [0.06, 0.06, 0.3, 0.3],
+  );
+  assert.deepEqual(spans([]), []);
 });
 
 test("windows are the shared cases, as the server cuts them", async () => {

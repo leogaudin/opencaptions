@@ -29,7 +29,8 @@ thing a server fetches on its own is a font or a model it does not have yet:
 ## Which languages does it support?
 
 Whisper transcribes about 100 languages, Parakeet 25 European ones, and Apple Speech covers the languages
-iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the
+iOS offers. On a server and in the `opencaptions` package, Omnilingual ASR takes the languages Whisper
+transcribes poorly, such as Hausa, Yoruba or Amharic, out of about 1,600. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the
 interface is available in 19 languages, on the web and in the app. See [Transcription](./guides/transcription.md).
 
 ## How do I host it myself?

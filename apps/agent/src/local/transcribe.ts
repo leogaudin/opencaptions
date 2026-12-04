@@ -1,6 +1,7 @@
 /**
  * Transcription on this computer: Parakeet Ultra, the server's own default model and the same
- * pinned files, run by sherpa-onnx. The audio is cut into windows as the server cuts it
+ * pinned files, run by sherpa-onnx, and for a language it does not cover, Omnilingual ASR, as the
+ * server runs it too. The audio is cut into windows as the server cuts it
  * (`apps/api/app/transcription/chunking.py`), and the model's pieces are made into words and
  * segments by the transcript crate (`apps/engine/transcript`), as on the iPhone; the server's
  * `sherpa.py` mirrors it.
@@ -30,8 +31,18 @@ const QUIET_DB = -55;
 const MIN_RETRY_S = 4;
 const WINDOW_S = 20;
 
-/** The model, as `apps/api/app/services/asr_models.py` pins it. */
-export const MODEL = {
+/** A speech model run here: its files, pinned as `apps/api/app/services/asr_models.py` pins them. */
+interface LocalModel {
+  id: string;
+  repo: string;
+  revision: string;
+  files: string[];
+  /** The languages it transcribes; every language when there is no list. */
+  languages?: Set<string>;
+}
+
+/** Parakeet Ultra: fast and accurate, for 25 European languages. */
+export const MODEL: LocalModel & { languages: Set<string> } = {
   id: "parakeet-ultra",
   repo: "leogaudin/sherpa-onnx-nemo-parakeet-ultra-int8",
   revision: "f7bc472677ff70be95cdb0ef9df509fee6f5ec0b",
@@ -40,6 +51,34 @@ export const MODEL = {
     "bg hr cs da nl en et fi fr de el hu it lv lt mt pl pt ro ru sk sl es sv uk".split(" "),
   ),
 };
+
+/**
+ * Meta's Omnilingual ASR (CTC, 1,600+ languages), for a language Parakeet does not cover: far
+ * better than Whisper on the languages Whisper does badly, about twice its errors on the others, so
+ * Whisper on a server is the better choice where there is one. It writes lowercase, no punctuation.
+ */
+export const OMNILINGUAL: LocalModel = {
+  id: "omnilingual",
+  repo: "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
+  revision: "5243e02858d1428b8fbeeb5f7f1cc6fccf4d9433",
+  files: ["model.int8.onnx", "tokens.txt"],
+};
+
+/** The longest a CTC model's piece is taken to last (the server's `sherpa.LONGEST_PIECE_S`). */
+const LONGEST_PIECE_S = 0.3;
+
+/**
+ * How long each piece lasts when the model gives only when each starts (a CTC model): until the
+ * next one starts, at most LONGEST_PIECE_S; the last one that long. The server's `sherpa.spans`.
+ */
+export function spans(starts: number[]): number[] {
+  return starts.map((start, i) => {
+    const after = starts[i + 1];
+    return after === undefined
+      ? LONGEST_PIECE_S
+      : Math.max(0, Math.min(after - start, LONGEST_PIECE_S));
+  });
+}
 
 /** The level of every 50 ms frame, in dBFS. */
 function frameLevels(samples: Float32Array): Float64Array {
@@ -110,13 +149,13 @@ export async function decodeWindow(
 }
 
 /** The model's files in the cache, fetched once with progress. Returns the folder. */
-async function modelFolder(progress: Progress): Promise<string> {
-  const folder = join(cacheDir(), "models", MODEL.id, MODEL.revision);
+async function modelFolder(model: LocalModel, progress: Progress): Promise<string> {
+  const folder = join(cacheDir(), "models", model.id, model.revision);
   await mkdir(folder, { recursive: true });
-  for (const [i, file] of MODEL.files.entries()) {
+  for (const [i, file] of model.files.entries()) {
     const path = join(folder, file);
     if (await stat(path).catch(() => undefined)) continue;
-    const url = `https://huggingface.co/${MODEL.repo}/resolve/${MODEL.revision}/${file}`;
+    const url = `https://huggingface.co/${model.repo}/resolve/${model.revision}/${file}`;
     const response = await fetch(url);
     if (!response.ok || !response.body) {
       throw new OpenCaptionsError(`Could not download the speech model (${response.status}).`);
@@ -128,7 +167,7 @@ async function modelFolder(progress: Progress): Promise<string> {
       got += chunk.length;
       if (size) {
         progress(
-          (i + got / size) / MODEL.files.length,
+          (i + got / size) / model.files.length,
           `Downloading the speech model, once (${Math.round(got / 1e6)} of ${Math.round(size / 1e6)} MB)`,
         );
       }
@@ -147,8 +186,9 @@ async function modelFolder(progress: Progress): Promise<string> {
 interface SherpaResult {
   tokens: string[];
   timestamps: number[];
-  durations: number[];
-  ys_log_probs: number[];
+  /** A transducer's; a CTC model gives none. */
+  durations?: number[];
+  ys_log_probs?: number[];
 }
 
 interface Recognizer {
@@ -159,7 +199,7 @@ interface Recognizer {
   getResult(stream: unknown): SherpaResult;
 }
 
-function recognizer(folder: string): Recognizer {
+function recognizer(model: LocalModel, folder: string): Recognizer {
   let sherpa: { OfflineRecognizer: new (config: unknown) => Recognizer };
   try {
     sherpa = createRequire(import.meta.url)("sherpa-onnx-node");
@@ -170,19 +210,49 @@ function recognizer(folder: string): Recognizer {
         "package, or set OPENCAPTIONS_URL and OPENCAPTIONS_KEY to transcribe on an OpenCaptions server.",
     );
   }
+  const files =
+    model === OMNILINGUAL
+      ? { omnilingual: { model: join(folder, "model.int8.onnx") } }
+      : {
+          transducer: {
+            encoder: join(folder, "encoder.int8.onnx"),
+            decoder: join(folder, "decoder.int8.onnx"),
+            joiner: join(folder, "joiner.int8.onnx"),
+          },
+          modelType: "nemo_transducer",
+        };
   return new sherpa.OfflineRecognizer({
     featConfig: { sampleRate: SAMPLE_RATE, featureDim: 80 },
     modelConfig: {
-      transducer: {
-        encoder: join(folder, "encoder.int8.onnx"),
-        decoder: join(folder, "decoder.int8.onnx"),
-        joiner: join(folder, "joiner.int8.onnx"),
-      },
+      ...files,
       tokens: join(folder, "tokens.txt"),
-      modelType: "nemo_transducer",
       numThreads: availableParallelism(),
     },
   });
+}
+
+/**
+ * The model for a request: the one named, if it runs here; else Parakeet, unless the language is
+ * one it does not cover, which Omnilingual transcribes.
+ */
+export function chooseModel(named: string | undefined, language: string): LocalModel {
+  if (named === OMNILINGUAL.id) return OMNILINGUAL;
+  if (named && named !== MODEL.id) {
+    throw new OpenCaptionsError(
+      `Without a server, the speech models are ${MODEL.id} and ${OMNILINGUAL.id}. For ${named}, ` +
+        "set OPENCAPTIONS_URL and OPENCAPTIONS_KEY to use an OpenCaptions server.",
+    );
+  }
+  if (language !== "auto" && !MODEL.languages.has(language)) {
+    if (named === MODEL.id) {
+      throw new OpenCaptionsError(
+        `${MODEL.id} does not transcribe ${language}: it covers 25 European languages. Leave the ` +
+          `model out to use ${OMNILINGUAL.id}, or use an OpenCaptions server with Whisper.`,
+      );
+    }
+    return OMNILINGUAL;
+  }
+  return MODEL;
 }
 
 export async function transcribe(
@@ -190,33 +260,24 @@ export async function transcribe(
   request: { language?: string; model?: string },
   progress: Progress,
 ): Promise<Transcript> {
-  if (request.model && request.model !== MODEL.id) {
-    throw new OpenCaptionsError(
-      `Without a server, the speech model is ${MODEL.id}. For ${request.model}, set ` +
-        "OPENCAPTIONS_URL and OPENCAPTIONS_KEY to use an OpenCaptions server.",
-    );
-  }
   const language = request.language ?? "auto";
-  if (language !== "auto" && !MODEL.languages.has(language)) {
-    throw new OpenCaptionsError(
-      `${MODEL.id} does not transcribe ${language}: it covers 25 European languages. Use an ` +
-        "OpenCaptions server with a Whisper model for this one.",
-    );
-  }
-  const folder = await modelFolder(progress);
+  const chosen = chooseModel(request.model, language);
+  const folder = await modelFolder(chosen, progress);
   progress(0, "Reading the sound");
   const samples = await audioSamples(source);
-  const model = recognizer(folder);
+  const model = recognizer(chosen, folder);
   const decode = (window: Float32Array): Promise<Word[]> => {
     const stream = model.createStream();
     stream.acceptWaveform({ sampleRate: SAMPLE_RATE, samples: window });
     model.decode(stream);
     const r = model.getResult(stream);
+    // A CTC model (Omnilingual) gives no durations: a piece then lasts until the next starts.
+    const durations = r.durations?.length ? r.durations : spans(r.timestamps);
     return wordsFromTokens(
       r.tokens.map((text, i) => {
         const start = r.timestamps[i] ?? 0;
-        const end = start + (r.durations[i] ?? 0);
-        return { text, start, end, confidence: Math.exp(r.ys_log_probs[i] ?? 0) };
+        const end = start + (durations[i] ?? 0);
+        return { text, start, end, confidence: Math.exp(r.ys_log_probs?.[i] ?? 0) };
       }),
     );
   };

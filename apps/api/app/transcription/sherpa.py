@@ -94,13 +94,41 @@ def words_from_tokens(
     return out
 
 
+# The pause that ends a segment when the words have no sentence ends (the crate's `tokens::PAUSE_S`).
+PAUSE_S = 0.8
+
+
+# The longest a piece of a CTC model is taken to last: a pause after it is not part of it.
+LONGEST_PIECE_S = 0.3
+
+
+def spans(starts: list[float]) -> list[float]:
+    """How long each piece lasts when the model gives only when each starts (a CTC model): until the
+    next one starts, at most LONGEST_PIECE_S; the last one that long. A word then ends where its last
+    character does, instead of where that character starts. The npm package's `spans` is the same."""
+    following: list[float | None] = [*starts[1:], None] if starts else []
+    return [
+        LONGEST_PIECE_S if after is None else max(0.0, min(after - start, LONGEST_PIECE_S))
+        for start, after in zip(starts, following, strict=True)
+    ]
+
+
 def segments_from_words(words: list[Word]) -> list[TranscriptSegment]:
-    """Segments that end at a sentence's end; the rest of the words form the last one."""
+    """Segments that end at a sentence's end; the rest of the words form the last one. A model that
+    writes no punctuation (Omnilingual ASR) leaves no sentence ends: its segments end where the next
+    word starts PAUSE_S or more after one ends. The transcript crate's `tokens::segments` is the same
+    rule, held to apps/engine/testdata/token-words.json."""
+    punctuated = any(ends_sentence(w.text) for w in words)
     segments: list[TranscriptSegment] = []
     current: list[Word] = []
-    for word in words:
+    for index, word in enumerate(words):
         current.append(word)
-        if ends_sentence(word.text):
+        following = words[index + 1] if index + 1 < len(words) else None
+        if (
+            ends_sentence(word.text)
+            if punctuated
+            else following is not None and following.start - word.end >= PAUSE_S
+        ):
             segments.append(segment_of(current))
             current = []
     if current:
@@ -162,14 +190,21 @@ class SherpaEngine(TranscriptionProvider):
 
             folder = _snapshot(info, local_only=False)
             logger.info("Loading %s (sherpa-onnx, %d threads)", info.id, threads())
-            self._recognizer = sherpa_onnx.OfflineRecognizer.from_transducer(
-                encoder=f"{folder}/encoder.int8.onnx",
-                decoder=f"{folder}/decoder.int8.onnx",
-                joiner=f"{folder}/joiner.int8.onnx",
-                tokens=f"{folder}/tokens.txt",
-                model_type="nemo_transducer",
-                num_threads=threads(),
-            )
+            if info.kind == "omnilingual-ctc":
+                self._recognizer = sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(
+                    model=f"{folder}/model.int8.onnx",
+                    tokens=f"{folder}/tokens.txt",
+                    num_threads=threads(),
+                )
+            else:
+                self._recognizer = sherpa_onnx.OfflineRecognizer.from_transducer(
+                    encoder=f"{folder}/encoder.int8.onnx",
+                    decoder=f"{folder}/decoder.int8.onnx",
+                    joiner=f"{folder}/joiner.int8.onnx",
+                    tokens=f"{folder}/tokens.txt",
+                    model_type="nemo_transducer",
+                    num_threads=threads(),
+                )
             self._model_id = info.id
             return self._recognizer
 
@@ -181,12 +216,9 @@ class SherpaEngine(TranscriptionProvider):
         stream.accept_waveform(SAMPLE_RATE, window)
         recognizer.decode_stream(stream)
         result = stream.result
-        return words_from_tokens(
-            list(result.tokens),
-            list(result.timestamps),
-            list(result.durations),
-            list(result.ys_log_probs),
-        )
+        starts = list(result.timestamps)
+        durations = list(result.durations) or spans(starts)
+        return words_from_tokens(list(result.tokens), starts, durations, list(result.ys_log_probs))
 
     def transcribe(
         self,

@@ -86,7 +86,8 @@ const TOOLS: Tool[] = [
           type: "string",
           description:
             "A speech model id the server offers; its default if left out. Without a server, " +
-            "parakeet-ultra only",
+            "parakeet-ultra (25 European languages), or omnilingual, which is used for any other " +
+            "language given",
         },
         transcript: {
           type: "string",

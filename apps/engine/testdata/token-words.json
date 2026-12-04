@@ -1,5 +1,5 @@
 {
-  "comment": "Tokens (a transducer model's SentencePiece pieces) and the words they make, with the overlap between neighbours removed, and which words end a sentence (where a segment ends). The engine (tokens.rs) and the server's mirror (sherpa.py) both pass these; times and confidences agree to 1e-4.",
+  "comment": "Tokens (a transducer model's SentencePiece pieces) and the words they make, with the overlap between neighbours removed, and which words end a sentence (where a segment ends). The engine (tokens.rs) and the server's mirror (sherpa.py) both pass these; times and confidences agree to 1e-4. Under pause_segments: words (as tokens) and the segments they make, which end at sentence ends, or, when no word ends a sentence (a model that writes no punctuation), where the next word starts 0.8 s or more after one ends.",
   "cases": [
     {
       "name": "pieces join at a leading space",
@@ -352,6 +352,61 @@
       "name": "nothing in, nothing out",
       "tokens": [],
       "words": []
+    },
+    {
+      "name": "characters between space tokens (Omnilingual ASR's CTC output) make words",
+      "tokens": [
+        {
+          "text": "h",
+          "start": 0.0,
+          "end": 0.06,
+          "confidence": 1.0
+        },
+        {
+          "text": "i",
+          "start": 0.06,
+          "end": 0.12,
+          "confidence": 1.0
+        },
+        {
+          "text": " ",
+          "start": 0.12,
+          "end": 0.3,
+          "confidence": 1.0
+        },
+        {
+          "text": "y",
+          "start": 0.3,
+          "end": 0.36,
+          "confidence": 1.0
+        },
+        {
+          "text": "o",
+          "start": 0.36,
+          "end": 0.42,
+          "confidence": 1.0
+        },
+        {
+          "text": "u",
+          "start": 0.42,
+          "end": 0.5,
+          "confidence": 1.0
+        }
+      ],
+      "words": [
+        {
+          "text": "hi",
+          "start": 0.0,
+          "end": 0.12,
+          "confidence": 1.0
+        },
+        {
+          "text": "you",
+          "start": 0.3,
+          "end": 0.5,
+          "confidence": 1.0
+        }
+      ]
     }
   ],
   "sentence_ends": [
@@ -394,6 +449,124 @@
     {
       "text": "3.5",
       "ends": false
+    }
+  ],
+  "pause_segments": [
+    {
+      "name": "no punctuation: a pause of 0.8 s or more ends a segment (here 0.9 s; 0.4 s does not)",
+      "tokens": [
+        {
+          "text": " so",
+          "start": 0.0,
+          "end": 0.2,
+          "confidence": 1.0
+        },
+        {
+          "text": " we",
+          "start": 0.25,
+          "end": 0.4,
+          "confidence": 1.0
+        },
+        {
+          "text": " went",
+          "start": 0.45,
+          "end": 0.7,
+          "confidence": 1.0
+        },
+        {
+          "text": " home",
+          "start": 0.75,
+          "end": 1.0,
+          "confidence": 1.0
+        },
+        {
+          "text": " then",
+          "start": 1.9,
+          "end": 2.0,
+          "confidence": 1.0
+        },
+        {
+          "text": " it",
+          "start": 2.05,
+          "end": 2.2,
+          "confidence": 1.0
+        },
+        {
+          "text": " rained",
+          "start": 2.6,
+          "end": 3.0,
+          "confidence": 1.0
+        },
+        {
+          "text": " hard",
+          "start": 3.05,
+          "end": 3.3,
+          "confidence": 1.0
+        }
+      ],
+      "segments": [
+        "so we went home",
+        "then it rained hard"
+      ]
+    },
+    {
+      "name": "punctuated: a pause inside a sentence does not end it",
+      "tokens": [
+        {
+          "text": " Hi",
+          "start": 0.0,
+          "end": 0.3,
+          "confidence": 1.0
+        },
+        {
+          "text": " there",
+          "start": 0.35,
+          "end": 0.7,
+          "confidence": 1.0
+        },
+        {
+          "text": " friend.",
+          "start": 2.0,
+          "end": 2.4,
+          "confidence": 1.0
+        },
+        {
+          "text": " Bye",
+          "start": 2.5,
+          "end": 2.8,
+          "confidence": 1.0
+        }
+      ],
+      "segments": [
+        "Hi there friend.",
+        "Bye"
+      ]
+    },
+    {
+      "name": "no punctuation and no pause: one segment",
+      "tokens": [
+        {
+          "text": " a",
+          "start": 0.0,
+          "end": 0.1,
+          "confidence": 1.0
+        },
+        {
+          "text": " b",
+          "start": 0.2,
+          "end": 0.3,
+          "confidence": 1.0
+        },
+        {
+          "text": " c",
+          "start": 0.4,
+          "end": 0.5,
+          "confidence": 1.0
+        }
+      ],
+      "segments": [
+        "a b c"
+      ]
     }
   ]
 }

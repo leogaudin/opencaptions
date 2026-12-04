@@ -437,5 +437,6 @@
   "Less accurate, a smaller download (~480 MB); on a CPU, about as fast as Large v3.": "แม่นยำน้อยกว่า ดาวน์โหลดเล็กกว่า (~480 MB) บน CPU เร็วพอ ๆ กับ Large v3",
   "The most accurate, in about 100 languages; ~1.6 GB download.": "แม่นยำที่สุด รองรับประมาณ 100 ภาษา ดาวน์โหลด ~1.6 GB",
   "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 เข้ารหัสช้า บน CPU รุ่นใหม่ใช้เวลาประมาณ 5 ถึง 10 เท่าของความยาววิดีโอ",
-  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ไฟล์ ProRes มีขนาดใหญ่มาก (~220 Mbps หรือประมาณ 1 GB ต่อวิดีโอ 40 วินาที)"
+  "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ไฟล์ ProRes มีขนาดใหญ่มาก (~220 Mbps หรือประมาณ 1 GB ต่อวิดีโอ 40 วินาที)",
+  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "สำหรับภาษาที่ Whisper ถอดเสียงได้ไม่ดี เช่น ภาษาเฮาซา โยรูบา หรืออัมฮาริก: ประมาณ 1,600 ภาษา เป็นตัวพิมพ์เล็กและไม่มีเครื่องหมายวรรคตอน ดาวน์โหลด ~1 GB"
 }

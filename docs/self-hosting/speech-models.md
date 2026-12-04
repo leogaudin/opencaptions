@@ -16,7 +16,11 @@ The default provider, `local`, runs a speech model on the machine the stack is o
 Two engines run the models:
 
 - **faster-whisper** (on the CPU, or on an NVIDIA GPU) runs every Whisper size.
-- **sherpa-onnx** (on the CPU) runs the other models. Parakeet Ultra (NVIDIA's Parakeet v3 trained further by Moondream), for 25 European languages, is the first.
+- **sherpa-onnx** (on the CPU) runs the other models: Parakeet Ultra (NVIDIA's Parakeet v3 trained further by
+  Moondream), for 25 European languages, and Omnilingual ASR (Meta's, about 1,600 languages), for the languages
+  Whisper transcribes poorly, such as Hausa, Yoruba or Amharic. Omnilingual writes lowercase with no punctuation,
+  so its captions are cut at pauses, and on the languages Whisper does well it makes about twice Whisper's
+  errors: it is the model for the others, not a default. The iPhone app does not have it yet.
 
 A model is downloaded the first time someone uses it, from Hugging Face, into the `models` folder next to
 the compose file, and it is kept there. To get it ready ahead of time, run one short transcription with it.
@@ -28,7 +32,7 @@ runs on the CPU.
 A transcription worker loads the model, does one job, and exits. A model therefore never stays in memory
 after its job, and an idle stack uses none of it. The price is a model load per job. If a model is
 too big for the machine's memory, pick a smaller one: Whisper Small needs about 1.1 GB, Large v3
-about 2.2 GB on top of the rest of the stack, and Parakeet about 1.2 GB. Those
+about 2.2 GB on top of the rest of the stack, Parakeet about 1.2 GB, and Omnilingual about 1.8 GB. Those
 figures come from the [benchmarks](../project/speech-model-benchmarks.md#speed-and-memory-cpu).
 
 Whether a model runs on the GPU is `WHISPER_DEVICE` (`auto` by default); see [GPU acceleration](./gpu.md).

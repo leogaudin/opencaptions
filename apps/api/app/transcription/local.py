@@ -7,6 +7,8 @@ A model is looked up in `asr_models`; an id nothing lists goes to faster-whisper
 always has. A model that covers only some languages is never handed audio in another: the
 language is identified first when it was not given, and a recording the model cannot
 transcribe is refused, saying which language it is: the person chooses a model that covers it.
+A sherpa-onnx model that takes any language (Omnilingual) has it identified too, only to name
+the transcript's language, which it cannot tell itself.
 """
 
 from __future__ import annotations
@@ -72,7 +74,8 @@ class LocalProvider(TranscriptionProvider):
     ) -> Transcript:
         model = model or settings.default_model
         info = asr_models.find(model)
-        if info is None or info.languages is None:
+        # Whisper names the language itself; a sherpa-onnx model has it named first.
+        if info is None or info.engine == "faster-whisper":
             return self._engine(model).transcribe(
                 audio_path, language=language, model=model, on_progress=on_progress
             )
@@ -83,7 +86,8 @@ class LocalProvider(TranscriptionProvider):
             found = language_id.detect(read_wav(audio_path), model_dir())
             spoken = found[0] if found else ""
         # A language nobody could name is the model's to try; one it is known not to cover is not.
-        if spoken and spoken not in info.languages:
+        # A model that takes any language (Omnilingual) is never refused: the name is the transcript's.
+        if info.languages is not None and spoken and spoken not in info.languages:
             raise LanguageNotCoveredError(
                 f"{info.label} does not cover this language ({spoken}). Choose another model."
             )

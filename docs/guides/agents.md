@@ -24,6 +24,10 @@ so they look the same.
 
 The first caption downloads the speech model, Parakeet Ultra, about 700 MB, into `~/.cache/opencaptions`
 (`OPENCAPTIONS_CACHE` moves it). On a recent laptop it transcribes about ten times faster than real time.
+It covers 25 European languages; for a language you name that it does not cover, such as Hausa or Japanese,
+the package uses Omnilingual ASR instead (about 1 GB, downloaded the first time): it takes about 1,600
+languages and is far better than Whisper on the ones Whisper does badly, but makes about twice Whisper's errors
+on the others, and writes lowercase with no punctuation.
 
 The package looks for FFmpeg on the `PATH`, and on a Mac in Homebrew's folders too, because an app such as
 Claude Desktop starts it with a shorter `PATH` than your terminal has. If yours is somewhere else, set
@@ -31,9 +35,9 @@ Claude Desktop starts it with a shorter `PATH` than your terminal has. If yours 
 
 ### On your OpenCaptions server instead
 
-On the computer the speech model covers 25 European languages, on the processor. Your
-[OpenCaptions server](../getting-started/quick-start.md) adds every language, the Whisper models, a GPU, and
-the web editor to finish a video by hand. Create an API key on its **Account** page
+On the computer the speech models run on the processor, and outside Parakeet's 25 languages Omnilingual is the
+less accurate choice. Your [OpenCaptions server](../getting-started/quick-start.md) adds the Whisper models, a
+GPU, and the web editor to finish a video by hand. Create an API key on its **Account** page
 ([API keys](../self-hosting/accounts.md#api-keys)) and set it:
 
 | Variable | What it is |

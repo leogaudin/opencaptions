@@ -22,7 +22,8 @@ Options for caption:
   --look <name>            a built-in look (default: Purple Punch)
   --style <json>           style settings over the look, e.g. '{"position_y":0.7}'
   --language <code>        ISO 639-1, or auto (default)
-  --model <id>             a speech model the server offers (without one: parakeet-ultra)
+  --model <id>             a speech model the server offers (without one: parakeet-ultra, or
+                           omnilingual for a language it does not cover)
   --transcript <file>      use these captions instead of transcribing: an SRT or WebVTT file, or
                            the API's Transcript JSON
   --format <id>            mp4 (default), mp4-hevc, webm or mov

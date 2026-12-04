@@ -1,5 +1,6 @@
-//! A transducer model's output made into a transcript: Parakeet's SentencePiece pieces, each timed,
-//! joined into words, and the words into segments that end at a sentence's end. The phone and the
+//! A speech model's output made into a transcript: its pieces (Parakeet's SentencePiece pieces, or
+//! Omnilingual's characters between space tokens), each timed, joined into words, and the words into
+//! segments that end at a sentence's end, or at a pause when the model writes no punctuation. The phone and the
 //! agent run this; the server's `sherpa.py` mirrors it, and both are held to
 //! `apps/engine/testdata/token-words.json`.
 
@@ -77,15 +78,28 @@ pub fn words(tokens: &[Token]) -> Vec<Word> {
     words
 }
 
+/// The pause that ends a segment when the words have no sentence ends to end it at.
+pub const PAUSE_S: f32 = 0.8;
+
 /// Words made into segments, numbered from 1, each ending at a sentence's end
-/// (`text::ends_sentence`), the words after the last one forming the last. Every word first ends
-/// no later than the next begins: windows decoded apart can overlap by a piece.
+/// (`text::ends_sentence`), the words after the last one forming the last. A model that writes no
+/// punctuation (Omnilingual ASR) leaves no sentence ends at all: then a segment ends where the next
+/// word starts `PAUSE_S` or more after one ends. Every word first ends no later than the next
+/// begins: windows decoded apart can overlap by a piece.
 pub fn segments(mut words: Vec<Word>) -> Vec<Segment> {
     separate(&mut words);
+    let punctuated = words.iter().any(ends_sentence);
+    let next_starts: Vec<Option<f32>> = (0..words.len())
+        .map(|i| words.get(i + 1).map(|w| w.start))
+        .collect();
     let mut segments = vec![];
     let mut current = vec![];
-    for word in words {
-        let ends = ends_sentence(&word);
+    for (word, next) in words.into_iter().zip(next_starts) {
+        let ends = if punctuated {
+            ends_sentence(&word)
+        } else {
+            next.is_some_and(|start| start - word.end >= PAUSE_S)
+        };
         current.push(word);
         if ends {
             let id = (segments.len() + 1).to_string();
@@ -177,6 +191,24 @@ mod tests {
             (segs[1].rest["start"].as_f64(), segs[1].words[0].end),
             (Some(0.5), 0.8)
         );
+    }
+
+    #[test]
+    fn the_shared_cases_of_pauses_and_segments_hold() {
+        for case in fixture()["pause_segments"].as_array().unwrap() {
+            let tokens: Vec<Token> = serde_json::from_value(case["tokens"].clone()).unwrap();
+            let made: Vec<_> = segments(words(&tokens))
+                .iter()
+                .map(|s| s.rest["text"].as_str().unwrap().to_string())
+                .collect();
+            let want: Vec<_> = case["segments"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|s| s.as_str().unwrap())
+                .collect();
+            assert_eq!(made, want, "{}", case["name"]);
+        }
     }
 
     #[test]

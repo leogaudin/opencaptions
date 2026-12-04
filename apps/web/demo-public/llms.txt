@@ -9,7 +9,7 @@ Key facts:
 - For Claude Code, Cursor and other MCP clients, and scripts: the `opencaptions` npm package, an MCP server (`npx -y opencaptions mcp`; on a Mac, Claude Desktop installs it from one file) and a command line (`npx opencaptions caption reel.mp4 --look Bold`). It needs Node.js and FFmpeg, and runs on the computer with no server and no account, or against your own server with an API key: https://docs.opencaptions.app/guides/agents/
 - No tracking and no analytics. Videos stay on the device or on your own server unless you choose another transcription provider.
 - One Rust engine draws the captions in the browser (WebAssembly), on the server, on the iPhone and in the npm package, so the preview is the export.
-- Speech models: Whisper covers about 100 spoken languages, Parakeet is fast in 25 European languages, and Apple Speech is built into iOS. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts; the interface is available in 13 languages.
+- Speech models: Whisper covers about 100 spoken languages, Parakeet is fast in 25 European languages, Omnilingual ASR takes about 1,600 (for the ones Whisper transcribes poorly, such as Hausa or Amharic; on a server and in the npm package), and Apple Speech is built into iOS. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts; the interface is available in 13 languages.
 - The iPhone app is free to use, with an optional one-time Pro purchase and no subscription.
 
 ## Docs

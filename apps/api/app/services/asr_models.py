@@ -13,6 +13,8 @@ from typing import Literal
 from app.services.whisper_models import WHISPER_MODELS
 
 Engine = Literal["faster-whisper", "sherpa-onnx"]
+# What a sherpa-onnx model is, which says how it is loaded and what its output holds.
+Kind = Literal["nemo-transducer", "omnilingual-ctc"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,6 +31,9 @@ class AsrModelInfo:
     repo: str | None = None
     # The commit of that repository to fetch: a repository's latest files can change under us.
     revision: str | None = None
+    # A sherpa-onnx model's architecture: a transducer gives each piece a duration and a probability,
+    # a CTC model (Omnilingual) only a time, and writes no punctuation.
+    kind: Kind | None = None
 
     @property
     def language_codes(self) -> list[str] | None:
@@ -53,17 +58,36 @@ _SHERPA_MODELS: tuple[AsrModelInfo, ...] = (
         languages=_PARAKEET_LANGUAGES,
         repo="leogaudin/sherpa-onnx-nemo-parakeet-ultra-int8",
         revision="f7bc472677ff70be95cdb0ef9df509fee6f5ec0b",
+        kind="nemo-transducer",
+    ),
+    # Meta's Omnilingual ASR (CTC, 1,600+ languages, Apache 2.0), the 1B as k2-fsa exports it for
+    # sherpa-onnx (int8). For the languages Whisper does badly: on Hausa it makes 23% errors against
+    # Whisper's 99%, but on the languages Whisper does well about twice Whisper's (see
+    # docs/project/speech-model-benchmarks.md). It needs no language, and writes lowercase with no
+    # punctuation, so its segments end at pauses.
+    AsrModelInfo(
+        id="omnilingual",
+        label="Omnilingual ASR",
+        note=(
+            "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about "
+            "1,600 languages, in lowercase without punctuation; ~1 GB download."
+        ),
+        engine="sherpa-onnx",
+        repo="csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
+        revision="5243e02858d1428b8fbeeb5f7f1cc6fccf4d9433",
+        kind="omnilingual-ctc",
     ),
 )
 
-# What is offered: the iPhone app's list, so a person has the same choice on either. Other
+# What is offered: the iPhone app's list, so a person has the same choice on either, and Omnilingual,
+# which the server and the npm package run and the app does not have yet. Other
 # faster-whisper sizes still run (an API client may name one, and so may `DEFAULT_MODEL`); they
 # are only not listed, because a longer ladder is noise to choose from.
 _OFFERED_WHISPER = ("small", "large-v3-turbo")
 
 # Where the models other than Whisper sit in the list, which is in ascending size:
 # after the Whisper size they are closest to.
-_AFTER = {"parakeet-ultra": "small"}
+_AFTER = {"parakeet-ultra": "small", "omnilingual": "large-v3-turbo"}
 
 
 def _build() -> list[AsrModelInfo]:

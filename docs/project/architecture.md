@@ -171,12 +171,15 @@ A provider seam (`app/transcription/`) takes audio and returns a `Transcript`:
     stretches empty. The server does not read them a second time (the phone does): it costs
     several times the transcription time for a few words ([measurements](./speech-model-benchmarks.md)); a
     model that does not do this, Parakeet Ultra, is the default.
-  - **sherpa-onnx** (ONNX Runtime, CPU) runs the other models; Parakeet Ultra is the first. It
+  - **sherpa-onnx** (ONNX Runtime, CPU) runs the other models: Parakeet Ultra (a transducer), and Omnilingual
+    ASR (a CTC model, `AsrModelInfo.kind`), which gives each character a start only (`sherpa.spans` makes it
+    last until the next) and no punctuation (segments then end at pauses, `tokens::segments`). It
     cuts the audio into windows at the quietest point (`chunking.py`), never skipping a stretch
     for being "not speech", and decodes a window again in halves when it comes back empty
     though it is not quiet. A model that covers only some languages is never given another:
     the language is identified first (`language_id.py`) when it was not chosen, and a recording
-    outside the model's languages is refused, naming the language (`LanguageNotCoveredError`).
+    outside the model's languages is refused, naming the language (`LanguageNotCoveredError`). A model
+    that takes any language (Omnilingual) has it identified too, only to name the transcript's.
 
   Parakeet Ultra is fetched from `leogaudin/sherpa-onnx-nemo-parakeet-ultra-int8` at a pinned
   commit (`AsrModelInfo.revision`), built by `scripts/asr-bench/export_ultra.py`.
@@ -547,7 +550,8 @@ actions (`src/captioner.ts`) run in one of two places:
   nothing more. It uploads a video with an API key, starts the transcription, sets the style, and asks for the
   download (`src/server.ts`; what both places share, the request, fixes and looks, is `src/captions.ts`).
 - **On the computer** otherwise (`src/local/`). Parakeet Ultra, the server's default model at the same pinned
-  revision, runs through `sherpa-onnx-node`; the audio is cut into windows as the server cuts it (both held to
+  revision, runs through `sherpa-onnx-node`, and Omnilingual ASR (the server's too) for a language Parakeet does
+  not cover; the audio is cut into windows as the server cuts it (both held to
   `apps/engine/testdata/windows.json`), and the
   model's pieces are made into words and segments by the transcript crate (`apps/engine/transcript`), as on the iPhone. The engine's WebAssembly draws
   each frame's caption band, and FFmpeg runs the command the engine's `encode::plan` makes, the render server's

@@ -34,13 +34,15 @@ See [The iPhone app](./iphone-app.md).
 | **Whisper Small** | About 100 | A smaller download, less accurate: about 480 MB on a server, 217 MB on the iPhone. On a server's CPU it is no faster than Large v3. |
 | **Parakeet Ultra** (default on a server) | 25 European languages | Fast: about 2.5 times quicker than Large v3 on a CPU, a little less accurate. About 0.65 GB. |
 | **Apple Speech** | Those iOS offers | The iPhone only, built into iOS 26, with nothing to download. |
+| **Omnilingual ASR** | About 1,600 | The languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic; lowercase, no punctuation, and about twice Whisper's errors where Whisper does well. About 1 GB, on a server and in the `opencaptions` package. |
 
-The web app and the iPhone app offer the same models. On a server, the first use of a model downloads it.
+The web app and the iPhone app offer the same models, except Omnilingual ASR, which the app does not have
+yet. On a server, the first use of a model downloads it.
 
 Parakeet Ultra covers Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French,
 German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian,
 Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian. If a recording is in another language, the
-server says so and you choose a Whisper model instead.
+server says so and you choose a Whisper model instead, or Omnilingual ASR for a language Whisper does badly.
 
 Accuracy varies by language, and the numbers are in the
 [speech model benchmarks](../project/speech-model-benchmarks.md#accuracy-fleurs-test-20-clips-per-language).

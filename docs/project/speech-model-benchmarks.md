@@ -230,8 +230,9 @@ languages) has sherpa-onnx int8 builds. FLEURS, 15 clips per language, error % a
 The 1B loads in 7 s, peaks at 1.3 GB, needs no language, gives a time per character, and writes lowercase
 text with no punctuation, so captions from it are cut at pauses and length, not at sentence ends. On the
 languages Whisper does well it loses by about a factor of two (German 8.7 against 3.6, English 10.5 against
-5.2), so it is for the languages Whisper cannot do, never a general default. It is not wired into the server:
-that needs the segmentation, the CTC token times and a rule for which languages go to it.
+5.2), so it is for the languages Whisper cannot do, never a general default. The server and the npm package
+offer it as such (below, What was chosen): segments end at pauses (`tokens::segments`, mirrored by `sherpa.py`),
+a character lasts until the next one starts (`sherpa.spans`), and the person picks it.
 
 ### The 300M, speed and word times (an M1 Mac, 4 threads)
 
@@ -296,9 +297,10 @@ made the decoder repeat itself. Measure each model before trusting a build.
   `DEFAULT_MODEL=large-v3-turbo`.
 - **Whisper Small stays listed** for its smaller download (0.5 GB against 1.6): on a CPU it is no faster than
   Turbo (4.8x against 4.7x) and makes 1.3 to 3 times its errors.
-- **Candidate, not wired in:** Omnilingual ASR 1B, for the languages Whisper cannot do: its word times measure
-  well (above), and the server and the npm package already run sherpa-onnx. The 300M is the phone's size, at a
-  clear cost in accuracy.
+- **Omnilingual ASR 1B is offered** on the server and in the npm package (not the app yet), for the languages
+  Whisper cannot do: its word times measure well (above). It needs no language, so the server identifies one
+  only to name the transcript's, and never refuses a recording; its segments end at pauses, having no
+  punctuation. The 300M is the phone's size, at a clear cost in accuracy.
 - **Not offered, on the Mac either, until the first word is fixed:** Qwen3-ASR 1.7B through MLX, 8-bit, is level
   with Whisper Turbo or better on 11 of 13 languages (clearly worse on Polish and Turkish) at 3x the speed Turbo has
   on the same M1's CPU (the app's Whisper runs on the Neural Engine instead, not compared here), but its aligner puts

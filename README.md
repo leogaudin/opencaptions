@@ -23,8 +23,8 @@ Nothing leaves your machine unless you say so.
 
 ## Features
 
-- **Word-level transcription** with Parakeet or Whisper on your machine, the OpenAI API with your own
-  key, or another OpenCaptions server (a GPU box at home, say)
+- **Word-level transcription** with Parakeet, Whisper or Omnilingual ASR (about 1,600 languages) on your
+  machine, the OpenAI API with your own key, or another OpenCaptions server (a GPU box at home, say)
 - **Animated styles** with presets and a full custom panel: fonts, colours, outline, background,
   animation, position, and blend modes as in Photoshop (multiply, screen, difference...)
 - **A real editor**: a timeline to retime captions, fix a misheard word right on the video or
