@@ -12,6 +12,8 @@ type Props = { post: Post };
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+// The other posts, newest first, for the reader who got to the end.
+const others = (await posts()).filter((p) => p.id !== post.id).slice(0, 3);
 const { title, description, date, updated, author, tags } = post.data;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const image = { path: `/blog/${post.id}/og.png`, alt: `${title}, on the OpenCaptions blog` };
@@ -56,4 +58,29 @@ const schema = {
     </p>
     <Content />
   </article>
+  {
+    others.length > 0 && (
+      <aside class="more">
+        <h2>More from the blog</h2>
+        <ul>
+          {others.map((p) => (
+            <li>
+              <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )
+  }
 </Base>
+
+<style>
+  .more { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .more h2 { margin-top: 0; font-size: 1.2rem; }
+  .more ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.25rem; }
+  .more li { margin: 0; }
+  .more a { font-family: var(--display); font-weight: 900; color: var(--fg); text-decoration: none; }
+  .more a:hover { color: var(--accent); }
+  .more p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
+</style>
