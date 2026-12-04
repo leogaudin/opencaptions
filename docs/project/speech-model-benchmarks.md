@@ -37,6 +37,9 @@ four minutes per language: differences under two points are noise.
 | Qwen3-ASR 0.6B (bf16, PyTorch) | 3.9 | 9.0 | 4.9 | 5.2 | 5.7 | 7.1 | 27.4 | 9.5 | 12.7 | 8.8 | 8.0 | 13.7 | 7.8 |
 | Qwen3-ASR 0.6B (sherpa-onnx int8 build) | 5.7 | 14.3 | 17.8 | 4.8 | 9.5 | 11.9 | 45.2 | 20.6 | 34.0 | 14.6 | 11.8 | 19.2 | 8.4 |
 | Canary 180M flash (int8) | 15.0 | 9.0 | 5.8 | 5.2 | | | | | | | | | |
+| Qwen3-ASR 1.7B (MLX 8-bit), on a Mac's GPU (below) | 3.2 | 4.6 | 3.3 | 2.7 | 2.2 | 4.2 | 14.8 | 5.7 | 10.9 | 5.0 | 3.5 | 13.4 | 7.3 |
+| Omnilingual ASR 1B (int8), on a Mac (below) | 10.5 | 12.8 | 8.7 | 4.4 | 4.3 | 7.1 | 10.2 | 15.4 | 14.9 | 9.8 | 16.6 | 35.1 | 21.0 |
+| Omnilingual ASR 300M (int8), on a Mac (below) | 18.6 | 19.9 | 16.9 | 10.9 | 11.2 | 15.7 | 25.5 | 32.9 | 28.9 | 18.1 | 18.9 | 39.5 | 21.7 |
 
 Whisper large-v3-turbo is the most accurate on most languages. The exception is Qwen3-ASR 1.7B,
 which beats it on English (3.0 against 5.2), French (4.6 against 7.4) and Indonesian (5.0 against
@@ -185,6 +188,23 @@ and 1.5 GB (0.6B); `scripts/asr-bench/qwen3.py`.
 - **Size.** 6.0 GB (1.7B) and 3.3 GB (0.6B) in bf16, before the aligner. PyPI's torch wheel pulls the CUDA
   libraries (5.4 GB for the environment); the CPU-only wheel comes from PyTorch's own index.
 
+### On a Mac's GPU (MLX)
+
+MLX runs the model on an Apple-silicon Mac's GPU, where the CPU's instruction set does not matter
+(`scripts/asr-bench/qwen3_mlx.py`, with mlx-qwen3-asr, a reimplementation of the official model under Apache 2.0,
+and mlx-community's quantised weights). Measured on an **M1 with 8 GB**, 2026-12-04:
+
+- **8-bit keeps the model's accuracy**, unlike the sherpa-onnx int8 build: within noise of bf16 on every language
+  (row in the table above; English 3.2 against 3.0, Polish 14.8 against 14.8).
+- **5.9x real time** on the M1's GPU, against 2.0x for Whisper Turbo (int8, faster-whisper) on the same Mac's CPU;
+  the app's Whisper runs on the Neural Engine through WhisperKit, which this does not compare. The weights are
+  2.3 GB on disk, and the aligner 1.7 GB more.
+- **The aligner, English only so far** (Qwen3-ForcedAligner-0.6B given each clip's own text, `timing.py`'s method
+  below): word starts within 0.10 s of Whisper's at the median, 0.30 s at the 90th percentile, and 3 s of silence
+  before the speech moved its first word by 0.04 s (at most 0.12 s), so the first-word defect above did not show
+  after plain silence. It was seen after music and screams on the film, which is not retested yet; the other
+  languages were stopped when the 8 GB Mac ran out of memory with the aligner loaded.
+
 **Not offered yet.** It beats Whisper by 2 to 3 points of error on English and French, which does not
 outweigh the sync defect, the 6 to 9 GB, the CPU dependence and the extra dependencies for most
 self-hosters. Shipping it would take an optional engine listed only on a CPU with AMX or AVX512-BF16 (or a
@@ -210,6 +230,27 @@ text with no punctuation, so captions from it are cut at pauses and length, not 
 languages Whisper does well it loses by about a factor of two (German 8.7 against 3.6, English 10.5 against
 5.2), so it is for the languages Whisper cannot do, never a general default. It is not wired into the server:
 that needs the segmentation, the CTC token times and a rule for which languages go to it.
+
+### The 300M, speed and word times (an M1 Mac, 4 threads)
+
+The 300M (the first release; its v2 has no int8 build) is the size a phone or the npm package could carry. It makes
+1.5 to 2.5 times the 1B's errors on the 13 main languages (the table at the top), and on the long tail, WER:
+
+| Language | Whisper turbo | Omnilingual 1B | Omnilingual 300M |
+|---|---|---|---|
+| Swahili | 29.3 | **11.9** | 20.7 |
+| Hausa | 98.9 | **23.0** | 31.5 |
+| Tamil | 76.2 | **37.9** | 52.0 |
+
+Yoruba and Amharic were not run for the 300M (the FLEURS download stalled). Speed on the M1: the 300M **10x** real
+time at 1.1 GB, the 1B **4.5x** at 1.8 GB.
+
+**Its word times are good enough for captions.** `scripts/asr-bench/timing.py` matches each model's words to Whisper
+Turbo's (the times the captions use today) on 10 clips of English, French, German, Spanish and Italian: 76 to 96% of
+the words matched, word starts within 0.08 to 0.12 s of Whisper's at the median and 0.25 to 0.39 s at the 90th
+percentile, the same for both sizes. Put after 3 s of silence, the first word moves by exactly 3 s (within 0.08 s):
+a CTC model has no early first word. (Against Whisper the first word after silence differs by 0.3 to 0.6 s, which is
+Whisper's own first word being early: the model's moves by the 3 s.)
 
 ## Other models
 
@@ -253,7 +294,13 @@ made the decoder repeat itself. Measure each model before trusting a build.
   `DEFAULT_MODEL=large-v3-turbo`.
 - **Whisper Small stays listed** for its smaller download (0.5 GB against 1.6): on a CPU it is no faster than
   Turbo (4.8x against 4.7x) and makes 1.3 to 3 times its errors.
-- **Candidate, not wired in:** Omnilingual ASR 1B, for the languages Whisper cannot do.
+- **Candidate, not wired in:** Omnilingual ASR 1B, for the languages Whisper cannot do: its word times measure
+  well (above), and the server and the npm package already run sherpa-onnx. The 300M is the phone's size, at a
+  clear cost in accuracy.
+- **Candidate on the Mac only:** Qwen3-ASR 1.7B through MLX, 8-bit: level with Whisper Turbo or better on 11 of
+  13 languages (clearly worse on Polish and Turkish), at 3x the speed Turbo has on the same M1's CPU (the app's
+  Whisper runs on the Neural Engine instead, not compared here), pending the aligner's other languages and the
+  music test.
 - **Not offered:** Qwen3-ASR (above), Cohere Transcribe, Canary 180M and SenseVoice (too inaccurate),
   Moonshine (English only).
 
@@ -302,6 +349,11 @@ uv run scripts/asr-bench/fleurs.py parakeet-ultra en,fr,de 20 --local parakeet-u
 uv run scripts/asr-bench/qwen3.py 1.7b en,fr,id 20                          # PyTorch bf16; 0.6b too, --no-hint
 ONEDNN_MAX_CPU_ISA=AVX2 uv run scripts/asr-bench/qwen3.py 1.7b en 4         # a CPU without AVX-512 or AMX
 uv run scripts/asr-bench/longtail.py                                           # Whisper against Omnilingual, 5 languages
+uv run scripts/asr-bench/fleurs.py omnilingual-300m,omnilingual-1b all 20 --threads 4   # Omnilingual, both sizes
+uv run scripts/asr-bench/timing.py whisper en,fr,de,es,it 10                   # Whisper's word times, the reference
+uv run scripts/asr-bench/timing.py omnilingual-1b en,fr,de,es,it 10            # a model's word times against them
+uv run scripts/asr-bench/qwen3_mlx.py accuracy mlx-community/Qwen3-ASR-1.7B-8bit   # an Apple-silicon Mac's GPU
+uv run scripts/asr-bench/qwen3_mlx.py timing Qwen/Qwen3-ForcedAligner-0.6B en 10   # the aligner, given each clip's text
 ```
 
 One engine per process if the memory column matters: the peak is the process's.

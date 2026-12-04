@@ -49,7 +49,7 @@ LANGS = {
 }  # fmt: skip
 CHARACTER_SCORED = {"ja", "zh"}
 
-# sherpa-onnx models: Hugging Face repo, the languages they cover.
+# sherpa-onnx models: Hugging Face repo, the languages they cover (None: all).
 SHERPA = {
     "parakeet": ("csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
                  {"en", "fr", "de", "es", "it", "pt", "pl", "ru"}),
@@ -60,28 +60,52 @@ SHERPA = {
     "qwen3-0.6b": ("csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25", set(LANGS)),
     "cohere": ("csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01",
                {"en", "fr", "de", "es", "it", "pt", "pl", "ja", "ko", "zh"}),
+    # Meta's Omnilingual ASR (CTC, 1,600+ languages, Apache 2.0); it needs no language, and writes
+    # lowercase with no punctuation, which normalise() removes from both sides anyway.
+    # The 300M's v2 has no int8 build (its repository is empty); the first release has.
+    "omnilingual-300m": ("csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12", None),
+    "omnilingual-1b": ("csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05", None),
 }  # fmt: skip
 
 
+KEPT = 30  # clips kept per language: a FLEURS file is one 400 MB block, of which these few MB are used
+
+
 def clips(code: str, count: int) -> list[tuple[np.ndarray, str]]:
-    """The first `count` test clips of a language (downloaded once, then cached). `code` is one of LANGS or
-    any FLEURS configuration name (`sw_ke`)."""
+    """The first `count` (up to KEPT) test clips of a language. `code` is one of LANGS or any FLEURS
+    configuration name (`sw_ke`). The language's file is downloaded once, its first KEPT clips kept in
+    CACHE (about 10 MB) and the file deleted."""
+    config = LANGS.get(code, code)
+    kept = CACHE / f"{config}.npz"
+    if not kept.exists():
+        _keep(config, kept)
+    data = np.load(kept)
+    texts = [str(t) for t in data["texts"]][:count]
+    return [(data[f"a{i}"].astype("float32") / 32767, text) for i, text in enumerate(texts)]
+
+
+def _keep(config: str, kept: Path) -> None:
+    import tempfile
+
     import pyarrow.parquet as pq
     import soundfile as sf
     from huggingface_hub import hf_hub_download
 
-    path = hf_hub_download("google/fleurs", f"{LANGS.get(code, code)}/test/0000.parquet",
-                           repo_type="dataset", revision="refs/convert/parquet")
-    out = []
-    for row in pq.read_table(path).to_pylist()[:count]:
-        audio, rate = sf.read(io.BytesIO(row["audio"]["bytes"]), dtype="float32")
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-        if rate != SR:
-            audio = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * SR / rate)),
-                              np.arange(len(audio)), audio).astype("float32")
-        out.append((audio, row.get("raw_transcription") or row["transcription"]))
-    return out
+    with tempfile.TemporaryDirectory() as folder:
+        path = hf_hub_download("google/fleurs", f"{config}/test/0000.parquet", repo_type="dataset",
+                               revision="refs/convert/parquet", local_dir=folder)
+        audios, texts = [], []
+        for row in pq.read_table(path).slice(0, KEPT).to_pylist():
+            audio, rate = sf.read(io.BytesIO(row["audio"]["bytes"]), dtype="float32")
+            if audio.ndim > 1:
+                audio = audio.mean(axis=1)
+            if rate != SR:
+                audio = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * SR / rate)),
+                                  np.arange(len(audio)), audio).astype("float32")
+            audios.append((np.clip(audio, -1, 1) * 32767).astype("int16"))
+            texts.append(row.get("raw_transcription") or row["transcription"])
+    kept.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(kept, texts=np.array(texts), **{f"a{i}": a for i, a in enumerate(audios)})
 
 
 def normalise(text: str, lang: str) -> str:
@@ -116,6 +140,11 @@ def make_decoder(engine: str, threads: int):
         cache: dict[str, object] = {}
 
         def recognizer(lang: str):
+            if engine.startswith("omnilingual"):
+                if "all" not in cache:
+                    cache["all"] = sherpa_onnx.OfflineRecognizer.from_omnilingual_asr_ctc(
+                        model=f"{folder}/model.int8.onnx", tokens=f"{folder}/tokens.txt", num_threads=threads)
+                return cache["all"]
             if engine.startswith("parakeet"):
                 key = "all"
                 if key not in cache:
