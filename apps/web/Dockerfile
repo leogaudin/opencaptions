@@ -68,6 +68,9 @@ COPY src/lib/presets.json /repo/apps/web/src/lib/presets.json
 COPY demo-public/favicon.svg /repo/apps/web/demo-public/favicon.svg
 COPY --from=blog astro.config.ts tsconfig.json ./
 COPY --from=blog src src
+# A post with `draft: true` is left out, unless BLOG_DRAFTS=1 (make build-demo BLOG_DRAFTS=1, to read one).
+ARG BLOG_DRAFTS=
+ENV BLOG_DRAFTS=$BLOG_DRAFTS
 RUN npm run build
 
 FROM scratch AS demo-site

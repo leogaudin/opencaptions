@@ -13,9 +13,12 @@ export const BLOG = {
   summary: "Notes from building OpenCaptions: how the captions are drawn, and what broke on the way.",
 };
 
-/** Every post, newest first. */
+/** Every post, newest first; the drafts too only when the build sets BLOG_DRAFTS=1. */
 export async function posts(): Promise<Post[]> {
-  return (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const drafts = process.env.BLOG_DRAFTS === "1";
+  return (await getCollection("posts", (post) => drafts || !post.data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  );
 }
 
 export const isoDay = (d: Date): string => d.toISOString().slice(0, 10);
@@ -34,7 +37,7 @@ export function markdown(post: Post): string {
     .replace(/<(\w+)\b([^>]*?)\/>/g, (_, name: string, attrs: string) => {
       const caption = /caption="([^"]*)"/.exec(attrs)?.[1] ?? FIGURES[name];
       if (caption === undefined) throw new Error(`${post.id}: no words for the figure <${name} />`);
-      return `*[Figure, interactive on the page: ${caption}]*`;
+      return `*[Figure on the web page: ${caption}]*`;
     })
     .replace(/\n{3,}/g, "\n\n")
     .trim();

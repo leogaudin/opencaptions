@@ -29,6 +29,8 @@
   --yellow: #ffe100;
   --good: #1d7a3b;
   --bad: #b42318;
+  /* A chart's rows that are not the point (the accent marks those that are). */
+  --chart-other: #8e8e86;
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --display: "Montserrat", "Arial Black", var(--sans);
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -44,6 +46,7 @@
     --accent: #ffe100;
     --good: #63d48f;
     --bad: #ff8b80;
+    --chart-other: #5f5f66;
     color-scheme: dark;
   }
 }
@@ -122,6 +125,20 @@ pre {
   margin: 1.5rem 0;
 }
 pre code { font-family: inherit; }
+
+/* A Markdown table scrolls inside itself on a narrow screen rather than widening the page. */
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+th, td { padding: 6px 12px 6px 0; text-align: start; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 650; white-space: nowrap; }
+td:not(:first-child), th:not(:first-child) { font-variant-numeric: tabular-nums; }
 
 blockquote {
   margin: 1.5rem 0;

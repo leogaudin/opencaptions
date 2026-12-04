@@ -646,7 +646,8 @@ the same engine (WebAssembly) as in the editor and the download; nothing is draw
   figures cannot fall behind it. Each post also gets a link card, `/blog/<post>/og.png`, drawn at build time in
   the look of the site's card (`src/lib/card.ts`: satori and sharp, with the engine's fonts), and a Markdown copy,
   `/blog/<post>.md`, with each figure put in words (`src/lib/figures.ts`), which `/blog/llms.txt` lists for agents
-  and the site's `llms.txt` points to. It writes its own RSS feed and sitemap (`/blog/sitemap-index.xml`, named in
+  and the site's `llms.txt` points to. A post with `draft: true` is left out of the site unless the build sets
+  `BLOG_DRAFTS=1` (`make build-demo BLOG_DRAFTS=1`, to read it before it goes out). It writes its own RSS feed and sitemap (`/blog/sitemap-index.xml`, named in
   `robots.txt`); the site's `sitemap.xml` lists the pages of the demo only. `npm run dev` in `apps/blog`
   serves the pages alone, without `/engine/`, so the figures run only in the built site (`make build-demo`,
   then any static server on `apps/web/dist-demo`).

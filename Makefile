@@ -118,8 +118,9 @@ test-agent: agent-engine ## Test the agent package: against a stand-in API, and 
 build-web:           ## Build the web app for production
 	@./scripts/ci-shell.sh node apps/web '$(NPM_CI) && npm run build'
 
-build-demo:          ## Build the public demo site, with the blog at /blog/, into apps/web/dist-demo (static files for a Cloudflare Worker)
+build-demo:          ## Build the public demo site, with the blog at /blog/, into apps/web/dist-demo (static files for a Cloudflare Worker; BLOG_DRAFTS=1 adds the draft posts)
 	@docker build -q --build-context engine=apps/engine --build-context blog=apps/blog --target demo-site \
+	 --build-arg BLOG_DRAFTS=$(BLOG_DRAFTS) \
 	 -o apps/web/dist-demo apps/web >/dev/null && echo "Wrote apps/web/dist-demo"
 
 build-docs:          ## Build the documentation into apps/docs/dist (static files for docs.opencaptions.app)

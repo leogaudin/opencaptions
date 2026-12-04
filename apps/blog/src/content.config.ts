@@ -14,6 +14,8 @@ export const collections = {
       /** When the post last changed in substance, if it has since it was published. */
       updated: z.coerce.date().optional(),
       author: z.string(),
+      /** Left out of the site unless the build sets BLOG_DRAFTS=1 (`make build-demo BLOG_DRAFTS=1`). */
+      draft: z.boolean().default(false),
       /** Topics, for search engines and feed readers (article:tag, keywords, RSS categories). */
       tags: z.array(z.string()).default([]),
     }),
