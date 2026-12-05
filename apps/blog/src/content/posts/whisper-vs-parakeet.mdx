@@ -1,6 +1,6 @@
 ---
 title: "Whisper, Parakeet and the voice filter that ate our dialogue"
-description: "Ten speech models measured on a plain CPU to choose OpenCaptions' default. The surprises: a voice filter that dropped shouted lines, and a small model that isn't faster."
+description: "We timed ten speech models on a plain CPU to pick OpenCaptions' default. A voice filter dropped shouted lines, and the small model wasn't faster."
 date: 2026-12-05
 author: Léo Gaudin
 draft: true
@@ -10,18 +10,18 @@ tags: ["Speech recognition", "Whisper", "Parakeet", "Benchmarks", "Self-hosting"
 import BarChart from "../../components/BarChart.astro";
 import DotChart from "../../components/DotChart.astro";
 
-<p class="lede">Captions start with words and the moment each one is said. Getting them is the slowest step of making captions, and the one most likely to go wrong.</p>
+<p class="lede">Captions need the words and the moment each one is said. That is the slowest step, and the easiest one to get wrong.</p>
 
-By default, OpenCaptions transcribes on the machine it runs on: an iPhone, a laptop, or a server someone hosts themselves, which often has no GPU. So the speech models were measured where they would actually run: four virtual CPUs of an Intel Xeon at 2.3 GHz, with no GPU. Two kinds of audio went through them.
+OpenCaptions transcribes on the machine it runs on: an iPhone, a laptop, or a server you host yourself, often with no GPU. So we timed the models where they would run: four virtual CPUs of an Intel Xeon at 2.3 GHz, no GPU. Two kinds of audio went through them.
 
-- **FLEURS**, the public multilingual test set: twenty clips in each of thirteen languages, for accuracy. Twenty clips is about four minutes of speech, so differences under two points are noise.
-- **A ten-minute animated short film**, for what a real recording does to a model: dialogue shouted over fights and music, long silences, a sung chant. Six of its spoken lines were known in advance.
+- **FLEURS**, a public multilingual test set: twenty clips in each of thirteen languages, to measure accuracy. Twenty clips is about four minutes of speech, so differences under two points are noise.
+- **A ten-minute animated short film**, to see what a real recording does to a model: dialogue shouted over fights and music, long silences, a sung chant. We knew six of its spoken lines in advance.
 
-The film came first, and it broke the first assumption.
+The film came first, and it broke our first assumption.
 
 ## The voice filter that ate our dialogue
 
-faster-whisper, the usual way to run Whisper on a CPU, comes with a voice filter, Silero VAD. It finds the stretches that sound like speech and decodes only those, which saves the time Whisper would spend on silence. With the filter on at its default threshold, Whisper found one of the six known lines.
+faster-whisper is the usual way to run Whisper on a CPU. It comes with a voice filter, Silero VAD, which finds the parts that sound like speech and decodes only those. That saves the time Whisper would spend on silence. With the filter on at its default setting, Whisper found one of the six lines.
 
 | Setting, Whisper Large v3 Turbo | Lines found, of 6 | Speed |
 |---|---|---|
@@ -30,15 +30,15 @@ faster-whisper, the usual way to run Whisper on a CPU, comes with a voice filter
 | Voice filter first, then Whisper on each stretch it kept | 3 | 3.6× |
 | **Voice filter off** | **6** | **4.3×** |
 
-The filter takes a shout over a loud music bed for noise, and what it drops is never decoded, whatever the threshold. Turned off, Whisper found all six lines. That costs about twice the CPU on this film, and less on a talking-head video with ordinary pauses. OpenCaptions now decodes everything, with a guard against the text Whisper sometimes invents over silence.
+The filter takes a shout over loud music for noise, and whatever it drops is never decoded, whatever the threshold. With the filter off, Whisper found all six lines. That costs about twice the CPU on this film, and less on a video of someone talking with ordinary pauses. OpenCaptions now decodes everything, with a guard against the text Whisper sometimes invents over silence.
 
 ## What Whisper still leaves out
 
-Even with the filter off, Whisper printed nothing at all for nineteen stretches of the film longer than four seconds, 297 seconds in all. It isn't a token limit: the busiest window used 137 of its 448 tokens. It isn't a threshold either: with the hallucination, no-speech, log-probability and compression checks all switched off, the same stretches stayed empty.
+Even with the filter off, Whisper printed nothing for nineteen stretches of the film longer than four seconds, 297 seconds in all. It isn't a token limit: the busiest window used 137 of its 448 tokens. It isn't a threshold either. We switched off the hallucination, no-speech, log-probability and compression checks, and the same stretches stayed empty.
 
-It is how faster-whisper moves through a long recording. It decodes thirty seconds at a time, and when a window's text ends with a single timestamp, which is Whisper saying there is no more speech after this point, it jumps to the end of the window. Whatever the model judged not to be speech there is never looked at again.
+The cause is how faster-whisper moves through a long recording. It decodes thirty seconds at a time. If a window's text ends with a single timestamp, which means Whisper thinks there is no more speech, it jumps to the end of the window. Whatever the model judged not to be speech is never looked at again.
 
-So the server tried a second look. Each long empty stretch that isn't quiet was decoded again on its own, twice, with the window shifted by 0.9 seconds, and only the words both readings agreed on (within 1.5 seconds) were kept. The idea is that invented text differs from one reading to the next, while real speech comes out of both. Listening to the film's eighteen long empty stretches gave the reference: twelve held real words or interjections, five held nothing.
+So the server tried a second look. Each long, non-quiet empty stretch was decoded again on its own, twice, with the window shifted by 0.9 seconds. We kept only the words both readings agreed on, within 1.5 seconds. Invented text differs from one reading to the next, and real speech comes out of both. To get a reference, we listened to the film's eighteen long empty stretches: twelve held real words or interjections, and five held nothing.
 
 | Reading of the empty stretches | Real words | Invented words |
 |---|---|---|
@@ -48,18 +48,18 @@ So the server tried a second look. Each long empty stretch that isn't quiet was 
 | Qwen3-ASR 1.7B | 29 | 40 |
 | Parakeet v3 | 2 | 6 |
 
-The agreement rule works: twelve real words for one invented. It was still taken out.
+The agreement rule works: twelve real words for one invented. We still took it out.
 
 - **It costs too much.** The film went from 188 to 976 seconds. Over music and noise, Whisper retries each stretch at higher temperatures, fifteen to twenty seconds a stretch.
-- **There is no cheap version.** Without those retries the decoder loops ("Oh my God", over and over), both readings loop the same way, and the agreement test lets the loop through.
-- **It loses interjections**, an "Oh" or an "Ah" that Whisper hears in only one of the two windows.
-- **Whisper isn't repeatable here anyway.** Because those retries sample at a temperature above zero, two runs of the same first pass differed by about 170 of 734 words.
+- **There is no cheap version.** Without those retries the decoder loops ("Oh my God", over and over). Both readings loop the same way, and the agreement test lets the loop through.
+- **It loses interjections.** An "Oh" or an "Ah" that Whisper hears in only one of the two windows is dropped.
+- **Whisper isn't repeatable here anyway.** Those retries sample at a temperature above zero, so two runs of the same first pass differed by about 170 of 734 words.
 
-Twelve words weren't worth a transcription five times as long. The iPhone app, which transcribes differently, keeps a second look of its own.
+Twelve words weren't worth a transcription five times as long. The iPhone app transcribes differently, and it keeps a second look of its own.
 
 ## The small model isn't faster
 
-The speed of each model, in seconds of audio per second of work, on the same slices of the film:
+How fast each model is, in seconds of audio per second of work, on the same slices of the film:
 
 <BarChart
   rows={[
@@ -79,13 +79,13 @@ The speed of each model, in seconds of audio per second of work, on the same sli
   caption="Times real time on four virtual CPUs of a 2.3 GHz Xeon, no GPU: 15.5× means a minute of audio in about four seconds. SenseVoice and Canary 180M are fast but too inaccurate, and Moonshine knows only English."
 />
 
-Whisper Small has about a third of Turbo's parameters, and on this CPU it ran at the same speed: 4.8 times real time against 4.7. Turbo is Large v3 with its decoder cut from 32 layers to 4, while Small's decoder has 12. The decoder writes one token at a time, and on a CPU each of those steps mostly waits on memory, which is likely why a shallow decoder counts for more than a small encoder.
+Whisper Small has about a third of Turbo's parameters, and on this CPU it ran at the same speed: 4.8 times real time against 4.7. Turbo is Large v3 with its decoder cut from 32 layers to 4, and Small's decoder has 12. The decoder writes one token at a time, and on a CPU each step mostly waits on memory. That is probably why a shallow decoder matters more than a small encoder.
 
-Small makes 1.3 to 3 times Turbo's errors, depending on the language. What it saves is the download, 480 MB against 1.6 GB. OpenCaptions' own model list called it fast until this table was read twice; it now says what it actually saves.
+Small makes 1.3 to 3 times Turbo's errors, depending on the language. What it saves is the download: 480 MB against 1.6 GB. OpenCaptions' model list used to call it fast. We read this table twice, and the list now says what it really saves.
 
 ## Parakeet Ultra, the default for 25 languages
 
-Parakeet v3 is NVIDIA's model for 25 European languages, and Parakeet Ultra is v3 trained further by Moondream. The three ran together in one session with the same clips, on a Mac this time:
+Parakeet v3 is NVIDIA's model for 25 European languages. Parakeet Ultra is v3, trained further by Moondream. We ran the three together on a Mac, with the same clips:
 
 <DotChart
   series={[
@@ -108,15 +108,17 @@ Parakeet v3 is NVIDIA's model for 25 European languages, and Parakeet Ultra is v
   caption="Word error rate on FLEURS, twenty clips per language: further left is better. The speeds in the legend are from the same Mac, so read them as a ranking."
 />
 
-Ultra is ahead of Turbo on English and French, behind on Polish and Russian, within noise on the rest, and eleven times faster. On the whole film, through the server, Parakeet v3 took 58 seconds where Whisper took 150. So Parakeet Ultra is the default for its 25 languages, and Whisper Large v3 Turbo covers every other language.
+Ultra is ahead of Turbo on English and French, behind on Polish and Russian, level on the rest, and eleven times faster. On the whole film, through the server, Parakeet v3 took 58 seconds and Whisper took 150. So Parakeet Ultra is the default for its 25 languages, and Whisper Large v3 Turbo covers all the others.
 
-Which one a recording gets depends on its language. When nobody chose one, Whisper's base model, one of its smallest, listens to three thirty-second windows spread through the recording and names it; it was right for all thirteen FLEURS languages, between 91 and 100 percent sure. A recording in a language Parakeet doesn't cover is refused with the language named, and the person picks Whisper.
+Which one a recording gets depends on its language. If nobody chose a model, Whisper's base model, one of its smallest, listens to three thirty-second windows spread through the recording and names the language. It was right for all thirteen FLEURS languages, and 91 to 100 percent sure. If the language isn't one Parakeet covers, the recording is refused with the language named, and the person picks Whisper.
 
-There was no ready-made build of Ultra for sherpa-onnx, the CPU runtime the server uses, so OpenCaptions makes its own: Ultra's weights renamed into NVIDIA's v3 layout, the vocabulary checked identical, then sherpa-onnx's own export and int8 quantisation. Three community copies already existed on Hugging Face. Their decoder and joiner files were byte-identical to this export. Two of them also had a bit-identical encoder, and the third had different encoder weights. The server pins its own repository at one commit.
+There was no ready-made build of Ultra for sherpa-onnx, the CPU runtime the server uses, so OpenCaptions makes its own. We rename Ultra's weights into NVIDIA's v3 layout, check that the vocabulary is identical, then use sherpa-onnx's own export and int8 quantisation. Three community copies already existed on Hugging Face. Their decoder and joiner files were byte-identical to our export. Two also had a bit-identical encoder, and the third had different encoder weights. The server pins its own repository at one commit.
 
 ## The most accurate model, not shipped
 
-Qwen3-ASR 1.7B, from Alibaba's Qwen team, was the most accurate model measured on English (3.0% against Turbo's 5.2), French (4.6 against 7.4) and Indonesian (5.0 against 8.8). It is level on German, Italian, Portuguese, Russian and Japanese, and worse on Polish (14.8 against 6.2), Turkish and Korean. It isn't in OpenCaptions, for four reasons. We also tried its 8-bit build on a Mac's GPU: it matched the full-precision accuracy at 5.9 times real time, but the aligner still put the first word after a pause three to five seconds early in 8 of 50 clips.
+Qwen3-ASR 1.7B, from Alibaba's Qwen team, was the most accurate model we measured on English (3.0% against Turbo's 5.2), French (4.6 against 7.4) and Indonesian (5.0 against 8.8). It is level on German, Italian, Portuguese, Russian and Japanese, and worse on Polish (14.8 against 6.2), Turkish and Korean. It isn't in OpenCaptions, for four reasons.
+
+We also tried its 8-bit build on a Mac's GPU. It matched the full-precision accuracy at 5.9 times real time. But its aligner still put the first word after a pause three to five seconds early in 8 of 50 clips.
 
 - **Its speed depends on the CPU.** It runs in bf16, which is fast only on processors with AMX or AVX512-BF16:
 
@@ -126,15 +128,15 @@ Qwen3-ASR 1.7B, from Alibaba's Qwen team, was the most accurate model measured o
 | AVX-512, no AMX | 1.2× | 2.1× |
 | AVX2 only | 0.6×, slower than real time | 2.1× |
 
-- **It gives no timestamps.** Word times need a second model, a 1.8 GB aligner, and it places the first word after any silence at the start of the window, seconds early. For captions, a word that appears seconds before it is said is worse than a word slightly misheard.
-- **It can loop.** On three of forty windows of screaming, the decoder ran to its 500-token limit, more than a minute each.
-- **It is large**: 6 GB in bf16, before the aligner. And its int8 build isn't the same model: the 0.6B in int8 made 45% errors on Polish, against 27% in bf16.
+- **It gives no timestamps.** Word times need a second model, a 1.8 GB aligner, and that aligner puts the first word after any silence seconds early. In captions, a word that shows up seconds before it is said is worse than a word that is slightly misheard.
+- **It can loop.** On three of forty windows of screaming, the decoder ran to its 500-token limit, which took more than a minute each.
+- **It is large.** 6 GB in bf16, before the aligner. Its int8 build isn't the same model either: the 0.6B in int8 made 45% errors on Polish, against 27% in bf16.
 
-It beats Whisper by two to three points on English and French. That doesn't outweigh the rest for most people hosting it themselves.
+It beats Whisper by two to three points on English and French. For most people hosting it themselves, that doesn't outweigh the rest.
 
 ## For the languages Whisper can't do
 
-Whisper claims about a hundred languages, but on some of them its output is barely usable. Meta's Omnilingual ASR covers more than 1,600, and its one-billion-parameter model has int8 builds for sherpa-onnx:
+Whisper claims about a hundred languages, but on some of them its output is barely usable. Meta's Omnilingual ASR covers more than 1,600. Its one-billion-parameter model has int8 builds for sherpa-onnx:
 
 <DotChart
   series={[
@@ -152,16 +154,16 @@ Whisper claims about a hundred languages, but on some of them its output is bare
   caption="Word error rate on FLEURS, fifteen clips per language: further left is better. Invented words count as errors too, which is how it can pass 100%."
 />
 
-On languages Whisper does well, Omnilingual makes about twice its errors, so it is never the default. It is offered for the languages Whisper can't do: on the server's model list, and in the npm package, where `npx opencaptions models ha` compares every model for a language from these measurements and names the best one. It runs at 4.5 times real time on an 8 GB M1 and needs 1.8 GB of memory. Its word starts land about a tenth of a second from Whisper's, and none came early.
+On languages Whisper does well, Omnilingual makes about twice its errors, so it is never the default. We offer it for the languages Whisper can't do, on the server's model list and in the npm package. There, `npx opencaptions models ha` compares every model for a language from these measurements and names the best one. Omnilingual runs at 4.5 times real time on an 8 GB M1 and needs 1.8 GB of memory. Its word starts land about a tenth of a second from Whisper's, and none came early.
 
-It writes lowercase with no punctuation, so its captions are cut at pauses of 0.8 seconds or more instead of at sentence ends.
+It writes lowercase with no punctuation, so its captions are cut at pauses of 0.8 seconds or more, not at sentence ends.
 
 ## On the phone
 
-The iPhone app runs Parakeet Ultra on the Neural Engine through FluidAudio, alongside Whisper and Apple's own SpeechTranscriber on iOS 26. Its speeds there are FluidAudio's figures, not measured for this post, and measuring them on a phone against Whisper is still to do.
+The iPhone app runs Parakeet Ultra on the Neural Engine through FluidAudio, next to Whisper and Apple's own SpeechTranscriber on iOS 26. The speeds there are FluidAudio's figures, not ours. We still have to measure them on a phone against Whisper.
 
 ## Checking the numbers
 
-Every number above comes from scripts in the repository ([`scripts/asr-bench`](https://github.com/leogaudin/opencaptions/tree/main/scripts/asr-bench)), and the full tables, with what wasn't measured, are on the [speech model benchmarks](https://docs.opencaptions.app/project/speech-model-benchmarks/) page. Twenty clips per language is a small sample, and one film is one film. The next model gets judged the same way, so a claim like "faster" or "more accurate" has a table behind it.
+Every number above comes from scripts in the repository ([`scripts/asr-bench`](https://github.com/leogaudin/opencaptions/tree/main/scripts/asr-bench)). The full tables, with what we didn't measure, are on the [speech model benchmarks](https://docs.opencaptions.app/project/speech-model-benchmarks/) page. Twenty clips per language is a small sample, and one film is one film. We will judge the next model the same way, so a claim like "faster" or "more accurate" has a table behind it.
 
-To try the models, [the documentation](https://docs.opencaptions.app/getting-started/quick-start/) runs OpenCaptions on your own computer with one command, and [the iPhone app](/app/blog) does it on the phone.
+To try the models, [follow the documentation](https://docs.opencaptions.app/getting-started/quick-start/) to run OpenCaptions on your own computer with one command, or [get the iPhone app](/app/blog) to do it on the phone.
