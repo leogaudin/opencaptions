@@ -38,6 +38,10 @@
       "description": "Transcribe a video, style it and save it with animated word-by-word captions."
     },
     {
+      "name": "speech_models",
+      "description": "Compare the speech models for a language by what was measured of each."
+    },
+    {
       "name": "check_progress",
       "description": "Follow a caption job that is still running."
     },
