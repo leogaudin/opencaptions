@@ -38,10 +38,12 @@ export interface Card {
   subtitle?: string;
   /** At the bottom, in yellow: who, when, how long. */
   footer: string;
+  /** Beside the name at the top; the documentation site draws its cards with this file too. */
+  section?: string;
 }
 
 /** The card as PNG bytes. */
-export async function card({ title, subtitle, footer }: Card): Promise<Uint8Array<ArrayBuffer>> {
+export async function card({ title, subtitle, footer, section = "Blog" }: Card): Promise<Uint8Array<ArrayBuffer>> {
   const [poppins, inter, icon] = await read();
   // Long titles step down so they stay within three lines.
   const size = title.length > 50 ? 72 : 84;
@@ -64,7 +66,7 @@ export async function card({ title, subtitle, footer }: Card): Promise<Uint8Arra
         props: { src: `data:image/svg+xml;base64,${Buffer.from(icon).toString("base64")}`, style: { width: 84, height: 84 } },
       },
       div({ fontFamily: "Poppins", fontSize: 44, letterSpacing: -0.5 }, "OpenCaptions"),
-      div({ fontSize: 40, color: "#8a8a8a" }, "Blog"),
+      div({ fontSize: 40, color: "#8a8a8a" }, section),
     ),
     div(
       { flexDirection: "column", gap: 22, width: "100%" },

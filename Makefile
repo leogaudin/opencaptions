@@ -124,7 +124,8 @@ build-demo:          ## Build the public demo site, with the blog at /blog/, int
 	 -o apps/web/dist-demo apps/web >/dev/null && echo "Wrote apps/web/dist-demo"
 
 build-docs:          ## Build the documentation into apps/docs/dist (static files for docs.opencaptions.app)
-	@docker build -q --build-context docs=docs --target docs-site -o apps/docs/dist apps/docs >/dev/null \
+	@docker build -q --build-context docs=docs --build-context blog=apps/blog \
+	 --build-context engine=apps/engine --target docs-site -o apps/docs/dist apps/docs >/dev/null \
 	 && echo "Wrote apps/docs/dist"
 
 e2e:                 ## Build the images and run the Playwright suite against a disposable stack
