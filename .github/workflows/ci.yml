@@ -248,16 +248,10 @@ jobs:
         with:
           name: docs-site
           path: apps/docs/dist
-      - name: List the pages this deploy changes, for search engines
-        if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
-        run: python3 scripts/indexnow.py changed apps/docs/dist https://docs.opencaptions.app > "$RUNNER_TEMP/changed.txt"
       - name: Deploy
         if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
         working-directory: apps/docs
         run: npx --yes wrangler@4 deploy
-      - name: Tell search engines what changed (IndexNow)
-        if: ${{ env.CLOUDFLARE_CONFIGURED == 'true' }}
-        run: python3 scripts/indexnow.py submit "$RUNNER_TEMP/changed.txt"
 
   publish-gpu:
     name: Publish GPU image (api only)
