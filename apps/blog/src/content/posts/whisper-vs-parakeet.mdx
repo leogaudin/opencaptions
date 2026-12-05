@@ -17,8 +17,6 @@ OpenCaptions transcribes on the machine it runs on: an iPhone, a laptop, or a se
 - **FLEURS**, a public multilingual test set: twenty clips in each of thirteen languages, to measure accuracy. Twenty clips is about four minutes of speech, so differences under two points are noise.
 - **A ten-minute animated short film**, to see what a real recording does to a model: dialogue shouted over fights and music, long silences, a sung chant. We knew six of its spoken lines in advance.
 
-The film came first, and it broke our first assumption.
-
 ## The voice filter that ate our dialogue
 
 faster-whisper is the usual way to run Whisper on a CPU. It comes with a voice filter, Silero VAD, which finds the parts that sound like speech and decodes only those. That saves the time Whisper would spend on silence. With the filter on at its default setting, Whisper found one of the six lines.
@@ -48,7 +46,7 @@ So the server tried a second look. Each long, non-quiet empty stretch was decode
 | Qwen3-ASR 1.7B | 29 | 40 |
 | Parakeet v3 | 2 | 6 |
 
-The agreement rule works: twelve real words for one invented. We still took it out.
+The agreement rule worked: it kept twelve real words for one invented word. We removed it anyway, for these reasons:
 
 - **It costs too much.** The film went from 188 to 976 seconds. Over music and noise, Whisper retries each stretch at higher temperatures, fifteen to twenty seconds a stretch.
 - **There is no cheap version.** Without those retries the decoder loops ("Oh my God", over and over). Both readings loop the same way, and the agreement test lets the loop through.
@@ -164,6 +162,6 @@ The iPhone app runs Parakeet Ultra on the Neural Engine through FluidAudio, next
 
 ## Checking the numbers
 
-Every number above comes from scripts in the repository ([`scripts/asr-bench`](https://github.com/leogaudin/opencaptions/tree/main/scripts/asr-bench)). The full tables, with what we didn't measure, are on the [speech model benchmarks](https://docs.opencaptions.app/project/speech-model-benchmarks/) page. Twenty clips per language is a small sample, and one film is one film. We will judge the next model the same way, so a claim like "faster" or "more accurate" has a table behind it.
+Every number above comes from scripts in the repository ([`scripts/asr-bench`](https://github.com/leogaudin/opencaptions/tree/main/scripts/asr-bench)). The full tables, with what we didn't measure, are on the [speech model benchmarks](https://docs.opencaptions.app/project/speech-model-benchmarks/) page. Twenty clips per language is a small sample, and we only tested one film. We will judge the next model the same way, so a claim like "faster" or "more accurate" has a table behind it.
 
 To try the models, [follow the documentation](https://docs.opencaptions.app/getting-started/quick-start/) to run OpenCaptions on your own computer with one command, or [get the iPhone app](/app/blog) to do it on the phone.
