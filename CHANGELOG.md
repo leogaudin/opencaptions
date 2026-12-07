@@ -1,6 +1,44 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.6.1 (2026-12-07)
+
+### Documentation
+- The README, the engine page and the docs sidebar link to the blog
+- Omnilingual ASR and Qwen3-ASR measured as candidates: accuracy, speed and word times
+- Qwen3's aligner still puts the first word after a pause seconds early
+- The speech model post in shorter, plainer sentences
+- Plainer lines in the speech model post
+- Publish the speech model post
+
+### Features
+- A blog at opencaptions.app/blog, and its first post, The preview is the export
+- Each blog post gets its own link card and a Markdown copy, and every docs page is served as Markdown for agents
+- Blog drafts stay off the site unless the build asks for them, and posts can have bar charts and tables
+- A post ends with the blog's other posts
+- Blog charts in the site's yellow, a dot chart for error rates, and a chart's numbers kept in the post's Markdown copy
+- Make OpenCaptions easier for search engines and AI assistants to find and recommend
+- Omnilingual ASR, for the languages Whisper transcribes poorly, on the server and in the npm package
+- Agents choose a speech model for a language from what was measured of each
+- Each documentation page has its own link card
+- Float, a style setting with any look: the captions wander smoothly in place as After Effects' wiggle does, carrying on from one caption to the next, and each caption grows in
+
+### Fixes
+- Asc.py cancel-review also takes back a version that is being reviewed
+- The compose file runs the latest release, edge only when asked for, and the security policy says what is supported
+- The GPU image no longer takes the API image's latest tag
+- The Markdown copies and the llms files say they are UTF-8
+- Model and format notes are translated, and say what was measured; the docs stop calling Whisper Small the quick option
+- The site, its FAQ and the docs say captions can also be saved on a transparent background
+- The Claude Desktop extension lists the speech_models tool
+- The extension check expects the speech_models tool too
+- The iPhone app holds one speech model at a time, asks for more memory, and says which model was at work when iOS closed it
+
+### Maintenance
+- Stop pinging IndexNow for the docs host, which Bing refuses
+
+### Tests
+- The model picker's list is the iPhone app's, then Omnilingual
 ## 1.6.0 (2026-12-03)
 
 ### Changes
@@ -48,6 +86,8 @@ Every change to OpenCaptions, from its commit messages.
 
 ### Maintenance
 - The App Store slides' words in Ukrainian
+- What's new in 1.6.0, in all nineteen languages
+- Release 1.6.0
 
 ### Tests
 - The timeline test waits for the playhead to follow the seek, which it does on the next frame

@@ -54,7 +54,7 @@ docker compose up -d
 Open <http://localhost:5173>, create an account, drop a video in.
 
 The compose file runs the latest release. To stay on one, pin it:
-`OPENCAPTIONS_VERSION=1.6.0 docker compose up -d`. `OPENCAPTIONS_VERSION=edge` runs the main branch
+`OPENCAPTIONS_VERSION=1.6.1 docker compose up -d`. `OPENCAPTIONS_VERSION=edge` runs the main branch
 before it is released, without support ([versions](https://docs.opencaptions.app/self-hosting/backups-and-upgrades/#versions)).
 
 To build from source instead, clone the repository and run `docker compose up -d --build`
