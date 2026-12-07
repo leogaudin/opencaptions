@@ -294,7 +294,7 @@ public struct StyleConfig: Codable, Equatable, Sendable {
     /// How much wider (or narrower, below 1) the letters are drawn than the face has them.
     public var stretch: Double
     public var blend: CaptionBlend
-    /// How much each caption floats about where it is placed while it shows, 0 (still) to 1.
+    /// How much each caption floats while it shows (grows in, then drifts up and away), 0 (still) to 1.
     public var floating: Double
 
     public init(

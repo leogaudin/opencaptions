@@ -379,8 +379,8 @@ class StyleConfig(BaseModel):
         default=0.0,
         ge=0.0,
         le=1.0,
-        description="How much each caption floats about where it is placed while it shows: 0 is "
-        "still, 1 a slow wander of up to about half the font size, with any animation",
+        description="How much each caption floats while it shows, with any animation: it grows in, "
+        "rests, then drifts up and away, leaning a little, each caption its own way. 0 is still",
     )
 
     @model_validator(mode="before")

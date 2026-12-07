@@ -360,8 +360,8 @@ pub struct Style {
     pub stretch: f32,
     #[serde(default)]
     pub blend: Blend,
-    /// How much each caption floats about where it is placed while it shows, 0 (still) to 1: a
-    /// slow wander that never repeats, the same for every look.
+    /// How much each caption floats while it shows, 0 (still) to 1: it grows in, rests, then drifts
+    /// up and away, leaning a little, each caption its own way (`Scene::float`).
     #[serde(default)]
     pub floating: f32,
 }

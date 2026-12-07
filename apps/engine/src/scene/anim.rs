@@ -414,27 +414,32 @@ impl Scene {
         let clock = line
             .filter(|&i| anim.traits().composed && fx::moving(anim, &self.lines[i], t))
             .map_or(0, |_| 1 + t.to_bits());
-        let float = line.map_or([0.0; 2], |i| self.float(i, t));
+        let float = line.map_or(STILL_FLOAT, |i| self.float(i, t));
         FrameKey(line, states, guide, motion, clock, float.map(f32::to_bits))
     }
 
-    /// How far line `i` has floated at `t` (across, down, in pixels): nowhere when it shows, then a
-    /// smooth wander, each axis two polynomial waves of different periods (not sines, so every
-    /// build agrees), each line starting at its own place in them.
-    pub(super) fn float(&self, i: usize, t: f32) -> [f32; 2] {
+    /// How line `i` floats at `t`, about the middle of its block: (across, down, in pixels; scale;
+    /// degrees). It grows in, rests, then rises gathering speed, leaning and drifting to one side.
+    /// Which side and how much is the line's own, from its index, so lines do not all go alike.
+    pub(super) fn float(&self, i: usize, t: f32) -> [f32; 4] {
         let amount = self.style.floating.clamp(0.0, 1.0);
         if amount <= 0.0 {
-            return [0.0; 2];
+            return STILL_FLOAT;
         }
         let line = &self.lines[i];
-        let reach = FLOAT_REACH * amount * self.style.font_size / 2.0;
-        let seed = i as f32 * 0.618;
-        let at = |t: f32, [slow, quick]: [f32; 2], k: f32| {
-            0.6 * wave(t / slow + seed + k) + 0.4 * wave(t / quick + seed * 1.7 + k)
-        };
-        let from = line.start;
-        let off = |periods: [f32; 2], k: f32| reach * (at(t, periods, k) - at(from, periods, k));
-        [off(FLOAT_PERIODS_S[0], 0.0), off(FLOAT_PERIODS_S[1], 0.37)]
+        let age = (t - line.start).max(0.0);
+        let scale = lerp(
+            1.0 - FLOAT_POP * amount,
+            1.0,
+            ease_out_quad(ramp(age, 0.0, FLOAT_POP_S)),
+        );
+        let span = (line.end - line.start + LINE_HOLD_S - FLOAT_REST_S).max(FLOAT_SPAN_S);
+        let go = ramp(age, FLOAT_POP_S + FLOAT_REST_S, span);
+        let rise = FLOAT_REACH * amount * self.style.font_size * go * go;
+        let side = 2.0 * unit(i, 1) - 1.0;
+        let lean = 2.0 * unit(i, 2) - 1.0;
+        let tilt = FLOAT_TILT_DEG * amount * lean * ease_out_quad(ramp(age, 0.0, span));
+        [FLOAT_SIDE * side * rise, -rise, scale, tilt]
     }
 
     /// How the line floats at `t`: (across, down, scale) about the middle of the line. It pushes in
@@ -513,4 +518,13 @@ impl Scene {
             _ => None,
         }
     }
+}
+
+/// A number from 0 to 1 that only `i` and `k` decide, the same on every build (integer hashing).
+fn unit(i: usize, k: u32) -> f32 {
+    let mut h = (i as u32).wrapping_mul(0x9E37_79B9) ^ k.wrapping_mul(0x85EB_CA6B);
+    h ^= h >> 15;
+    h = h.wrapping_mul(0x2C1B_3C6D);
+    h ^= h >> 12;
+    (h >> 8) as f32 / (1u32 << 24) as f32
 }

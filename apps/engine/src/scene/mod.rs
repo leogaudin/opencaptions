@@ -81,11 +81,20 @@ const DRIFT_PERIOD_S: f32 = 3.0;
 const DRIFT_GLOW_REST: f32 = 0.55;
 /// BlurIn: how long a word takes to come out of the same blur (about four frames), and nothing else.
 const BLUR_IN_S: f32 = 0.12;
-/// Float: at most how far a line wanders from where it first shows (a share of the font size, at
-/// a float of 1), and the periods of the two waves summed on each axis (seconds, chosen not to
-/// line up, so the path does not repeat within a caption).
-const FLOAT_REACH: f32 = 0.45;
-const FLOAT_PERIODS_S: [[f32; 2]; 2] = [[3.1, 1.9], [2.6, 1.45]];
+/// Float, at a float of 1: a line grows in from this much smaller over `FLOAT_POP_S`, rests for
+/// `FLOAT_REST_S`, then rises gathering speed, this far by the time it goes (a share of the font
+/// size), leaning off upright by up to `FLOAT_TILT_DEG` and to the side by up to `FLOAT_SIDE` of
+/// its rise, each line its own way. A line shown briefly rises as far as one shown for
+/// `FLOAT_SPAN_S`, not less.
+const FLOAT_POP: f32 = 0.18;
+const FLOAT_POP_S: f32 = 0.15;
+const FLOAT_REST_S: f32 = 0.15;
+const FLOAT_REACH: f32 = 0.6;
+const FLOAT_SPAN_S: f32 = 1.0;
+const FLOAT_TILT_DEG: f32 = 1.5;
+const FLOAT_SIDE: f32 = 0.5;
+/// A line that does not float: (across, down, scale, degrees).
+const STILL_FLOAT: [f32; 4] = [0.0, 0.0, 1.0, 0.0];
 /// A line that does not drift.
 const NO_DRIFT: [f32; 3] = [0.0, 0.0, 1.0];
 /// Letter rise: each letter climbs this far (a share of the font size) from below, takes `RISE_S`,
@@ -290,6 +299,6 @@ struct FrameKey(
     Option<Guide>,
     LineMotion,
     u32,
-    /// How far the line has floated (across, down, in pixels, as bits).
-    [u32; 2],
+    /// How the line floats (across, down, scale, degrees, as bits; see `Scene::float`).
+    [u32; 4],
 );

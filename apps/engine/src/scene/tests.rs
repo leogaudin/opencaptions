@@ -1688,6 +1688,15 @@ fn golden_cases() -> Vec<(String, serde_json::Value)> {
             ));
         }
     }
+    // Float moves, scales and turns the drawn line: every build must turn it alike.
+    cases.push((
+        "floating".to_string(),
+        styled_json(
+            "word_highlight",
+            WORDS,
+            serde_json::json!({ "floating": 1.0 }),
+        ),
+    ));
     let mut marked = styled_json("word_highlight", WORDS, serde_json::json!({}));
     marked["watermark"] = "OpenCaptions".into();
     cases.push(("watermark".to_string(), marked));
@@ -2070,35 +2079,50 @@ fn weight_shapes_a_variable_face_at_three_weights() {
 }
 
 #[test]
-fn a_floating_line_shows_where_it_is_placed_then_wanders_a_little_and_smoothly() {
-    let long = &[("floating", 0.0, 6.0)];
-    let at = |float: f32, t: f32| drawn_with(long, serde_json::json!({ "floating": float }), t);
-    let still = at(0.0, 0.0).unwrap();
-    assert_eq!(
-        at(1.0, 0.0),
-        Some(still),
-        "where it is placed when it shows"
+fn a_floating_line_grows_in_rests_then_rises_gathering_speed() {
+    let scene = Scene::new(
+        &book(),
+        styled(
+            "word_highlight",
+            &[("floating", 0.0, 2.0)],
+            serde_json::json!({ "floating": 1.0 }),
+        ),
     );
-    assert_eq!(at(0.0, 3.0), Some(still), "a float of 0 stays put");
-    let reach = (FLOAT_REACH * 64.0).ceil() as i64 + 1;
-    let (mut moved, mut last) = (false, still);
-    for k in 1..=120 {
-        let now = at(1.0, k as f32 * 0.05).unwrap();
-        let off = |a: usize, b: usize| a as i64 - b as i64;
-        assert!(off(now.0, still.0).abs() <= reach && off(now.2, still.2).abs() <= reach);
-        // A twentieth of a second never takes it more than a few pixels: it floats, never jumps.
-        assert!(
-            off(now.0, last.0).abs() <= 4 && off(now.2, last.2).abs() <= 4,
-            "{k}"
-        );
-        moved |= now.0 != still.0 && now.2 != still.2;
-        last = now;
-    }
-    assert!(moved, "it moves across and up or down");
+    let [dx, dy, scale, _] = scene.float(0, 0.0);
+    assert_eq!((dx, dy), (0.0, 0.0), "where it is placed");
+    assert!(scale < 0.9, "and smaller, to grow in: {scale}");
+    let rested = scene.float(0, FLOAT_POP_S + FLOAT_REST_S);
+    assert_eq!(
+        (rested[1], rested[2]),
+        (0.0, 1.0),
+        "grown, and not moved yet"
+    );
+    let rise = |t: f32| -scene.float(0, t)[1];
+    let (early, late) = (rise(0.8) - rise(0.6), rise(1.8) - rise(1.6));
+    assert!(
+        early > 0.0 && late > early,
+        "it rises faster and faster: {early} {late}"
+    );
+    assert!(rise(2.05) <= FLOAT_REACH * 64.0 + 0.01);
 }
 
 #[test]
-fn two_lines_float_along_different_paths() {
+fn a_float_of_zero_stays_put_and_a_floating_line_is_drawn_where_it_goes() {
+    let long = &[("floating", 0.0, 2.0)];
+    let still = drawn_with(long, serde_json::json!({}), 1.8).unwrap();
+    assert_eq!(
+        drawn_with(long, serde_json::json!({ "floating": 0.0 }), 1.8),
+        Some(still)
+    );
+    let risen = drawn_with(long, serde_json::json!({ "floating": 1.0 }), 1.8).unwrap();
+    assert!(
+        risen.2 + 10 < still.2,
+        "drawn higher up: {risen:?} {still:?}"
+    );
+}
+
+#[test]
+fn lines_float_each_their_own_way() {
     let scene = Scene::new(
         &book(),
         styled(
@@ -2107,7 +2131,8 @@ fn two_lines_float_along_different_paths() {
             serde_json::json!({ "floating": 1.0 }),
         ),
     );
-    assert_ne!(scene.float(0, 1.0), scene.float(1, 4.0));
+    let (a, b) = (scene.float(0, 1.5), scene.float(1, 4.5));
+    assert!(a[0] != b[0] && a[3] != b[3], "{a:?} {b:?}");
 }
 
 fn drawn_with(

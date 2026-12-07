@@ -56,12 +56,13 @@ impl Renderer {
         self.publish(mark.rect);
     }
 
-    /// Moves what is drawn in `bounds` by `by` pixels, between pixels too: the line floating.
-    /// `bounds` has room for the farthest it goes.
-    fn float(&mut self, bounds: IntRect, [dx, dy]: [f32; 2]) {
-        if dx == 0.0 && dy == 0.0 {
+    /// Moves, scales and turns what is drawn in `bounds` about `centre`, between pixels too: the line
+    /// floating. `bounds` has room for the farthest it goes.
+    fn float(&mut self, bounds: IntRect, (cx, cy): (f32, f32), motion: [f32; 4]) {
+        if motion == STILL_FLOAT {
             return;
         }
+        let [dx, dy, scale, degrees] = motion;
         let Some(drawn) = self.canvas.clone_rect(bounds) else {
             return;
         };
@@ -72,7 +73,10 @@ impl Renderer {
             quality: FilterQuality::Bilinear,
             ..PixmapPaint::default()
         };
-        let at = Transform::from_translate(dx, dy);
+        let at = Transform::from_translate(-cx, -cy)
+            .post_scale(scale, scale)
+            .post_rotate(degrees)
+            .post_translate(cx + dx, cy + dy);
         self.canvas
             .draw_pixmap(bounds.x(), bounds.y(), drawn.as_ref(), &p, at, None);
     }
@@ -154,7 +158,12 @@ impl Renderer {
                 );
             }
             if let Some(i) = key.0 {
-                self.float(bounds, self.scene.float(i, t));
+                let line = &self.scene.lines[i];
+                let (cx, cy) = (
+                    line.anchor.x() + line.anchor.width() / 2.0,
+                    line.anchor.y() + line.anchor.height() / 2.0,
+                );
+                self.float(bounds, (cx, cy), self.scene.float(i, t));
             }
             self.publish(bounds);
             self.dirty = Some(bounds);
