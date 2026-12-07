@@ -54,8 +54,13 @@ public final class ParakeetTranscriber: Transcriber {
     /// Starts loading the downloaded model, so it is ready (or nearly) by the time someone has picked a
     /// language. Loading is the longest wait there is, and the model stays loaded.
     public func preload(_ id: String) {
+        Task { await load(id) }
+    }
+
+    /// Loads the downloaded model into memory, and returns once it is loaded (or failed to).
+    public func load(_ id: String) async {
         guard isDownloaded(id) else { return }
-        Task { _ = try? await managers.manager(Self.version(of: id)) }
+        _ = try? await managers.manager(Self.version(of: id))
     }
 
     /// Downloads the model, reporting the fraction done against its known size (megabytes), as bytes

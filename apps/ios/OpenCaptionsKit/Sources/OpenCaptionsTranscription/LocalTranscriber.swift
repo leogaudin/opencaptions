@@ -8,8 +8,34 @@ public final class LocalTranscriber: Transcriber {
     private let whisper: WhisperKitTranscriber
     private let parakeet = ParakeetTranscriber()
 
-    public init(modelsDirectory: URL) {
+    /// The model that was loading or transcribing when the app last stopped without finishing: on a phone
+    /// short of memory, iOS closes the app, which no error reports. Read once, at launch.
+    public let stoppedLastTime: String?
+    /// Where that is written down: the app's defaults, or a suite of their own for a test.
+    private let suite: String?
+    private var defaults: UserDefaults { suite.flatMap(UserDefaults.init(suiteName:)) ?? .standard }
+    private static let workingKey = "transcriberWorking"
+
+    public init(modelsDirectory: URL, defaultsSuite: String? = nil) {
         whisper = WhisperKitTranscriber(modelsDirectory: modelsDirectory)
+        suite = defaultsSuite
+        let defaults = defaultsSuite.flatMap(UserDefaults.init(suiteName:)) ?? .standard
+        stoppedLastTime = defaults.string(forKey: Self.workingKey)
+        defaults.removeObject(forKey: Self.workingKey)
+    }
+
+    /// Runs `work` with `id` written down as the model at work, so that if the app is closed meanwhile the
+    /// next launch knows which (`stoppedLastTime`). Only this engine's model is held: a model is hundreds of
+    /// MB, and a phone with 3 or 4 GB is stopped by two at once.
+    private func working<T>(_ id: String, _ work: () async throws -> T) async rethrows -> T {
+        switch engine(id) {
+        case .whisperKit: await parakeet.releaseModels()
+        case .parakeet: await whisper.releaseModels()
+        case .appleSpeech: await releaseModels()
+        }
+        defaults.set(id, forKey: Self.workingKey)
+        defer { defaults.removeObject(forKey: Self.workingKey) }
+        return try await work()
     }
 
     private func engine(_ id: String) -> SpeechEngine {
@@ -56,11 +82,17 @@ public final class LocalTranscriber: Transcriber {
 
     /// Starts loading a downloaded model into memory, so that it is ready by the time someone has picked a
     /// language and asked to transcribe.
+    /// Not the model that was at work when the app last stopped: it waits until someone asks for it.
     public func preload(_ id: String) {
-        switch engine(id) {
-        case .whisperKit: whisper.preload(id)
-        case .parakeet: parakeet.preload(id)
-        case .appleSpeech: break
+        guard id != stoppedLastTime, engine(id) != .appleSpeech else { return }
+        Task {
+            await working(id) {
+                switch engine(id) {
+                case .whisperKit: await whisper.load(id)
+                case .parakeet: await parakeet.load(id)
+                case .appleSpeech: break
+                }
+            }
         }
     }
 
@@ -76,7 +108,9 @@ public final class LocalTranscriber: Transcriber {
         source: URL, language: String?, model: String,
         progress: @escaping @Sendable (Double, String) -> Void
     ) async throws -> Transcript {
-        let transcript = try await transcribeWithEngine(source: source, language: language, model: model, progress: progress)
+        let transcript = try await working(model) {
+            try await transcribeWithEngine(source: source, language: language, model: model, progress: progress)
+        }
         // Whatever the engine invented past the end of the video is not kept; if nothing else is left, there was no speech.
         let bounded = transcript.withinDuration()
         guard !bounded.segments.isEmpty else { throw TranscriptionError.noSpeech }

@@ -9404,6 +9404,119 @@
         }
       }
     },
+    "OpenCaptions closed while this model was working, last time. If it happens again, choose Whisper Small: it needs the least memory.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCaptions s'est fermé la dernière fois pendant que ce modèle travaillait. Si cela se reproduit, choisissez Whisper Small : c'est celui qui demande le moins de mémoire."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCaptions se cerró la última vez mientras este modelo trabajaba. Si vuelve a pasar, elige Whisper Small: es el que menos memoria necesita."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCaptions wurde beim letzten Mal geschlossen, während dieses Modell arbeitete. Wenn das wieder passiert, wähle Whisper Small: Es braucht am wenigsten Speicher."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'ultima volta OpenCaptions si è chiuso mentre questo modello lavorava. Se succede di nuovo, scegli Whisper Small: è quello che richiede meno memoria."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da última vez, o OpenCaptions fechou enquanto este modelo trabalhava. Se acontecer de novo, escolha o Whisper Small: ele é o que usa menos memória."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回、このモデルの処理中に OpenCaptions が終了しました。再び起きる場合は、必要なメモリが最も少ない Whisper Small を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난번에 이 모델이 작업하는 동안 OpenCaptions가 종료되었습니다. 다시 그러면 메모리가 가장 적게 드는 Whisper Small을 선택하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次此模型运行时 OpenCaptions 关闭了。如果再次发生，请选择 Whisper Small：它需要的内存最少。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次此模型執行時 OpenCaptions 關閉了。如果再次發生，請選擇 Whisper Small：它需要的記憶體最少。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В прошлый раз OpenCaptions закрылся, пока работала эта модель. Если это повторится, выберите Whisper Small: ей нужно меньше всего памяти."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Минулого разу OpenCaptions закрився, поки працювала ця модель. Якщо це повториться, виберіть Whisper Small: їй потрібно найменше пам'яті."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnio OpenCaptions zamknął się, gdy ten model pracował. Jeśli to się powtórzy, wybierz Whisper Small: potrzebuje najmniej pamięci."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen sefer bu model çalışırken OpenCaptions kapandı. Yine olursa Whisper Small'u seçin: en az belleği o kullanır."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terakhir kali OpenCaptions tertutup saat model ini bekerja. Jika terjadi lagi, pilih Whisper Small: model ini butuh memori paling sedikit."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lần trước OpenCaptions đã đóng khi mô hình này đang chạy. Nếu lại xảy ra, hãy chọn Whisper Small: mô hình này cần ít bộ nhớ nhất."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُغلق OpenCaptions في المرة الماضية بينما كان هذا النموذج يعمل. إذا تكرر ذلك، فاختر Whisper Small: فهو يحتاج إلى أقل قدر من الذاكرة."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछली बार यह मॉडल काम कर रहा था तब OpenCaptions बंद हो गया। अगर फिर से ऐसा हो, तो Whisper Small चुनें: उसे सबसे कम मेमोरी चाहिए।"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ครั้งที่แล้ว OpenCaptions ปิดไปขณะที่โมเดลนี้กำลังทำงาน หากเกิดขึ้นอีก ให้เลือก Whisper Small ซึ่งใช้หน่วยความจำน้อยที่สุด"
+          }
+        }
+      }
+    },
     "Float": {
       "extractionState": "manual",
       "localizations": {

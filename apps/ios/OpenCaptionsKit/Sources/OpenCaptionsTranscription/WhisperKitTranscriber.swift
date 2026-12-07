@@ -36,8 +36,13 @@ public final class WhisperKitTranscriber: Transcriber {
     /// someone has picked a language and asked to transcribe. Loading is the longest wait there is,
     /// and the model stays loaded for the next transcription.
     public func preload(_ id: String) {
+        Task { await load(id) }
+    }
+
+    /// Loads a downloaded model into memory, and returns once it is loaded (or failed to).
+    public func load(_ id: String) async {
         guard let info = SpeechModels.model(id), let folder = folder(for: id) else { return }
-        Task { _ = try? await pipeline(info, folder: folder) }
+        _ = try? await pipeline(info, folder: folder)
     }
 
     private func pipeline(_ info: SpeechModel, folder: URL) async throws -> WhisperKit {

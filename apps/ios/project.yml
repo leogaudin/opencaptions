@@ -99,6 +99,9 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # The Mac app is sandboxed, as the App Store asks.
         CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: Config/OpenCaptions-macOS.entitlements
+        # More memory on iPhone and iPad, for loading a speech model (see the file).
+        CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]: Config/OpenCaptions-iOS.entitlements
+        CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]: Config/OpenCaptions-iOS.entitlements
         ENABLE_HARDENED_RUNTIME[sdk=macosx*]: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
       configs:

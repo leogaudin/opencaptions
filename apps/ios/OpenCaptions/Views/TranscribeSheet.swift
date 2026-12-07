@@ -113,6 +113,11 @@ struct TranscribeSheet: View {
                             .scaledFont(14, weight: .semibold).card()
                     }
                     if app.serverConnection != nil { sourceSection }
+                    if !onServer, app.transcriber.stoppedLastTime == modelID {
+                        // iOS closes an app that runs out of memory, and nothing else says so.
+                        Text("OpenCaptions closed while this model was working, last time. If it happens again, choose Whisper Small: it needs the least memory.")
+                            .scaledFont(14).foregroundStyle(Theme.danger).card()
+                    }
                     if onServer { serverSection } else { modelSection }
                 }
                 .padding(.horizontal, 16)
