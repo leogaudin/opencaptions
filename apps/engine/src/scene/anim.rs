@@ -414,7 +414,27 @@ impl Scene {
         let clock = line
             .filter(|&i| anim.traits().composed && fx::moving(anim, &self.lines[i], t))
             .map_or(0, |_| 1 + t.to_bits());
-        FrameKey(line, states, guide, motion, clock)
+        let float = line.map_or([0.0; 2], |i| self.float(i, t));
+        FrameKey(line, states, guide, motion, clock, float.map(f32::to_bits))
+    }
+
+    /// How far line `i` has floated at `t` (across, down, in pixels): nowhere when it shows, then a
+    /// smooth wander, each axis two polynomial waves of different periods (not sines, so every
+    /// build agrees), each line starting at its own place in them.
+    pub(super) fn float(&self, i: usize, t: f32) -> [f32; 2] {
+        let amount = self.style.floating.clamp(0.0, 1.0);
+        if amount <= 0.0 {
+            return [0.0; 2];
+        }
+        let line = &self.lines[i];
+        let reach = FLOAT_REACH * amount * self.style.font_size / 2.0;
+        let seed = i as f32 * 0.618;
+        let at = |t: f32, [slow, quick]: [f32; 2], k: f32| {
+            0.6 * wave(t / slow + seed + k) + 0.4 * wave(t / quick + seed * 1.7 + k)
+        };
+        let from = line.start;
+        let off = |periods: [f32; 2], k: f32| reach * (at(t, periods, k) - at(from, periods, k));
+        [off(FLOAT_PERIODS_S[0], 0.0), off(FLOAT_PERIODS_S[1], 0.37)]
     }
 
     /// How the line floats at `t`: (across, down, scale) about the middle of the line. It pushes in

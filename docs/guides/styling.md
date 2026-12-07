@@ -79,6 +79,8 @@ position, font size and words per line, which belong to your video.
 - **Words per line**: the most words shown together. A line also ends where the speaker paused and where a
   sentence ends, and the words between are shared out evenly ([Editing](./editing.md) has the rule).
 - **Word spacing**.
+- **Float**: each caption drifts slowly about where it is placed while it shows, along a path that never
+  repeats. It works with every animation; a little is enough.
 
 ## Background
 

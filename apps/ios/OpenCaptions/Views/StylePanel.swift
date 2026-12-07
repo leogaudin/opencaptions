@@ -118,6 +118,7 @@ struct StylePanel: View {
                 Row("Highlight colors") { highlightColors }
                 LabeledSlider("Words per line", value: intBinding(\.wordsPerLine), range: 1...10, step: 1)
                 LabeledSlider("Word spacing", value: model.binding(\.wordSpacing), range: 0...0.6, step: 0.02)
+                LabeledSlider("Float", value: model.binding(\.floating), range: 0...1, step: 0.05)
             }
         case .background:
             section {

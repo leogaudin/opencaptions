@@ -300,6 +300,14 @@
         "title": "Blend",
         "description": "How the captions' colours mix with the video under them, as Photoshop's layer blend modes do (white in difference inverts it). A video made with a blend is SDR, and a green screen draws the captions over it",
         "default": "normal"
+      },
+      "floating": {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "title": "Floating",
+        "description": "How much each caption floats about where it is placed while it shows: 0 is still, 1 a slow wander of up to about half the font size, with any animation",
+        "default": 0.0
       }
     },
     "type": "object",

@@ -56,6 +56,27 @@ impl Renderer {
         self.publish(mark.rect);
     }
 
+    /// Moves what is drawn in `bounds` by `by` pixels, between pixels too: the line floating.
+    /// `bounds` has room for the farthest it goes.
+    fn float(&mut self, bounds: IntRect, [dx, dy]: [f32; 2]) {
+        if dx == 0.0 && dy == 0.0 {
+            return;
+        }
+        let Some(drawn) = self.canvas.clone_rect(bounds) else {
+            return;
+        };
+        for span in rows(bounds, self.scene.width) {
+            self.canvas.data_mut()[span].fill(0);
+        }
+        let p = PixmapPaint {
+            quality: FilterQuality::Bilinear,
+            ..PixmapPaint::default()
+        };
+        let at = Transform::from_translate(dx, dy);
+        self.canvas
+            .draw_pixmap(bounds.x(), bounds.y(), drawn.as_ref(), &p, at, None);
+    }
+
     /// Copies `rect` of the canvas into the RGBA the host reads, in straight alpha.
     fn publish(&mut self, rect: IntRect) {
         unpremultiply(self.canvas.data(), &mut self.rgba, rect, self.scene.width);
@@ -131,6 +152,9 @@ impl Renderer {
                     key.3,
                     &mut self.layers,
                 );
+            }
+            if let Some(i) = key.0 {
+                self.float(bounds, self.scene.float(i, t));
             }
             self.publish(bounds);
             self.dirty = Some(bounds);

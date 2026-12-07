@@ -413,7 +413,9 @@ impl Scene {
                 // Room for the pop to grow a word past its slot.
                 let tallest = heights.iter().map(|h| h.1).fold(0.0, f32::max);
                 let grow = inner_w.max(tallest) * traits.lift;
-                let mut bounds = pixel_bounds(block, margin(biggest) + grow, width, height);
+                // Room for the line to float: its wander reaches at most this far from the block.
+                let float = FLOAT_REACH * style.floating.clamp(0.0, 1.0) * style.font_size;
+                let mut bounds = pixel_bounds(block, margin(biggest) + grow + float, width, height);
                 if traits.wide {
                     // Words that come in from the side or stretch past the block: the frame's width.
                     bounds =

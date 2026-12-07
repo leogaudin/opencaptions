@@ -360,6 +360,10 @@ pub struct Style {
     pub stretch: f32,
     #[serde(default)]
     pub blend: Blend,
+    /// How much each caption floats about where it is placed while it shows, 0 (still) to 1: a
+    /// slow wander that never repeats, the same for every look.
+    #[serde(default)]
+    pub floating: f32,
 }
 
 /// Where a caption must end besides the last word: after a pause, so words said minutes apart

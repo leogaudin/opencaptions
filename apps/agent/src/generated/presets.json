@@ -31,7 +31,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     }
   },
   {
@@ -66,7 +67,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -102,7 +104,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -138,7 +141,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -174,7 +178,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -210,7 +215,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -246,7 +252,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     }
   },
   {
@@ -281,7 +288,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -317,7 +325,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -353,7 +362,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -389,7 +399,8 @@
       "align": "center",
       "letter_spacing": 0.02,
       "stretch": 1,
-      "blend": "difference"
+      "blend": "difference",
+      "floating": 0
     },
     "pro": true
   },
@@ -425,7 +436,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "multiply"
+      "blend": "multiply",
+      "floating": 0
     },
     "pro": true
   },
@@ -461,7 +473,8 @@
       "align": "center",
       "letter_spacing": 0.04,
       "stretch": 1,
-      "blend": "screen"
+      "blend": "screen",
+      "floating": 0
     },
     "pro": true
   },
@@ -497,7 +510,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -533,7 +547,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -569,7 +584,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -605,7 +621,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -641,7 +658,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -677,7 +695,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -713,7 +732,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     }
   },
   {
@@ -748,7 +768,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     }
   },
   {
@@ -783,7 +804,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     }
   },
   {
@@ -818,7 +840,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -854,7 +877,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -890,7 +914,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -926,7 +951,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -962,7 +988,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -998,7 +1025,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1034,7 +1062,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1070,7 +1099,8 @@
       "align": "center",
       "letter_spacing": 0.18,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1106,7 +1136,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1142,7 +1173,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1178,7 +1210,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1214,7 +1247,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1250,7 +1284,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1287,7 +1322,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     }
   },
   {
@@ -1322,7 +1358,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1358,7 +1395,8 @@
       "align": "center",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1394,7 +1432,8 @@
       "align": "justify",
       "letter_spacing": 0,
       "stretch": 1,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   },
@@ -1430,7 +1469,8 @@
       "align": "left",
       "letter_spacing": -0.02,
       "stretch": 0.79,
-      "blend": "normal"
+      "blend": "normal",
+      "floating": 0
     },
     "pro": true
   }

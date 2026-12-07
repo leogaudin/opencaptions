@@ -263,6 +263,15 @@ function TextPanel({
         decimals={2}
         onChange={(word_spacing) => throttled({ word_spacing })}
       />
+      <SliderField
+        label={t("Float")}
+        value={style.floating}
+        min={0}
+        max={1}
+        step={0.05}
+        decimals={2}
+        onChange={(floating) => throttled({ floating })}
+      />
     </Panel>
   );
 }

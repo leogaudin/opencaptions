@@ -2068,3 +2068,54 @@ fn weight_shapes_a_variable_face_at_three_weights() {
         "heavier is wider"
     );
 }
+
+#[test]
+fn a_floating_line_shows_where_it_is_placed_then_wanders_a_little_and_smoothly() {
+    let long = &[("floating", 0.0, 6.0)];
+    let at = |float: f32, t: f32| drawn_with(long, serde_json::json!({ "floating": float }), t);
+    let still = at(0.0, 0.0).unwrap();
+    assert_eq!(
+        at(1.0, 0.0),
+        Some(still),
+        "where it is placed when it shows"
+    );
+    assert_eq!(at(0.0, 3.0), Some(still), "a float of 0 stays put");
+    let reach = (FLOAT_REACH * 64.0).ceil() as i64 + 1;
+    let (mut moved, mut last) = (false, still);
+    for k in 1..=120 {
+        let now = at(1.0, k as f32 * 0.05).unwrap();
+        let off = |a: usize, b: usize| a as i64 - b as i64;
+        assert!(off(now.0, still.0).abs() <= reach && off(now.2, still.2).abs() <= reach);
+        // A twentieth of a second never takes it more than a few pixels: it floats, never jumps.
+        assert!(
+            off(now.0, last.0).abs() <= 4 && off(now.2, last.2).abs() <= 4,
+            "{k}"
+        );
+        moved |= now.0 != still.0 && now.2 != still.2;
+        last = now;
+    }
+    assert!(moved, "it moves across and up or down");
+}
+
+#[test]
+fn two_lines_float_along_different_paths() {
+    let scene = Scene::new(
+        &book(),
+        styled(
+            "word_highlight",
+            WORDS,
+            serde_json::json!({ "floating": 1.0 }),
+        ),
+    );
+    assert_ne!(scene.float(0, 1.0), scene.float(1, 4.0));
+}
+
+fn drawn_with(
+    words: &[(&str, f32, f32)],
+    patch: serde_json::Value,
+    at: f32,
+) -> Option<(usize, usize, usize, usize)> {
+    let mut renderer = Renderer::new(Scene::new(&book(), styled("word_highlight", words, patch)));
+    renderer.render(at);
+    extent(&renderer, 1080)
+}

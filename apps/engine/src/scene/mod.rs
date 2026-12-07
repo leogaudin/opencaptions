@@ -81,6 +81,11 @@ const DRIFT_PERIOD_S: f32 = 3.0;
 const DRIFT_GLOW_REST: f32 = 0.55;
 /// BlurIn: how long a word takes to come out of the same blur (about four frames), and nothing else.
 const BLUR_IN_S: f32 = 0.12;
+/// Float: at most how far a line wanders from where it first shows (a share of the font size, at
+/// a float of 1), and the periods of the two waves summed on each axis (seconds, chosen not to
+/// line up, so the path does not repeat within a caption).
+const FLOAT_REACH: f32 = 0.45;
+const FLOAT_PERIODS_S: [[f32; 2]; 2] = [[3.1, 1.9], [2.6, 1.45]];
 /// A line that does not drift.
 const NO_DRIFT: [f32; 3] = [0.0, 0.0, 1.0];
 /// Letter rise: each letter climbs this far (a share of the font size) from below, takes `RISE_S`,
@@ -285,4 +290,6 @@ struct FrameKey(
     Option<Guide>,
     LineMotion,
     u32,
+    /// How far the line has floated (across, down, in pixels, as bits).
+    [u32; 2],
 );

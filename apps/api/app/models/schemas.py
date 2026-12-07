@@ -375,6 +375,13 @@ class StyleConfig(BaseModel):
         "layer blend modes do (white in difference inverts it). A video made with a blend is SDR, "
         "and a green screen draws the captions over it",
     )
+    floating: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description="How much each caption floats about where it is placed while it shows: 0 is "
+        "still, 1 a slow wander of up to about half the font size, with any animation",
+    )
 
     @model_validator(mode="before")
     @classmethod

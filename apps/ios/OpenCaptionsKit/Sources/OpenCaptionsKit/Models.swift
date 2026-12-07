@@ -294,6 +294,8 @@ public struct StyleConfig: Codable, Equatable, Sendable {
     /// How much wider (or narrower, below 1) the letters are drawn than the face has them.
     public var stretch: Double
     public var blend: CaptionBlend
+    /// How much each caption floats about where it is placed while it shows, 0 (still) to 1.
+    public var floating: Double
 
     public init(
         font: String, fontSize: Int, textColor: String, highlightColors: [String],
@@ -304,7 +306,7 @@ public struct StyleConfig: Codable, Equatable, Sendable {
         glowColor: String = "#FFFFFF", textCase: TextCase = .none, italic: Bool = false,
         fillColors: [String] = [], extrudeShade: Double = 0, extrudeBack: String = "#00000000",
         align: CaptionAlign = .center, letterSpacing: Double = 0, stretch: Double = 1,
-        blend: CaptionBlend = .normal
+        blend: CaptionBlend = .normal, floating: Double = 0
     ) {
         self.font = font
         self.fontSize = fontSize
@@ -335,6 +337,7 @@ public struct StyleConfig: Codable, Equatable, Sendable {
         self.letterSpacing = letterSpacing
         self.stretch = stretch
         self.blend = blend
+        self.floating = floating
     }
 
     /// The fields a style gained later may be missing from a project saved before: they take their defaults.
@@ -367,7 +370,8 @@ public struct StyleConfig: Codable, Equatable, Sendable {
             align: try Self.decodeAlign(decoder, c),
             letterSpacing: try c.decodeIfPresent(Double.self, forKey: .letterSpacing) ?? 0,
             stretch: try c.decodeIfPresent(Double.self, forKey: .stretch) ?? 1,
-            blend: try c.decodeIfPresent(CaptionBlend.self, forKey: .blend) ?? .normal)
+            blend: try c.decodeIfPresent(CaptionBlend.self, forKey: .blend) ?? .normal,
+            floating: try c.decodeIfPresent(Double.self, forKey: .floating) ?? 0)
     }
 
     /// A project saved before `align` has a `layout`, whose `stack` is now `justify`.
@@ -434,5 +438,6 @@ public struct StyleConfig: Codable, Equatable, Sendable {
         case letterSpacing = "letter_spacing"
         case stretch
         case blend
+        case floating
     }
 }
