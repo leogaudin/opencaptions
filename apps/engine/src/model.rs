@@ -360,8 +360,8 @@ pub struct Style {
     pub stretch: f32,
     #[serde(default)]
     pub blend: Blend,
-    /// How much each caption floats while it shows, 0 (still) to 1: it grows in, rests, then drifts
-    /// up and away, leaning a little, each caption its own way (`Scene::float`).
+    /// How much the captions float, 0 (still) to 1: a slow wander in place that carries on from one
+    /// caption to the next, as After Effects' wiggle, and each caption grows in (`Scene::float`).
     #[serde(default)]
     pub floating: f32,
 }

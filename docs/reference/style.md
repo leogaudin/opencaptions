@@ -22,7 +22,7 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 | `animation` | One of the values below | `highlight_slide` | |
 | `words_per_line` | Integer, 1 to 10 | `3` | A line also ends where the speaker paused. |
 | `word_spacing` | 0 to 1 | `0` | As a fraction of the font size. |
-| `floating` | 0 to 1 | `0` | How much each caption floats while it shows, with any animation: it grows in, rests, then drifts up and away gathering speed, leaning a little, each caption its own way. `1` rises about half the font size. |
+| `floating` | 0 to 1 | `0` | How much the captions float, with any animation: a slow, smooth wander in place, turning and breathing a little, that carries on from one caption to the next, and each caption grows in. `1` wanders up to about a third of the font size. |
 | `text_case` | `none` or `upper` | `none` | |
 | `italic` | Boolean | `false` | |
 | `background` | `none`, `solid`, `pill` or `square` | `none` | `solid` has rounded corners, `square` sharp ones. |

@@ -81,18 +81,17 @@ const DRIFT_PERIOD_S: f32 = 3.0;
 const DRIFT_GLOW_REST: f32 = 0.55;
 /// BlurIn: how long a word takes to come out of the same blur (about four frames), and nothing else.
 const BLUR_IN_S: f32 = 0.12;
-/// Float, at a float of 1: a line grows in from this much smaller over `FLOAT_POP_S`, rests for
-/// `FLOAT_REST_S`, then rises gathering speed, this far by the time it goes (a share of the font
-/// size), leaning off upright by up to `FLOAT_TILT_DEG` and to the side by up to `FLOAT_SIDE` of
-/// its rise, each line its own way. A line shown briefly rises as far as one shown for
-/// `FLOAT_SPAN_S`, not less.
-const FLOAT_POP: f32 = 0.18;
-const FLOAT_POP_S: f32 = 0.15;
-const FLOAT_REST_S: f32 = 0.15;
-const FLOAT_REACH: f32 = 0.6;
-const FLOAT_SPAN_S: f32 = 1.0;
+/// Float, at a float of 1: the captions wander as After Effects' wiggle does, one smooth noise in
+/// time for the whole track (it carries on from one line to the next), up to `FLOAT_REACH` of the
+/// font size across and down, `FLOAT_TILT_DEG` off upright and `FLOAT_BREATHE` larger or smaller, at
+/// about `FLOAT_HZ` turns a second; and each line grows in from `FLOAT_POP` smaller over
+/// `FLOAT_POP_S`.
+const FLOAT_REACH: f32 = 0.3;
 const FLOAT_TILT_DEG: f32 = 1.5;
-const FLOAT_SIDE: f32 = 0.5;
+const FLOAT_BREATHE: f32 = 0.025;
+const FLOAT_HZ: f32 = 0.45;
+const FLOAT_POP: f32 = 0.12;
+const FLOAT_POP_S: f32 = 0.18;
 /// A line that does not float: (across, down, scale, degrees).
 const STILL_FLOAT: [f32; 4] = [0.0, 0.0, 1.0, 0.0];
 /// A line that does not drift.

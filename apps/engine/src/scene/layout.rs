@@ -415,8 +415,8 @@ impl Scene {
                 let grow = inner_w.max(tallest) * traits.lift;
                 // Room for the line to float: its rise and drift, and the ends of a long line leaning.
                 let float = style.floating.clamp(0.0, 1.0)
-                    * (FLOAT_REACH * (1.0 + FLOAT_SIDE) * style.font_size
-                        + block_w * FLOAT_TILT_DEG / 100.0);
+                    * (FLOAT_REACH * style.font_size
+                        + block_w * (FLOAT_TILT_DEG / 100.0 + FLOAT_BREATHE));
                 let mut bounds = pixel_bounds(block, margin(biggest) + grow + float, width, height);
                 if traits.wide {
                     // Words that come in from the side or stretch past the block: the frame's width.

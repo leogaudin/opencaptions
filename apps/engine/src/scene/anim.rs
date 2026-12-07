@@ -419,27 +419,23 @@ impl Scene {
     }
 
     /// How line `i` floats at `t`, about the middle of its block: (across, down, in pixels; scale;
-    /// degrees). It grows in, rests, then rises gathering speed, leaning and drifting to one side.
-    /// Which side and how much is the line's own, from its index, so lines do not all go alike.
+    /// degrees). The wander follows the clock, not the line, so a new line carries on from where
+    /// the last one was; only its growing in is its own.
     pub(super) fn float(&self, i: usize, t: f32) -> [f32; 4] {
         let amount = self.style.floating.clamp(0.0, 1.0);
         if amount <= 0.0 {
             return STILL_FLOAT;
         }
-        let line = &self.lines[i];
-        let age = (t - line.start).max(0.0);
-        let scale = lerp(
-            1.0 - FLOAT_POP * amount,
-            1.0,
-            ease_out_quad(ramp(age, 0.0, FLOAT_POP_S)),
-        );
-        let span = (line.end - line.start + LINE_HOLD_S - FLOAT_REST_S).max(FLOAT_SPAN_S);
-        let go = ramp(age, FLOAT_POP_S + FLOAT_REST_S, span);
-        let rise = FLOAT_REACH * amount * self.style.font_size * go * go;
-        let side = 2.0 * unit(i, 1) - 1.0;
-        let lean = 2.0 * unit(i, 2) - 1.0;
-        let tilt = FLOAT_TILT_DEG * amount * lean * ease_out_quad(ramp(age, 0.0, span));
-        [FLOAT_SIDE * side * rise, -rise, scale, tilt]
+        let at = t * FLOAT_HZ;
+        let reach = FLOAT_REACH * amount * self.style.font_size;
+        let grow = ease_out_quad(ramp(t - self.lines[i].start, 0.0, FLOAT_POP_S));
+        [
+            reach * wiggle(at, 0),
+            reach * wiggle(at, 1),
+            (1.0 + FLOAT_BREATHE * amount * wiggle(at, 3))
+                * lerp(1.0 - FLOAT_POP * amount, 1.0, grow),
+            FLOAT_TILT_DEG * amount * wiggle(at, 2),
+        ]
     }
 
     /// How the line floats at `t`: (across, down, scale) about the middle of the line. It pushes in
@@ -520,9 +516,25 @@ impl Scene {
     }
 }
 
-/// A number from 0 to 1 that only `i` and `k` decide, the same on every build (integer hashing).
-fn unit(i: usize, k: u32) -> f32 {
-    let mut h = (i as u32).wrapping_mul(0x9E37_79B9) ^ k.wrapping_mul(0x85EB_CA6B);
+/// Smooth noise in time, about -1 to 1, as After Effects' wiggle: two octaves of gradient noise,
+/// the slow one leading. `channel` picks an unrelated one (across, down, a turn, a size). It is
+/// polynomials and integer hashing only, so every build agrees.
+fn wiggle(x: f32, channel: u32) -> f32 {
+    (gradient_noise(x, channel) + 0.5 * gradient_noise(2.03 * x + 17.0, channel + 8)) / 1.5 * 2.0
+}
+
+/// Perlin's noise in one dimension: a slope at each whole number, from a hash, eased between.
+fn gradient_noise(x: f32, channel: u32) -> f32 {
+    let cell = x.floor();
+    let f = x - cell;
+    let slope = |n: f32| 2.0 * hashed(n as i32, channel) - 1.0;
+    let fade = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    lerp(slope(cell) * f, slope(cell + 1.0) * (f - 1.0), fade)
+}
+
+/// A number from 0 to 1 that only `n` and `k` decide, the same on every build.
+fn hashed(n: i32, k: u32) -> f32 {
+    let mut h = (n as u32).wrapping_mul(0x9E37_79B9) ^ k.wrapping_mul(0x85EB_CA6B);
     h ^= h >> 15;
     h = h.wrapping_mul(0x2C1B_3C6D);
     h ^= h >> 12;
