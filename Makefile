@@ -219,7 +219,7 @@ ios-archive: ios-project ## Archive the App Store build (Pro for sale, starts fr
 	$(IOS_ONLY)
 	@cd apps/ios && rm -rf Build/OpenCaptions.xcarchive && xcodebuild archive -project OpenCaptions.xcodeproj \
 	 -scheme OpenCaptions -configuration AppStore -destination 'generic/platform=iOS' \
-	 -archivePath Build/OpenCaptions.xcarchive -allowProvisioningUpdates \
+	 -archivePath Build/OpenCaptions.xcarchive $(IOS_ARCHIVE_AUTH) \
 	 CURRENT_PROJECT_VERSION=$(IOS_BUILD) -quiet
 
 # Xcode shells out to rsync, and Homebrew's rsync on the PATH does not take the flags it passes (the export
@@ -235,6 +235,9 @@ ios-ipa: ios-archive ## Archive and export the signed .ipa (Build/Export/OpenCap
 # An App Store Connect API key (Users and Access, Integrations) signs the upload in without Xcode's saved login:
 # IOS_API_KEY=<key id> IOS_API_ISSUER=<issuer id> IOS_API_KEY_FILE=<path to AuthKey_<id>.p8>.
 IOS_AUTH = $(if $(IOS_API_KEY),-authenticationKeyPath $(IOS_API_KEY_FILE) -authenticationKeyID $(IOS_API_KEY) -authenticationKeyIssuerID $(IOS_API_ISSUER),-allowProvisioningUpdates)
+# The archive signs with Xcode's own development profile, which it remakes when the app gains a capability:
+# with the key, it can do that without Xcode's saved login.
+IOS_ARCHIVE_AUTH = -allowProvisioningUpdates $(if $(IOS_API_KEY),-authenticationKeyPath $(IOS_API_KEY_FILE) -authenticationKeyID $(IOS_API_KEY) -authenticationKeyIssuerID $(IOS_API_ISSUER))
 
 ios-upload: ios-archive ## Archive and send it to App Store Connect (TestFlight); needs an API key or Xcode's login
 	@cd apps/ios && $(IOS_EXPORT_ENV) xcodebuild -exportArchive -archivePath Build/OpenCaptions.xcarchive \
@@ -247,7 +250,7 @@ mac-archive: ios-project ## Archive the Mac App Store build; IOS_BUILD=<number> 
 	$(IOS_ONLY)
 	@cd apps/ios && rm -rf Build/OpenCaptions-mac.xcarchive && xcodebuild archive -project OpenCaptions.xcodeproj \
 	 -scheme OpenCaptions -configuration AppStore -destination 'generic/platform=macOS' \
-	 -archivePath Build/OpenCaptions-mac.xcarchive -allowProvisioningUpdates \
+	 -archivePath Build/OpenCaptions-mac.xcarchive $(IOS_ARCHIVE_AUTH) \
 	 CURRENT_PROJECT_VERSION=$(IOS_BUILD) -quiet
 
 mac-upload: mac-archive ## Archive the Mac app and send it to App Store Connect (TestFlight); same API key as ios-upload
