@@ -99,9 +99,25 @@ export function defaultOutput(source: string, captionsOnly = false): string {
 }
 
 /**
+ * Where the block goes across when its alignment changes: a block aligned left or right is held by
+ * that edge, so changing to or from one moves it there (or back to the middle). The editors' rule
+ * (`positionOnAlign` on the web, `StyleConfig.positionX(afterAligning:)` in the app).
+ */
+function positionOnAlign(from: StyleConfig["align"], to: StyleConfig["align"], x: number): number {
+  const edge = (a: StyleConfig["align"]) => a === "left" || a === "right";
+  if (from === to || !(edge(from) || edge(to))) return x;
+  if (to === "left") return EDGE_MARGIN;
+  if (to === "right") return 1 - EDGE_MARGIN;
+  return 0.5;
+}
+
+/** The margin a block aligned to an edge keeps from it, as a share of the frame's width. */
+const EDGE_MARGIN = 0.06;
+
+/**
  * A look with changes over it; without a look the changes go over `current`. A look over a style
  * keeps where the caption is, its size and how many words a line holds, which belong to the video,
- * as the editors apply one; a look aligned to another edge takes its own place across.
+ * as the editors apply one.
  */
 export function styled(
   current: StyleConfig | null | undefined,
@@ -113,9 +129,13 @@ export function styled(
   if (look) {
     const config = findLook(look).config as StyleConfig;
     const { position_x, position_y, font_size, words_per_line, ...rest } = config;
-    void [position_y, font_size, words_per_line];
+    void [position_x, position_y, font_size, words_per_line];
     base = current
-      ? { ...current, ...rest, ...(current.align !== config.align ? { position_x } : {}) }
+      ? {
+          ...current,
+          ...rest,
+          position_x: positionOnAlign(current.align, config.align, current.position_x),
+        }
       : config;
   }
   return { ...base, ...changes } as StyleConfig;
