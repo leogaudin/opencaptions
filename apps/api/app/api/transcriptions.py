@@ -44,13 +44,11 @@ from app.models import ACTIVE_JOB_STATUSES, FINISHED_JOB_STATUSES, Job, User
 from app.models.schemas import (
     ErrorResponse,
     LanguageOption,
-    ModelOption,
     TranscriptionCapabilities,
     TranscriptionCreated,
 )
-from app.services.asr_models import all_models
 from app.services.languages import all_languages, is_valid_language
-from app.services.model_facts import facts_for
+from app.services.model_facts import model_options
 from app.services.upload import UploadTooLargeError, copy_capped
 from app.services.usage import USAGE_METADATA_KEY
 from app.storage import s3
@@ -98,18 +96,7 @@ async def capabilities(
     return TranscriptionCapabilities(
         api_version=TRANSCRIPTION_API_VERSION,
         instance_name=settings.instance_name,
-        models=[]
-        if hosted
-        else [
-            ModelOption(
-                id=m.id,
-                label=m.label,
-                note=m.note,
-                languages=m.language_codes,
-                facts=facts_for(m.id),
-            )
-            for m in all_models()
-        ],
+        models=[] if hosted else model_options(settings.default_model),
         default_model=None if hosted else settings.default_model,
         languages=[LanguageOption(code=lang.code, label=lang.label) for lang in all_languages()],
         max_upload_mb=settings.max_upload_size_mb,

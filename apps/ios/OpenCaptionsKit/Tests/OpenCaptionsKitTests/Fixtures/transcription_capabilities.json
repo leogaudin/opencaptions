@@ -4,6 +4,7 @@
   "models": [
     {
       "id": "large-v3-turbo", "label": "Large v3 Turbo", "note": "Fast and accurate", "languages": null,
+      "recommended_for": null,
       "facts": {
         "error_rates": { "en": 5.2, "fr": 7.4, "ha": 98.9 },
         "measured_on": "4 vCPU Intel Xeon at 2.3 GHz, int8 (faster-whisper)",
@@ -13,7 +14,8 @@
         "limits": "Some of the languages it lists come out barely usable."
       }
     },
-    { "id": "large-v3", "label": "Large v3", "note": "Most accurate", "languages": ["en", "fr"], "facts": null }
+    { "id": "large-v3", "label": "Large v3", "note": "Most accurate", "languages": ["en", "fr"],
+      "recommended_for": [], "facts": null }
   ],
   "default_model": "large-v3-turbo",
   "languages": [

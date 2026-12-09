@@ -53,7 +53,7 @@ and nothing outside this repository's tests should depend on them.
 | `OC_TIER=free\|pro` | Starts with the free or the Pro limits. |
 | `OC_TAB=settings` | Opens on Settings. |
 | `OC_SHOW_STYLE`, `OC_STYLE_TAB=<tab>`, `OC_SHOW_FONTS` | Opens the style panel, on a tab, or the font picker. |
-| `OC_SHOW_TRANSCRIBE`, `OC_LANGUAGE_STEP` | Opens the transcription sheet, or its language list. |
+| `OC_SHOW_TRANSCRIBE`, `OC_MODEL_STEP` | Opens the transcription sheet, or its second step (the models). |
 | `OC_SHOW_SAVE`, `OC_SHOW_IMPORT=<video>` | Opens the save options, or the import confirmation for a video. |
 | `OC_SHOW_CONNECT` | Opens the "transcribe on a server" sheet. |
 | `OC_EDIT_WORD` | Opens the editor on the second word. |

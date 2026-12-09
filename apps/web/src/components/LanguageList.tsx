@@ -1,12 +1,10 @@
 import { Check, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
-import { languageFlag } from "@/lib/transcriptionLanguages";
-import type { SupportedLanguage } from "@/types";
 
 /**
- * The spoken language, from a searchable list with a flag for each: the second step of a
- * transcription, as on the iPhone. The list is the chosen model's, and one is always chosen.
+ * The spoken language, from a searchable list with a flag for each, as on the iPhone and the Mac: every
+ * language a model here covers, and one is always chosen. The models that cover it come after.
  */
 export function LanguageList({
   languages,
@@ -14,7 +12,7 @@ export function LanguageList({
   onChange,
   testId,
 }: {
-  languages: SupportedLanguage[];
+  languages: { code: string; label: string; flag: string }[];
   value: string;
   onChange: (code: string) => void;
   testId?: string;
@@ -75,7 +73,7 @@ export function LanguageList({
                 className="sr-only"
               />
               <span className="w-7 text-xl leading-none" aria-hidden>
-                {languageFlag(language.code)}
+                {language.flag}
               </span>
               <span className="flex-1">{language.label}</span>
               {selected && <Check className="h-4 w-4 text-primary" aria-hidden />}

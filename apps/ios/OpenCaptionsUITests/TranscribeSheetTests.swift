@@ -1,6 +1,6 @@
 import XCTest
 
-/// The two steps of the transcribe sheet, driven by real taps. A phone once reported the back arrow doing
+/// The two steps of the transcribe sheet (the language, then the model), driven by real taps. A phone once reported the back arrow doing
 /// nothing; this does not reproduce that on a simulator, it keeps the way back working.
 final class TranscribeSheetTests: XCTestCase {
     override func setUp() {
@@ -11,7 +11,7 @@ final class TranscribeSheetTests: XCTestCase {
         try XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: ext), "\(name).\(ext) is missing").path
     }
 
-    func testTheLanguageStepGoesBackToTheModels() throws {
+    func testTheModelStepGoesBackToTheLanguages() throws {
         let app = XCUIApplication()
         app.launchEnvironment = [
             "OC_RESET": "1",
@@ -25,11 +25,12 @@ final class TranscribeSheetTests: XCTestCase {
         let next = app.buttons["Next"]
         XCTAssertTrue(next.waitForExistence(timeout: 30), "the sheet did not open on its first step")
         next.tap()
-        let title = app.staticTexts["Spoken language"]
-        XCTAssertTrue(title.waitForExistence(timeout: 5), "Next did not reach the language step")
+        let back = app.buttons["model-back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "Next did not reach the model step")
+        XCTAssertTrue(app.staticTexts["Recommended"].exists, "no model is recommended")
 
-        app.buttons["language-back"].tap()
-        XCTAssertTrue(next.waitForExistence(timeout: 5), "the back arrow did not return to the models")
-        XCTAssertFalse(title.exists, "the language step stayed on screen")
+        back.tap()
+        XCTAssertTrue(next.waitForExistence(timeout: 5), "the back arrow did not return to the languages")
+        XCTAssertFalse(back.exists, "the model step stayed on screen")
     }
 }

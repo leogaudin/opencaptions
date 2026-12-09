@@ -347,6 +347,13 @@ public actor CaptionEngine {
         return try decoded(oc_words_from_tokens(ptr, len), as: [Word].self)
     }
 
+    /// What a transcription is asked for: the languages, the language, the models that cover it and the
+    /// recommended one (`choice::choose`, the web's too).
+    public func transcriptionChoice(_ request: TranscriptionChoice.Request) throws -> TranscriptionChoice {
+        let (ptr, len) = try put(json: request)
+        return try decoded(oc_transcription_choice(ptr, len), as: TranscriptionChoice.self)
+    }
+
     /// Words as a transcript's segments, numbered from 1, each ending at a sentence's end.
     public func segments(from words: [Word]) throws -> [TranscriptSegment] {
         let (ptr, len) = try put(json: words)

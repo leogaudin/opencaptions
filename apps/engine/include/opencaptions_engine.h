@@ -104,6 +104,10 @@ uint32_t oc_import_subtitles(uint8_t *json_ptr, size_t json_len, uint8_t *file_p
 /* Transcription: a transducer model's tokens (a JSON array of {text, start, end, confidence}) as words,
  * each ending no later than the next begins, left as a JSON array. */
 uint32_t oc_words_from_tokens(uint8_t *json_ptr, size_t json_len);
+/* Transcription: from a JSON request ({models: [{id, languages, recommended_for}], languages, language,
+ * preferred, model, remembered}), the languages some model covers with their flags, the language, the models
+ * that cover it, the recommended one and the one to use, left as JSON. */
+uint32_t oc_transcription_choice(uint8_t *json_ptr, size_t json_len);
 /* Words (a JSON array) as a transcript's segments, numbered from 1 and each ending at a sentence's
  * end, left as a JSON array. */
 uint32_t oc_segments_from_words(uint8_t *json_ptr, size_t json_len);

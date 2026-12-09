@@ -93,7 +93,7 @@
   "Key name": "Anahtar adı",
   "Language": "Dil",
   "Back": "Geri",
-  "Default": "Varsayılan",
+  "Recommended": "Önerilen",
   "Next": "İleri",
   "No language matches.": "Eşleşen dil yok.",
   "No subtitles could be read from this file. Use an SRT or WebVTT file.": "Bu dosyadan altyazı okunamadı. SRT veya WebVTT dosyası kullanın.",

@@ -14,12 +14,10 @@ from app.models.schemas import (
     AppSettingsResponse,
     LanguageOption,
     LimitsSettings,
-    ModelOption,
     TranscriptionSettings,
 )
-from app.services.asr_models import all_models
 from app.services.languages import all_languages
-from app.services.model_facts import facts_for
+from app.services.model_facts import model_options
 from app.transcription import remote
 
 router = APIRouter(prefix="/settings", tags=["settings"])
@@ -54,18 +52,7 @@ async def get_settings(
             supported_languages=[
                 LanguageOption(code=lang.code, label=lang.label) for lang in all_languages()
             ],
-            available_models=[]
-            if hosted
-            else [
-                ModelOption(
-                    id=m.id,
-                    label=m.label,
-                    note=m.note,
-                    languages=m.language_codes,
-                    facts=facts_for(m.id),
-                )
-                for m in all_models()
-            ],
+            available_models=[] if hosted else model_options(env_settings.default_model),
         ),
         limits=LimitsSettings(
             max_upload_size_mb=env_settings.max_upload_size_mb,

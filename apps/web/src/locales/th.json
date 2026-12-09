@@ -93,7 +93,7 @@
   "Key name": "ชื่อคีย์",
   "Language": "ภาษา",
   "Back": "ย้อนกลับ",
-  "Default": "ค่าเริ่มต้น",
+  "Recommended": "แนะนำ",
   "Next": "ถัดไป",
   "No language matches.": "ไม่มีภาษาที่ตรงกัน",
   "No subtitles could be read from this file. Use an SRT or WebVTT file.": "อ่านคำบรรยายจากไฟล์นี้ไม่ได้ ใช้ไฟล์ SRT หรือ WebVTT",

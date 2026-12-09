@@ -633,6 +633,11 @@ class ModelOption(BaseModel):
         description="ISO 639-1 codes the model transcribes; null when it takes any language "
         "Whisper does.",
     )
+    recommended_for: list[str] | None = Field(
+        default_factory=list,
+        description="ISO 639-1 codes to recommend the model for; null for any language it covers that no "
+        "other model names (the model to fall back on); empty, never.",
+    )
     facts: ModelFacts | None = Field(
         default=None,
         description="What was measured of it, to judge it for a language; null when it was not "

@@ -28,10 +28,16 @@ test.describe("OpenCaptions UI", () => {
     await expect(page.getByTestId("next")).toBeVisible();
   });
 
-  test("local model picker shows the useful size ladder and configured default", async ({
+  test("local model picker shows the useful size ladder and the recommended model", async ({
     page,
   }) => {
     await page.goto("/upload");
+    await page.getByTestId("file-input").setInputFiles({
+      name: "ladder.mp4",
+      mimeType: "video/mp4",
+      buffer: Buffer.from("not sent"),
+    });
+    await page.getByTestId("next").click();
     const list = page.getByTestId("model-list");
     await expect(list).toBeVisible();
 
@@ -45,7 +51,8 @@ test.describe("OpenCaptions UI", () => {
     const ids = await list
       .locator("label")
       .evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")?.slice(6)));
-    // What the iPhone app offers, in ascending size, then Omnilingual, which the app does not have yet.
+    // Every model covers English: what the iPhone app offers, in ascending size, then Omnilingual, which the
+    // app does not have yet. The server's default, Parakeet Ultra, is the one recommended for English.
     expect(ids).toEqual(["small", "parakeet-ultra", "large-v3-turbo", "omnilingual"]);
   });
 

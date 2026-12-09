@@ -93,7 +93,7 @@
   "Key name": "Nom de la clé",
   "Language": "Langue",
   "Back": "Retour",
-  "Default": "Par défaut",
+  "Recommended": "Recommandé",
   "Next": "Suivant",
   "No language matches.": "Aucune langue ne correspond.",
   "No subtitles could be read from this file. Use an SRT or WebVTT file.": "Aucun sous-titre n'a pu être lu dans ce fichier. Utilisez un fichier SRT ou WebVTT.",

@@ -16,11 +16,20 @@ import Testing
         #expect(models.filter { $0.engine == .whisperKit }.allSatisfy { !$0.variant.isEmpty }, "WhisperKit names a folder")
     }
 
-    @Test func theModelChosenLastIsTheStartingOneIfThePhoneStillOffersIt() {
-        #expect(SpeechModels.initial(stored: "small") == "small")
-        #expect(SpeechModels.initial(stored: "large-v3-turbo") == "large-v3-turbo")
-        #expect(SpeechModels.initial(stored: "") == SpeechModels.defaultID, "nothing chosen yet")
-        #expect(SpeechModels.initial(stored: "large-v3") == SpeechModels.defaultID, "a model that is gone")
+    /// The phone's models through the engine's choice, as the transcribe sheet asks it.
+    @Test func eachLanguageIsOfferedTheModelsThatCoverItOneRecommended() async throws {
+        func choice(_ language: String, remembered: [String: String] = [:]) async throws -> TranscriptionChoice {
+            try await CaptionEngine.shared.transcriptionChoice(.init(
+                models: SpeechModels.all.map(\.choice), languages: ["en", "fr", "ja", "tr", "uk"], language: language,
+                preferred: [], remembered: remembered))
+        }
+        #expect(try await choice("fr").recommended == SpeechModels.parakeetUltraID)
+        #expect(try await choice("ja").recommended == SpeechModels.cohereNanoID)
+        #expect(try await choice("tr").recommended == "large-v3-turbo")
+        let japanese = try await choice("ja")
+        #expect(!japanese.models.contains(SpeechModels.parakeetUltraID), "Parakeet has no Japanese")
+        #expect(japanese.languages.first { $0.code == "ja" }?.flag == "\u{1F1EF}\u{1F1F5}")
+        #expect(try await choice("fr", remembered: ["fr": "small"]).model == "small", "the last one used for it")
     }
 
     @Test func aModelThatCoversSomeLanguagesIsNeverAskedForAnother() throws {

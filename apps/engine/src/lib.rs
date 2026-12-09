@@ -537,6 +537,18 @@ mod abi {
         respond(tokens.map(|t| opencaptions_transcript::tokens::words(&t)))
     }
 
+    /// A transcription's choice (`choice::choose`): from a JSON request (the models offered, the languages, what
+    /// was chosen or remembered), the languages with their flags, the language, the models that cover it, the
+    /// recommended one and the one to use, left as JSON. Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_transcription_choice(ptr: *mut u8, len: usize) -> u32 {
+        let request = unsafe { read_json::<opencaptions_transcript::choice::Request>(ptr, len) };
+        respond(request.map(|r| opencaptions_transcript::choice::choose(&r)))
+    }
+
     /// Words (a JSON array) as a transcript's segments, each ending at a sentence's end, left as a
     /// JSON array (`tokens::segments`). Returns 0 on failure with the reason.
     ///
@@ -797,7 +809,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 36);
+        assert_eq!(exported.len(), 37);
         assert_eq!(exported, declared);
     }
 }

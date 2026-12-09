@@ -17,6 +17,8 @@ export function modelsWithDefault(models: ModelOption[], defaultModel: string): 
       id: defaultModel,
       label: translate("{model} (configured)", { model: defaultModel }),
       note: translate("Custom server default; weights download on first use."),
+      // The operator's model, for any language no listed model is named for.
+      recommended_for: null,
     },
     ...models,
   ];

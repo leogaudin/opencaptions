@@ -1,6 +1,6 @@
 /**
  * Re-transcription: one button that opens a dialog with the choices a new project offers (where it runs,
- * the model, the spoken language that follows the model), the same components. They start at what the
+ * the spoken language, the models that cover it), the same components. They start at what the
  * deployment and the transcript already use, and only a changed choice is sent, so confirming as-is
  * reruns with the same settings.
  */
@@ -8,6 +8,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { AlertTriangle, RefreshCw, X } from "lucide-react";
 import { useState } from "react";
 import { LanguageList } from "@/components/LanguageList";
+import { ModelChoice } from "@/components/ModelList";
 import { TranscriptionEngine } from "@/components/TranscriptionEngine";
 import { useT } from "@/lib/i18n";
 import { useTranscriptionChoice } from "@/lib/useTranscriptionChoice";
@@ -96,6 +97,7 @@ function Choices({
         onChange={choice.setLanguage}
         testId="language-list"
       />
+      <ModelChoice choice={choice} />
       <div className="flex justify-end gap-2">
         <Dialog.Close className="rounded-md border border-border px-3 py-1.5 text-xs hover:bg-accent">
           {t("Cancel")}

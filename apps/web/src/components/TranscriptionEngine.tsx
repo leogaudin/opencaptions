@@ -1,10 +1,9 @@
 /**
- * Where a transcription runs and with which model: the provider (this server, OpenAI, another
- * OpenCaptions server) with its privacy notice, and for a local run the speech models to pick from.
- * The same choices when a video is added and when it is transcribed again. In hosted mode the operator
+ * Where a transcription runs: the provider (this server, OpenAI, another OpenCaptions server) with its
+ * privacy notice. The same choice when a video is added and when it is transcribed again; the language and
+ * the model come after it (`LanguageList`, `ModelChoice`). In hosted mode the operator
  * fixes the provider, so only the notice remains, if the audio leaves the machine.
  */
-import { ModelList } from "@/components/ModelList";
 import { useT } from "@/lib/i18n";
 import { inputClass } from "@/lib/ui";
 import type { TranscriptionChoice } from "@/lib/useTranscriptionChoice";
@@ -48,19 +47,6 @@ export function TranscriptionEngine({ choice }: { choice: TranscriptionChoice })
               Server default: {choice.defaultProvider}
             </p>
           )}
-        </div>
-      )}
-
-      {provider === "local" && choice.models.length > 0 && (
-        <div>
-          <div className="mb-2 text-sm font-medium">{t("Speech model")}</div>
-          <ModelList
-            models={choice.models}
-            value={choice.model}
-            onChange={choice.setModel}
-            defaultModel={choice.defaultModel}
-            testId="model-list"
-          />
         </div>
       )}
     </>

@@ -7,11 +7,17 @@ public struct ServerCapabilities: Decodable, Equatable, Sendable {
         public var id: String
         public var label: String
         public var note: String?
+        /// The languages it covers (nil: any) and the ones the server recommends it for (nil: the one to fall
+        /// back on).
+        public var languages: [String]?
+        public var recommendedFor: [String]?
 
-        public init(id: String, label: String, note: String?) {
+        public init(id: String, label: String, note: String?, languages: [String]? = nil, recommendedFor: [String]? = []) {
             self.id = id
             self.label = label
             self.note = note
+            self.languages = languages
+            self.recommendedFor = recommendedFor
         }
     }
 
@@ -23,7 +29,8 @@ public struct ServerCapabilities: Decodable, Equatable, Sendable {
         let byID = Dictionary(models.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         var lean = ladder.compactMap { byID[$0] }
         if let id = defaultModel, !ladder.contains(id) {
-            lean.insert(byID[id] ?? Model(id: id, label: id, note: nil), at: 0)
+            // An operator's own model: the one to fall back on.
+            lean.insert(byID[id] ?? Model(id: id, label: id, note: nil, recommendedFor: nil), at: 0)
         }
         return lean
     }

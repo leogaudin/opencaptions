@@ -93,7 +93,7 @@
   "Key name": "密钥名称",
   "Language": "语言",
   "Back": "返回",
-  "Default": "默认",
+  "Recommended": "推荐",
   "Next": "下一步",
   "No language matches.": "没有匹配的语言。",
   "No subtitles could be read from this file. Use an SRT or WebVTT file.": "无法从此文件读取字幕。请使用 SRT 或 WebVTT 文件。",

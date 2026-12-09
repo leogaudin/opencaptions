@@ -46,8 +46,8 @@ test.describe("Local Whisper model selection", () => {
       mimeType: "video/mp4",
       buffer: Buffer.from("not decoded because upload is intercepted"),
     });
-    await page.getByTestId("model-small").click();
     await page.getByTestId("next").click();
+    await page.getByTestId("model-small").click();
     await page.getByTestId("submit").click();
     await expect.poll(() => bodies.length).toBe(1);
     expect(bodies[0]).toMatchObject({ provider: "local", model: "small", language: "en" });
@@ -69,33 +69,39 @@ test.describe("Local Whisper model selection", () => {
     await page.getByTestId("mode-url").click();
     await page.getByTestId("video-url").fill("https://example.com/video.mp4");
     await page.getByTestId("title").fill("URL model test");
-    await page.getByTestId("model-small").click();
     await page.getByTestId("next").click();
+    await page.getByTestId("model-small").click();
     await page.getByTestId("submit").click();
     await expect.poll(() => bodies.length).toBe(3);
     expect(bodies[2]).toMatchObject({ provider: "local", model: "small", language: "en" });
   });
 
-  test("the language step follows the model and never offers auto-detect", async ({ page }) => {
+  test("the models follow the language, one recommended, and auto-detect is never offered", async ({
+    page,
+  }) => {
     await page.goto("/upload");
     await page.getByTestId("file-input").setInputFiles({
       name: "languages.mp4",
       mimeType: "video/mp4",
       buffer: Buffer.from("not sent"),
     });
-    // Whisper takes any language; Parakeet only the European ones it was trained on.
-    await page.getByTestId("model-small").click();
     await page.getByTestId("next").click();
+    // Every language a model covers, the browser's chosen.
     await expect(page.getByTestId("language-list")).toBeVisible();
     await expect(page.getByTestId("language-ja")).toBeVisible();
     await expect(page.getByTestId("language-auto")).toHaveCount(0);
     await expect(page.getByTestId("language-en").locator("input")).toBeChecked();
+    // English: Parakeet covers it and is recommended, and chosen.
+    const parakeet = page.getByTestId("model-parakeet-ultra");
+    await expect(parakeet.getByTestId("recommended")).toBeVisible();
+    await expect(parakeet.locator("input")).toBeChecked();
 
-    await page.getByTestId("back").click();
-    await page.getByTestId("model-parakeet-ultra").click();
-    await page.getByTestId("next").click();
-    await expect(page.getByTestId("language-fr")).toBeVisible();
-    await expect(page.getByTestId("language-ja")).toHaveCount(0);
+    // Japanese: Parakeet does not cover it, so it is not offered; Whisper is recommended instead.
+    await page.getByTestId("language-ja").click();
+    await expect(parakeet).toHaveCount(0);
+    const whisper = page.getByTestId("model-large-v3-turbo");
+    await expect(whisper.getByTestId("recommended")).toBeVisible();
+    await expect(whisper.locator("input")).toBeChecked();
 
     await page.getByTestId("language-search").fill("germ");
     await expect(page.getByTestId("language-de")).toBeVisible();

@@ -10,6 +10,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
+pub mod choice;
 pub mod speech;
 pub mod subtitles;
 pub mod text;

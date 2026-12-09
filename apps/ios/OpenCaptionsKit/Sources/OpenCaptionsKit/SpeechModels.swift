@@ -24,13 +24,16 @@ public struct SpeechModel: Equatable, Sendable, Identifiable {
     public let engine: SpeechEngine
     /// ISO 639-1 codes the model transcribes; nil when it takes any language Whisper does.
     public let languages: Set<String>?
+    /// The languages it is the one to recommend for; nil for any it covers that no other model is named for
+    /// (the model to fall back on); empty, never. From docs/project/speech-model-benchmarks.md.
+    public let recommendedFor: Set<String>?
     public var englishOnly: Bool { id.hasSuffix(".en") }
     /// Whether the model ships with iOS: nothing for the app to download, size or delete.
     public var isBuiltIn: Bool { megabytes == 0 }
 
     init(
         id: String, label: String, variant: String = "", megabytes: Int,
-        engine: SpeechEngine = .whisperKit, languages: Set<String>? = nil
+        engine: SpeechEngine = .whisperKit, languages: Set<String>? = nil, recommendedFor: Set<String>? = []
     ) {
         self.id = id
         self.label = label
@@ -38,6 +41,7 @@ public struct SpeechModel: Equatable, Sendable, Identifiable {
         self.megabytes = megabytes
         self.engine = engine
         self.languages = languages
+        self.recommendedFor = recommendedFor
     }
 
     /// Whether the model can be asked for this language. `nil` (detect it) is always allowed:
@@ -81,13 +85,15 @@ public enum SpeechModels {
         // Parakeet Ultra in the European ones. See docs/project/speech-model-benchmarks.md.
         .init(
             id: cohereNanoID, label: "Cohere Transcribe 2 Nano", megabytes: 585, engine: .cohere,
-            languages: cohereLanguages),
-        .init(id: "large-v3-turbo", label: "Whisper Large v3", variant: "openai_whisper-large-v3-v20240930_626MB", megabytes: 627),
+            languages: cohereLanguages, recommendedFor: cohereLanguages.subtracting(parakeetLanguages)),
+        .init(
+            id: "large-v3-turbo", label: "Whisper Large v3", variant: "openai_whisper-large-v3-v20240930_626MB",
+            megabytes: 627, recommendedFor: nil),
         // Moondream's Parakeet Ultra (v3 trained further) through FluidAudio, about 630 MB. Faster than
         // Whisper for somewhat more errors; see docs/project/speech-model-benchmarks.md.
         .init(
             id: parakeetUltraID, label: "Parakeet Ultra", megabytes: 632, engine: .parakeet,
-            languages: parakeetLanguages),
+            languages: parakeetLanguages, recommendedFor: parakeetLanguages),
     ]
 
     private static let appleSpeech = SpeechModel(
@@ -99,14 +105,9 @@ public enum SpeechModels {
         return downloadable
     }
 
-    /// The model selected the first time someone asks to transcribe, and the one kept loaded at launch. Parakeet
-    /// Ultra: the fastest of the accurate ones, for the 25 European languages most captions are in.
+    /// The model kept loaded at launch, once downloaded. Parakeet Ultra: the fastest of the accurate ones,
+    /// recommended for the 25 European languages most captions are in.
     public static let defaultID = parakeetUltraID
-
-    /// The model to start from: the one chosen last if this phone still offers it, else the default.
-    public static func initial(stored: String) -> String {
-        model(stored)?.id ?? defaultID
-    }
 
     public static func model(_ id: String) -> SpeechModel? {
         all.first { $0.id == id }

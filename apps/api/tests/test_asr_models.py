@@ -263,3 +263,29 @@ class TestLanguageWindows:
         firsts = [w[0] for w in windows]
         assert firsts == sorted(firsts)
         assert firsts[0] > 16000 * 60  # not the opening minute
+
+
+def test_each_language_is_recommended_one_model_as_measured() -> None:
+    from app.services.asr_models import find, recommended_for
+
+    def served(model_id: str, default: str = "parakeet-ultra") -> list[str] | None:
+        model = find(model_id)
+        assert model is not None
+        return recommended_for(model, default, "parakeet-ultra")
+
+    assert "fr" in (served("parakeet-ultra") or [])
+    assert served("omnilingual") == ["am", "ha", "sw", "ta", "yo"]
+    assert served("large-v3-turbo") is None, "the model to fall back on"
+    assert served("small") == []
+
+
+def test_an_operators_default_model_is_recommended_wherever_it_can_be_used() -> None:
+    from app.services.asr_models import find, recommended_for
+
+    def served(model_id: str) -> list[str] | None:
+        model = find(model_id)
+        assert model is not None
+        return recommended_for(model, "large-v3-turbo", "parakeet-ultra")
+
+    assert served("large-v3-turbo") is None
+    assert served("parakeet-ultra") == [] and served("omnilingual") == []

@@ -1,9 +1,9 @@
 /**
  * UploadPage: drop a video, pick provider, show a privacy disclosure when audio leaves the machine.
  *
- * Two steps, as on the iPhone. First the video, its title, where to transcribe and with which
- * model; then the spoken language, from the languages that model knows (there is no "detect it":
- * a language is always chosen). Someone with subtitles already can caption from their file instead of
+ * Two steps, as on the iPhone and the Mac. First the video, its title and where to transcribe; then the
+ * spoken language (there is no "detect it": a language is always chosen) and a model among those that
+ * cover it, one recommended. Someone with subtitles already can caption from their file instead of
  * transcribing, in that language.
  *
  * Two-mode input: "Upload file" (local file via dropzone) or "From URL"
@@ -14,6 +14,7 @@
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LanguageList } from "@/components/LanguageList";
+import { ModelChoice } from "@/components/ModelList";
 import { SubtitleFileButton } from "@/components/SubtitleFileButton";
 import { TranscriptionEngine } from "@/components/TranscriptionEngine";
 import { VideoDropzone } from "@/components/VideoDropzone";
@@ -247,6 +248,7 @@ export function UploadPage() {
               onChange={choice.setLanguage}
               testId="language-list"
             />
+            {!subtitles && <ModelChoice choice={choice} />}
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               {subtitles ? (
                 <>

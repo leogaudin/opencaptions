@@ -52,9 +52,11 @@ best accuracy, and for every language Parakeet does not cover.
 
 ## The spoken language
 
-Pick the language the video is spoken in from the searchable list, which has a flag for each. The list
-follows the model: Parakeet shows its 25, Whisper shows them all. The language you used last is
-selected to start with, otherwise your browser's or phone's.
+Pick the language the video is spoken in from the searchable list, which has a flag for each: every
+language a model here covers. The language you used last is selected to start with, otherwise your browser's
+or phone's. Then only the models that cover it are shown, one marked **Recommended** (from the
+[benchmarks](../project/speech-model-benchmarks.md)) and chosen; a model you pick for a language is the one
+offered for it next time.
 
 There is no "detect it" choice in the apps: the language is always chosen. (The API still accepts
 `auto` for scripts.)
@@ -80,5 +82,5 @@ If a transcript comes back empty, the app says that no speech was found.
   without per-word times, or OpenCaptions JSON). See [Editing](./editing.md#edit-as-text-and-import-subtitles).
 - **A new project from subtitles you already have**: on the second step of a new project, **Use a subtitles
   file** captions the video from an SRT or WebVTT file instead of transcribing it, in the language chosen. The
-  iPhone app has the same button on the language step, and the command line takes the file with
+  iPhone app has the same button on its second step, and the command line takes the file with
   `--transcript`.

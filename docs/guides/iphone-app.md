@@ -43,9 +43,10 @@ Tap **+** on the Projects screen to pick one from Photos. A video can also come 
 ## Make captions
 
 1. **Add a video** from your photos. You see it with its length and size, and can rename it, before it is imported.
-2. **Transcribe.** The sheet asks, as the web app does, for the speech model and then the language.
-   The first use of a model downloads it, and a card shows the progress. Already have subtitles? **Use a
-   subtitles file** on the language step takes an SRT or WebVTT file instead, and nothing is transcribed.
+2. **Transcribe.** The sheet asks, as the web app does, for the spoken language and then a speech model among
+   those that cover it, the one recommended for that language already chosen. The first use of a model
+   downloads it, and a card shows the progress. Already have subtitles? **Use a subtitles file** on the model
+   step takes an SRT or WebVTT file instead, and nothing is transcribed.
 3. **Edit.** The video takes the screen with a compact timeline under it. Tap to play or pause. The corner button takes the picture full screen, leaving a smaller timeline under it.
    While paused, **drag** the caption to move it (it snaps to the centre lines and the margins, with a small haptic tick),
    **pinch** to change the size, and **double-tap** a word to fix it. Drag the edges of a caption on the
@@ -76,10 +77,11 @@ a minute (Parakeet Ultra on an M1 Mac) to several minutes (the biggest models on
 the result, so every later load takes a few seconds. It is done again after an update of OpenCaptions or of
 iOS or macOS, because the result belongs to that exact version of the app and of the system.
 
- Each model's row shows a few flags and how many more
-languages it covers. **Settings** lists them with their size on disk, and you can delete the ones you do not
-use. The language list follows the model, as it does on the web, and the model you chose last is the one
-offered next time.
+ Only the models that cover the language you chose are
+shown, and one is marked **Recommended**: Parakeet Ultra for its 25 European languages, Cohere Transcribe 2 Nano
+for Japanese, Korean, Chinese, Arabic and Vietnamese, Whisper Large v3 for the others. The model you pick for a
+language is the one offered for it next time. **Settings** lists the models with their size on disk, and you can
+delete the ones you do not use.
 
 A transcription and a save both need the app open, so keep it on the screen until they finish; the screen
 stays on meanwhile. If the speech model skips a loud stretch, a **second pass** re-reads it and keeps only the words two readings agree on.

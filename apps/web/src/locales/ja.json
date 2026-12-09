@@ -93,7 +93,7 @@
   "Key name": "キー名",
   "Language": "言語",
   "Back": "戻る",
-  "Default": "デフォルト",
+  "Recommended": "おすすめ",
   "Next": "次へ",
   "No language matches.": "一致する言語がありません。",
   "No subtitles could be read from this file. Use an SRT or WebVTT file.": "このファイルから字幕を読み取れませんでした。SRT または WebVTT ファイルを使ってください。",

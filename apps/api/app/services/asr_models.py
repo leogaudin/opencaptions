@@ -34,6 +34,9 @@ class AsrModelInfo:
     # A sherpa-onnx model's architecture: a transducer gives each piece a duration and a probability,
     # a CTC model (Omnilingual) only a time, and writes no punctuation.
     kind: Kind | None = None
+    # The languages it is the one to recommend for (docs/project/speech-model-benchmarks.md); None for any it
+    # covers that no other model is named for (the model to fall back on); empty, never.
+    recommended_for: frozenset[str] | None = frozenset()
 
     @property
     def language_codes(self) -> list[str] | None:
@@ -56,6 +59,7 @@ _SHERPA_MODELS: tuple[AsrModelInfo, ...] = (
         ),
         engine="sherpa-onnx",
         languages=_PARAKEET_LANGUAGES,
+        recommended_for=_PARAKEET_LANGUAGES,
         repo="leogaudin/sherpa-onnx-nemo-parakeet-ultra-int8",
         revision="f7bc472677ff70be95cdb0ef9df509fee6f5ec0b",
         kind="nemo-transducer",
@@ -73,6 +77,8 @@ _SHERPA_MODELS: tuple[AsrModelInfo, ...] = (
             "1,600 languages, in lowercase without punctuation; ~1 GB download."
         ),
         engine="sherpa-onnx",
+        # The languages it was measured on, where Whisper makes two to five times its errors.
+        recommended_for=frozenset("sw ha ta yo am".split()),  # noqa: SIM905
         repo="csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
         revision="5243e02858d1428b8fbeeb5f7f1cc6fccf4d9433",
         kind="omnilingual-ctc",
@@ -84,6 +90,7 @@ _SHERPA_MODELS: tuple[AsrModelInfo, ...] = (
 # faster-whisper sizes still run (an API client may name one, and so may `DEFAULT_MODEL`); they
 # are only not listed, because a longer ladder is noise to choose from.
 _OFFERED_WHISPER = ("small", "large-v3-turbo")
+_FALLBACK = "large-v3-turbo"
 
 # Where the models other than Whisper sit in the list, which is in ascending size:
 # after the Whisper size they are closest to.
@@ -93,7 +100,14 @@ _AFTER = {"parakeet-ultra": "small", "omnilingual": "large-v3-turbo"}
 def _build() -> list[AsrModelInfo]:
     by_id = {m.id: m for m in WHISPER_MODELS}
     models = [
-        AsrModelInfo(id=m.id, label=m.label, note=m.note, engine="faster-whisper")
+        AsrModelInfo(
+            id=m.id,
+            label=m.label,
+            note=m.note,
+            engine="faster-whisper",
+            # Large v3 Turbo for every language no other model is named for.
+            recommended_for=None if m.id == _FALLBACK else frozenset(),
+        )
         for m in (by_id[i] for i in _OFFERED_WHISPER if i in by_id)
     ]
     for extra in _SHERPA_MODELS:
@@ -120,3 +134,21 @@ def is_listed(model_id: str) -> bool:
 def find(model_id: str | None) -> AsrModelInfo | None:
     """The model with this id; None for an id nothing lists (faster-whisper may still take it)."""
     return next((m for m in ASR_MODELS if m.id == model_id), None)
+
+
+def recommended_for(
+    model: AsrModelInfo, default_model: str, built_in_default: str
+) -> list[str] | None:
+    """The languages to recommend `model` for, as served. An operator who sets another default model (Whisper,
+    on a GPU) wants it wherever it can be used: it is then named for every language it covers (or falls back
+    for all, if it takes any), and the others keep only the languages it does not cover."""
+    chosen = find(default_model)
+    if chosen is None or default_model == built_in_default:
+        own = model.recommended_for
+    elif model.id == chosen.id:
+        own = chosen.languages
+    elif chosen.languages is None or model.recommended_for is None:
+        own = frozenset()
+    else:
+        own = model.recommended_for - chosen.languages
+    return None if own is None else sorted(own)

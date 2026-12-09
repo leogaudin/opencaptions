@@ -93,7 +93,7 @@
   "Key name": "Назва ключа",
   "Language": "Мова",
   "Back": "Назад",
-  "Default": "Типова",
+  "Recommended": "Рекомендовано",
   "Next": "Далі",
   "No language matches.": "Немає відповідних мов.",
   "No subtitles could be read from this file. Use an SRT or WebVTT file.": "Не вдалося прочитати субтитри з цього файлу. Використайте файл SRT або WebVTT.",

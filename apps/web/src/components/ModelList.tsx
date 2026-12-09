@@ -1,22 +1,23 @@
 import { Check } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import type { TranscriptionChoice } from "@/lib/useTranscriptionChoice";
 import type { ModelOption } from "@/types";
 
 /**
- * The speech models as a list to pick from, a row each with its note: what the iPhone app shows in
- * the first step of a transcription. The deployment's default is marked.
+ * The speech models that cover the spoken language, a row each with its note, the recommended one marked:
+ * what the iPhone and Mac app show after the language.
  */
 export function ModelList({
   models,
   value,
   onChange,
-  defaultModel,
+  recommended,
   testId,
 }: {
   models: ModelOption[];
   value: string;
   onChange: (id: string) => void;
-  defaultModel: string;
+  recommended: string | null;
   testId?: string;
 }) {
   const t = useT();
@@ -49,9 +50,12 @@ export function ModelList({
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-2 text-sm font-semibold">
                 {model.label}
-                {model.id === defaultModel && (
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                    {t("Default")}
+                {model.id === recommended && (
+                  <span
+                    data-testid="recommended"
+                    className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold text-primary"
+                  >
+                    {t("Recommended")}
                   </span>
                 )}
               </span>
@@ -63,6 +67,24 @@ export function ModelList({
           </label>
         );
       })}
+    </div>
+  );
+}
+
+/** The model step of a transcription, after the language: shown only when this server runs the models. */
+export function ModelChoice({ choice }: { choice: TranscriptionChoice }) {
+  const t = useT();
+  if (choice.models.length === 0) return null;
+  return (
+    <div>
+      <div className="mb-2 text-sm font-medium">{t("Speech model")}</div>
+      <ModelList
+        models={choice.models}
+        value={choice.model}
+        onChange={choice.setModel}
+        recommended={choice.recommended}
+        testId="model-list"
+      />
     </div>
   );
 }

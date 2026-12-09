@@ -62,6 +62,7 @@ interface Exports {
   ): number;
   oc_set_word(ptr: number, len: number, index: number, textPtr: number, textLen: number): number;
   oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
+  oc_transcription_choice(ptr: number, len: number): number;
   oc_replace_words(
     ptr: number,
     len: number,
@@ -250,7 +251,18 @@ async function fetchOk(url: string): Promise<Response> {
 }
 
 /** The module, compiled while it downloads (when the server says it is WebAssembly). */
-async function compileModule(url: string): Promise<WebAssembly.Module> {
+let compiled: Promise<WebAssembly.Module> | undefined;
+
+/** The engine's module, compiled once for the page: the previews and the bare engine share it. */
+function compileModule(): Promise<WebAssembly.Module> {
+  compiled ??= compile(`${BASE}/opencaptions_engine.wasm`);
+  compiled.catch(() => {
+    compiled = undefined;
+  });
+  return compiled;
+}
+
+async function compile(url: string): Promise<WebAssembly.Module> {
   const response = await fetchOk(url);
   try {
     return await WebAssembly.compileStreaming(response.clone());
@@ -280,7 +292,7 @@ function fontFile(file: string): Promise<Uint8Array> {
 function loadAssets(): Promise<Assets> {
   assets ??= (async () => {
     // The module compiles while the fonts come in, instead of before them.
-    const compiled = compileModule(`${BASE}/opencaptions_engine.wasm`);
+    const module = compileModule();
     const fonts = fetchOk(`${BASE}/fonts.json`)
       .then((r) => r.json() as Promise<Parameters<typeof parseFontManifest>[0]>)
       .then(async (raw) => {
@@ -293,8 +305,8 @@ function loadAssets(): Promise<Assets> {
         );
         return { manifest, files };
       });
-    const [module, { manifest, files }] = await Promise.all([compiled, fonts]);
-    return { module, manifest, fonts: files };
+    const [ready, { manifest, files }] = await Promise.all([module, fonts]);
+    return { module: ready, manifest, fonts: files };
   })();
   // A failed fetch must not poison every later preview.
   assets.catch(() => {
@@ -487,6 +499,52 @@ export async function createCaptionRenderer(): Promise<CaptionRenderer> {
       scene = 0;
     },
   };
+}
+
+/** What a transcription is asked for, as `choice::choose` takes it: the models offered, every language this
+ * page can name, and what was chosen, preferred or remembered. */
+export interface ChoiceRequest {
+  models: {
+    id: string;
+    languages?: readonly string[] | null;
+    recommended_for?: readonly string[] | null;
+  }[];
+  languages: readonly string[];
+  language?: string | null;
+  preferred?: readonly string[];
+  model?: string | null;
+  remembered?: Record<string, string>;
+}
+
+/** The engine's answer: the languages some model covers (with flags), the language, the models that cover
+ * it, the recommended one and the one to use. The iPhone and Mac app get the same from the same code. */
+export interface Choice {
+  languages: { code: string; flag: string }[];
+  language: string;
+  models: string[];
+  recommended: string | null;
+  model: string | null;
+}
+
+let bare: Promise<Exports> | undefined;
+
+/** The engine without its fonts, for work that draws nothing: a page that only chooses fetches no font. */
+function bareEngine(): Promise<Exports> {
+  bare ??= compileModule().then(
+    async (m) => (await WebAssembly.instantiate(m)).exports as unknown as Exports,
+  );
+  bare.catch(() => {
+    bare = undefined;
+  });
+  return bare;
+}
+
+export async function chooseTranscription(request: ChoiceRequest): Promise<Choice> {
+  const x = await bareEngine();
+  if (!x.oc_transcription_choice(...copyIn(x, encoder.encode(JSON.stringify(request))))) {
+    throw new Error(`caption engine rejected the choice: ${result(x)}`);
+  }
+  return JSON.parse(result(x)) as Choice;
 }
 
 /** The bundled families, as declared by the font files themselves. */

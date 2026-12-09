@@ -1199,6 +1199,11 @@ export interface components {
              * @description ISO 639-1 codes the model transcribes; null when it takes any language Whisper does.
              */
             languages?: string[] | null;
+            /**
+             * Recommended For
+             * @description ISO 639-1 codes to recommend the model for; null for any language it covers that no other model names (the model to fall back on); empty, never.
+             */
+            recommended_for?: string[] | null;
             /** @description What was measured of it, to judge it for a language; null when it was not measured */
             facts?: components["schemas"]["ModelFacts"] | null;
         };

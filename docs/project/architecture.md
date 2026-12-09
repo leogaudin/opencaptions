@@ -151,11 +151,15 @@ caption is yellow and the playhead is the page's ink colour.
 
 ## Transcription
 
-The web app and the iPhone app both ask in two steps: where to transcribe and with which model, then
-the spoken language, from a searchable list with a flag for each that follows the model (the API says
-which languages a model takes: `ModelOption.languages`, null for Whisper, which takes any). There is no
-"detect it" choice in either app: a language is always chosen, starting from the last one used, else the
-device's or the browser's. The API still accepts `auto` for its other clients.
+The web app and the iPhone and Mac app ask the same way, chosen by the same code: the engine's
+`choice::choose` (`apps/engine/transcript`, called through `oc_transcription_choice`). First where to
+transcribe and the spoken language, from every language a model there covers, with a flag for each; then only
+the models that cover it, one recommended. Each model carries the languages it covers and the ones it is
+recommended for (`ModelOption.languages` and `recommended_for` from the API, `SpeechModel` on the phone): a model
+named for the language wins, else the one to fall back on (`recommended_for` null, Whisper Large v3), and an
+operator's `DEFAULT_MODEL` is named for every language it covers. The model picked for a language is remembered
+for it. There is no "detect it" choice in either app: a language is always chosen, starting from the last one
+used, else the device's or the browser's. The API still accepts `auto` for its other clients.
 
 A provider seam (`app/transcription/`) takes audio and returns a `Transcript`:
 
@@ -406,8 +410,9 @@ disk.
   nothing to download, a language must be chosen). Each model names the engine that runs it
   (`SpeechModel.engine`) and `LocalTranscriber` routes to it; adding a model is listing it. The
   reasons, with measurements, are in the [speech model benchmarks](./speech-model-benchmarks.md).
-- **Downloads.** On demand, into a backup-excluded folder, never bundled. The default is Parakeet
-  Ultra, and the model chosen last is the one offered next (`transcribeModel`). A Parakeet download fetches the
+- **Downloads.** On demand, into a backup-excluded folder, never bundled. The model offered is the one
+  recommended for the language, or the one last picked for it (`transcribeModels`); Parakeet Ultra is kept
+  loaded at launch. A Parakeet download fetches the
   files only (`ModelHub.download`): FluidAudio's own `AsrModels.download` also compiles each model, minutes with
   nothing to show, so that is left to the first load, which says what it is doing. A metered connection asks
   before a download.
