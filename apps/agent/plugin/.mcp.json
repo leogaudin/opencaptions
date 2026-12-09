@@ -2,7 +2,7 @@
   "mcpServers": {
     "opencaptions": {
       "command": "npx",
-      "args": ["-y", "opencaptions@1.6.1", "mcp"],
+      "args": ["-y", "opencaptions@1.7.0", "mcp"],
       "env": {
         "OPENCAPTIONS_URL": "${OPENCAPTIONS_URL:-}",
         "OPENCAPTIONS_KEY": "${OPENCAPTIONS_KEY:-}",

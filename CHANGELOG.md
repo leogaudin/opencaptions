@@ -1,6 +1,15 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.7.0 (2026-12-09)
+
+### Features
+- Cohere Transcribe 2 Nano in the iPhone and Mac app, measured against the app's other models
+- The spoken language first, then the models that cover it, one recommended, chosen by the engine everywhere
+
+### Fixes
+- The App Store archive can remake Xcode's development profile with the API key, as after a new capability
+- The Recommended badge reads in the yellow button's colours, solid yellow with dark text
 ## 1.6.1 (2026-12-07)
 
 ### Documentation
@@ -10,6 +19,7 @@ Every change to OpenCaptions, from its commit messages.
 - The speech model post in shorter, plainer sentences
 - Plainer lines in the speech model post
 - Publish the speech model post
+- What's new in 1.6.1 on the App Store, in every language
 
 ### Features
 - A blog at opencaptions.app/blog, and its first post, The preview is the export
@@ -21,7 +31,9 @@ Every change to OpenCaptions, from its commit messages.
 - Omnilingual ASR, for the languages Whisper transcribes poorly, on the server and in the npm package
 - Agents choose a speech model for a language from what was measured of each
 - Each documentation page has its own link card
-- Float, a style setting with any look: the captions wander smoothly in place as After Effects' wiggle does, carrying on from one caption to the next, and each caption grows in
+- Float, a style setting that lets each caption wander slowly about where it is placed, with any look
+- Float grows each caption in, rests, then lets it drift up and away leaning a little, each its own way
+- Float wanders like After Effects' wiggle, one smooth noise that carries on across captions, and each caption grows in
 
 ### Fixes
 - Asc.py cancel-review also takes back a version that is being reviewed
@@ -36,6 +48,7 @@ Every change to OpenCaptions, from its commit messages.
 
 ### Maintenance
 - Stop pinging IndexNow for the docs host, which Bing refuses
+- Release 1.6.1
 
 ### Tests
 - The model picker's list is the iPhone app's, then Omnilingual

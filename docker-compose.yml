@@ -4,7 +4,7 @@
 #   Develop it:  in a clone, `docker compose up -d --build` builds from source and
 #                `docker compose watch` adds live reload.
 #
-# Images are the latest release (`latest`). Pin one with OPENCAPTIONS_VERSION=1.6.1;
+# Images are the latest release (`latest`). Pin one with OPENCAPTIONS_VERSION=1.7.0;
 # OPENCAPTIONS_VERSION=edge runs the unreleased main branch, without support. Settings, scaling, GPU
 # and security notes:
 # https://docs.opencaptions.app/self-hosting/installation/

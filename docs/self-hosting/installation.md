@@ -37,7 +37,7 @@ right for this layout; see [Configuration](./configuration.md) for the few you m
 
 :::note[Which version runs]
 The compose file runs the latest release. To stay on one, pin it (this is the latest):
-`OPENCAPTIONS_VERSION=1.6.1 docker compose up -d`. The main branch, before it is released, is
+`OPENCAPTIONS_VERSION=1.7.0 docker compose up -d`. The main branch, before it is released, is
 `OPENCAPTIONS_VERSION=edge`: read [Versions](./backups-and-upgrades.md#versions) before trying it.
 :::
 
