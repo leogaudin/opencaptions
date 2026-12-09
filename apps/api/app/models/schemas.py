@@ -271,6 +271,7 @@ class StyleConfig(BaseModel):
         "morph",
         "ripple",
         "neon",
+        "spotlight",
     ] = Field(
         default="highlight_slide",
         description="How words move as they are said. word_highlight: the word takes the highlight "
@@ -295,7 +296,7 @@ class StyleConfig(BaseModel):
         "before breaks into shards), spray (sprayed on through a stencil, with drips), resolve "
         "(sharpens out of pixel blocks), morph (each line melts into the next), "
         "ripple (each word sends a wave through the letters), neon (each word's tube flickers on "
-        "and stays lit)",
+        "and stays lit), spotlight (a pool of light glides from word to word)",
     )
     words_per_line: int = Field(default=3, ge=1, le=10, description="Words shown at once")
     word_spacing: float = Field(

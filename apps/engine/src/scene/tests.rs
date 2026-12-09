@@ -2198,3 +2198,15 @@ fn a_neon_tube_flickers_as_it_strikes_then_holds_still() {
     );
     assert_eq!(frame(1.6), frame(1.9), "lit tubes hold still");
 }
+
+#[test]
+fn the_spotlight_glides_to_the_word_being_said_then_rests_on_it() {
+    let words: Words = &[("all", 0.2, 0.5), ("eyes", 0.5, 0.9)];
+    let frame = |t: f32| {
+        let mut r = Renderer::new(Scene::new(&book(), input("spotlight", words, 2)));
+        r.render(t);
+        r.rgba().to_vec()
+    };
+    assert!(frame(0.42) != frame(0.5), "gliding to the second word");
+    assert!(frame(0.85) == frame(0.89), "resting on it");
+}
