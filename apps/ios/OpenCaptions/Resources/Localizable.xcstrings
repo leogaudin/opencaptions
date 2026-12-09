@@ -8613,6 +8613,119 @@
         }
       }
     },
+    "Show where Reels, TikTok and Shorts put their buttons": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار أماكن أزرار Reels وTikTok وShorts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigen, wo Reels, TikTok und Shorts ihre Buttons haben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar dónde ponen sus botones Reels, TikTok y Shorts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montrer où Reels, TikTok et Shorts placent leurs boutons"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिखाएँ कि Reels, TikTok और Shorts अपने बटन कहाँ रखते हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan letak tombol Reels, TikTok, dan Shorts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra dove Reels, TikTok e Shorts mettono i loro pulsanti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reels・TikTok・Shorts のボタンの位置を表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reels, TikTok, Shorts 버튼 위치 보기"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż, gdzie Reels, TikTok i Shorts mają swoje przyciski"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar onde Reels, TikTok e Shorts põem os botões"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать, где Reels, TikTok и Shorts размещают свои кнопки"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงตำแหน่งปุ่มของ Reels, TikTok และ Shorts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reels, TikTok ve Shorts düğmelerinin yerini göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати, де Reels, TikTok і Shorts мають свої кнопки"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện chỗ Reels, TikTok và Shorts đặt nút"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示 Reels、TikTok 和 Shorts 的按钮位置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示 Reels、TikTok 和 Shorts 的按鈕位置"
+          }
+        }
+      }
+    },
     "Every caption style": {
       "extractionState": "manual",
       "localizations": {

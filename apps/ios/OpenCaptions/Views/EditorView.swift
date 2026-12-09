@@ -20,6 +20,9 @@ struct EditorView: View {
     @State private var exporter: ExportController?
     @State private var showExport = false
     @State private var showReplace = false
+    /// Whether the preview shades where the short-video apps put their buttons; kept between launches.
+    @AppStorage("showSafeZones") private var showSafeZones = false
+    private static let safeZones = SafeZones.builtin()
     @FocusState private var keyboardFocus: Bool
 
     /// What the style sheet rests at: low enough to leave the caption (low in the frame) in view.
@@ -218,6 +221,11 @@ struct EditorView: View {
             )
             // The picture is the video's: a right-to-left language does not mirror it, or the drags on it.
             .environment(\.layoutDirection, .leftToRight)
+            if showSafeZones {
+                SafeZonesOverlay(zones: Self.safeZones.zones(forRatio: ratio), ratio: ratio)
+                    .allowsHitTesting(false)
+                    .environment(\.layoutDirection, .leftToRight)
+            }
         }
         .overlay(alignment: .topTrailing) {
             Button {
@@ -279,6 +287,11 @@ struct EditorView: View {
                 .disabled(model.isTranscribing || exporter?.isRunning == true)
                 Button("Replace words", systemImage: "text.magnifyingglass") { showReplace = true }
                     .disabled(model.transcript == nil || model.isTranscribing)
+                if !Self.safeZones.zones(forRatio: ratio).isEmpty {
+                    Toggle(
+                        "Show where Reels, TikTok and Shorts put their buttons", systemImage: "iphone",
+                        isOn: $showSafeZones)
+                }
             } label: {
                 Image(systemName: "ellipsis")
             }
@@ -421,4 +434,31 @@ private struct SaveLabel: View {
 
 private extension Array {
     subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}
+
+/// Where Reels, TikTok and Shorts put their own buttons, shaded over the video as the preview fits it
+/// (in the middle of the room, as large as it goes).
+private struct SafeZonesOverlay: View {
+    let zones: [SafeZones.Zone]
+    let ratio: Double
+
+    var body: some View {
+        GeometryReader { geo in
+            let room = geo.size
+            let size = room.width / max(room.height, 1) > ratio
+                ? CGSize(width: room.height * ratio, height: room.height)
+                : CGSize(width: room.width, height: room.width / ratio)
+            let origin = CGPoint(x: (room.width - size.width) / 2, y: (room.height - size.height) / 2)
+            ForEach(zones, id: \.name) { z in
+                Rectangle()
+                    .fill(.white.opacity(0.16))
+                    .overlay(Rectangle().strokeBorder(.white.opacity(0.45), lineWidth: 1))
+                    .frame(width: z.w * size.width, height: z.h * size.height)
+                    .position(
+                        x: origin.x + (z.x + z.w / 2) * size.width,
+                        y: origin.y + (z.y + z.h / 2) * size.height)
+            }
+        }
+        .accessibilityHidden(true)
+    }
 }

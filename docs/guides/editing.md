@@ -37,6 +37,15 @@ the line's baseline. Press it again (or turn the switch off) to set it back. The
 word, as `"emphasis": true` in the [transcript](../reference/transcript-format.md), so it shows in the
 export and in the other apps.
 
+## Keep clear of the apps' buttons
+
+Instagram Reels, TikTok and YouTube Shorts lay their own text and buttons over a vertical video: a bar at
+the top, the account name and description at the bottom, and a column of buttons at the right. Captions
+placed there get covered. On a vertical video, the phone button next to the timeline's controls (in the
+iPhone and Mac app, **Show where Reels, TikTok and Shorts put their buttons** in the **⋯** menu) shades
+those areas over the preview, so you can move the captions clear of them. It only shows in the editor,
+never in the saved video.
+
 ## Replace a word everywhere
 
 A name or a term the transcription got wrong is usually wrong every time it is said. **Replace words**
