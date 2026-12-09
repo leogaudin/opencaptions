@@ -5,8 +5,9 @@ use super::*;
 
 /// How long the light takes to glide from one word to the next.
 pub(in crate::scene) const SPOTLIGHT_S: f32 = 0.3;
-/// How lit the words outside the pool are.
-const DIM: f32 = 0.32;
+/// How far towards black the words outside the pool are: in the dark, not see-through, so they
+/// read over a bright picture too.
+const DIM: f32 = 0.45;
 /// The pool's size round the word (font sizes), and how soft its edge is.
 const SPILL_X: f32 = 0.45;
 const SPILL_Y: f32 = 0.55;
@@ -37,7 +38,8 @@ fn pool(fx: &Fx, cur: &Said) -> (f32, f32, f32, f32) {
 }
 
 pub(in crate::scene) fn spotlight(fx: &Fx, canvas: &mut Pixmap) {
-    let (Some(mut lit), Some(mut light)) = (fx.layer(), fx.layer()) else {
+    let (Some(mut lit), Some(mut dark), Some(mut light)) = (fx.layer(), fx.layer(), fx.layer())
+    else {
         return;
     };
     let shown = fx.shown();
@@ -48,6 +50,8 @@ pub(in crate::scene) fn spotlight(fx: &Fx, canvas: &mut Pixmap) {
             fx.ink()
         };
         fx.outlined(&mut lit, w, &paint(colour(c, 1.0)), Transform::identity());
+        let unlit = paint(colour(mix(fx.ink(), BLACK, DIM), 1.0));
+        fx.outlined(&mut dark, w, &unlit, Transform::identity());
     }
     // The light comes up on the first word, and is not there before it.
     let on = fx.act.map(|i| &fx.words[i]).map(|cur| {
@@ -76,7 +80,7 @@ pub(in crate::scene) fn spotlight(fx: &Fx, canvas: &mut Pixmap) {
         (0.0, 0.0),
     );
     // The words in the dark, then lit through the pool.
-    fx.put(canvas, &lit, DIM * shown, BlendMode::SourceOver, (0.0, 0.0));
+    fx.put(canvas, &dark, shown, BlendMode::SourceOver, (0.0, 0.0));
     if let (Some(m), Some(mut bright)) = (fx.matte(&light), fx.layer()) {
         bright.draw_pixmap(
             0,
