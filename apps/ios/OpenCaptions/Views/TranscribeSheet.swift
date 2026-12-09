@@ -385,9 +385,10 @@ struct TranscribeSheet: View {
                             Text(local?.label ?? server?.label ?? id).scaledFont(16, weight: .semibold)
                         }
                         if id == choice?.recommended, choice?.models.count ?? 0 > 1 {
-                            Text("Recommended").scaledFont(11, weight: .semibold).foregroundStyle(Theme.accent)
-                                .padding(.horizontal, 7).padding(.vertical, 2)
-                                .background(Theme.accent.opacity(0.15), in: .capsule)
+                            // The yellow button's colours: readable on the row, chosen or not.
+                            Text("Recommended").scaledFont(11, weight: .bold).foregroundStyle(Theme.onAccent)
+                                .padding(.horizontal, 8).padding(.vertical, 3)
+                                .background(Theme.accent, in: .capsule)
                         }
                     }
                     if let local, let hint = Self.hint(local.id) {
