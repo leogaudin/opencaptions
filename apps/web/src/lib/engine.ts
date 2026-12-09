@@ -61,6 +61,7 @@ interface Exports {
     offsetMs: number,
   ): number;
   oc_set_word(ptr: number, len: number, index: number, textPtr: number, textLen: number): number;
+  oc_emphasize_word(ptr: number, len: number, index: number, on: number): number;
   oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
   oc_transcription_choice(ptr: number, len: number): number;
   oc_replace_words(
@@ -172,6 +173,8 @@ export interface CaptionEditor {
    * spaces inside stay (collapsed to one), so it is still a single word.
    */
   setWord(t: Transcript, index: number, text: string): Transcript;
+  /** Marks word `index` to stand out (set larger in every look), or clears the mark. */
+  emphasizeWord(t: Transcript, index: number, on: boolean): Transcript;
   /**
    * Every run of the words `find`, whatever the punctuation around them and, unless `matchCase`, their
    * case, replaced by the words `replacement`, each keeping the timing and punctuation of the word it stands for; none
@@ -573,6 +576,7 @@ export function loadCaptionEditor(): Promise<CaptionEditor> {
         parse(x.oc_retime_word(...json(t), index, edge === "start" ? 0 : 1, time, offsetMs)),
       setWord: (t, index, text) =>
         parse(x.oc_set_word(...json(t), index, ...copyIn(x, encoder.encode(text)))),
+      emphasizeWord: (t, index, on) => parse(x.oc_emphasize_word(...json(t), index, on ? 1 : 0)),
       replaceWords: (t, find, replacement, matchCase = false) =>
         parse(
           x.oc_replace_words(

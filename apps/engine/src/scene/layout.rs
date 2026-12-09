@@ -5,6 +5,9 @@ use super::*;
 /// going thin; below it they stay as set, which keeps every saved look exactly as it was.
 pub(super) const EFFECTS_REF_SIZE: f32 = 100.0;
 
+/// How much larger than its line a word marked to stand out is set.
+pub(super) const EMPHASIS: f32 = 1.35;
+
 pub(super) fn scaled(style: &Style, k: f32) -> Style {
     let e = k * (style.font_size / EFFECTS_REF_SIZE).max(1.0);
     Style {
@@ -252,6 +255,11 @@ impl Scene {
                         }
                     })
                     .collect();
+                // A word marked to stand out is set larger, on the row's baseline like the others.
+                let emph: Vec<f32> = chunk
+                    .iter()
+                    .map(|w| if w.emphasized() { EMPHASIS } else { 1.0 })
+                    .collect();
                 // Rows: words fill a row until the next does not fit (a stack's rows are short).
                 let stack = style.align == Align::Justify;
                 let limit = if traits.one_row {
@@ -263,7 +271,7 @@ impl Scene {
                 };
                 let mut rows: Vec<(Vec<usize>, f32)> = vec![];
                 for (i, (_, adv)) in shaped.iter().enumerate() {
-                    let slot = adv + 2.0 * pads[i].0;
+                    let slot = (adv + 2.0 * pads[i].0) * emph[i];
                     let gap = sep;
                     match rows.last_mut() {
                         Some((row, w)) if *w + gap + slot <= limit => {
@@ -302,7 +310,8 @@ impl Scene {
                     .map(|((row, _), scale)| {
                         let (mut up, mut tall) = (0.0f32, 0.0f32);
                         for &i in row {
-                            let (u, h) = (up_of(i, *scale), box_of(i, *scale));
+                            let size = *scale * emph[i];
+                            let (u, h) = (up_of(i, size), box_of(i, size));
                             up = up.max(u);
                             tall = tall.max(h);
                         }
@@ -368,7 +377,7 @@ impl Scene {
                     };
                     for i in order {
                         let (glyphs, adv) = &shaped[i];
-                        let size = *scale;
+                        let size = *scale * emph[i];
                         biggest = biggest.max(size);
                         let slot_w = (adv + 2.0 * pads[i].0) * size;
                         let at =

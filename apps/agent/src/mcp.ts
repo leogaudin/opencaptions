@@ -156,7 +156,8 @@ const TOOLS: Tool[] = [
     description:
       "Sets words by the index get_transcript gave them, keeping their timing; empty text removes " +
       "a word, and count joins that many words into one spanning them all (two words heard for " +
-      "one). Then save_video writes the video again.",
+      "one). emphasis: true makes a word stand out (set larger in every look), false sets it " +
+      "back. Then save_video writes the video again.",
     inputSchema: {
       type: "object",
       properties: {
@@ -173,8 +174,13 @@ const TOOLS: Tool[] = [
                 minimum: 1,
                 description: "How many words from index the text replaces, as one word (default 1)",
               },
+              emphasis: {
+                type: "boolean",
+                description:
+                  "Make the word stand out (true) or set it back (false); text can be left out",
+              },
             },
-            required: ["index", "text"],
+            required: ["index"],
           },
         },
       },

@@ -159,6 +159,17 @@ pub fn set_word(t: &Transcript, index: usize, text: &str) -> Result<Transcript, 
     Ok(rebuild(t, entries))
 }
 
+/// Marks word `index` to stand out (set larger in every look), or clears the mark, keeping
+/// everything else.
+pub fn emphasize(t: &Transcript, index: usize, on: bool) -> Result<Transcript, String> {
+    let mut entries = flatten(t);
+    let Some(entry) = entries.get_mut(index) else {
+        return Err(format!("no word at index {index}"));
+    };
+    entry.1.set_emphasis(on);
+    Ok(rebuild(t, entries))
+}
+
 /// Replaces `count` words from `index` with one word `text`, timed from the first one's start to
 /// the last one's end: "fun guys" heard for "fungi" becomes one word spoken across both. The word
 /// keeps the first one's fields, and its segment.
@@ -586,6 +597,18 @@ mod tests {
         assert_eq!(words(&t).len(), 4, "still four words");
         assert_eq!(words(&t)[0], ("hello big world".into(), 0.5, 0.9));
         assert_eq!(t.segments[0].rest["text"], "hello big world two");
+    }
+
+    #[test]
+    fn emphasis_marks_one_word_and_clearing_it_leaves_no_field() {
+        let on = emphasize(&transcript(), 2, true).unwrap();
+        let words: Vec<_> = on.words().collect();
+        assert!(words[2].emphasized());
+        assert!(!words[1].emphasized());
+        assert_eq!(words[2].text, transcript().words().nth(2).unwrap().text);
+        let off = emphasize(&on, 2, false).unwrap();
+        assert!(!serde_json::to_string(&off).unwrap().contains("emphasis"));
+        assert!(emphasize(&on, 9, true).is_err());
     }
 
     #[test]

@@ -120,6 +120,9 @@ uint32_t oc_retime_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint
  * transcript. */
 uint32_t oc_set_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint8_t *text_ptr,
                      size_t text_len);
+/* Marks one word to stand out (set larger in every look) when `on` is 1, or clears the mark.
+ * Leaves the edited transcript. */
+uint32_t oc_emphasize_word(uint8_t *json_ptr, size_t json_len, uint32_t index, uint32_t on);
 /* Replaces `count` words from `index` with one word, timed from the first one's start to the
  * last one's end and keeping the first one's fields. Leaves the edited transcript. */
 uint32_t oc_merge_words(uint8_t *json_ptr, size_t json_len, uint32_t index, uint32_t count,

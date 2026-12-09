@@ -17,6 +17,16 @@ def test_word_validates_timestamps() -> None:
     assert w.text == "hello"
 
 
+def test_a_word_marked_to_stand_out_keeps_the_mark_and_an_unmarked_one_has_no_field() -> None:
+    marked = Word.model_validate({"text": "big", "start": 0.0, "end": 0.5, "emphasis": True})
+    assert marked.model_dump()["emphasis"] is True
+    plain = Word(text="small", start=0.0, end=0.5)
+    # Unmarked transcripts are written exactly as before, so their render hash stays the same.
+    assert "emphasis" not in plain.model_dump()
+    cleared = Word.model_validate({"text": "x", "start": 0, "end": 1, "emphasis": False})
+    assert "emphasis" not in cleared.model_dump()
+
+
 def test_negative_timestamp_rejected() -> None:
     with pytest.raises(ValidationError):
         Word(text="x", start=-1.0, end=0.0)

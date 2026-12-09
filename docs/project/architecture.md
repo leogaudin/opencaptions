@@ -112,7 +112,8 @@ mounted at a time, so there is one `<video>` and one engine whatever the width.
 
 - **Preview.** The video with the engine's frame drawn over it, fitted to its
   panel. While paused, the caption block can be dragged (it sets `position_x/y`)
-  and a word double-clicked to edit: spaces inside it stay (it is still one word), an empty edit deletes it.
+  and a word double-clicked to edit: spaces inside it stay (it is still one word), an empty edit deletes it,
+  and **Emphasize** marks it to stand out (`edit::emphasize`; layout sets it larger, so every look follows).
   A tap on the picture plays or pauses.
 - **Timeline.** A ruler over a video track and a caption track, with the
   playhead across them. Caption blocks are the engine's `lines`; a selected block's

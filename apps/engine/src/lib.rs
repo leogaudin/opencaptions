@@ -605,6 +605,24 @@ mod abi {
         )
     }
 
+    /// Marks word `index` to stand out when `on` is 1, or clears the mark (`edit::emphasize`); the
+    /// edited transcript is left as JSON. Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// The pointer must come from `oc_alloc` with its length, filled as described.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_emphasize_word(
+        ptr: *mut u8,
+        len: usize,
+        index: u32,
+        on: u32,
+    ) -> u32 {
+        respond(
+            unsafe { read_transcript(ptr, len) }
+                .and_then(|t| edit::emphasize(&t, index as usize, on == 1)),
+        )
+    }
+
     /// Replaces every run of the words at `find_ptr` with the words at `with_ptr` (`edit::replace_words`;
     /// none removes them), both UTF-8, their case matched when `match_case` is 1; left as JSON `{transcript, count, at}`: the runs replaced, and the
     /// flat index of each one's first word in the transcript given.
@@ -809,7 +827,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 37);
+        assert_eq!(exported.len(), 38);
         assert_eq!(exported, declared);
     }
 }

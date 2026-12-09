@@ -88,6 +88,24 @@ test.describe("Editing a word on the preview", () => {
     await input.press("Enter");
     await expect.poll(savedWords).toEqual(["beta"]);
   });
+
+  test("Emphasize marks the word to stand out, and saves what was typed", async ({ page }) => {
+    const emphasized = () =>
+      (saved().transcript as Transcript).segments.flatMap((s) =>
+        s.words.map((w) => (w as { emphasis?: boolean }).emphasis ?? false),
+      );
+    await editFirstWord();
+    await input.fill("gamma");
+    await page.getByTestId("caption-word-emphasis").click();
+    await expect(input).toHaveCount(0);
+    await expect.poll(savedWords).toEqual(["gamma", "beta"]);
+    await expect.poll(emphasized).toEqual([true, false]);
+    // Pressed again, the mark comes off and leaves no field behind.
+    await editFirstWord("gamma");
+    await expect(page.getByTestId("caption-word-emphasis")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("caption-word-emphasis").click();
+    await expect.poll(emphasized).toEqual([false, false]);
+  });
 });
 
 test.describe("Editing a word on a caption that follows a pause", () => {

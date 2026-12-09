@@ -5,8 +5,14 @@ from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic.config import JsonDict
 
 # Transcript primitives
+
+
+def _no_default(schema: JsonDict) -> None:
+    """Leaves a field's default out of the schema, for a field that is only sent when set."""
+    schema.pop("default", None)
 
 
 class Word(BaseModel):
@@ -16,6 +22,15 @@ class Word(BaseModel):
     start: float = Field(ge=0.0, description="seconds from start of audio")
     end: float = Field(ge=0.0, description="seconds from start of audio")
     confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    # Left out unless set, so a transcript nobody marked is written as it always was (and the
+    # render hash of a project saved again does not change). The schema shows no default, so the
+    # generated types say what is sent: the field is there only when it is true.
+    emphasis: bool = Field(
+        default=False,
+        exclude_if=lambda on: not on,
+        description="Marked to stand out: the word is set larger than its line, in every look",
+        json_schema_extra=_no_default,
+    )
 
 
 class TranscriptSegment(BaseModel):

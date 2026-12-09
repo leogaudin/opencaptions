@@ -15,6 +15,7 @@ import {
 import {
   type CaptionLine,
   captionLines,
+  emphasizeWord,
   importSubtitles,
   mergeWords,
   replaceWords,
@@ -130,8 +131,11 @@ export async function viewTranscript(
 /** Word `index` given `text` (empty removes it), or with `count`, that many words joined into one. */
 export interface WordFix {
   index: number;
-  text: string;
+  /** The word's new text; left out, the text stays. */
+  text?: string;
   count?: number;
+  /** Marks the word to stand out (set larger in every look), or clears the mark. */
+  emphasis?: boolean;
 }
 
 /** The fixes applied by the engine; the indices are the ones read before. */
@@ -143,10 +147,16 @@ export async function applyFixes(
   // Last first: removing or joining words moves the ones after them, never the ones before.
   let fixed = transcript;
   for (const fix of [...fixes].sort((a, b) => b.index - a.index)) {
-    fixed =
-      (fix.count ?? 1) > 1
-        ? await mergeWords(fixed, fix.index, fix.count ?? 1, fix.text)
-        : await setWord(fixed, fix.index, fix.text);
+    if (fix.text !== undefined) {
+      fixed =
+        (fix.count ?? 1) > 1
+          ? await mergeWords(fixed, fix.index, fix.count ?? 1, fix.text)
+          : await setWord(fixed, fix.index, fix.text);
+    }
+    // A word emptied is removed, and there is nothing left to mark.
+    if (fix.emphasis !== undefined && fix.text?.trim() !== "") {
+      fixed = await emphasizeWord(fixed, fix.index, fix.emphasis);
+    }
   }
   return fixed;
 }

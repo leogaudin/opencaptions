@@ -223,6 +223,20 @@ extension EngineSuites {
             }
         }
 
+        @Test func aWordIsMarkedToStandOutAndUnmarkedWithNoFieldLeft() async throws {
+            let t = try Repo.transcript()
+            let marked = try await engine.emphasizeWord(t, index: 1, on: true)
+            #expect(marked.words.map(\.emphasis) == [false, true, false, false])
+            #expect(marked.words[1].text == t.words[1].text && marked.words[1].start == t.words[1].start)
+            let cleared = try await engine.emphasizeWord(marked, index: 1, on: false)
+            #expect(cleared.words.allSatisfy { !$0.emphasis })
+            let json = String(decoding: try JSONEncoder().encode(cleared), as: UTF8.self)
+            #expect(!json.contains("emphasis"), "an unmarked word is written as the API writes it")
+            await #expect(throws: EngineError.self) {
+                try await engine.emphasizeWord(t, index: 9, on: true)
+            }
+        }
+
         @Test func subtitlesAreTheCaptionLinesWithTheOffset() async throws {
             let t = try Repo.transcript()
             let srt = try await engine.subtitles(t, wordsPerLine: 2, offsetMs: 0, format: .srt)

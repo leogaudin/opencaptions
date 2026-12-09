@@ -208,6 +208,9 @@ before, or imported) still draws: the word being said swells on its timing alone
 - `letter_spacing` (a share of the font size, after every letter but the last) and `stretch` (a horizontal scale of
   the outlines and advances) reshape any face. Both are applied where the text is shaped, and a default leaves every
   frame unchanged.
+- A word marked `"emphasis": true` is set 1.35 times larger (`EMPHASIS`) on its row's baseline: its slot, line box and
+  outlines are scaled at layout, and its `size` carries the factor, so every look draws it larger with no look of
+  its own knowing. `edit::emphasize` sets and clears the mark (`oc_emphasize_word`).
 - **Justify** cuts rows at 0.55 of the usual width, then scales each row up to the widest row's natural width, at
   most three times, and stacks them with leading of 1.0 of each row's own size. A word's `size` (its row's scale) is
   what every animation uses wherever it would use the font size: the underline's thickness, the cursor, the sliding

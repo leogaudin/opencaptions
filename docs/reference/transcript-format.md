@@ -60,6 +60,7 @@ stored in the iPhone app's project files. A project can move between the phone a
 | `text` | The word as written, with its punctuation. |
 | `start`, `end` | Seconds from the start of the audio, at least `0`. |
 | `confidence` | `0` to `1`, how sure the model was. Defaults to `1`. |
+| `emphasis` | `true` to make the word stand out: it is set 1.35 times larger than its line. Left out otherwise. |
 
 ## Rules
 

@@ -59,7 +59,7 @@
     },
     {
       "name": "fix_words",
-      "description": "Correct words by index, keeping their timing."
+      "description": "Correct words by index, keeping their timing, or make one stand out."
     },
     {
       "name": "replace_words",

@@ -28,6 +28,23 @@ pub struct Word {
     pub rest: Map<String, Value>,
 }
 
+impl Word {
+    /// Whether the word is marked to stand out (`"emphasis": true`): it is set larger.
+    pub fn emphasized(&self) -> bool {
+        self.rest.get("emphasis") == Some(&Value::Bool(true))
+    }
+
+    /// Marks it to stand out, or not; unmarked, it carries no `emphasis` field at all, as the
+    /// API writes it.
+    pub fn set_emphasis(&mut self, on: bool) {
+        if on {
+            self.rest.insert("emphasis".to_owned(), Value::Bool(true));
+        } else {
+            self.rest.remove("emphasis");
+        }
+    }
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Segment {
     pub words: Vec<Word>,

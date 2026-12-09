@@ -322,6 +322,12 @@ public actor CaptionEngine {
         return try decoded(oc_set_word(ptr, len, UInt32(index), tp, tl), as: Transcript.self)
     }
 
+    /// Marks one word to stand out (set larger in every look), or clears the mark.
+    public func emphasizeWord(_ t: Transcript, index: Int, on: Bool) throws -> Transcript {
+        let (ptr, len) = try put(json: t)
+        return try decoded(oc_emphasize_word(ptr, len, UInt32(index), on ? 1 : 0), as: Transcript.self)
+    }
+
     /// Every run of the words `find`, whatever the punctuation around them and, unless `matchCase`, their case,
     /// replaced by the words `replacement` (`edit::replace_words`), each keeping the timing and punctuation of the word it
     /// stands for; none removes them. Also where each run replaced began (its first word's index among all of

@@ -58,6 +58,8 @@ interface Editing {
   /** The word's flat index across segments, as the engine counts lines. */
   index: number;
   text: string;
+  /** Whether the word is marked to stand out. */
+  emphasis: boolean;
   left: number;
   top: number;
   width: number;
@@ -261,12 +263,13 @@ function CaptionCanvas({
     const word = active.words[j];
     if (!word) return;
     const index = active.index + j;
-    const text = transcript.segments.flatMap((s) => s.words)[index]?.text;
-    if (text === undefined) return;
+    const picked = transcript.segments.flatMap((s) => s.words)[index];
+    if (!picked) return;
     resolved.current = false;
     setEditing({
       index,
-      text,
+      text: picked.text,
+      emphasis: picked.emphasis ?? false,
       left: word.x * k,
       top: word.y * k,
       width: word.w * k,
@@ -281,6 +284,20 @@ function CaptionCanvas({
       const { index, text } = editing;
       if (editor) editTranscript((t) => editor.setWord(t, index, text));
     }
+    setEditing(null);
+  }
+
+  /** Saves the word as typed and turns its mark to stand out on or off. */
+  function toggleEmphasis(): void {
+    if (resolved.current || !editing) return;
+    resolved.current = true;
+    const { index, text, emphasis } = editing;
+    // A word emptied is removed by the save, and there is nothing left to mark.
+    if (editor)
+      editTranscript((t) => {
+        const saved = editor.setWord(t, index, text);
+        return text.trim() ? editor.emphasizeWord(saved, index, !emphasis) : saved;
+      });
     setEditing(null);
   }
 
@@ -330,6 +347,20 @@ function CaptionCanvas({
           style={bounds}
           className="absolute cursor-move touch-none rounded-sm ring-1 ring-white/0 hover:ring-white/60"
         />
+      )}
+      {editing && (
+        <button
+          type="button"
+          data-testid="caption-word-emphasis"
+          aria-pressed={editing.emphasis}
+          // Pressed before the field loses focus, so the blur does not save first.
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={toggleEmphasis}
+          style={{ left: editing.left, top: Math.max(editing.top - 36, 0) }}
+          className="absolute rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground text-xs shadow"
+        >
+          {editing.emphasis ? t("Remove emphasis") : t("Emphasize")}
+        </button>
       )}
       {editing && (
         <input

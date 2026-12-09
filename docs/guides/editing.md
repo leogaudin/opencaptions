@@ -29,6 +29,14 @@ Pause the video and **double-click** a word in the preview. Type the correction 
 - Spaces inside it stay, and it is still one word.
 - Clearing the word and pressing Enter **deletes** it.
 
+## Make a word stand out
+
+While a word is open for editing, **Emphasize** (above the field on the web, a switch on the card in the
+iPhone and Mac app) marks it to stand out: it is set larger than the rest of its line, in every look, on
+the line's baseline. Press it again (or turn the switch off) to set it back. The mark is saved with the
+word, as `"emphasis": true` in the [transcript](../reference/transcript-format.md), so it shows in the
+export and in the other apps.
+
 ## Replace a word everywhere
 
 A name or a term the transcription got wrong is usually wrong every time it is said. **Replace words**

@@ -193,6 +193,12 @@ public final class EditorModel {
         enqueue { try await engine.setWord($0, index: index, text: text) }
     }
 
+    /// Marks one word to stand out (set larger in every look), or clears the mark.
+    public func emphasize(index: Int, on: Bool) {
+        let engine = engine
+        enqueue { try await engine.emphasizeWord($0, index: index, on: on) }
+    }
+
     /// Where the runs of the words `find` begin (each one's first word, as an index among all the words), which
     /// replacing them with `replacement` would change: none for nothing to find.
     public func replacements(of find: String, with replacement: String, matchCase: Bool = false) async -> [Int] {

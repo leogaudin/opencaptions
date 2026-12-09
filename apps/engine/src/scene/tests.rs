@@ -1697,6 +1697,12 @@ fn golden_cases() -> Vec<(String, serde_json::Value)> {
             serde_json::json!({ "floating": 1.0 }),
         ),
     ));
+    // A word marked to stand out, on a look drawn from word states and on two composed ones.
+    for anim in ["word_highlight", "glint", "ripple"] {
+        let mut scene = styled_json(anim, WORDS, serde_json::json!({}));
+        scene["transcript"]["segments"][0]["words"][1]["emphasis"] = true.into();
+        cases.push((format!("{anim}+emphasis"), scene));
+    }
     let mut marked = styled_json("word_highlight", WORDS, serde_json::json!({}));
     marked["watermark"] = "OpenCaptions".into();
     cases.push(("watermark".to_string(), marked));
@@ -2155,4 +2161,24 @@ fn a_ripple_moves_the_letters_then_leaves_the_line_still() {
         settled,
         "the second word's wave is moving the letters"
     );
+}
+
+#[test]
+fn an_emphasized_word_is_set_larger_on_the_line() {
+    let height = |emphasis: bool| {
+        let mut scene = styled_json("word_highlight", WORDS, serde_json::json!({}));
+        scene["transcript"]["segments"][0]["words"][1]["emphasis"] = emphasis.into();
+        let scene = Scene::new(&book(), serde_json::from_value(scene).unwrap());
+        let line = &scene.lines[0];
+        let w = &line.words[1];
+        (
+            w.size,
+            w.glyphs.as_ref().unwrap().bounds().height(),
+            line.words[0].size,
+        )
+    };
+    let (plain, big) = (height(false), height(true));
+    assert_eq!(big.0, plain.0 * super::layout::EMPHASIS);
+    assert!(big.1 > plain.1 * 1.3, "drawn larger");
+    assert_eq!(big.2, plain.2, "the others keep their size");
 }

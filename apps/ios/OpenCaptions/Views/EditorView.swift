@@ -29,7 +29,17 @@ struct EditorView: View {
     private struct WordEdit: Identifiable {
         let index: Int
         var text: String
+        /// Whether it was marked to stand out, and whether it will be.
+        let wasEmphasized: Bool
+        var emphasis: Bool
         var id: Int { index }
+
+        init(index: Int, word: Word?) {
+            self.index = index
+            text = word?.text ?? ""
+            wasEmphasized = word?.emphasis ?? false
+            emphasis = wasEmphasized
+        }
     }
 
     var body: some View {
@@ -139,7 +149,7 @@ struct EditorView: View {
                 if ProcessInfo.processInfo.environment["OC_SHOW_TRANSCRIBE"] != nil { showTranscribe = true }
                 if ProcessInfo.processInfo.environment["OC_SHOW_SAVE"] != nil { showSaveOptions = true }
                 if ProcessInfo.processInfo.environment["OC_EDIT_WORD"] != nil {
-                    edit = WordEdit(index: 1, text: model.transcript?.words[safe: 1]?.text ?? "")
+                    edit = WordEdit(index: 1, word: model.transcript?.words[safe: 1])
                 }
             #endif
             if model.transcript == nil && !model.isTranscribing { showTranscribe = true }
@@ -203,8 +213,7 @@ struct EditorView: View {
                 onAdjust: { position, size in model.adjustCaption(position: position, fontSize: size) },
                 onEditWord: { index in
                     playback.pause()
-                    let text = model.transcript?.words[safe: index]?.text ?? ""
-                    edit = WordEdit(index: index, text: text)
+                    edit = WordEdit(index: index, word: model.transcript?.words[safe: index])
                 }
             )
             // The picture is the video's: a right-to-left language does not mirror it, or the drags on it.
@@ -294,8 +303,14 @@ struct EditorView: View {
         if let target = edit {
             WordEditCard(
                 text: Binding(get: { edit?.text ?? target.text }, set: { edit?.text = $0 }),
+                emphasis: Binding(get: { edit?.emphasis ?? target.emphasis }, set: { edit?.emphasis = $0 }),
                 save: {
-                    model.setWord(index: target.index, text: edit?.text ?? target.text)
+                    let done = edit ?? target
+                    model.setWord(index: done.index, text: done.text)
+                    // An emptied word is deleted, with nothing left to mark.
+                    if !done.text.trimmingCharacters(in: .whitespaces).isEmpty, done.emphasis != done.wasEmphasized {
+                        model.emphasize(index: done.index, on: done.emphasis)
+                    }
                     edit = nil
                 },
                 cancel: { edit = nil })
@@ -340,6 +355,7 @@ struct EditorView: View {
 
 private struct WordEditCard: View {
     @Binding var text: String
+    @Binding var emphasis: Bool
     let save: () -> Void
     let cancel: () -> Void
     @FocusState private var focused: Bool
@@ -361,6 +377,15 @@ private struct WordEditCard: View {
                     .background(Theme.raised, in: .rect(cornerRadius: 12))
                 Text("Clear it to delete the word.")
                     .scaledFont(12).foregroundStyle(Theme.textSecondary)
+                Toggle(isOn: $emphasis) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Emphasize").scaledFont(15, weight: .semibold)
+                        Text("Set larger than the rest of the line.")
+                            .scaledFont(12).foregroundStyle(Theme.textSecondary)
+                    }
+                }
+                .tint(Theme.accent)
+                .accessibilityIdentifier("word-emphasis")
                 HStack(spacing: 10) {
                     Button("Cancel", action: cancel).buttonStyle(SecondaryButtonStyle())
                     Button(text.isEmpty ? "Delete" : "Save", action: save).buttonStyle(PrimaryButtonStyle())

@@ -3,6 +3,7 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
+import { applyFixes } from "../src/captions.ts";
 import { api, connectionFromEnv, OpenCaptionsError, type Transcript } from "../src/client.ts";
 import { findLook } from "../src/looks.ts";
 import {
@@ -294,4 +295,37 @@ test("subtitles are written next to the video", async () => {
   const path = await exportSubtitles(client(), result.project_id, "srt", join(folder, "reel"));
   assert.equal(path, join(folder, "reel.srt"));
   assert.match(await readFile(path, "utf8"), /one two/);
+});
+
+test("a fix can mark a word to stand out, with or without new text, and set it back", async () => {
+  const word = (text: string, start: number) => ({ text, start, end: start + 0.4, confidence: 1 });
+  const transcript = {
+    schema_version: 1,
+    language: "en",
+    language_detection: "manual",
+    duration: 2,
+    segments: [
+      {
+        id: "s",
+        start: 0,
+        end: 1.4,
+        text: "one two three",
+        words: [word("one", 0), word("two", 0.5), word("three", 1)],
+      },
+    ],
+  } as Transcript;
+  const marks = (t: Transcript) =>
+    t.segments.flatMap((s) => s.words.map((w) => (w as { emphasis?: boolean }).emphasis ?? false));
+  const marked = await applyFixes(transcript, [
+    { index: 1, emphasis: true },
+    { index: 2, text: "THREE", emphasis: true },
+  ]);
+  assert.deepEqual(marks(marked), [false, true, true]);
+  assert.deepEqual(
+    marked.segments[0]?.words.map((w) => w.text),
+    ["one", "two", "THREE"],
+  );
+  const back = await applyFixes(marked, [{ index: 1, emphasis: false }]);
+  assert.deepEqual(marks(back), [false, false, true]);
+  assert.ok(!JSON.stringify(back.segments[0]?.words[1]).includes("emphasis"));
 });

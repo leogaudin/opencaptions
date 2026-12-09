@@ -10,12 +10,19 @@ public struct Word: Codable, Equatable, Sendable {
     public var start: Double
     public var end: Double
     public var confidence: Double
+    /// Marked to stand out: the engine sets it larger than its line, in every look.
+    public var emphasis: Bool
 
-    public init(text: String, start: Double, end: Double, confidence: Double = 1) {
+    public init(text: String, start: Double, end: Double, confidence: Double = 1, emphasis: Bool = false) {
         self.text = text
         self.start = start
         self.end = end
         self.confidence = confidence
+        self.emphasis = emphasis
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case text, start, end, confidence, emphasis
     }
 
     public init(from decoder: Decoder) throws {
@@ -24,6 +31,17 @@ public struct Word: Codable, Equatable, Sendable {
         start = try c.decode(Double.self, forKey: .start)
         end = try c.decode(Double.self, forKey: .end)
         confidence = try c.decodeIfPresent(Double.self, forKey: .confidence) ?? 1
+        emphasis = try c.decodeIfPresent(Bool.self, forKey: .emphasis) ?? false
+    }
+
+    /// An unmarked word is written without `emphasis`, as the API writes it.
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(text, forKey: .text)
+        try c.encode(start, forKey: .start)
+        try c.encode(end, forKey: .end)
+        try c.encode(confidence, forKey: .confidence)
+        if emphasis { try c.encode(true, forKey: .emphasis) }
     }
 }
 

@@ -1918,6 +1918,11 @@ export interface components {
              * @default 1
              */
             confidence: number;
+            /**
+             * Emphasis
+             * @description Marked to stand out: the word is set larger than its line, in every look
+             */
+            emphasis?: boolean;
         };
     };
     responses: never;

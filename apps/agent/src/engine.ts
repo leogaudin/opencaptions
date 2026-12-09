@@ -13,6 +13,7 @@ interface Exports {
   oc_result_len(): number;
   oc_caption_lines(ptr: number, len: number, wordsPerLine: number, offsetMs: number): number;
   oc_set_word(ptr: number, len: number, index: number, textPtr: number, textLen: number): number;
+  oc_emphasize_word(ptr: number, len: number, index: number, on: number): number;
   oc_merge_words(
     ptr: number,
     len: number,
@@ -108,6 +109,16 @@ export async function captionLines(
 export async function setWord(t: Transcript, index: number, word: string): Promise<Transcript> {
   const x = await exports();
   return result(x, x.oc_set_word(...json(x, t), index, ...text(x, word)));
+}
+
+/** Word `index` marked to stand out (set larger in every look), or the mark cleared. */
+export async function emphasizeWord(
+  t: Transcript,
+  index: number,
+  on: boolean,
+): Promise<Transcript> {
+  const x = await exports();
+  return result(x, x.oc_emphasize_word(...json(x, t), index, on ? 1 : 0));
 }
 
 /** `count` words from `index` replaced by one word `text`, spanning them all. */
