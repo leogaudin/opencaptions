@@ -14,6 +14,8 @@ export interface Word {
   start: number;
   end: number;
   confidence: number;
+  /** Marked to stand out; left out when it is not, as the API writes it. */
+  emphasis?: boolean;
 }
 
 export interface Segment {
@@ -51,7 +53,7 @@ const ms = (seconds: number): number => Math.round(seconds * 1000) / 1000;
 /** The raw editor's text: the transcript as JSON, a word to a line. */
 export function formatTranscript(t: Transcript): string {
   const word = (w: Word): string =>
-    `        { "text": ${JSON.stringify(w.text)}, "start": ${w.start}, "end": ${w.end}, "confidence": ${w.confidence} }`;
+    `        { "text": ${JSON.stringify(w.text)}, "start": ${w.start}, "end": ${w.end}, "confidence": ${w.confidence}${w.emphasis ? ', "emphasis": true' : ""} }`;
   const segments = t.segments.map(
     (s) =>
       `    {\n      "id": ${JSON.stringify(s.id)},\n      "words": [\n${s.words.map(word).join(",\n")}\n      ]\n    }`,
@@ -73,14 +75,21 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 /** A word as typed, or null when it is not one: text, and a start and end in seconds. */
 function readWord(raw: unknown): Word | null {
   if (!isRecord(raw)) return null;
-  const { text, start, end, confidence } = raw;
+  const { text, start, end, confidence, emphasis } = raw;
   if (typeof text !== "string" || typeof start !== "number" || typeof end !== "number") return null;
   const clean = text.split(/\s+/).filter(Boolean).join(" ");
   if (!clean || !Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end < start) {
     return null;
   }
   const sure = typeof confidence === "number" && confidence >= 0 && confidence <= 1;
-  return { text: clean, start: ms(start), end: ms(end), confidence: sure ? confidence : 1 };
+  const word: Word = {
+    text: clean,
+    start: ms(start),
+    end: ms(end),
+    confidence: sure ? confidence : 1,
+  };
+  if (emphasis === true) word.emphasis = true;
+  return word;
 }
 
 /** Segments from the words in each, with the span and the text every segment carries. */

@@ -38,6 +38,25 @@ function ok(parsed: Parsed): Transcript {
 }
 
 describe("the raw editor", () => {
+  it("keeps a word marked to stand out, and writes no mark on the others", () => {
+    const marked: Transcript = {
+      ...sample,
+      segments: sample.segments.map((s, i) =>
+        i === 0
+          ? { ...s, words: [{ ...word("un", 0.5, 0.9), emphasis: true }, word("deux", 0.9, 1.3)] }
+          : s,
+      ),
+    };
+    const text = formatTranscript(marked);
+    assert.equal(text.split('"emphasis": true').length, 2, "written once");
+    const back = ok(parseTranscript(text, base));
+    assert.deepEqual(
+      back.segments.flatMap((s) => s.words.map((w) => w.emphasis ?? false)),
+      [true, false, false],
+    );
+    assert.ok(!("emphasis" in (back.segments[0]?.words[1] ?? {})));
+  });
+
   it("shows a word to a line, without what is worked out from the words", () => {
     const text = formatTranscript(sample);
     assert.ok(text.includes('{ "text": "un", "start": 0.5, "end": 0.9, "confidence": 1 }'));
