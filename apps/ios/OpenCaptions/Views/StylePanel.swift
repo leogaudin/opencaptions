@@ -357,6 +357,7 @@ struct StylePanel: View {
         case .resolve: "Resolve"
         case .morph: "Morph"
         case .ripple: "Ripple"
+        case .neon: "Neon"
         }
     }
 

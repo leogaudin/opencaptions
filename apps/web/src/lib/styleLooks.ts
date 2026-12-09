@@ -65,6 +65,7 @@ export const ANIMATION_NAMES: Record<Animation, string> = {
   resolve: msg("Resolve"),
   morph: msg("Morph"),
   ripple: msg("Ripple"),
+  neon: msg("Neon"),
 };
 
 /** Every animation, in the order the style panel shows them: the order of the names above. */

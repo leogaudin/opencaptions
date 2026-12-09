@@ -96,7 +96,7 @@ All of a style is the engine's, so the preview and the export agree.
 
 ### Animations
 
-There are fifty: the eighteen below, drawn from each word's state, and thirty-two composed looks
+There are fifty-one: the eighteen below, drawn from each word's state, and thirty-three composed looks
 (see [Composed looks](#composed-looks)). Each is an entry in `Animation::traits` (whether its words sit on a box, how far the effect
 reaches past the block, how far a word grows past its slot, whether the word being said takes the highlight
 colour) and an arm in `word_state`; the exhaustive matches refuse to compile until a new one has both.
@@ -133,7 +133,7 @@ colour) and an arm in `word_state`; the exhaustive matches refuse to compile unt
 
 Glint, Weight, Saber, Signal, Trailer, Marker, Decode, Rays, Echo, Reveal, Depth, Liquid, Elastic,
 Split, Block, Beat, Flap, Count, Scroll, Reel, Fill, Snap, Pulse, Knockout, Mirror, Fold, Embers,
-Shatter, Spray, Resolve, Morph and Ripple are built in `src/scene/fx/` the way a motion designer stacks layers in After Effects, and drawn from the
+Shatter, Spray, Resolve, Morph, Ripple and Neon are built in `src/scene/fx/` the way a motion designer stacks layers in After Effects, and drawn from the
 time itself rather than from a word's state (`traits().composed`).
 
 - **Building blocks** (`fx/kit.rs`). Light is a bloom: the emission tinted, blurred at a few spreads and
@@ -168,6 +168,10 @@ time itself rather than from a word's state (`traits().composed`).
   second; a letter the front has passed rides the sum of the waves still running, up and down by the sine of
   how far behind the front it is, and leans with the wave's slope. A wave halves every 0.3 s and every 6 font
   sizes it runs, and stops after 1.5 s, so the line is still between words.
+- **Neon** (`fx/neon.rs`) strokes each word's outline as a tube: a dim glass tube for every word, and, once
+  said, a lit tube and a white-hot core in the word's highlight colour with a three-size bloom of the tubes' own
+  colours. A tube strikes over 0.42 s, on or off every 35 ms by a hash of the word and the step, more often on as
+  it goes, then holds, so a lit line is still.
 
 ### The voice's loudness
 

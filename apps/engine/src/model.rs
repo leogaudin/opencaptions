@@ -176,11 +176,14 @@ pub enum Animation {
     /// Each word drops into the line like a stone into water: a wave runs out from it through the
     /// letters, which bob and lean, then settle.
     Ripple,
+    /// A sign of glass tubes bent into the letters: each word's tube flickers on as it is said and
+    /// stays lit in its own colour, its light spilling round it.
+    Neon,
 }
 
 impl Animation {
     /// Every animation, in the order the API and the editors list them.
-    pub const ALL: [Animation; 50] = [
+    pub const ALL: [Animation; 51] = [
         Animation::WordHighlight,
         Animation::HighlightBox,
         Animation::WordPop,
@@ -231,6 +234,7 @@ impl Animation {
         Animation::Resolve,
         Animation::Morph,
         Animation::Ripple,
+        Animation::Neon,
     ];
 }
 
@@ -581,6 +585,7 @@ mod tests {
             Animation::Resolve => 47,
             Animation::Morph => 48,
             Animation::Ripple => 49,
+            Animation::Neon => 50,
         };
         for (i, a) in Animation::ALL.into_iter().enumerate() {
             assert_eq!(place(a), i, "{a:?} is out of place");

@@ -2182,3 +2182,19 @@ fn an_emphasized_word_is_set_larger_on_the_line() {
     assert!(big.1 > plain.1 * 1.3, "drawn larger");
     assert_eq!(big.2, plain.2, "the others keep their size");
 }
+
+#[test]
+fn a_neon_tube_flickers_as_it_strikes_then_holds_still() {
+    let words: Words = &[("open", 0.2, 0.5), ("late", 0.5, 0.8)];
+    let frame = |t: f32| {
+        let mut r = Renderer::new(Scene::new(&book(), input("neon", words, 2)));
+        r.render(t);
+        r.rgba().to_vec()
+    };
+    let striking: Vec<_> = (0..8).map(|i| frame(0.45 + i as f32 * 0.035)).collect();
+    assert!(
+        striking.windows(2).any(|w| w[0] != w[1]),
+        "the second tube flickers"
+    );
+    assert_eq!(frame(1.6), frame(1.9), "lit tubes hold still");
+}
