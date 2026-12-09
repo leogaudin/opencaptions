@@ -1,0 +1,9 @@
+{
+  "about": "Where Instagram Reels, TikTok and YouTube Shorts lay their own text and buttons over a vertical video: the union of the three, as shares of the frame (x, y from the top left, w, h). Shown over the preview of a video no wider than max_ratio (width / height), by the web and the iPhone and Mac app.",
+  "max_ratio": 0.75,
+  "zones": [
+    { "name": "top", "x": 0, "y": 0, "w": 1, "h": 0.11 },
+    { "name": "bottom", "x": 0, "y": 0.76, "w": 1, "h": 0.24 },
+    { "name": "buttons", "x": 0.87, "y": 0.4, "w": 0.13, "h": 0.36 }
+  ]
+}

@@ -16,6 +16,7 @@ import { useT } from "@/lib/i18n";
 import { previewQueryForSource, probePlaybackSupport } from "@/lib/mediaSupport";
 import { useAttachVideo, useVideo } from "@/lib/playback";
 import { blockAnchor, EDGE_MARGIN } from "@/lib/presets";
+import { useSafeZones, zonesFor } from "@/lib/safeZones";
 import { videoSource } from "@/lib/sources";
 import { cssBlend } from "@/lib/styleLooks";
 import { useThrottledPatch } from "@/lib/useThrottledPatch";
@@ -537,6 +538,7 @@ export function CaptionPreview({ interactive = true }: { interactive?: boolean }
           >
             <track kind="captions" />
           </video>
+          {interactive && <SafeZones ratio={ratio} />}
           <CaptionCanvas
             video={video}
             scene={scene}
@@ -548,4 +550,24 @@ export function CaptionPreview({ interactive = true }: { interactive?: boolean }
       ) : null}
     </div>
   );
+}
+
+/** Where Reels, TikTok and Shorts put their own buttons, shaded over a vertical video when asked. */
+function SafeZones({ ratio }: { ratio: number }) {
+  const shown = useSafeZones((s) => s.shown);
+  if (!shown) return null;
+  return zonesFor(ratio).map((z) => (
+    <div
+      key={z.name}
+      data-testid="safe-zone"
+      aria-hidden
+      className="pointer-events-none absolute border border-white/40 bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.16)_0_6px,transparent_6px_14px)]"
+      style={{
+        left: `${z.x * 100}%`,
+        top: `${z.y * 100}%`,
+        width: `${z.w * 100}%`,
+        height: `${z.h * 100}%`,
+      }}
+    />
+  ));
 }

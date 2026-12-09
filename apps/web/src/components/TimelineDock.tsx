@@ -5,6 +5,7 @@
 import { Timeline } from "@/components/timeline/Timeline";
 import { useT } from "@/lib/i18n";
 import { useVideo } from "@/lib/playback";
+import { zonesFor } from "@/lib/safeZones";
 import { useEditorStore } from "@/store/editorStore";
 
 export function TimelineDock() {
@@ -41,6 +42,7 @@ export function TimelineDock() {
       canRedo={canRedo}
       onUndo={undo}
       onRedo={redo}
+      vertical={zonesFor((project.video_width ?? 0) / (project.video_height || 1)).length > 0}
     />
   );
 }

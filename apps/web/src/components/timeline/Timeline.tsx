@@ -8,7 +8,7 @@
  * The edits themselves are the engine's (`CaptionEditor`), the same code the phone
  * app calls, and the engine applies the caption offset; this is only the UI.
  */
-import { Maximize2, Redo2, Undo2, ZoomIn, ZoomOut } from "lucide-react";
+import { Maximize2, Redo2, Smartphone, Undo2, ZoomIn, ZoomOut } from "lucide-react";
 import { type PointerEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Transport } from "@/components/Transport";
 import { CaptionTrack } from "@/components/timeline/CaptionTrack";
@@ -16,6 +16,7 @@ import { Ruler } from "@/components/timeline/Ruler";
 import { useCaptionEditor } from "@/lib/engine";
 import { useT } from "@/lib/i18n";
 import { useVideoClock } from "@/lib/playback";
+import { useSafeZones } from "@/lib/safeZones";
 import { clampZoom } from "@/lib/timelineScale";
 import type { Transcript } from "@/types";
 
@@ -43,6 +44,7 @@ export function Timeline({
   canRedo,
   onUndo,
   onRedo,
+  vertical = false,
 }: {
   video: HTMLVideoElement | null;
   /** Transcript as stored; the engine shows it shifted and writes edits back unshifted. */
@@ -59,8 +61,11 @@ export function Timeline({
   canRedo: boolean;
   onUndo: () => void;
   onRedo: () => void;
+  /** A vertical video, over which the short-video apps' buttons can be shown. */
+  vertical?: boolean;
 }) {
   const t = useT();
+  const zones = useSafeZones();
   const scroller = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const playhead = useRef<HTMLDivElement>(null);
@@ -232,6 +237,19 @@ export function Timeline({
     // Time runs left to right in every language: the timeline and its transport are not mirrored.
     <div dir="ltr" className="flex h-full min-h-0 flex-col">
       <Transport duration={duration} fps={fps}>
+        {vertical && (
+          <button
+            type="button"
+            data-testid="safe-zones"
+            aria-pressed={zones.shown}
+            aria-label={t("Show where Reels, TikTok and Shorts put their buttons")}
+            title={t("Show where Reels, TikTok and Shorts put their buttons")}
+            onClick={zones.toggle}
+            className={`${BUTTON} ${zones.shown ? "bg-muted" : ""}`}
+          >
+            <Smartphone className="h-4 w-4" aria-hidden />
+          </button>
+        )}
         <button
           type="button"
           data-testid="undo"
