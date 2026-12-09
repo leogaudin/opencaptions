@@ -146,9 +146,10 @@ final class CaptionGestureTests: XCTestCase {
         let rest = XCUIScreen.main.screenshot()
         let (width, restBand) = pixels(of: rest, in: band, of: frame)
         let height = restBand.count / 4 / max(1, width)
-        // Where the mark is: the bright pixels in the top right corner, with some room around.
+        // Where the mark is: the bright pixels at the right of the band, with some room around. In a tall
+        // frame it sits below the short-video apps' header, about an eighth of the way down.
         var (x0, y0, x1, y1) = (width, height, 0, 0)
-        for y in 0..<(height * 2 / 5) {
+        for y in 0..<height {
             for x in (width * 2 / 5)..<width {
                 let i = (y * width + x) * 4
                 if restBand[i] > 200, restBand[i + 1] > 200, restBand[i + 2] > 200 {
