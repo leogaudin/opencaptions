@@ -17,10 +17,25 @@ from fastapi import UploadFile
 from app.api.errors import ApiError
 from app.core.config import settings
 from app.models import Project
+from app.models.schemas import StyleConfig
 from app.services.upload import UploadTooLargeError, copy_capped
 from app.storage import s3
 
 logger = logging.getLogger(__name__)
+
+# Where a new vertical video's captions start: above the account name and description that Reels,
+# TikTok and Shorts lay over the bottom of the frame. The web's safeZones.json holds the same values,
+# which the apps read; test_ingest keeps these equal to it.
+VERTICAL_MAX_RATIO = 0.75
+VERTICAL_CAPTION_Y = 0.66
+
+
+def starting_style(width: int | None, height: int | None) -> dict[str, object] | None:
+    """The style a project with none starts with, for a video of this size: the default style with
+    the captions raised on a vertical video, or None (the default as it is) for any other."""
+    if not width or not height or width / height > VERTICAL_MAX_RATIO:
+        return None
+    return StyleConfig(position_y=VERTICAL_CAPTION_Y).model_dump()
 
 
 def extension(filename: str | None) -> str:
@@ -51,6 +66,8 @@ async def ingest_video(
         project.video_height = meta["height"]
         project.video_fps = meta["fps"]
         project.video_duration = meta["duration"]
+        if project.style_config is None:
+            project.style_config = starting_style(project.video_width, project.video_height)
     except Exception:  # noqa: BLE001
         # Probe failures should never block the upload.
         pass

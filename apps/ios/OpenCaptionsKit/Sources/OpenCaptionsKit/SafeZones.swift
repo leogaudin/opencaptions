@@ -11,11 +11,24 @@ public struct SafeZones: Decodable, Sendable, Equatable {
 
     /// The widest video (width / height) the zones apply to.
     public let maxRatio: Double
+    /// Where a new vertical video's captions start, their middle down the frame: clear of the bottom zone.
+    public let captionY: Double
     public let zones: [Zone]
 
     private enum CodingKeys: String, CodingKey {
         case maxRatio = "max_ratio"
+        case captionY = "caption_y"
         case zones
+    }
+
+    /// The style a new project starts with: `style`, its captions raised clear of the apps' buttons on a
+    /// vertical video. The server starts a project the same way (`ingest.starting_style`).
+    public func startingStyle(_ style: StyleConfig, width: Int?, height: Int?) -> StyleConfig {
+        guard let width, let height, height > 0, !zones(forRatio: Double(width) / Double(height)).isEmpty
+        else { return style }
+        var raised = style
+        raised.positionY = captionY
+        return raised
     }
 
     /// The zones over a video of `width` / `height`: none for one that is not vertical.
@@ -31,7 +44,7 @@ public struct SafeZones: Decodable, Sendable, Equatable {
     public static func builtin(in bundle: Bundle = .main) -> SafeZones {
         guard let url = bundle.url(forResource: "safeZones", withExtension: "json"),
               let zones = try? load(from: url)
-        else { return SafeZones(maxRatio: 0, zones: []) }
+        else { return SafeZones(maxRatio: 0, captionY: 0, zones: []) }
         return zones
     }
 }

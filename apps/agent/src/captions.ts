@@ -21,6 +21,7 @@ import {
   replaceWords,
   setWord,
 } from "./engine.ts";
+import zones from "./generated/safeZones.json" with { type: "json" };
 import { findLook, LOOKS } from "./looks.ts";
 
 /** How far a job has got, from 0 to 1, and what it is doing. */
@@ -97,15 +98,37 @@ export function defaultOutput(source: string, captionsOnly = false): string {
   return join(folder, `${stem}.${captionsOnly ? "captions" : "captioned"}`);
 }
 
-/** A look with changes over it; without a look the changes go over `current`. */
+/**
+ * A look with changes over it; without a look the changes go over `current`. A look over a style
+ * keeps where the caption is, its size and how many words a line holds, which belong to the video,
+ * as the editors apply one; a look aligned to another edge takes its own place across.
+ */
 export function styled(
   current: StyleConfig | null | undefined,
   look: string | undefined,
   changes: Partial<StyleConfig> = {},
 ): StyleConfig {
   // A project never styled draws as the first look, so changes alone go over that.
-  const base = look ? findLook(look).config : (current ?? LOOKS[0]?.config);
+  let base = current ?? (LOOKS[0]?.config as StyleConfig);
+  if (look) {
+    const config = findLook(look).config as StyleConfig;
+    const { position_x, position_y, font_size, words_per_line, ...rest } = config;
+    void [position_y, font_size, words_per_line];
+    base = current
+      ? { ...current, ...rest, ...(current.align !== config.align ? { position_x } : {}) }
+      : config;
+  }
   return { ...base, ...changes } as StyleConfig;
+}
+
+/**
+ * The style a new project starts with for a video of `width` by `height`: `style`, its captions raised
+ * clear of the buttons Reels, TikTok and Shorts lay over a vertical video, as the server and the app
+ * start one (`safeZones.json`).
+ */
+export function startingStyle(style: StyleConfig, width: number, height: number): StyleConfig {
+  const vertical = width > 0 && height > 0 && width / height <= zones.max_ratio;
+  return vertical ? { ...style, position_y: zones.caption_y } : style;
 }
 
 /** A transcript's captions as they show, and every word with its index. */

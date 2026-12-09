@@ -127,9 +127,10 @@ public struct ProjectStore: Sendable {
 
     /// Copies a video into a new project and reads its size, rate and duration. On any
     /// failure nothing is left behind. `move` takes the file instead of copying it, for a
-    /// temporary one the caller owns: a long video is not written twice.
+    /// temporary one the caller owns: a long video is not written twice. With `zones`, a vertical video's
+    /// captions start clear of the short-video apps' buttons.
     public func importVideo(
-        from source: URL, title: String, style: StyleConfig, move: Bool = false
+        from source: URL, title: String, style: StyleConfig, zones: SafeZones? = nil, move: Bool = false
     ) async throws -> Project {
         let id = UUID()
         let dir = directory(for: id)
@@ -145,7 +146,9 @@ public struct ProjectStore: Sendable {
             let info = try await VideoProbe.probe(copy)
             return try save(
                 Project(
-                    id: id, title: title, styleConfig: style, videoWidth: info.width,
+                    id: id, title: title,
+                    styleConfig: zones?.startingStyle(style, width: info.width, height: info.height) ?? style,
+                    videoWidth: info.width,
                     videoHeight: info.height, videoFps: info.fps > 0 ? info.fps : nil,
                     videoDuration: info.duration, hdrTransfer: info.hdr))
         } catch {

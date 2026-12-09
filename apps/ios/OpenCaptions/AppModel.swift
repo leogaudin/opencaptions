@@ -146,7 +146,8 @@ final class AppModel {
 
     func importVideo(from url: URL, title: String, move: Bool = false) async -> Project? {
         do {
-            let project = try await store.importVideo(from: url, title: title, style: defaultStyle, move: move)
+            let project = try await store.importVideo(
+                from: url, title: title, style: defaultStyle, zones: SafeZones.builtin(), move: move)
             reload()
             return project
         } catch {

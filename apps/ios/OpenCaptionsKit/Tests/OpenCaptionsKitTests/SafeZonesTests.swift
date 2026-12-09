@@ -12,6 +12,18 @@ struct SafeZonesTests {
         #expect(zones.zones(forRatio: 0).isEmpty)
     }
 
+    @Test func aNewVerticalVideosCaptionsStartAboveTheBottomZoneAndOthersAsTheyAre() throws {
+        let style = try Repo.defaultStyle()
+        let raised = zones.startingStyle(style, width: 1080, height: 1920)
+        #expect(raised.positionY == zones.captionY)
+        #expect(zones.captionY < zones.zones.first { $0.name == "bottom" }!.y)
+        var rest = raised
+        rest.positionY = style.positionY
+        #expect(rest == style, "only the place changes")
+        #expect(zones.startingStyle(style, width: 1920, height: 1080) == style)
+        #expect(zones.startingStyle(style, width: nil, height: 1920) == style)
+    }
+
     @Test func everyZoneIsInsideTheFrame() {
         for z in zones.zones {
             #expect(z.x >= 0 && z.y >= 0 && z.x + z.w <= 1 && z.y + z.h <= 1, "\(z.name)")

@@ -60,6 +60,7 @@ echo "✓ Generated $OUTPUT ($(wc -c < "$OUTPUT") bytes)"
 mkdir -p "$AGENT_OUT"
 cp "$OUTPUT" "$AGENT_OUT/api.ts"
 cp "$WEB_DIR/src/lib/presets.json" "$AGENT_OUT/presets.json"
+cp "$WEB_DIR/src/lib/safeZones.json" "$AGENT_OUT/safeZones.json"
 cp "$REPO_ROOT/apps/api/app/services/render_formats.json" "$AGENT_OUT/render_formats.json"
 cp "$REPO_ROOT/apps/api/app/services/speech_model_facts.json" "$AGENT_OUT/speech_model_facts.json"
 # The style and the save options, with what they refer to written in place, as a tool's input schema wants it.

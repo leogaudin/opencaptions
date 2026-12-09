@@ -3,9 +3,15 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
-import { applyFixes } from "../src/captions.ts";
-import { api, connectionFromEnv, OpenCaptionsError, type Transcript } from "../src/client.ts";
-import { findLook } from "../src/looks.ts";
+import { applyFixes, startingStyle, styled } from "../src/captions.ts";
+import {
+  api,
+  connectionFromEnv,
+  OpenCaptionsError,
+  type StyleConfig,
+  type Transcript,
+} from "../src/client.ts";
+import { findLook, LOOKS } from "../src/looks.ts";
 import {
   captionVideo,
   exportSubtitles,
@@ -328,4 +334,16 @@ test("a fix can mark a word to stand out, with or without new text, and set it b
   const back = await applyFixes(marked, [{ index: 1, emphasis: false }]);
   assert.deepEqual(marks(back), [false, false, true]);
   assert.ok(!JSON.stringify(back.segments[0]?.words[1]).includes("emphasis"));
+});
+
+test("a vertical video starts with its captions above the apps' buttons, and a look keeps them there", () => {
+  const first = LOOKS[0]?.config as StyleConfig;
+  const start = startingStyle(first, 1080, 1920);
+  assert.ok(start.position_y < first.position_y, "raised");
+  assert.deepEqual(startingStyle(first, 1920, 1080), first, "a wide one as it is");
+  const looked = styled(start, "Neon");
+  assert.equal(looked.animation, "neon");
+  assert.equal(looked.position_y, start.position_y, "the place belongs to the video");
+  assert.equal(looked.font_size, start.font_size);
+  assert.equal(styled(undefined, "Neon").position_y, findLook("Neon").config.position_y);
 });

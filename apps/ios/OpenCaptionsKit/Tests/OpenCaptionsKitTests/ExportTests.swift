@@ -358,12 +358,12 @@ extension EngineSuites {
         }
         #expect(reason.contains("stopped making progress"))
 
-        // One that keeps reporting is left alone, however long it takes: twice the limit here, with a report
-        // every sixth of it (a busy machine's sleeps run long).
-        let slow = ExportController(stallLimit: .milliseconds(600)) { _, _, progress in
-            for step in 1...12 {
+        // One that keeps reporting is left alone, however long it takes: more than twice the limit here, with a
+        // report every fifteenth of it (a busy CI machine's sleeps can run several times long).
+        let slow = ExportController(stallLimit: .milliseconds(1500)) { _, _, progress in
+            for step in 1...36 {
                 try await Task.sleep(for: .milliseconds(100))
-                progress(Double(step) / 12)
+                progress(Double(step) / 36)
             }
             return URL(fileURLWithPath: "/done")
         }

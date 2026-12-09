@@ -19,6 +19,7 @@ import {
   type Outcome,
   type Progress,
   type SaveOptions,
+  startingStyle,
   styled,
   viewTranscript,
 } from "../captions.ts";
@@ -187,6 +188,10 @@ async function saveVideo(
 async function caption(request: CaptionRequest, progress: Progress): Promise<Outcome> {
   const id = await open(request.source);
   const project = await read(id);
+  if (!project.style_config) {
+    const { width, height } = await probe(project.source);
+    project.style_config = startingStyle(LOOKS[0]?.config as StyleConfig, width, height);
+  }
   if (request.look !== undefined || request.style !== undefined) {
     project.style_config = styled(project.style_config, request.look, request.style);
   }

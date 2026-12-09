@@ -28,7 +28,7 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 | `background` | `none`, `solid`, `pill` or `square` | `none` | `solid` has rounded corners, `square` sharp ones. |
 | `background_color` | Colour | `#000000` | |
 | `background_opacity` | 0 to 1 | `0` | |
-| `position_x`, `position_y` | 0 to 1 | `0.5`, `0.84` | The caption block across the frame: its centre, or for `left` and `right` alignment its edge. Low and centred is the usual spot. |
+| `position_x`, `position_y` | 0 to 1 | `0.5`, `0.84` | The caption block across the frame: its centre, or for `left` and `right` alignment its edge. Low and centred is the usual spot; a new vertical video starts at `0.66`, above the buttons Reels, TikTok and Shorts lay over the bottom. |
 | `stroke_width` | 0 to 10 | `0` | The outline around the letters. |
 | `stroke_color` | Colour | `#000000` | |
 | `shadow_blur` | 0 to 20 | `10` | |

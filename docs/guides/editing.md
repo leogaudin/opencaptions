@@ -46,6 +46,9 @@ iPhone and Mac app, **Show where Reels, TikTok and Shorts put their buttons** in
 those areas over the preview, so you can move the captions clear of them. It only shows in the editor,
 never in the saved video.
 
+A new vertical video starts with its captions already clear of them: their middle at two thirds of the way
+down (`position_y` 0.66) instead of the default 0.84. Picking another look never moves them.
+
 ## Replace a word everywhere
 
 A name or a term the transcription got wrong is usually wrong every time it is said. **Replace words**
