@@ -397,8 +397,8 @@ M87 Labs, and its client reads an API key and sends telemetry. That cannot go in
 host themselves, so it is not evaluated further, and its kernels are not to be inspected or worked around.
 
 Apple's `SpeechTranscriber` (iOS 26) is offered as a proof of concept: its results can lack time ranges, so
-the app spreads a result's words over the time it has and logs how many got a time of their own. All of them
-need measuring on a phone against Whisper before any is the default.
+the app spreads a result's words over the time it has and logs how many got a time of their own. Neither
+Redux nor Apple's transcriber is in the app-path table above yet, so neither is recommended for any language.
 
 ## Not measured
 

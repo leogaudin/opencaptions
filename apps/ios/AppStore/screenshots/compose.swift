@@ -67,6 +67,9 @@ for part in a[3].split(separator: "|") {
     }
     lines.append(words)
 }
+// Arabic and Hebrew read from the right: each line's words are laid from the right, the first at the right end.
+let rtl = a[3].unicodeScalars.contains { (0x0590...0x08FF).contains($0.value) }
+if rtl { lines = lines.map { $0.reversed() } }
 func width(_ s: String) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
 let space = width(" "), padX = size * 0.22
 let lineH = size * 1.42
