@@ -356,6 +356,7 @@ struct StylePanel: View {
         case .spray: "Spray"
         case .resolve: "Resolve"
         case .morph: "Morph"
+        case .ripple: "Ripple"
         }
     }
 

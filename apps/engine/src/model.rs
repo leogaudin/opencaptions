@@ -173,11 +173,14 @@ pub enum Animation {
     /// Each line melts into the next: the letters flow from one line's shapes into the next's, like
     /// liquid, rather than one line making way for another.
     Morph,
+    /// Each word drops into the line like a stone into water: a wave runs out from it through the
+    /// letters, which bob and lean, then settle.
+    Ripple,
 }
 
 impl Animation {
     /// Every animation, in the order the API and the editors list them.
-    pub const ALL: [Animation; 49] = [
+    pub const ALL: [Animation; 50] = [
         Animation::WordHighlight,
         Animation::HighlightBox,
         Animation::WordPop,
@@ -227,6 +230,7 @@ impl Animation {
         Animation::Spray,
         Animation::Resolve,
         Animation::Morph,
+        Animation::Ripple,
     ];
 }
 
@@ -576,6 +580,7 @@ mod tests {
             Animation::Spray => 46,
             Animation::Resolve => 47,
             Animation::Morph => 48,
+            Animation::Ripple => 49,
         };
         for (i, a) in Animation::ALL.into_iter().enumerate() {
             assert_eq!(place(a), i, "{a:?} is out of place");

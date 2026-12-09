@@ -96,7 +96,7 @@ All of a style is the engine's, so the preview and the export agree.
 
 ### Animations
 
-There are forty-nine: the eighteen below, drawn from each word's state, and thirty-one composed looks
+There are fifty: the eighteen below, drawn from each word's state, and thirty-two composed looks
 (see [Composed looks](#composed-looks)). Each is an entry in `Animation::traits` (whether its words sit on a box, how far the effect
 reaches past the block, how far a word grows past its slot, whether the word being said takes the highlight
 colour) and an arm in `word_state`; the exhaustive matches refuse to compile until a new one has both.
@@ -133,7 +133,7 @@ colour) and an arm in `word_state`; the exhaustive matches refuse to compile unt
 
 Glint, Weight, Saber, Signal, Trailer, Marker, Decode, Rays, Echo, Reveal, Depth, Liquid, Elastic,
 Split, Block, Beat, Flap, Count, Scroll, Reel, Fill, Snap, Pulse, Knockout, Mirror, Fold, Embers,
-Shatter, Spray, Resolve and Morph are built in `src/scene/fx/` the way a motion designer stacks layers in After Effects, and drawn from the
+Shatter, Spray, Resolve, Morph and Ripple are built in `src/scene/fx/` the way a motion designer stacks layers in After Effects, and drawn from the
 time itself rather than from a word's state (`traits().composed`).
 
 - **Building blocks** (`fx/kit.rs`). Light is a bloom: the emission tinted, blurred at a few spreads and
@@ -163,6 +163,11 @@ time itself rather than from a word's state (`traits().composed`).
   edge of their blend is drawn, with a swell halfway so shapes that do not overlap run together; the outline
   is the same field a little further out. The edge pixels take their distance from their coverage, so the
   first frame of a change matches the letters exactly.
+- **Ripple** (`fx/ripple.rs`) moves each letter on its own, from the letter outlines layout keeps for it as
+  for Letter Rise. Each word, as it starts, sends a wave out in a circle from its middle at 14 font sizes a
+  second; a letter the front has passed rides the sum of the waves still running, up and down by the sine of
+  how far behind the front it is, and leans with the wave's slope. A wave halves every 0.3 s and every 6 font
+  sizes it runs, and stops after 1.5 s, so the line is still between words.
 
 ### The voice's loudness
 

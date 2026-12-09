@@ -168,12 +168,12 @@ impl Scene {
                         (glyphs, advance)
                     })
                     .collect();
-                // One outline per letter, only for the look that moves them apart.
+                // One outline per letter, only for the looks that move them apart.
                 let clusters: Vec<Vec<Path>> = texts
                     .iter()
                     .enumerate()
                     .map(|(i, text)| {
-                        if style.animation != Animation::LetterRise {
+                        if !matches!(style.animation, Animation::LetterRise | Animation::Ripple) {
                             return vec![];
                         }
                         let letters = cluster_paths(book.face(faces[i]), text, fs, tracking);

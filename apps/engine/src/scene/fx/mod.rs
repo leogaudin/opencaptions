@@ -18,6 +18,7 @@ mod letters;
 mod light;
 mod morph;
 mod motion;
+mod ripple;
 mod texture;
 mod voice;
 
@@ -455,6 +456,7 @@ fn span(anim: Animation, w: &Placed) -> Option<f32> {
         Animation::Spray => 1.3,
         Animation::Resolve => 0.45,
         Animation::Morph => morph::MORPH_S,
+        Animation::Ripple => ripple::RIPPLE_S,
         _ => 0.0,
     })
 }
@@ -516,6 +518,7 @@ impl Scene {
             Animation::Spray => texture::spray(&fx, canvas),
             Animation::Resolve => texture::resolve(&fx, canvas),
             Animation::Morph => morph::morph(&fx, canvas),
+            Animation::Ripple => ripple::ripple(&fx, canvas),
             _ => {}
         }
     }

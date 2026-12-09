@@ -97,6 +97,7 @@ Colours are `#RRGGBB` hex strings. A few can carry an alpha channel as `#RRGGBBA
 | `spray` | Spray | Spraying it on through a stencil, left to right, in the highlight colours in turn, with overspray round the letters and two drips that run from where the paint is. |
 | `resolve` | Resolve | Sharpening it out of big blocks in the highlight colour into crisp letters in the text colour. |
 | `morph` | Morph | Showing the whole line at once, the word being said in the highlight colour. A line that follows another with no pause turns out of that one over 0.3 s: the letters' shapes flow into the next line's, swelling and running together like liquid. After a pause, a line comes in out of a short blur. |
+| `ripple` | Ripple | Showing the whole line at once, the words not said yet dimmed. Each word, as it is said, turns the highlight colour and sends a wave out through the letters, which bob and lean like boats, then settle. |
 
 The animations from `glint` on are drawn from layers, as a motion designer builds them: light, motion blur
 and mattes. They take their colours from the style: the letters are `text_color`, the highlight colours are
@@ -111,7 +112,7 @@ change the transcript.
 
 ## Presets
 
-The forty built-in looks are plain data in
+The forty-one built-in looks are plain data in
 [`apps/web/src/lib/presets.json`](https://github.com/leogaudin/opencaptions/blob/main/apps/web/src/lib/presets.json),
 each a name and a complete style in this shape. They are shared by the web app, the API's tests and the iPhone
 app.

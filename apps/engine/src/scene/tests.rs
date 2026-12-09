@@ -2139,3 +2139,20 @@ fn drawn_with(
     renderer.render(at);
     extent(&renderer, 1080)
 }
+
+#[test]
+fn a_ripple_moves_the_letters_then_leaves_the_line_still() {
+    let words: Words = &[("ripples", 0.2, 0.6), ("spread", 0.6, 0.9)];
+    let frame = |t: f32| {
+        let mut r = Renderer::new(Scene::new(&book(), input("ripple", words, 2)));
+        r.render(t);
+        r.rgba().to_vec()
+    };
+    let settled = frame(2.6);
+    assert_eq!(settled, frame(2.9), "still once every wave has passed");
+    assert_ne!(
+        frame(0.75),
+        settled,
+        "the second word's wave is moving the letters"
+    );
+}
