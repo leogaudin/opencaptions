@@ -25,6 +25,7 @@ import asc
 MODELS = [
     "FluidInference/parakeet-ultra-coreml",
     "FluidInference/parakeet-redux-coreml",
+    "FluidInference/cohere-transcribe-2.0-nano-coreml",
     "argmaxinc/whisperkit-coreml",
 ]
 
