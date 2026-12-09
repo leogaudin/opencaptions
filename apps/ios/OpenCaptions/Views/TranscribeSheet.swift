@@ -440,6 +440,7 @@ struct TranscribeSheet: View {
         case "large-v3-turbo": "OpenAI's default, bigger model"
         case SpeechModels.parakeetUltraID: "NVIDIA's default, bigger model"
         case SpeechModels.parakeetReduxID: "NVIDIA's smaller, less precise model"
+        case SpeechModels.cohereNanoID: "Cohere's small, precise model"
         case SpeechModels.appleSpeechID: ThisDevice.appleSpeech
         default: nil
         }

@@ -63,6 +63,7 @@ Undo and redo are in the toolbar.
 |---|---|---|
 | **Whisper Small** | 217 MB | OpenAI's smaller, less precise model. |
 | **Parakeet Redux** | 220 MB | NVIDIA's smaller, less precise model, for 25 European languages. It does worse in noise. The first time it is optimized for your device, which takes several minutes (see below). |
+| **Cohere Transcribe 2 Nano** | 585 MB | Cohere's small, precise model, for 14 languages: Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. In them it is as accurate as Whisper Large v3 or better, about five times faster, and it detects the language itself. |
 | **Whisper Large v3** | 627 MB | OpenAI's bigger model, the best all-round accuracy, for about 100 languages. |
 | **Parakeet Ultra** | 632 MB | The default: NVIDIA's bigger model, fast, for 25 European languages. |
 | **Apple Speech** | Built into iOS 26 and later | Needs nothing to download. |

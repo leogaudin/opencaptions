@@ -399,7 +399,10 @@ disk.
 
 - **The list.** The Whisper sizes WhisperKit publishes (Whisper Small and Large v3, the 627 MB build; no
   English-only or superseded ones, and no second, slower Large v3), Parakeet Ultra and Parakeet Redux (FluidAudio, Core ML: faster, 25 European
-  languages, offered only for those; Redux is the small download and does worse in noise), and on iOS 26 Apple's own `SpeechTranscriber` (built in,
+  languages, offered only for those; Redux is the small download and does worse in noise), Cohere Transcribe 2 Nano
+  (FluidAudio, Core ML: 14 languages, Whisper's accuracy or better in them at about five times its speed; its own heads time the words, and what they leave
+  untimed, punctuation and rarer Chinese and Japanese characters, is put back next to its neighbours,
+  `CohereTranscriber.withUntimedText`; FluidAudio is pinned to the commit that added those word times), and on iOS 26 Apple's own `SpeechTranscriber` (built in,
   nothing to download, a language must be chosen). Each model names the engine that runs it
   (`SpeechModel.engine`) and `LocalTranscriber` routes to it; adding a model is listing it. The
   reasons, with measurements, are in the [speech model benchmarks](./speech-model-benchmarks.md).

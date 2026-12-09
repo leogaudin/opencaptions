@@ -1,6 +1,6 @@
 ---
 title: "Speech model benchmarks"
-description: "Which speech models OpenCaptions measured, how they compare on accuracy and speed across 13 languages, and why Parakeet Ultra is the default for its 25 languages, with Whisper Large v3 Turbo for the others."
+description: "Which speech models OpenCaptions measured, how they compare on accuracy and speed across 13 languages, and why Parakeet Ultra is the default for its 25 languages, with Whisper Large v3 Turbo for the others and Cohere Transcribe 2 Nano in the app."
 sidebar:
   order: 4
 ---
@@ -43,6 +43,8 @@ four minutes per language: differences under two points are noise.
 | Qwen3-ASR 0.6B (sherpa-onnx int8 build) | 5.7 | 14.3 | 17.8 | 4.8 | 9.5 | 11.9 | 45.2 | 20.6 | 34.0 | 14.6 | 11.8 | 19.2 | 8.4 |
 | Canary 180M flash (int8) | 15.0 | 9.0 | 5.8 | 5.2 | | | | | | | | | |
 | Qwen3-ASR 1.7B (MLX 8-bit), on a Mac's GPU (below) | 3.2 | 4.6 | 3.3 | 2.7 | 2.2 | 4.2 | 14.8 | 5.7 | 10.9 | 5.0 | 3.5 | 13.4 | 7.3 |
+| **Cohere Transcribe 2 (MLX 8-bit)**, on a Mac's GPU (below) | 3.4 | 3.8 | 2.9 | **1.0** | **1.0** | **2.4** | **3.1** | | | | **1.9** | **9.6** | **5.1** |
+| Cohere Transcribe 2 Nano (MLX 8-bit), on a Mac's GPU (below) | 5.5 | 5.9 | 3.3 | 2.5 | 2.0 | 3.6 | 5.8 | | | | 3.3 | 10.7 | 7.8 |
 | Omnilingual ASR 1B (int8), on a Mac (below) | 10.5 | 12.8 | 8.7 | 4.4 | 4.3 | 7.1 | 10.2 | 15.4 | 14.9 | 9.8 | 16.6 | 35.1 | 21.0 |
 | Omnilingual ASR 300M (int8), on a Mac (below) | 18.6 | 19.9 | 16.9 | 10.9 | 11.2 | 15.7 | 25.5 | 32.9 | 28.9 | 18.1 | 18.9 | 39.5 | 21.7 |
 
@@ -218,6 +220,33 @@ self-hosters. Shipping it would take an optional engine listed only on a CPU wit
 GPU), the token cap and loop retry, the aligner with the first-word defect handled, and a decision for the
 languages the aligner lacks.
 
+### Cohere Transcribe 2 and Nano, on a Mac's GPU (MLX)
+
+Cohere's second version (released 2026-12-07, Apache 2.0, not gated) comes as a 2B and a 450M Nano, both in 14
+languages: ar, de, el, en, es, fr, it, ja, ko, nl, pl, pt, vi, zh (not ru, tr or id of the table above). Unlike the
+first version, both detect the language and time each word themselves, with two small heads on the encoder (no
+separate aligner). Measured with `scripts/asr-bench/cohere2_mlx.py` (mlx-audio at the commit that added it, and
+mlx-community's 8-bit weights, 2.4 GB and 0.55 GB on disk) on an **M1 with 8 GB**, 2026-12-09, verbatim transcripts,
+language given:
+
+- **The 2B is the most accurate model measured here** on the ten languages it shares with the table: under
+  Whisper Turbo on every one (English 3.4 against 5.2, French 3.8 against 7.4, Polish 3.1 against 6.2, Chinese
+  5.1 against 7.5), and under Qwen3-ASR 1.7B everywhere but English and French. **The Nano** is level with
+  Whisper Turbo on English and German and under it on the other eight (French 5.9, Polish 5.8, Japanese 3.3).
+- **Speed:** the Nano **28x** real time on the M1's GPU, the 2B **10.8x**, against 2.0x for Whisper Turbo on the same
+  Mac's CPU (Qwen3 1.7B 8-bit: 5.9x). Each loaded alone; the 2B loads in 45 s from a cold cache.
+- **Word times are as close to Whisper's as any model measured**, the same for both sizes: on 10 clips of English,
+  French, German, Spanish and Italian, 82 to 99% of the words matched, word starts within 0.04 to 0.06 s of
+  Whisper's at the median and 0.20 to 0.38 s at the 90th percentile. After 3 s of silence the model's own first
+  word moves by the 3 s (within 0.07 s) in 49 of 50 clips; the fiftieth (Italian) moved 4 s off on both sizes,
+  so the first-word defect is rare, not absent, and a voice detector trimming silence would cover it.
+
+**The Nano is offered in the iPhone and Mac app** (below, On the phone), through FluidAudio, which the app already
+uses for Parakeet, with its word times. **Not on the server or in the npm package yet**: both run their models
+through sherpa-onnx, which has no Transcribe 2 export ([k2-fsa/sherpa-onnx#4418](https://github.com/k2-fsa/sherpa-onnx/issues/4418));
+the other runtimes, transformers (PyTorch) or a GGUF build, would be a second inference stack in the image. Without
+Russian, Turkish or Indonesian it can only be the model for its 14 languages, with Whisper for the rest.
+
 ## Languages Whisper does not serve: Omnilingual ASR
 
 Meta's [Omnilingual ASR](https://huggingface.co/facebook/omniASR-CTC-1B) (CTC, Apache 2.0, 1,600+
@@ -268,7 +297,7 @@ not measured here:
 - **Granite Speech 4.1 2B** (IBM, Apache 2.0): top of the leaderboard (5.33%), but six languages and no word
   times in the base model.
 - **Cohere Transcribe** (2B, 14 languages): gated, no timestamps or language detection. Measured only as an
-  int8 build, which was no better than Whisper (2.7 GB, 2x real time).
+  int8 build, which was no better than Whisper (2.7 GB, 2x real time). Its successor, Transcribe 2, is measured above.
 - **Canary-Qwen 2.5B**: English only.
 - **Canary-1B-v2** (25 European languages): the one community int8 export tried gave German 4.0 and French
   5.9 but English 38.6 and Spanish 52.4, so it is broken for some languages; an official export is needed.
@@ -310,12 +339,41 @@ made the decoder repeat itself. Measure each model before trusting a build.
   with Whisper Turbo or better on 11 of 13 languages (clearly worse on Polish and Turkish) at 3x the speed Turbo has
   on the same M1's CPU (the app's Whisper runs on the Neural Engine instead, not compared here), but its aligner puts
   the first word after a pause seconds early in about one clip in six (above).
-- **Not offered:** Qwen3-ASR (above), Cohere Transcribe, Canary 180M and SenseVoice (too inaccurate),
+- **Cohere Transcribe 2 Nano is offered in the app** (iPhone, iPad and Mac), for its 14 languages: Whisper Large
+  v3's accuracy or better at about five times its speed there, level with Parakeet Ultra in the European ones (On
+  the phone, below). Not on the server or in the npm package until sherpa-onnx can run it.
+- **Not offered:** Qwen3-ASR (above), Cohere Transcribe (the first version), Canary 180M and SenseVoice (too inaccurate),
   Moonshine (English only).
 
 ## On the phone
 
-Not measured here: written from FluidAudio's own benchmarks and its source. The phone offers two Parakeet
+### Measured through the app (an M1 Mac, 2026-12-09)
+
+`scripts/asr-bench/phone.py` gives the clips of the accuracy table to the app's own `LocalTranscriber` (the Swift
+test `PhoneBenchmarkTests`), so these are the phone's code, its engines and its word-time mapping, run on a Mac's
+Neural Engine; an iPhone's speed is not measured. 20 clips per language, error %, lower is better:
+
+| Model (app) | en | fr | de | es | it | pt | pl | ja | ko | zh | Speed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Cohere Transcribe 2 Nano** (FluidAudio) | 5.5 | 6.1 | 3.1 | 2.5 | 2.4 | **3.6** | **5.5** | **3.3** | **10.7** | **7.9** | 17.9x |
+| Parakeet Ultra (FluidAudio) | **4.5** | **5.6** | 3.3 | **2.1** | 2.4 | 4.2 | 8.3 | | | | **29.0x** |
+| Whisper Large v3 (WhisperKit) | 5.2 | 8.3 | 3.8 | 2.3 | **2.2** | 4.2 | 8.0 | 3.5 | 13.4 | 8.1 | 3.4x |
+
+- **The Nano is Whisper Large v3's accuracy or better at about five times its speed**, in 585 MB against 627, and
+  level with Parakeet Ultra in the European languages (all within the two points of noise, except Polish). Its
+  place is the languages Parakeet does not cover: Japanese, Korean and Chinese, and Arabic and Vietnamese (not
+  measured), where Whisper was the only choice. Parakeet Ultra stays the default.
+- **Word times** are as close to Whisper's as Parakeet's: starts within 0.04 to 0.06 s of the reference at the median,
+  and after 3 s of silence the first word moves by the 3 s in 49 of 50 clips (one Italian clip 4 s off, as in MLX).
+  WhisperKit's Large v3 put the first word after silence over 0.5 s off in 4 of 10 German clips.
+- **What its timing head does not time is put back.** FluidAudio's word times leave out what the head has no label
+  for: punctuation, and in Chinese and Japanese the rarer characters (钙, 桥, 敵), which are in its text. Taken as
+  they were, Chinese read 19.6 and Japanese 5.7; with the untimed text kept next to its neighbours
+  (`CohereTranscriber.withUntimedText`), 7.9 and 3.3, as in MLX.
+- FluidAudio is pinned to a commit after 0.18.6: the release has no Transcribe 2 word times, and the commit also
+  fixes Neural Engines that decoded the 2.0 models into garbage (FluidAudio #1242).
+
+The rest of this section is not measured here: written from FluidAudio's own benchmarks and its source. The phone offers two Parakeet
 builds from Moondream, both trained from v3 (same 25 languages and vocabulary, CC-BY-4.0), through FluidAudio
 on the Neural Engine. FluidAudio's figures, which are not ours:
 
@@ -358,6 +416,11 @@ uv run scripts/asr-bench/fleurs.py parakeet-ultra en,fr,de 20 --local parakeet-u
 uv run scripts/asr-bench/qwen3.py 1.7b en,fr,id 20                          # PyTorch bf16; 0.6b too, --no-hint
 ONEDNN_MAX_CPU_ISA=AVX2 uv run scripts/asr-bench/qwen3.py 1.7b en 4         # a CPU without AVX-512 or AMX
 uv run scripts/asr-bench/longtail.py                                           # Whisper against Omnilingual, 5 languages
+uv run scripts/asr-bench/cohere2_mlx.py accuracy mlx-community/cohere-transcribe-2.0-nano-8bit     # on a Mac; the 2B: cohere-transcribe-2.0-8bit
+uv run scripts/asr-bench/cohere2_mlx.py timing mlx-community/cohere-transcribe-2.0-nano-8bit en,fr,de,es,it 10
+uv run scripts/asr-bench/phone.py export DIR   # then, in apps/ios/OpenCaptionsKit (macOS):
+OC_BENCH_DIR=DIR OC_BENCH_MODEL=cohere-transcribe-2-nano swift test --filter PhoneBenchmark
+uv run scripts/asr-bench/phone.py score DIR cohere-transcribe-2-nano   # also parakeet-ultra, large-v3-turbo, …
 uv run scripts/asr-bench/fleurs.py omnilingual-300m,omnilingual-1b all 20 --threads 4   # Omnilingual, both sizes
 uv run scripts/asr-bench/timing.py whisper en,fr,de,es,it 10                   # Whisper's word times, the reference
 uv run scripts/asr-bench/timing.py omnilingual-1b en,fr,de,es,it 10            # a model's word times against them

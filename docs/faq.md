@@ -47,7 +47,7 @@ captions, on a green screen or with a transparent background, for your own video
 ## Which speech model should I use?
 
 Parakeet Ultra, the default on a server, when your language is one of its 25 European ones: it is fast and nearly as
-accurate. Whisper Large v3 for the best accuracy across languages, and for every other language. Whisper Small when a smaller download matters more than accuracy. The measurements behind this are in the
+accurate. Whisper Large v3 for the best accuracy across languages, and for every other language. Whisper Small when a smaller download matters more than accuracy. In the iPhone and Mac app, Cohere Transcribe 2 Nano when your language is one of its 14 that Parakeet does not cover, Japanese, Korean and Chinese among them: as accurate as Whisper Large v3 there, and about five times faster. The measurements behind this are in the
 [benchmarks](./project/speech-model-benchmarks.md).
 
 ## Why are some of my words wrong, or missing?

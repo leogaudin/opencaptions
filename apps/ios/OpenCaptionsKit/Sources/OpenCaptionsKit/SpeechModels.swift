@@ -6,6 +6,8 @@ public enum SpeechEngine: Equatable, Sendable {
     case whisperKit
     /// Parakeet through FluidAudio (Core ML, the Neural Engine).
     case parakeet
+    /// Cohere Transcribe 2 Nano through FluidAudio (Core ML, the Neural Engine).
+    case cohere
     /// The speech model built into iOS 26 (`SpeechTranscriber`), which Apple downloads and keeps.
     case appleSpeech
 }
@@ -53,8 +55,14 @@ public enum SpeechModels {
         "lv", "lt", "mt", "pl", "pt", "ro", "ru", "sk", "sl", "es", "sv", "uk",
     ]
 
+    /// Cohere Transcribe 2's 14 languages.
+    public static let cohereLanguages: Set<String> = [
+        "ar", "de", "el", "en", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "vi", "zh",
+    ]
+
     public static let parakeetUltraID = "parakeet-ultra"
     public static let parakeetReduxID = "parakeet-redux"
+    public static let cohereNanoID = "cohere-transcribe-2-nano"
 
     /// The speech model built into iOS 26. Only offered where it exists.
     public static let appleSpeechID = "apple-speech"
@@ -68,6 +76,12 @@ public enum SpeechModels {
         .init(
             id: parakeetReduxID, label: "Parakeet Redux", megabytes: 220, engine: .parakeet,
             languages: parakeetLanguages),
+        // Cohere Transcribe 2 Nano through FluidAudio, with its word timing heads: Whisper Large v3's accuracy or
+        // better at about five times its speed, in 14 languages (Japanese, Korean and Chinese among them); level with
+        // Parakeet Ultra in the European ones. See docs/project/speech-model-benchmarks.md.
+        .init(
+            id: cohereNanoID, label: "Cohere Transcribe 2 Nano", megabytes: 585, engine: .cohere,
+            languages: cohereLanguages),
         .init(id: "large-v3-turbo", label: "Whisper Large v3", variant: "openai_whisper-large-v3-v20240930_626MB", megabytes: 627),
         // Moondream's Parakeet Ultra (v3 trained further) through FluidAudio, about 630 MB. Faster than
         // Whisper for somewhat more errors; see docs/project/speech-model-benchmarks.md.

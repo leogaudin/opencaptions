@@ -39,6 +39,7 @@ yourself has everything unlocked.
 | Choose | When |
 |---|---|
 | **Parakeet Ultra** (the default) | Fast, for 25 European languages. |
+| **Cohere Transcribe 2 Nano** | Whisper Large v3's accuracy at about five times its speed, in 14 languages, Japanese, Korean and Chinese among them. |
 | **Whisper Large v3** | The best all-round accuracy, for about 100 languages. |
 | **Apple Speech** | Nothing to download, on iOS 26 and later. |
 

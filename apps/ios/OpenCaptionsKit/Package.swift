@@ -14,8 +14,11 @@ let package = Package(
     dependencies: [
         // Pinned exactly: a transcription change should be a deliberate bump.
         .package(url: "https://github.com/argmaxinc/argmax-oss-swift.git", exact: "1.1.0"),
-        // Parakeet (Core ML). Pinned for the same reason; its transcribe API has changed between releases.
-        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.7"),
+        // Parakeet and Cohere Transcribe 2 (Core ML). Pinned for the same reason; its transcribe API has changed
+        // between releases. A commit after 0.18.6: the first with Transcribe 2's word times (#1240) and its fix for
+        // Neural Engines that decoded garbage (#1243). Move to the next release that has both.
+        .package(
+            url: "https://github.com/FluidInference/FluidAudio.git", revision: "4f2da071b5c4d2fd948676163fb55a4a78e5de3c"),
     ],
     targets: [
         .binaryTarget(name: "OpenCaptionsEngine", path: "../Build/OpenCaptionsEngine.xcframework"),

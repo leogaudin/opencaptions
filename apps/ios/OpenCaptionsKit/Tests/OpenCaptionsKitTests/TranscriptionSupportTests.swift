@@ -33,6 +33,10 @@ import Testing
         }
         let whisper = try #require(SpeechModels.model("large-v3-turbo"))
         #expect(whisper.covers("ja") && whisper.covers("tr"))
+        let cohere = try #require(SpeechModels.model(SpeechModels.cohereNanoID))
+        #expect(cohere.engine == .cohere)
+        #expect(cohere.covers("ja") && cohere.covers("ko") && cohere.covers("zh") && cohere.covers("fr"))
+        #expect(!cohere.covers("ru") && !cohere.covers("tr") && !cohere.covers("id"), "not among its 14")
     }
 
     @Test func appleSpeechIsBuiltInAndOnlyWhereIOSHasIt() {

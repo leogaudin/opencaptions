@@ -287,8 +287,9 @@ private func fixture(_ name: String) throws -> Data {
         }
         let everything = ["tiny", "tiny.en", "base", "base.en", "small", "small.en", "medium", "medium.en", "large-v1", "large-v2", "large-v3", "large-v3-turbo", "distil-large-v3", "parakeet-ultra"]
         // The phone's own order and short list, whatever the server lists; a model only the phone has
-        // (Apple's, built into iOS; Redux) is not the server's to offer.
-        let onTheServer = SpeechModels.all.map(\.id).filter { ![SpeechModels.appleSpeechID, SpeechModels.parakeetReduxID].contains($0) }
+        // (Apple's, built into iOS; Redux; Cohere Transcribe 2 Nano) is not the server's to offer.
+        let phoneOnly = [SpeechModels.appleSpeechID, SpeechModels.parakeetReduxID, SpeechModels.cohereNanoID]
+        let onTheServer = SpeechModels.all.map(\.id).filter { !phoneOnly.contains($0) }
         #expect(try caps(models: everything, default: "large-v3-turbo").leanModels.map(\.id) == onTheServer)
         // A server that offers fewer offers fewer.
         #expect(try caps(models: ["small", "large-v3-turbo"], default: "small").leanModels.map(\.id) == ["small", "large-v3-turbo"])

@@ -33,11 +33,12 @@ See [The iPhone app](./iphone-app.md).
 | **Whisper Large v3** | About 100 | The best all-round accuracy. About 1.6 GB on a server, 627 MB on the iPhone. |
 | **Whisper Small** | About 100 | A smaller download, less accurate: about 480 MB on a server, 217 MB on the iPhone. On a server's CPU it is no faster than Large v3. |
 | **Parakeet Ultra** (default on a server) | 25 European languages | Fast: about 2.5 times quicker than Large v3 on a CPU, a little less accurate. About 0.65 GB. |
+| **Cohere Transcribe 2 Nano** | 14 | The iPhone and Mac app only: as accurate as Whisper Large v3 or better in its languages, and about five times faster (Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese). 585 MB. |
 | **Apple Speech** | Those iOS offers | The iPhone only, built into iOS 26, with nothing to download. |
 | **Omnilingual ASR** | About 1,600 | The languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic; lowercase, no punctuation, and about twice Whisper's errors where Whisper does well. About 1 GB, on a server and in the `opencaptions` package. |
 
 The web app and the iPhone app offer the same models, except Omnilingual ASR, which the app does not have
-yet. On a server, the first use of a model downloads it.
+yet, and Cohere Transcribe 2 Nano, which a server cannot run yet. On a server, the first use of a model downloads it.
 
 Parakeet Ultra covers Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French,
 German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian,
