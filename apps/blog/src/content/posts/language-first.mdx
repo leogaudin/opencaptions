@@ -1,0 +1,101 @@
+---
+title: "Ask for the language first, then pick the model"
+description: "We measured the iPhone app's speech models through the app's own code. Cohere's new Nano filled the gap Parakeet leaves in Asia, once we put back the characters it forgot to time."
+date: 2026-12-09
+author: Léo Gaudin
+tags: ["Speech recognition", "Cohere", "Parakeet", "Whisper", "iPhone", "Benchmarks"]
+draft: true
+---
+
+import BarChart from "../../components/BarChart.astro";
+import DotChart from "../../components/DotChart.astro";
+
+<p class="lede">No speech model is the best one for every language. So OpenCaptions now asks which language is spoken, then shows only the models that understand it, and recommends one.</p>
+
+The [last post](/blog/whisper-vs-parakeet/) ended with a promise. The iPhone app's speeds came from FluidAudio, the library it runs Parakeet with, and we still had to measure them ourselves. Then Cohere released a second version of its speech model, with a small one built for phones. So we measured both.
+
+## Measuring the app, not the model
+
+A model's accuracy on a benchmark isn't what a person gets in the app. The app runs the model in its own runtime, on the Neural Engine, and turns what comes out into words with their times. Any of those steps can lose words.
+
+So the clips went through the app's own code. A test in the app's Swift package hands each FLEURS clip to the same transcriber the editor uses, and a script scores the words that come back. That is the phone's engines and the phone's word mapping, run on a Mac's Neural Engine. An iPhone's speed is still not measured, only the ranking.
+
+Three models, twenty clips per language, the same clips as last time:
+
+<DotChart
+  series={[
+    ["Whisper Large v3, 3.4× real time", "ink"],
+    ["Parakeet Ultra, 29×", "muted"],
+    ["Cohere Transcribe 2 Nano, 17.9×", "accent"],
+  ]}
+  rows={[
+    ["English", 5.2, 4.5, 5.5],
+    ["French", 8.3, 5.6, 6.1],
+    ["German", 3.8, 3.3, 3.1],
+    ["Spanish", 2.3, 2.1, 2.5],
+    ["Italian", 2.2, 2.4, 2.4],
+    ["Portuguese", 4.2, 4.2, 3.6],
+    ["Polish", 8.0, 8.3, 5.5],
+    ["Japanese", 3.5, null, 3.3],
+    ["Korean", 13.4, null, 10.7],
+    ["Chinese", 8.1, null, 7.9],
+  ]}
+  unit="%"
+  caption="Error rate on FLEURS through the app's own code, on an M1 Mac's Neural Engine: further left is better. Parakeet has no Japanese, Korean or Chinese. Japanese and Chinese count characters, not words."
+/>
+
+Twenty clips is about four minutes of speech, so differences under two points are noise. Read that way:
+
+- **In the European languages, the three are level**, except Polish, where Cohere's Nano is ahead. Parakeet Ultra is the fastest, so it stays the default for its 25 languages.
+- **In Japanese, Korean and Chinese, the Nano is as accurate as Whisper Large or better**, at about five times its speed, in a smaller download (585 MB against 627). Until now, Whisper was the only choice there.
+
+## The characters nobody timed
+
+The Nano's first Chinese score was 19.6%, more than twice Whisper's. Cohere's own runtime on the Mac's GPU gave 7.8% on the same clips. So the model was fine, and something between the model and the app was losing words.
+
+Captions need a time for every word, and the Nano gets those from a small timing head on its encoder. That head only knows the tokens it was trained to time. Punctuation isn't one of them. In Chinese and Japanese, neither are the rarer characters, such as 钙 (calcium) and 桥 (bridge) in Chinese, or 敵 (enemy) in Japanese. They are in the model's text, but they never get a time, so a transcript built only from timed words drops them.
+
+The fix puts each untimed piece of text back next to its neighbours, sharing their time. Chinese went from 19.6% to 7.9%, Japanese from 5.7% to 3.3%, as on the Mac's GPU. A benchmark run on the model alone would never have shown that.
+
+## The Neural Engine that read garbage
+
+On some Neural Engines, FluidAudio's first build of the Nano decoded garbage. The model was right; one of its operations came out wrong on that hardware. FluidAudio fixed it soon after Cohere's release, and added the word times in the same days. Neither is in a FluidAudio release yet, so the app pins FluidAudio at the commit that has both.
+
+## The big one, not shipped
+
+Cohere's 2B, the Nano's big sibling, is the most accurate model we have measured. On a Mac's GPU it made 3.4% errors in English against Whisper Turbo's 5.2, 3.8 in French against 7.4, and 3.1 in Polish against 6.2. Its word times are as close to Whisper's as any model's.
+
+<BarChart
+  rows={[
+    ["Parakeet Ultra (the app)", 29, true],
+    ["Cohere Transcribe 2 Nano (MLX)", 28],
+    ["Cohere Transcribe 2 Nano (the app)", 17.9, true],
+    ["Cohere Transcribe 2, 2B (MLX)", 10.8],
+    ["Whisper Large v3 (the app)", 3.4, true],
+    ["Whisper Large v3 Turbo, CPU", 2.0],
+  ]}
+  unit="×"
+  legend={["Offered in the app", "Measured, not offered"]}
+  caption="Times real time on the same 8 GB M1 Mac: the app's models on its Neural Engine, MLX on its GPU, Turbo on its CPU. 17.9× means a minute of audio in about three and a half seconds."
+/>
+
+It isn't in the app because it is 2.4 GB in 8-bit, and an iPhone with a video open has little memory to spare. It isn't on the server either. The server runs its models through sherpa-onnx, which can't run Transcribe 2 yet, and a second inference stack in the image would cost every self-hoster. When sherpa-onnx can, we will measure it on a CPU like the others.
+
+## A list that only shows what works
+
+More models made the model list worse. The app offers six, the server more, and most of them cover only some languages. The list showed them all, whatever the language, so it was easy to pick one that couldn't understand the video.
+
+So the order changed. The language comes first, and the list after it holds only the models that understand that language. One of them carries a Recommended badge:
+
+- **Parakeet Ultra** for its 25 European languages,
+- **Cohere's Nano**, in the app, for Japanese, Korean, Chinese, Arabic and Vietnamese,
+- **Omnilingual ASR**, on the server, for Swahili, Hausa, Tamil, Yoruba and Amharic, where Whisper's output is barely usable,
+- **Whisper Large v3 Turbo** for everything else.
+
+Each model carries the languages it is recommended for, written from these tables. The choice itself is one function in the caption engine. The web editor calls it through WebAssembly, the iPhone and Mac app through the engine's C interface. Before that, the web and the app each had their own list of languages and their own rules, and they had started to disagree. A model you pick by hand is remembered for that language, so the French videos keep their model when the Japanese ones get another.
+
+## Checking the numbers
+
+The app's benchmark is [`scripts/asr-bench/phone.py`](https://github.com/leogaudin/opencaptions/tree/main/scripts/asr-bench) with the Swift test it drives, and the MLX one is `cohere2_mlx.py` next to it. The full tables, with what we didn't measure, are on the [speech model benchmarks](https://docs.opencaptions.app/project/speech-model-benchmarks/) page.
+
+To try the Nano on your own videos, [get the iPhone app](/app/blog). It is in version 1.7, on the iPhone, the iPad and the Mac.
