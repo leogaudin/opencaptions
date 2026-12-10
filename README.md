@@ -6,12 +6,12 @@
 
 ### Animated captions for your videos. Open source, private, and on every device you have.
 
-Word-by-word captions in 41 looks, from speech models that run on your own machine.<br>
+Word-by-word animated captions, from speech models that run on your own machine.<br>
 No subscription, no upload, no watermark you can't remove.
 
 <br>
 
-<a href="https://apps.apple.com/app/id6820548922"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="44"></a>
+<a href="https://apps.apple.com/app/id6820548922"><img src="https://img.shields.io/badge/Download_on_the-App_Store-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download on the App Store" height="40"></a>
 
 <br><br>
 
@@ -30,9 +30,9 @@ No subscription, no upload, no watermark you can't remove.
 
 <br>
 
-<img src=".github/readme/looks.gif" alt="The same line of dialogue captioned in six looks: Bold, Glint, Ripple, Saber, Typewriter and Karaoke" width="900">
+<img src=".github/readme/looks.gif" alt="The same line of dialogue captioned in six looks: Glint, Rays, Marker, Knockout, Elastic and Signal" width="900">
 
-<sub>Six of the 41 looks, each word timed to the voice. Clip: <a href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, CC BY 4.0</sub>
+<sub>Six of the looks, each word timed to the voice. Clip: <a href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, CC BY 4.0</sub>
 
 </div>
 
@@ -80,7 +80,7 @@ An iPhone, iPad and Mac app, a web editor you host yourself, and an MCP server s
 <img src="docs/screenshot.webp" alt="OpenCaptions editor: a video with word-by-word animated captions next to the style panel, over the caption timeline" width="100%">
 
 - **Transcribes word by word** with Parakeet, Whisper, Cohere Transcribe or Omnilingual ASR (about 1,600 languages), on your machine, through the OpenAI API with your own key, or on another OpenCaptions server, like a GPU box at home. You pick the language first and get only the models that understand it, with one recommended.
-- **41 animated looks** and a full style panel: fonts, colours, outline, background, animation, position, and blend modes as in Photoshop. Make one word stand out, and see where Reels, TikTok and Shorts put their buttons.
+- **Dozens of animated looks** and a full style panel: fonts, colours, outline, background, animation, position, and blend modes as in Photoshop. Make one word stand out, and see where Reels, TikTok and Shorts put their buttons.
 - **A real editor**: retime captions on a timeline, fix a misheard word right on the video, or replace a word everywhere at once.
 - **Exports** a burned-in MP4, WebM or ProRes video; SRT, VTT and JSON subtitles; or the captions alone, on a green screen or with a transparent background, for your video editor.
 - **Imports** the SRT and WebVTT files you already have, and styles them like any transcript.
