@@ -15,15 +15,17 @@ your own server, with no subscription.
 
 Five looks are free in the app: **Bold** (heavy type, each word popping as it is said), **Purple Punch** (a coloured box
 slides from word to word), **Rays** (light pours out of the letters), **Karaoke** (the colour sweeps across each word)
-and **Plain** (no animation). Pro adds thirty-five more, such as **Glint**, **Weight** and **Knockout**. Every look
+and **Plain** (no animation). Pro adds every other look, such as **Glint**, **Weight** and **Knockout**. Every look
 is a starting point: the [style panel](../guides/styling.md) changes the font, the colours, the outline and how many
 words show at once.
 
 ## Place the caption
 
-The platforms draw their own buttons and text over the picture, mostly near the bottom and on the right edge. Drag
-the caption away from those areas, and look at the saved video in the platform's own app before you post. In
-OpenCaptions you drag it where you want it, and it snaps to the centre lines and the margins.
+The platforms draw their own buttons and text over the picture, mostly near the bottom and on the right edge. A new
+vertical video starts with its captions above that area, and the phone button next to the timeline's controls (in the
+app, **Show where Reels, TikTok and Shorts put their buttons** in the **⋯** menu) shades where they go, so you can keep
+clear of them ([more](../guides/editing.md#keep-clear-of-the-apps-buttons)). Drag the caption where you want it: it snaps to the centre lines and the
+margins. Look at the saved video in the platform's own app before you post.
 
 ## Fix the words
 
