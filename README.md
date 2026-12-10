@@ -1,48 +1,92 @@
 <div align="center">
 
-<img src="apps/ios/OpenCaptions/Resources/Assets.xcassets/AppIcon.appiconset/icon.png" alt="OpenCaptions" width="96" height="96">
+<img src="apps/ios/OpenCaptions/Resources/Assets.xcassets/AppIcon.appiconset/icon.png" alt="OpenCaptions" width="112" height="112">
 
 # OpenCaptions
 
-**Animated captions for your videos. Open source, self-hosted, and on your iPhone.**
+### Animated captions for your videos. Open source, private, and on every device you have.
 
-Transcribe with Whisper or Parakeet, style every word, and export a burned-in video or subtitle files.
-Nothing leaves your machine unless you say so.
+Word-by-word captions in 41 looks, from speech models that run on your own machine.<br>
+No subscription, no upload, no watermark you can't remove.
 
-**[Get the iPhone app](https://apps.apple.com/app/id6820548922)** · **[Try it in your browser](https://opencaptions.app)** · **[Self-host it](#quick-start)** · **[Documentation](https://docs.opencaptions.app)**
+<br>
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+<a href="https://apps.apple.com/app/id6820548922"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="44"></a>
+
+<br><br>
+
+**[Try it in your browser](https://opencaptions.app)** &nbsp;·&nbsp;
+**[Self-host it](#self-host-it-in-one-command)** &nbsp;·&nbsp;
+**[Use it from Claude](#use-it-from-claude-and-other-agents)** &nbsp;·&nbsp;
+**[Documentation](https://docs.opencaptions.app)**
+
+<br>
+
+[![License: AGPL v3](https://img.shields.io/badge/license-AGPL_v3-blue.svg)](LICENSE)
 [![CI](https://github.com/leogaudin/opencaptions/actions/workflows/ci.yml/badge.svg)](https://github.com/leogaudin/opencaptions/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/leogaudin/opencaptions)](https://github.com/leogaudin/opencaptions/releases)
+[![npm](https://img.shields.io/npm/v/opencaptions?label=npx%20opencaptions)](https://www.npmjs.com/package/opencaptions)
+[![Stars](https://img.shields.io/github/stars/leogaudin/opencaptions?style=flat)](https://github.com/leogaudin/opencaptions/stargazers)
 
-![OpenCaptions editor: a video with word-by-word animated captions next to the style panel, over the caption timeline](docs/screenshot.webp)
+<br>
 
-<sub>Clip: <a href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, CC BY 4.0</sub>
+<img src=".github/readme/looks.gif" alt="The same line of dialogue captioned in six looks: Bold, Glint, Ripple, Saber, Typewriter and Karaoke" width="900">
+
+<sub>Six of the 41 looks, each word timed to the voice. Clip: <a href="https://studio.blender.org/projects/sprite-fright/">Sprite Fright</a> by Blender Studio, CC BY 4.0</sub>
 
 </div>
 
-## Features
+<br>
 
-- **Word-level transcription** with Parakeet, Whisper or Omnilingual ASR (about 1,600 languages) on your
-  machine, the OpenAI API with your own key, or another OpenCaptions server (a GPU box at home, say)
-- **Animated styles** with presets and a full custom panel: fonts, colours, outline, background,
-  animation, position, and blend modes as in Photoshop (multiply, screen, difference...)
-- **A real editor**: a timeline to retime captions, fix a misheard word right on the video or
-  replace it everywhere at once
-- **Export** a burned-in MP4, WebM or ProRes, SRT, VTT and JSON, or just the captions on a green
-  screen or with a transparent background, for your video editor
-- **The preview is the export**: one Rust engine draws both, so what you see is what you get
-  ([how it stays byte-identical](https://opencaptions.app/blog/the-preview-is-the-export/))
-- **[iPhone, iPad and Mac app](https://apps.apple.com/app/id6820548922)** with on-device Whisper, Parakeet and Apple Speech, no
-  server and no account. One purchase covers all three
-- **Many scripts and languages**: Latin, Cyrillic, Arabic, Hebrew, Indic, Thai, CJK and more, and
-  an interface in 19 languages
-- **From Claude and other agents**: an MCP server and a command line (`npx opencaptions`) that caption
-  a video on your computer, with no server, or on yours: for Claude Code, Claude Desktop, Cursor or a
-  video pipeline
-- **Private by design**: no telemetry, no tracking, accounts are local to your instance
+## Why OpenCaptions
 
-## Quick start
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🔒 Private by default
+
+The speech models run on your phone, your Mac or your own server. Your video never goes to anyone else's cloud, and there is no telemetry, no tracking and no account to make.
+
+</td>
+<td width="33%" valign="top">
+
+### 🎯 The preview is the export
+
+One Rust engine draws the captions in the editor and in the final video, byte for byte the same on every platform. What you see is [exactly what you get](https://opencaptions.app/blog/the-preview-is-the-export/).
+
+</td>
+<td width="33%" valign="top">
+
+### 🧩 Everywhere you work
+
+An iPhone, iPad and Mac app, a web editor you host yourself, and an MCP server so Claude, Cursor or a script can caption a video for you.
+
+</td>
+</tr>
+</table>
+
+## Get it
+
+| | Where it runs | How |
+|---|---|---|
+| 📱 **iPhone, iPad and Mac** | On the device, no server and no account | [App Store](https://apps.apple.com/app/id6820548922): free, Pro is one purchase |
+| 🌐 **In your browser** | The looks on a sample clip, nothing to install | [opencaptions.app](https://opencaptions.app) |
+| 🐳 **Self-hosted** | Your computer or server, the full web editor | [`docker compose up -d`](#self-host-it-in-one-command) |
+| 🤖 **From an agent or a script** | Your computer, with Node.js and FFmpeg | [`npx opencaptions`](#use-it-from-claude-and-other-agents) |
+
+## What it does
+
+<img src="docs/screenshot.webp" alt="OpenCaptions editor: a video with word-by-word animated captions next to the style panel, over the caption timeline" width="100%">
+
+- **Transcribes word by word** with Parakeet, Whisper, Cohere Transcribe or Omnilingual ASR (about 1,600 languages), on your machine, through the OpenAI API with your own key, or on another OpenCaptions server, like a GPU box at home. You pick the language first and get only the models that understand it, with one recommended.
+- **41 animated looks** and a full style panel: fonts, colours, outline, background, animation, position, and blend modes as in Photoshop. Make one word stand out, and see where Reels, TikTok and Shorts put their buttons.
+- **A real editor**: retime captions on a timeline, fix a misheard word right on the video, or replace a word everywhere at once.
+- **Exports** a burned-in MP4, WebM or ProRes video; SRT, VTT and JSON subtitles; or the captions alone, on a green screen or with a transparent background, for your video editor.
+- **Imports** the SRT and WebVTT files you already have, and styles them like any transcript.
+- **Every script**: Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK, in an interface translated into 19 languages.
+
+## Self-host it in one command
 
 You need Docker Compose v2.24 or newer and one file:
 
@@ -51,56 +95,93 @@ curl -LO https://github.com/leogaudin/opencaptions/releases/latest/download/dock
 docker compose up -d
 ```
 
-Open <http://localhost:5173>, create an account, drop a video in.
+Open <http://localhost:5173>, create an account, and drop a video in.
 
-The compose file runs the latest release. To stay on one, pin it:
+<details>
+<summary>Versions, building from source, and a word on security</summary>
+
+<br>
+
+The compose file runs the latest release. To stay on one, pin it with
 `OPENCAPTIONS_VERSION=1.7.0 docker compose up -d`. `OPENCAPTIONS_VERSION=edge` runs the main branch
 before it is released, without support ([versions](https://docs.opencaptions.app/self-hosting/backups-and-upgrades/#versions)).
 
-To build from source instead, clone the repository and run `docker compose up -d --build`
-(or `make up`).
+To build from source, clone the repository and run `docker compose up -d --build` (or `make up`).
+A GPU makes transcription much faster: see [GPU acceleration](https://docs.opencaptions.app/self-hosting/gpu/).
 
+> [!IMPORTANT]
 > The web UI listens on every interface and signup is open. On a shared network or a public
 > host, read [Security](docs/self-hosting/security.md) first.
 
-## From Claude and other agents
+</details>
 
-No server needed: with Node.js and FFmpeg installed, the speech model and the engine run on your computer.
-Claude Code installs the tools in one step:
+## Use it from Claude and other agents
+
+No server needed. With Node.js and FFmpeg installed, the speech model and the engine run on your computer.
+In Claude Code, one line installs the tools:
 
 ```text
 /plugin install opencaptions --marketplace leogaudin/opencaptions
 ```
 
-Any other MCP client runs `npx -y opencaptions mcp`, and a script runs
-`npx opencaptions caption reel.mp4 --look Bold`. With an API key from your server, the same tools run there
-instead, with every language and the web editor. Setup for each is in
-[From Claude and other agents](https://docs.opencaptions.app/guides/agents/).
+Any other MCP client runs `npx -y opencaptions mcp`, and a script runs:
 
-## More
+```bash
+npx opencaptions caption reel.mp4 --look Bold
+```
 
-- [Documentation](https://docs.opencaptions.app): the guides, self-hosting, the HTTP API and the
-  reference. It is plain Markdown in [docs/](docs/index.md), built into that site with [Starlight](apps/docs)
-- [Try it in your browser](https://opencaptions.app): the looks on a sample clip, nothing to install
-- [Self-hosting](docs/self-hosting/installation.md): installation, configuration, security, GPU
-  acceleration, backups
-- [Architecture](docs/project/architecture.md): how it works, including the engine and the iOS app
-- [iOS app](apps/ios/README.md): building and running it
-- [Contributing](CONTRIBUTING.md): dev setup and the acceptance gate (`make ci`)
-- [Security policy](SECURITY.md): threat model and reporting a vulnerability
+With an API key from your own server, the same tools run there instead, with every language and the web
+editor. Setup for each client is in [From Claude and other agents](https://docs.opencaptions.app/guides/agents/).
 
-## Status
+## How it works
 
-The iPhone, iPad and Mac app is on the App Store, and the self-hosted stack has tagged releases. What changed in
-each one is in the [changelog](CHANGELOG.md). New looks and fixes reach [the TestFlight beta](https://testflight.apple.com/join/KZg5PYky)
-first: join it to try them early and tell us what you think.
+```mermaid
+flowchart LR
+    V[Your video] --> S[Speech model<br/>Parakeet · Whisper · Cohere · Omnilingual]
+    S --> T[Transcript<br/>every word timed]
+    T --> E{{Rust caption engine}}
+    L[Look and style] --> E
+    E -->|WebAssembly| P[Live preview<br/>web editor]
+    E -->|C interface| A[iPhone, iPad<br/>and Mac app]
+    E -->|native| R[Render server<br/>MP4 · WebM · ProRes]
+```
+
+The engine is deterministic: no platform maths, integer blur, the same bytes from every build. Its
+tests draw the same scenes natively, in WebAssembly and in the Swift package, and compare them.
+The [architecture](docs/project/architecture.md) and [engine](docs/project/engine.md) pages go further.
 
 ## Why is there a Pro?
 
-The iPhone app is free. Pro is one purchase, with no subscription: it removes the mark on saved videos
-and adds 4K, 60 fps, HDR and every caption style. All of that code is here, and
+The app is free. Pro is one purchase with no subscription: it removes the mark on saved videos and adds
+4K, 60 fps, HDR and every caption look. All of that code is here, and
 [a build you make yourself](apps/ios/README.md) has everything unlocked. The App Store version costs
 money so that someone signs it, ships it and keeps it working.
+
+Comparing with Submagic, Captions, Zeemo or CapCut? [Here is an honest comparison](https://opencaptions.app/alternatives/),
+including where they are ahead.
+
+## Status
+
+The iPhone, iPad and Mac app is on the App Store, and the self-hosted stack has tagged releases. What changed
+in each one is in the [changelog](CHANGELOG.md). New looks and fixes reach
+[the TestFlight beta](https://testflight.apple.com/join/KZg5PYky) first: join it to try them early and tell us
+what you think.
+
+## Learn more
+
+| | |
+|---|---|
+| 📖 [Documentation](https://docs.opencaptions.app) | Guides, self-hosting, the HTTP API and the reference, from plain Markdown in [docs/](docs/index.md) |
+| 🖥️ [Self-hosting](docs/self-hosting/installation.md) | Installation, configuration, security, GPU acceleration, backups |
+| 🏗️ [Architecture](docs/project/architecture.md) | How it works, including the engine and the iOS app |
+| 📱 [iOS app](apps/ios/README.md) | Building and running it yourself |
+| ✍️ [Blog](https://opencaptions.app/blog/) | Benchmarks of the speech models, and how the engine works |
+| 🛡️ [Security policy](SECURITY.md) | The threat model, and how to report a vulnerability |
+
+## Contributing
+
+Bug reports, looks, translations and code are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the
+development setup and the one acceptance gate, `make ci`, which runs every check GitHub CI runs.
 
 ## License
 
@@ -114,13 +195,14 @@ Built and maintained by [Leo Gaudin](https://github.com/leogaudin).
 
 ## Support the project
 
-OpenCaptions is free and has no tracking. If it is useful to you, you can support it with crypto:
+OpenCaptions is free and has no tracking. If it is useful to you, a ⭐ helps others find it, and you can
+support it with crypto:
 
 <table>
   <tr>
-    <td align="center"><b>BTC</b><br><img src="docs/donate/btc.png" alt="BTC address QR code" width="160"></td>
-    <td align="center"><b>ETH</b><br><img src="docs/donate/eth.png" alt="ETH address QR code" width="160"></td>
-    <td align="center"><b>XMR</b><br><img src="docs/donate/xmr.png" alt="XMR address QR code" width="160"></td>
+    <td align="center"><b>BTC</b><br><img src="docs/donate/btc.png" alt="BTC address QR code" width="140"></td>
+    <td align="center"><b>ETH</b><br><img src="docs/donate/eth.png" alt="ETH address QR code" width="140"></td>
+    <td align="center"><b>XMR</b><br><img src="docs/donate/xmr.png" alt="XMR address QR code" width="140"></td>
   </tr>
 </table>
 
