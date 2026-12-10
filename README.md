@@ -40,31 +40,17 @@ No subscription, no upload, no watermark you can't remove.
 
 ## Why OpenCaptions
 
-<table>
-<tr>
-<td width="33%" valign="top">
-
 ### 🔒 Private by default
 
 The speech models run on your phone, your Mac or your own server. Your video never goes to anyone else's cloud, and there is no telemetry, no tracking and no account to make.
-
-</td>
-<td width="33%" valign="top">
 
 ### 🎯 The preview is the export
 
 One Rust engine draws the captions in the editor and in the final video, byte for byte the same on every platform. What you see is [exactly what you get](https://opencaptions.app/blog/the-preview-is-the-export/).
 
-</td>
-<td width="33%" valign="top">
-
 ### 🧩 Everywhere you work
 
 An iPhone, iPad and Mac app, a web editor you host yourself, and an MCP server so Claude, Cursor or a script can caption a video for you.
-
-</td>
-</tr>
-</table>
 
 ## Get it
 
