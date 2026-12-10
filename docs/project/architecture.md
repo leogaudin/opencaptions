@@ -101,7 +101,7 @@ the iOS app.
 captions. The engine also owns the caption edits (cutting lines, retiming, editing a word, a word's look), the
 subtitle files, and the render server.
 
-Everything about it is on [its own page](./engine.md): scenes and lines, the fifty-one animations,
+Everything about it is on [its own page](./engine.md): scenes and lines, the fifty animations,
 fonts, colour, the C ABI and the render server.
 
 ## The editor

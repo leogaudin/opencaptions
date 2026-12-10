@@ -341,14 +341,14 @@ test("a vertical video starts with its captions above the apps' buttons, and a l
   const start = startingStyle(first, 1080, 1920);
   assert.ok(start.position_y < first.position_y, "raised");
   assert.deepEqual(startingStyle(first, 1920, 1080), first, "a wide one as it is");
-  const looked = styled(start, "Neon");
-  assert.equal(looked.animation, "neon");
+  const looked = styled(start, "Ripple");
+  assert.equal(looked.animation, "ripple");
   assert.equal(looked.position_y, start.position_y, "the place belongs to the video");
   assert.equal(looked.font_size, start.font_size);
-  assert.equal(styled(undefined, "Neon").position_y, findLook("Neon").config.position_y);
+  assert.equal(styled(undefined, "Ripple").position_y, findLook("Ripple").config.position_y);
   // A look held by its left edge moves the block to that edge, as the editors do, and back.
   const card = styled(start, "Title Card");
   assert.equal(card.align, "left");
   assert.equal(card.position_x, 0.06);
-  assert.equal(styled(card, "Neon").position_x, 0.5);
+  assert.equal(styled(card, "Ripple").position_x, 0.5);
 });

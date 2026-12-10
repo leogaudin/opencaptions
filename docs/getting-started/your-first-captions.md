@@ -54,7 +54,7 @@ there is no Save button.
 
 ### Pick a look
 
-The **Presets** tab holds forty-two looks. Select one and the preview changes at once. The other tabs
+The **Presets** tab holds forty-one looks. Select one and the preview changes at once. The other tabs
 adjust it: **Text** (font, size, case, colours), **Background**, **Animation**, **Outline**, **Blend**
 and **Timing**. See [Styling](../guides/styling.md).
 

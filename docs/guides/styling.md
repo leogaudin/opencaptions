@@ -1,6 +1,6 @@
 ---
 title: "Styling captions"
-description: "The forty-two caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline, blend and timing."
+description: "The forty-one caption looks in OpenCaptions and every setting of the style panel, from fonts and colours to animation, outline, blend and timing."
 sidebar:
   order: 3
 ---
@@ -50,7 +50,6 @@ redraws as you move a control, and the export uses exactly the same drawing.
 | **Resolve** | Each word sharpens out of big pixel blocks into crisp letters. |
 | **Morph** | Two words at a time, and each line melts into the next: its letters flow out of the last line's shapes like liquid. |
 | **Ripple** | Each word drops into the line like a stone into water: a wave runs out through the letters, which bob and settle. |
-| **Neon** | A sign of glass tubes: each word flickers on as it is said and stays lit, in pink, cyan and yellow by turns. |
 | **Mirror** | An italic serif on a glossy floor, each word fading up over its own reflection. |
 | **Boom** | Big, bouncing words in a display font. |
 | **Typewriter** | Words typed out one at a time. |
@@ -95,7 +94,7 @@ Choose how the words are marked as they are said: **Highlight**, **Box**, **Pop*
 **Blur In**, or **None**, or one of the looks built from light and motion: **Glint**, **Weight**, **Saber**, **Signal**,
 **Trailer**, **Marker**, **Decode**, **Rays**, **Echo**, **Reveal**, **Depth**, **Liquid**, **Elastic**,
 **Split**, **Block**, **Beat**, **Flap**, **Count**, **Scroll**, **Reel**, **Fill**, **Snap**, **Pulse**,
-**Knockout**, **Mirror**, **Fold**, **Embers**, **Shatter**, **Spray**, **Resolve**, **Morph**, **Ripple** and **Neon**. These paint with your colours: the highlight colours are what they draw in
+**Knockout**, **Mirror**, **Fold**, **Embers**, **Shatter**, **Spray**, **Resolve**, **Morph** and **Ripple**. These paint with your colours: the highlight colours are what they draw in
 (a pill, a block, a swipe, echoes), the fill gradient is their gold or metal, and the glow colour is their light.
 Each tile shows the animation on your own caption.
 
