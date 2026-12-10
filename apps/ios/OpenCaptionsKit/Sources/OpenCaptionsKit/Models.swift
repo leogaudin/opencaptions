@@ -174,7 +174,6 @@ public enum CaptionAnimation: String, Codable, CaseIterable, Sendable {
     case morph
     case ripple
     case neon
-    case spotlight
 }
 
 public enum CaptionAlign: String, Codable, CaseIterable, Sendable {

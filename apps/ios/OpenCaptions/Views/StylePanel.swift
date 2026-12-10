@@ -358,7 +358,6 @@ struct StylePanel: View {
         case .morph: "Morph"
         case .ripple: "Ripple"
         case .neon: "Neon"
-        case .spotlight: "Spotlight"
         }
     }
 

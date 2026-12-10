@@ -20,7 +20,6 @@ mod morph;
 mod motion;
 mod neon;
 mod ripple;
-mod spotlight;
 mod texture;
 mod voice;
 
@@ -460,7 +459,6 @@ fn span(anim: Animation, w: &Placed) -> Option<f32> {
         Animation::Morph => morph::MORPH_S,
         Animation::Ripple => ripple::RIPPLE_S,
         Animation::Neon => neon::NEON_S,
-        Animation::Spotlight => spotlight::SPOTLIGHT_S,
         _ => 0.0,
     })
 }
@@ -524,7 +522,6 @@ impl Scene {
             Animation::Morph => morph::morph(&fx, canvas),
             Animation::Ripple => ripple::ripple(&fx, canvas),
             Animation::Neon => neon::neon(&fx, canvas),
-            Animation::Spotlight => spotlight::spotlight(&fx, canvas),
             _ => {}
         }
     }
