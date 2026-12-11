@@ -119,6 +119,8 @@ npx opencaptions caption reel.mp4 --look Bold
 With an API key from your own server, the same tools run there instead, with every language and the web
 editor. Setup for each client is in [From Claude and other agents](https://docs.opencaptions.app/guides/agents/).
 
+[![leogaudin/opencaptions MCP server](https://glama.ai/mcp/servers/leogaudin/opencaptions/badges/score.svg)](https://glama.ai/mcp/servers/leogaudin/opencaptions)
+
 ## How it works
 
 ```mermaid
