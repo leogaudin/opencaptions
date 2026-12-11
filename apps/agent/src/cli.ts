@@ -114,8 +114,18 @@ async function models(language: string | undefined): Promise<void> {
   }
 }
 
+/** A mistyped option, as `parseArgs` reports it: a usage problem, not a crash. */
+function isUsageError(error: unknown): error is Error {
+  const code = (error as { code?: unknown } | null)?.code;
+  return error instanceof Error && typeof code === "string" && code.startsWith("ERR_PARSE_ARGS");
+}
+
 async function main(argv: string[]): Promise<void> {
   const [command, ...rest] = argv;
+  if (rest.includes("--help") || rest.includes("-h")) {
+    console.log(HELP);
+    return;
+  }
   switch (command) {
     case "caption":
       return caption(rest);
@@ -145,6 +155,11 @@ async function main(argv: string[]): Promise<void> {
 
 main(process.argv.slice(2)).catch((error: unknown) => {
   if (process.stderr.isTTY) process.stderr.write("\r\x1b[2K");
+  if (isUsageError(error)) {
+    console.error(`${error.message.split(". To specify")[0]}.\nSee opencaptions --help.`);
+    process.exitCode = 2;
+    return;
+  }
   console.error(error instanceof OpenCaptionsError ? error.message : error);
   process.exitCode = 1;
 });
