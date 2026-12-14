@@ -1,0 +1,71 @@
+---
+title: "Our reels are written in code, and captioned with one command"
+description: "How we make short explainer videos in two languages from a script, a local voice, a three.js scene and npx opencaptions, and what speech recognition still gets wrong."
+date: 2026-12-14
+author: Léo Gaudin
+tags: ["Video", "Command line", "three.js", "Text to speech", "Parakeet", "Reels"]
+draft: false
+---
+
+<p class="lede">An app that captions videos needs videos. Ours are short explainers about why Sweden switched sides of the road, or why a QR code survives being torn, and every one is made by a script: no camera, no editor, no stock footage. The last step is `npx opencaptions`.</p>
+
+Filming isn't the hard part of a short video. Deciding what is on screen at every moment is. Code is good at that: a scene that knows when each sentence starts can draw the right thing at the right time, in any language, as many times as the script changes. And each one ends as a demo of the captions it carries.
+
+## Five steps, all on a laptop
+
+Each reel is a folder with a script, a scene and a description:
+
+1. **The script** is a list of lines, each with an id and its text in English and Spanish.
+2. **The voice** reads each line with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), a small open text-to-speech model, run through sherpa-onnx in Node. The script writes the audio and a timeline: when each line starts and ends.
+3. **The scene** is a three.js page with one function, `renderAt(t)`, that draws the frame at time `t` from nothing else. No animation loop, no state carried from frame to frame.
+4. **The render** opens that page in headless Chrome, calls `renderAt` for every frame at 30 per second, and pipes the screenshots into FFmpeg with the voice. A 40 second reel takes about a minute on an M1.
+5. **The captions** are one command:
+
+```bash
+npx opencaptions caption visual.mp4 --look Glint --language es -o final.mp4
+```
+
+That transcribes the voice with Parakeet on the same laptop, times every word, and draws them with the engine the app uses. Nothing is uploaded anywhere.
+
+## Why the scene has no state
+
+Because `renderAt(t)` depends on `t` alone, any frame can be drawn on its own. A preview of second 24 doesn't play the first 23, a still for a thumbnail is one call, and a slow frame can't push the next one late. The render is simply every `t` from 0 to the end, in order.
+
+There is one catch, and it bit us. three.js updates a camera's matrices when it draws, so a label placed over a 3D point, projected before the frame is drawn, lands where the camera was the frame before. In a video that is one frame late and nobody sees it; in a still drawn on its own, the labels are simply gone. A stateless scene has to update the camera itself before it asks where anything is.
+
+The timeline makes the scenes follow the voice. A scene doesn't say "show the clock at 12.4 seconds", it says "show the clock 1.6 seconds into the line called `west`". When a line is reworded, or read faster, the picture moves with it.
+
+## Two languages from one scene
+
+Every reel is made in English and Spanish, and the Spanish voice doesn't take the same time to say the same thing. "The three big squares tell the camera where the code is" and "Los tres cuadrados grandes le dicen a la cámara dónde está el código" aren't the same length.
+
+So the timeline also knows, for each line, how much longer or shorter it is in this language than in English, and a scene's timings inside a line stretch by that ratio. One scene, written once, drives both videos, and the words on screen go through the same `tr({ en, es })` as the script.
+
+## What speech recognition gets wrong
+
+This is the part that matters for anyone captioning their own videos. A synthetic voice reading a script is close to the easiest audio there is: no noise, no music, no one talking over anyone. Parakeet still got some words wrong, and they are worth knowing about because they would be wrong in your video too.
+
+- **Numbers.** The year 1751 came back as "1,751", with a thousands comma. And the Spanish voice's "diez" (ten) came out of the model as "1".
+- **Homophones.** In Spanish, *usos* (uses) and *husos* (time zones) sound exactly the same. The model can't know which one a reel about time zones means, so it wrote the common one.
+- **Names.** Akto, a town in western China, became *acto* ("act"). A name the model has never seen becomes the nearest word it has.
+- **Joins.** Where a line ended mid-thought, the captions sometimes cut a sentence in the wrong place, or joined two.
+
+Some of these we fixed by rewording the script: "4:50" became "ten to five", which reads better aloud anyway. The rest are a few words per reel, corrected in the transcript and passed back in:
+
+```bash
+npx opencaptions caption visual.mp4 --look Glint --transcript transcript.json -o final.mp4
+```
+
+That is the same thing you'd do in the app's editor by tapping the word: the timing stays, the text changes, and the video is drawn again. We read every transcript before posting, and so should you. A caption that says "1" where the voice says "ten" is worse than no caption.
+
+## What's in the repository
+
+The captioning is all open source: the command line is the [`opencaptions` package](https://www.npmjs.com/package/opencaptions), and the look, the timing of each word and the drawing come from the [same Rust engine](/blog/the-preview-is-the-export/) as the iPhone app and the web editor. The reels' scripts and scenes are ours and stay out of it, but nothing in them is special: a page that can draw any frame you ask for, a voice, and one command at the end.
+
+If you make videos from code, for docs, for changelogs or for fun, the last step can be the same:
+
+```bash
+npx opencaptions caption your-video.mp4 --look Glint
+```
+
+`npx opencaptions looks` lists the others, and with an MCP client, [an agent can run it for you](https://docs.opencaptions.app/guides/agents/).
