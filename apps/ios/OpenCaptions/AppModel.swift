@@ -210,6 +210,11 @@ final class AppModel {
             if let id = env["OC_SEED_PRESET"], let preset = presets.first(where: { $0.id == id }) {
                 project.styleConfig = preset.config
             }
+            // OC_SEED_FONT_SIZE: the caption at that size, as someone pinching it larger would leave it. A
+            // wide video's captions start small, since the engine scales them with the frame's height.
+            if let size = env["OC_SEED_FONT_SIZE"].flatMap(Int.init) {
+                project.styleConfig.fontSize = size
+            }
             _ = try? store.save(project)
             reload()
         }

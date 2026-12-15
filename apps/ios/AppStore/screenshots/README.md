@@ -41,7 +41,9 @@ in `$OUT/work`.
 | 5 | The finished caption on the cat, in Depth | [Open source].\|Pay once.\|No subscription. | yellow |
 
 To change a headline or a screen, edit the table in `make-slides.sh` (the `cap` and `c` lines); `OC_SEED_PRESET` on a
-`cap` line is the look the project opens in. The looks are the presets that lead the list.
+`cap` line is the look the project opens in. The looks are the presets that lead the list. `OC_SEED_FONT_SIZE` sets
+the caption's size, as pinching it would: the Mac's wide first slide uses it, since the engine sizes captions by the
+frame's height and a wide frame's start subtitle-small.
 
 ## Sizes and where they go in App Store Connect
 
