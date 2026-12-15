@@ -108,10 +108,10 @@ extension View {
 
 // MARK: Wordmark
 
-/// "OpenCaptions." as on the desktop: a solid block with square corners and bold type, like
-/// a subtitle burned into a video, inverted with the interface (white on dark, black on light).
+/// "OpenCaptions." in heavy type, the name heading the screen. Plain text, not the website's solid block: in
+/// the app the block read as a stray black box, and on the Mac it hung from the window's top edge.
 struct Wordmark: View {
-    var size: CGFloat = 16
+    var size: CGFloat = 20
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 1) {
@@ -119,11 +119,8 @@ struct Wordmark: View {
             Text(".")
         }
         .font(.system(size: size, weight: .heavy))
-        .tracking(-0.3)
-        .foregroundStyle(Theme.background)
-        .padding(.horizontal, size * 0.5)
-        .padding(.vertical, size * 0.125)
-        .background(Theme.textPrimary)
+        .tracking(-0.4)
+        .foregroundStyle(Theme.textPrimary)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("OpenCaptions")
     }
