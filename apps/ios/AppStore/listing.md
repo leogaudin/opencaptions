@@ -16,6 +16,8 @@ The privacy policy is `PRIVACY.md` in the repository root, at <https://github.co
 
 **Keywords:** transcribe,reels,tiktok,shorts,speech to text,offline,whisper,video,animated,karaoke,srt,podcast
 
+**Mac keywords:** transcribe,speech to text,whisper,srt,youtube,generator,burn in,open,word by word,animated,video
+
 **What's new:** Choose the spoken language first: OpenCaptions then shows only the speech models that understand it, and recommends one. New model: Cohere Transcribe 2 Nano, as accurate as Whisper Large and about five times faster, in 14 languages including Japanese, Korean and Chinese.
 
 **Description:**
@@ -49,6 +51,8 @@ OpenCaptions is open source (AGPL-3.0). Read the code, build it yourself, or hos
 **Promotional text:** Des sous-titres animés pour vos vidéos, créés sur votre téléphone. Rien n'est envoyé. Pro en achat unique, sans abonnement.
 
 **Keywords:** légendes,transcription,reels,tiktok,shorts,parole en texte,hors ligne,whisper,vidéo,animés,captions
+
+**Mac keywords:** légendes,transcription,parole en texte,whisper,vidéo,animés,youtube,srt,générateur,incruster
 
 **What's new:** Choisissez d'abord la langue parlée : OpenCaptions ne montre ensuite que les modèles qui la comprennent, et en recommande un. Nouveau modèle : Cohere Transcribe 2 Nano, aussi précis que Whisper Large et environ cinq fois plus rapide, en 14 langues dont le japonais, le coréen et le chinois.
 
@@ -117,6 +121,8 @@ OpenCaptions es de código abierto (AGPL-3.0). Lee el código, compílalo tú mi
 **Promotional text:** Animierte Untertitel für deine Videos, auf deinem Handy erstellt. Nichts wird hochgeladen. Pro einmal kaufen, kein Abo.
 
 **Keywords:** Transkription,Reels,TikTok,Shorts,Sprache zu Text,offline,Whisper,Video,animiert,SRT,Captions
+
+**Mac keywords:** Transkription,Sprache zu Text,Whisper,Video,animiert,SRT,Captions,YouTube,Generator,einbrennen
 
 **What's new:** Wähle zuerst die gesprochene Sprache: OpenCaptions zeigt dann nur die Sprachmodelle, die sie verstehen, und empfiehlt eines. Neues Modell: Cohere Transcribe 2 Nano, so genau wie Whisper Large und etwa fünfmal schneller, in 14 Sprachen, darunter Japanisch, Koreanisch und Chinesisch.
 
@@ -322,6 +328,8 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 **Keywords:** 文字起こし,テロップ,リール,tiktok,ショート,音声認識,オフライン,whisper,動画,キャプション,アニメーション,カラオケ,srt,ポッドキャスト,動画編集
 
+**Mac keywords:** 文字起こし,テロップ,音声認識,動画,動画編集,キャプション,アニメーション,whisper,srt,youtube,字幕生成,字幕入れ,オフライン
+
 **What's new:** まず話されている言語を選ぶと、OpenCaptions はその言語に対応したモデルだけを表示し、おすすめを示します。新しいモデル：Cohere Transcribe 2 Nano。Whisper Large と同等の精度で約5倍速く、日本語・韓国語・中国語を含む14言語に対応。
 
 **Description:**
@@ -389,6 +397,8 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 **Promotional text:** 在手机上为视频生成动画字幕，不上传任何内容。Pro 一次购买，无需订阅。
 
 **Keywords:** 转录,短视频,tiktok,reels,语音转文字,离线,whisper,视频,captions,动画,卡拉OK,srt,播客,视频编辑,加字幕,语音识别
+
+**Mac keywords:** 转录,语音转文字,语音识别,加字幕,字幕生成,视频,视频编辑,whisper,srt,youtube,动画,离线,短视频,captions
 
 **What's new:** 先选择说话的语言：OpenCaptions 只会显示能听懂它的模型，并推荐其中一个。新模型：Cohere Transcribe 2 Nano，与 Whisper Large 一样准确，速度快约五倍，支持包括中文、日语和韩语在内的 14 种语言。
 
@@ -596,6 +606,8 @@ OpenCaptions ओपन सोर्स है (AGPL-3.0)। कोड पढ़�
 **Promotional text:** Phụ đề hoạt hình cho video của bạn, làm ngay trên điện thoại. Không tải gì lên. Mua Pro một lần, không đăng ký trả phí.
 
 **Keywords:** phụ đề,chèn chữ video,giọng nói thành văn bản,chép lời,reels,tiktok,shorts,whisper,srt,karaoke
+
+**Mac keywords:** phụ đề,chèn chữ video,giọng nói thành văn bản,chép lời,tạo phụ đề,youtube,whisper,srt,video
 
 **What's new:** Chọn ngôn ngữ nói trước: OpenCaptions chỉ hiện những mô hình hiểu được ngôn ngữ đó và đề xuất một mô hình. Mô hình mới: Cohere Transcribe 2 Nano, chính xác như Whisper Large và nhanh hơn khoảng năm lần, cho 14 ngôn ngữ, trong đó có tiếng Việt, Nhật, Hàn và Trung.
 

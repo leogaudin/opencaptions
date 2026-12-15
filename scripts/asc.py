@@ -79,6 +79,8 @@ LIMITS = {
     "Subtitle": 30,
     "Promotional text": 170,
     "Keywords": 100,
+    # Optional: the Mac's own, where Mac searchers mean something else by a word (TikTok, podcast, karaoke).
+    "Mac keywords": 100,
     "What's new": 4000,
     "Description": 4000,
 }
@@ -188,6 +190,7 @@ def mac_listing(text: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
         for name in ("Promotional text", "Description"):
             for old, new in changes[code]:
                 mac[name] = mac[name].replace(old, new)
+        mac["Keywords"] = mac.get("Mac keywords") or mac["Keywords"]
         out[code] = mac
     return out
 
@@ -210,13 +213,15 @@ def listing_problems(text: dict[str, dict[str, str]]) -> list[str]:
         for name, limit in LIMITS.items():
             value = fields.get(name, "")
             if not value:
-                problems.append(f"{code}: no {name}")
+                if name != "Mac keywords":
+                    problems.append(f"{code}: no {name}")
             elif len(value) > limit:
                 problems.append(f"{code}: {name} is {len(value)}, the limit is {limit}")
         title = set(re.findall(r"\w+", f"{fields.get('Name')} {fields.get('Subtitle')}".lower()))
-        repeated = [k for k in fields.get("Keywords", "").split(",") if k.lower() in title]
-        if repeated:
-            problems.append(f"{code}: keywords repeat the name or subtitle: {repeated}")
+        for name in ("Keywords", "Mac keywords"):
+            repeated = [k for k in fields.get(name, "").split(",") if k.lower() in title]
+            if repeated:
+                problems.append(f"{code}: {name} repeat the name or subtitle: {repeated}")
     return problems
 
 
