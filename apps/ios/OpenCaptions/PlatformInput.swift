@@ -87,6 +87,25 @@ extension View {
         #endif
     }
 
+    /// The main window's content runs up under its hidden title bar, so a screen's own top bar shares its line
+    /// with the window's three buttons instead of sitting under an empty strip that holds only them.
+    func runsUnderTitleBar() -> some View {
+        #if os(macOS)
+            ignoresSafeArea(.container, edges: .top)
+        #else
+            self
+        #endif
+    }
+
+    /// Room at the leading end of a top bar for the Mac window's three buttons, which sit on its line.
+    func roomForWindowButtons() -> some View {
+        #if os(macOS)
+            padding(.leading, 80)
+        #else
+            self
+        #endif
+    }
+
     /// A sheet is as wide as its content on the iPhone, which is the screen; on the Mac it is a panel and needs a
     /// width of its own, or its buttons are squeezed until their words are cut.
     func macSheetWidth(_ width: CGFloat) -> some View {

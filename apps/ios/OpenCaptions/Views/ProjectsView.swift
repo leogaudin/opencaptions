@@ -154,8 +154,18 @@ struct ProjectsView: View {
             }
         }
         .padding(.horizontal, 18)
-        .padding(.top, 4)
+        .roomForWindowButtons()
+        .padding(.top, headerTop)
         .padding(.bottom, 8)
+    }
+
+    /// On the Mac the header shares its line with the window's buttons, and is centred on them as the editor's is.
+    private var headerTop: CGFloat {
+        #if os(macOS)
+            8
+        #else
+            4
+        #endif
     }
 
     /// `.current` hands over the video as it is stored; the default may transcode it first,

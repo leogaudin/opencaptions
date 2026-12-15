@@ -17,8 +17,10 @@ struct OpenCaptionsApp: App {
         #if os(macOS)
             mainWindow
                 .windowStyle(.hiddenTitleBar)
-                // A navigation stack gives the window a toolbar, and even hidden a full one keeps 52 points of the top.
-                .windowToolbarStyle(.unifiedCompact)
+                // A navigation stack gives the window a toolbar; hidden, the full one still keeps 52 points of the
+                // top, and centres the window's buttons in them: on the line of the screens' own 54-point top bars,
+                // which run up under the title bar beside them.
+                .windowToolbarStyle(.unified)
                 .defaultSize(width: 1280, height: 800)
                 .windowResizability(.contentMinSize)
                 .commands { AppCommands() }
@@ -51,6 +53,7 @@ struct OpenCaptionsApp: App {
                 .tint(Theme.accent)
                 .macWindowMinimum()
                 .hidesTitleBar()
+                .runsUnderTitleBar()
         }
     }
 }

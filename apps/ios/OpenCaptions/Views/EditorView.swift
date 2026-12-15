@@ -305,6 +305,7 @@ struct EditorView: View {
                 .opacity(model.transcript == nil || model.isTranscribing ? 0.4 : 1)
         }
         .padding(.horizontal, 14)
+        .roomForWindowButtons()
         .padding(.vertical, 8)
     }
     private var style: some View { StylePanel(model: model, presets: app.presets) }
