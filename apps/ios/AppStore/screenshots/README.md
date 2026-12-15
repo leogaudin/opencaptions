@@ -5,14 +5,14 @@ without remembering anything. Three scripts, no manual steps:
 
 | File | Does |
 |---|---|
-| `make-slides.sh` | The whole flow: build the debug app, make three clips and their transcripts, capture five screens in the simulator, compose the slides at every iPhone size. |
+| `make-slides.sh` | The whole flow: build the debug app, make the clips and their transcripts, capture five screens in the simulator, compose the slides at every iPhone size. |
 | `capture.sh` | One simulator screenshot of the debug app in a chosen state. |
 | `capture-mac.sh` | The same on the Mac, with `window-id.swift` to find the window. |
 | `compose.swift` | Puts a screenshot in a phone on a coloured background, with a headline above it. |
 
 ## Run it
 
-You need Xcode with a simulator, `ffmpeg`, `python3`, and the three Pexels photos (below).
+You need Xcode with a simulator, `ffmpeg`, `python3`, and the Pexels photos (below).
 
 ```sh
 xcrun simctl boot "iPhone 18 Pro"     # the simulator must be booted
@@ -63,7 +63,8 @@ a wider layout; they are not produced by these scripts.
 ## The Mac set
 
 `PLATFORM=mac PHOTOS=~/path/to/pexels OUT=~/path/to/out ./make-slides.sh` makes the same five slides from the debug Mac
-app, in `$OUT/mac-2560x1600`, with no simulator. The window is the app's own at 1280 × 800 points on a Retina screen, so
+app, in `$OUT/mac-2560x1600`, with no simulator. Its first slide films a wide video podcast instead of the man: the Mac App
+Store shows the first slide in search results, and a tall video in the wide window is too small to read there. The window is the app's own at 1280 × 800 points on a Retina screen, so
 the screen must be unlocked, and the terminal needs Screen Recording in System Settings (it takes effect when the
 terminal is reopened). Slide 2 uses `mac_headline` from `slides.json`, and a headline of three lines is put on two.
 `python3 scripts/asc.py push-screenshots <version> $OUT mac` sends them to the Mac draft, English included.
@@ -99,10 +100,11 @@ app opens in a given state. They exist only in debug builds.
 
 ## The photos
 
-The slides use three Pexels photos: a man mid-sentence
+The slides use four Pexels photos: a man mid-sentence
 (`pexels-vincent-santamaria-194760512-37148334.jpg`), a cat
 (`pexels-sefa-demirtas-2152709769-32557420.jpg`) and a hand cooking pierogi
-(`pexels-elly-fairytale-3893708.jpg`). Pexels' licence allows using the images but not redistributing
+(`pexels-elly-fairytale-3893708.jpg`), and the Mac's first slide a wide video podcast
+(`pexels-podcast-36917949.jpg`, from pexels.com/photo/36917949). Pexels' licence allows using the images but not redistributing
 them as they are, so they are not in the repository: download them from pexels.com by these names
 and point `PHOTOS` at the folder.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuilds the App Store screenshots from the three Pexels photos. See README.md.
+# Rebuilds the App Store screenshots from the Pexels photos. See README.md.
 # usage: PHOTOS=/path/to/pexels SIM="iPhone 18 Pro" OUT=/path/to/out ./make-slides.sh
 #   LANGUAGES="fr de" for others than English (the words are in slides.json; a language other than en goes
 #   in $OUT/<language>/), and SIZES="1206x2622" for fewer sizes.
@@ -8,7 +8,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 IOS=$(cd "$HERE/../.." && pwd)
-PHOTOS=${PHOTOS:?the folder holding the three Pexels photos (see README.md)}
+PHOTOS=${PHOTOS:?the folder holding the Pexels photos (see README.md)}
 PLATFORM=${PLATFORM:-iphone}
 OUT=${OUT:-$PWD/appstore-screenshots}
 mkdir -p "$OUT"
@@ -102,6 +102,19 @@ clip "$WORK/man.mp4" "$PHOTOS"/pexels-vincent-santamaria-194760512-37148334.jpg
 clip "$WORK/cat.mp4" "$PHOTOS"/pexels-sefa-demirtas-2152709769-32557420.jpg
 clip "$WORK/pierogi.mp4" "$PHOTOS"/pexels-elly-fairytale-3893708.jpg
 
+wide() {  # a 16:9 photo -> a 12 s 1920x1080 clip with the same slow zoom
+  ffmpeg -loglevel error -y -loop 1 -framerate 30 -i "$2" -f lavfi -i anullsrc=r=44100:cl=stereo -t 12 \
+    -vf "scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,zoompan=z='1+0.0006*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,format=yuv420p" \
+    -c:v libx264 -crf 18 -c:a aac -shortest "$1"
+}
+# The first slide is the one the Mac App Store shows in search results. A tall video in the Mac's wide window is a strip
+# between black bars with a caption too small to read there, so the Mac's first slide is a wide video podcast.
+first=man.mp4
+if [ "$PLATFORM" = mac ]; then
+  wide "$WORK/podcast.mp4" "$PHOTOS"/pexels-podcast-36917949.jpg
+  first=podcast.mp4
+fi
+
 cap() {
   if [ "$PLATFORM" = mac ]; then
     APP=$APP WINDOW=$WORK/window-id MAC_HOME=$WORK/mac-home "$HERE/capture-mac.sh" "$WORK/$1.png" "$WORK/$2" "${@:3}"
@@ -112,7 +125,7 @@ cap() {
 for lang in "${LANGS[@]}"; do
   echo "==> five captures, $lang"
   export UI_LANG=$lang
-  cap h1 man.mp4 "OC_SEED_TRANSCRIPT=$WORK/man-$lang.json" OC_SEED_PRESET=builtin:glint OC_OPEN_FIRST=1 "OC_SEEK=$(cat "$WORK/seek-man-$lang.txt")" ${STYLE[@]+"${STYLE[@]}"}
+  cap h1 "$first" "OC_SEED_TRANSCRIPT=$WORK/man-$lang.json" OC_SEED_PRESET=builtin:glint OC_OPEN_FIRST=1 "OC_SEEK=$(cat "$WORK/seek-man-$lang.txt")" ${STYLE[@]+"${STYLE[@]}"}
   cap h2 pierogi.mp4 OC_OPEN_FIRST=1 OC_SHOW_TRANSCRIBE=1
   cap h3 pierogi.mp4 "OC_SEED_TRANSCRIPT=$WORK/pierogi_pl.json" OC_SEED_PRESET=builtin:weight OC_OPEN_FIRST=1 OC_SEEK=1.8
   cap h4 cat.mp4 "OC_SEED_TRANSCRIPT=$WORK/cat-$lang.json" OC_SEED_PRESET=builtin:fill OC_OPEN_FIRST=1 OC_SEEK=1.6 OC_SHOW_SAVE=1
