@@ -112,11 +112,11 @@ wide() {  # a 16:9 photo -> a 12 s 1920x1080 clip with the same slow zoom
 # The engine sizes captions by the frame's height, so on a wide video Glint's 62 would be subtitle-small:
 # the slide sets it as a person would pinch it, about as wide on the frame as on the tall clip.
 first=man.mp4
-size=()
+bigger=()  # not "size": the slides' loop below takes that name
 if [ "$PLATFORM" = mac ]; then
   wide "$WORK/podcast.mp4" "$PHOTOS"/pexels-podcast-36917949.jpg
   first=podcast.mp4
-  size=(OC_SEED_FONT_SIZE=150)
+  bigger=(OC_SEED_FONT_SIZE=150)
 fi
 
 cap() {
@@ -129,7 +129,7 @@ cap() {
 for lang in "${LANGS[@]}"; do
   echo "==> five captures, $lang"
   export UI_LANG=$lang
-  cap h1 "$first" "OC_SEED_TRANSCRIPT=$WORK/man-$lang.json" OC_SEED_PRESET=builtin:glint OC_OPEN_FIRST=1 "OC_SEEK=$(cat "$WORK/seek-man-$lang.txt")" ${STYLE[@]+"${STYLE[@]}"} ${size[@]+"${size[@]}"}
+  cap h1 "$first" "OC_SEED_TRANSCRIPT=$WORK/man-$lang.json" OC_SEED_PRESET=builtin:glint OC_OPEN_FIRST=1 "OC_SEEK=$(cat "$WORK/seek-man-$lang.txt")" ${STYLE[@]+"${STYLE[@]}"} ${bigger[@]+"${bigger[@]}"}
   cap h2 pierogi.mp4 OC_OPEN_FIRST=1 OC_SHOW_TRANSCRIBE=1
   cap h3 pierogi.mp4 "OC_SEED_TRANSCRIPT=$WORK/pierogi_pl.json" OC_SEED_PRESET=builtin:weight OC_OPEN_FIRST=1 OC_SEEK=1.8
   cap h4 cat.mp4 "OC_SEED_TRANSCRIPT=$WORK/cat-$lang.json" OC_SEED_PRESET=builtin:fill OC_OPEN_FIRST=1 OC_SEEK=1.6 OC_SHOW_SAVE=1
