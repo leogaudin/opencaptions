@@ -1,6 +1,45 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.8.0 (2026-12-18)
+
+### Documentation
+- Draft a post on the app's speech models measured through its own code, and the language-first choice
+- A README that shows the looks moving before it explains them
+- Say where Cohere's Nano runs (the app, not the server yet) and what the grey bars are
+- The README shows the best looks, an App Store badge that loads, and no look count to drift
+- The README's reasons are headings, not table cells
+- Publish the post on measuring the app's speech models and the language-first choice
+- The Reels page shows where the apps' buttons go, and llms.txt names Cohere Nano, 19 languages and the use-case pages
+- The README shows the MCP server's Glama badge
+- Publish the post on making the reels from code and captioning them with npx opencaptions
+- What's new for 1.8.0 in every language: Emphasize, Ripple, and the apps' buttons on vertical videos
+
+### Features
+- App Store slides in Arabic, Hindi, Vietnamese, Thai and Traditional Chinese, Arabic headlines laid from the right
+- Ripple, a look in which each word sends a wave through the letters, which bob, lean and settle
+- Emphasis, a word marked to stand out is set larger than its line in every look, on the web, the iPhone and Mac app and for agents
+- Show where Reels, TikTok and Shorts put their buttons over a vertical video, from data the app shares
+- Show where Reels, TikTok and Shorts put their buttons over a vertical video, as the web does
+- A new vertical video starts with its captions above the buttons Reels, TikTok and Shorts lay over the bottom, and a look applied by an agent keeps them where they are
+- The Mac listing can have its own keywords, set for its six biggest markets
+- The Mac's first slide shows a wide video podcast, so its caption reads in search results
+- The Mac's wide first slide sets its caption at 150, so it reads in search results
+
+### Fixes
+- The raw transcript editor keeps the words marked to stand out instead of clearing them on apply
+- A look aligned to another edge moves the caption by the editors' rule, not to the look's own place
+- --help after a command prints the help, and a mistyped option is a usage error, not a stack trace
+- The Mac's top bars share their line with the window's buttons, with no empty strip above them
+- The wordmark is plain heavy text, not a black block
+- The Mac's bigger first caption applies in every language, not only the first
+
+### Maintenance
+- The weekly page watches the Cohere Transcribe 2 Nano model the app downloads
+
+### Tests
+- The watermark test looks for the mark where a tall frame has it since it moved below the apps' header
+
 ## 1.7.0 (2026-12-09)
 
 ### Features
@@ -10,6 +49,9 @@ Every change to OpenCaptions, from its commit messages.
 ### Fixes
 - The App Store archive can remake Xcode's development profile with the API key, as after a new capability
 - The Recommended badge reads in the yellow button's colours, solid yellow with dark text
+
+### Maintenance
+- Release 1.7.0
 ## 1.6.1 (2026-12-07)
 
 ### Documentation
