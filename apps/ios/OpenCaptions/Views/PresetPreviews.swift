@@ -13,7 +13,13 @@ final class PresetPreviews {
 
     /// Draws the tiles that are missing. Fonts a preset needs are fetched first (once).
     func load(_ presets: [Preset], fonts: FontCache, engine: CaptionEngine = .shared) async {
-        guard !loading, presets.contains(where: { images[$0.id] == nil }) else { return }
+        // Another strip may be drawing (the built-in presets and the user's own load together): wait for
+        // it rather than leave these tiles undrawn.
+        while loading {
+            guard !Task.isCancelled else { return }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        guard presets.contains(where: { images[$0.id] == nil }) else { return }
         loading = true
         defer { loading = false }
         let missing = presets.filter { images[$0.id] == nil }

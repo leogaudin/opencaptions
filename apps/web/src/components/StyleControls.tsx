@@ -13,6 +13,7 @@ import { type ReactNode, useState } from "react";
 import { CaptionOffsetControl } from "@/components/CaptionOffsetControl";
 import { FontPicker } from "@/components/FontPicker";
 import { PresetStrip, TileStrip } from "@/components/PresetStrip";
+import { SavedLooks } from "@/components/SavedLooks";
 import {
   ColorField,
   ColorListField,
@@ -87,7 +88,12 @@ export function StyleControls() {
         ))}
       </div>
 
-      {tab === "presets" && <PresetStrip activeId={activePresetId} onPick={apply} />}
+      {tab === "presets" && (
+        <>
+          <SavedLooks style={style} onPick={apply} />
+          <PresetStrip activeId={activePresetId} onPick={apply} />
+        </>
+      )}
       {tab === "text" && (
         <TextPanel style={style} setStyle={setStyle} throttled={setStyleThrottled} />
       )}

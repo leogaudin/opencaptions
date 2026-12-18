@@ -23,6 +23,8 @@ final class AppModel {
     /// Tiles of the presets drawn by the engine, made once.
     let presetPreviews = PresetPreviews()
     private(set) var presets: [Preset] = []
+    /// The user's own presets, kept on this device.
+    let savedPresets: SavedPresets
     private(set) var projects: [Project] = []
     var errorMessage: String?
     /// What this build lets the user do. Builds from source have everything; an App Store build
@@ -50,6 +52,7 @@ final class AppModel {
         serverConnection = serverSettings.connection
         useServer = serverSettings.useServer
         presets = (try? Presets.builtin()) ?? []
+        savedPresets = SavedPresets(file: support.appendingPathComponent("Presets.json"))
         #if APPSTORE
             purchases.onChange = { [weak self] owned in self?.entitlements = owned ? .pro : .free }
             purchases.start()

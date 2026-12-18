@@ -443,5 +443,15 @@
   "The most accurate, in about 100 languages; ~1.6 GB download.": "가장 정확하며 약 100개 언어를 지원합니다. 다운로드는 약 1.6GB입니다.",
   "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9는 인코딩이 느립니다. 최신 CPU에서 동영상 길이의 5~10배가 걸린다고 예상하세요.",
   "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ProRes 파일은 매우 큽니다(약 220Mbps, 동영상 40초당 약 1GB).",
-  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "하우사어, 요루바어, 암하라어처럼 Whisper가 잘 받아쓰지 못하는 언어용입니다. 약 1,600개 언어를 지원하며 소문자로만, 문장 부호 없이 받아씁니다. 다운로드는 약 1GB입니다."
+  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "하우사어, 요루바어, 암하라어처럼 Whisper가 잘 받아쓰지 못하는 언어용입니다. 약 1,600개 언어를 지원하며 소문자로만, 문장 부호 없이 받아씁니다. 다운로드는 약 1GB입니다.",
+  "Could not delete the preset.": "프리셋을 삭제하지 못했습니다.",
+  "Could not load your presets.": "프리셋을 불러오지 못했습니다.",
+  "Could not save the preset.": "프리셋을 저장하지 못했습니다.",
+  "Delete the preset “{name}”?": "프리셋 “{name}”을(를) 삭제할까요?",
+  "Name, e.g. My podcast": "이름, 예: 내 팟캐스트",
+  "Preset name": "프리셋 이름",
+  "Save as a preset": "프리셋으로 저장",
+  "Save": "저장",
+  "Style a caption the way you like, then save it here to use on any video.": "자막을 원하는 스타일로 꾸민 뒤 여기에 저장해 어떤 영상에서든 쓰세요.",
+  "Your presets": "내 프리셋"
 }

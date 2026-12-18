@@ -133,7 +133,23 @@ class ApiKey(Base):
     last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
-__all__ = ["ApiKey", "Base", "Job", "Project", "User"]
+class SavedLook(Base):
+    """A look a user saved from the editor to apply again: a name and a caption style.
+
+    It is the style as it was saved; applying it keeps where the caption is, its size and how many
+    words a line holds, as a built-in preset does (the clients' ``presetLook``).
+    """
+
+    __tablename__ = "saved_looks"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(60))
+    config: Mapped[dict[str, Any]] = mapped_column(JSONB().with_variant(JSON, "sqlite"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+__all__ = ["ApiKey", "Base", "Job", "Project", "SavedLook", "User"]
 
 
 # Re-export for `from app.models import Base` (used by alembic env.py)

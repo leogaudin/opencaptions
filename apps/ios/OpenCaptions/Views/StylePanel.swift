@@ -9,6 +9,9 @@ struct StylePanel: View {
     @State private var choosingFont = false
     @State private var tab = Tab.presets
     @State private var showPro = false
+    /// The name a new preset of the user's is being given, while they are asked for one.
+    @State private var naming: String?
+    @State private var presetError: String?
     /// The background, animation and blend choices, each drawn in the caption's current look.
     @State private var backgroundTiles: [Background: CGImage] = [:]
     @State private var animationTiles: [CaptionAnimation: CGImage] = [:]
@@ -63,6 +66,18 @@ struct StylePanel: View {
             }
         #endif
         .sheet(isPresented: $showPro) { ProSheet() }
+        .alert("Save as a preset", isPresented: Binding(get: { naming != nil }, set: { if !$0 { naming = nil } })) {
+            TextField("Name, e.g. My podcast", text: Binding(get: { naming ?? "" }, set: { naming = $0 }))
+            Button("Cancel", role: .cancel) {}
+            Button("Save") { saveCurrentStyle() }
+        }
+        .alert(
+            "Could not save the preset.", isPresented: Binding(get: { presetError != nil }, set: { if !$0 { presetError = nil } })
+        ) {
+            Button("OK") {}
+        } message: {
+            Text(presetError ?? "")
+        }
         .sheet(isPresented: $choosingFont) {
             FontPickerSheet(current: style.font, suggested: fonts) { family in
                 model.updateStyle { $0.font = family }
@@ -74,9 +89,48 @@ struct StylePanel: View {
     }
 
 
+    /// The user's own presets, above the built-in ones: the current style saved under a name, kept on
+    /// this device, and deleted from a tile's menu.
+    private var savedPresets: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Your presets").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                Spacer()
+                Button("Save as a preset", systemImage: "bookmark") { naming = "" }
+                    .scaledFont(13, weight: .semibold)
+            }
+            .padding(.horizontal, 4)
+            if app.savedPresets.presets.isEmpty {
+                Text("Style a caption the way you like, then save it here to use on any video.")
+                    .scaledFont(12).foregroundStyle(Theme.textSecondary).padding(.horizontal, 4)
+            } else {
+                PresetStrip(
+                    presets: app.savedPresets.presets, active: { style.matches($0) }, apply: { model.apply($0) },
+                    delete: { try? app.savedPresets.delete(id: $0.id) }
+                )
+                .card()
+            }
+        }
+    }
+
+    private func saveCurrentStyle() {
+        let name = naming ?? ""
+        naming = nil
+        do {
+            try app.savedPresets.save(name: name, config: style)
+        } catch SavedPresets.Failure.emptyName {
+            presetError = String(localized: "A preset needs a name.")
+        } catch SavedPresets.Failure.full {
+            presetError = String(localized: "You have saved as many presets as there is room for. Delete one to save another.")
+        } catch {
+            presetError = error.localizedDescription
+        }
+    }
+
     @ViewBuilder private var content: some View {
         switch tab {
         case .presets:
+            savedPresets
             section {
                 PresetStrip(presets: presets, active: { style.matches($0) }, apply: { preset in
                     if app.entitlements.locks(preset: preset) { showPro = true } else { model.apply(preset) }

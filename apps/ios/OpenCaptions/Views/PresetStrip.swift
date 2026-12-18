@@ -10,6 +10,8 @@ struct PresetStrip: View {
     let presets: [Preset]
     let active: (Preset) -> Bool
     let apply: (Preset) -> Void
+    /// The user's own presets can be deleted, from the tile's menu (a long press, or a right click).
+    var delete: ((Preset) -> Void)? = nil
 
     var body: some View {
         LazyVGrid(columns: tileColumns, spacing: 10) {
@@ -19,6 +21,11 @@ struct PresetStrip: View {
                     locked: app.entitlements.locks(preset: preset)
                 ) {
                     apply(preset)
+                }
+                .contextMenu {
+                    if let delete {
+                        Button("Delete", systemImage: "trash", role: .destructive) { delete(preset) }
+                    }
                 }
             }
         }
@@ -36,7 +43,9 @@ private struct PresetTile: View {
     let action: () -> Void
 
     var body: some View {
-        StyleTile(title: LocalizedStringKey(preset.name), image: image, active: active, locked: locked, action: action)
+        // A built-in preset's name is translated; one the user gave is shown as they typed it.
+        let title: LocalizedStringKey = preset.id.hasPrefix(SavedPresets.idPrefix) ? "\(preset.name)" : LocalizedStringKey(preset.name)
+        StyleTile(title: title, image: image, active: active, locked: locked, action: action)
     }
 }
 

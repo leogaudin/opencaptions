@@ -2,6 +2,7 @@
  * Tiles the engine drew, laid out as a grid that fills the width and wraps (the panel has the
  * room for it): the presets, and the choices of the Background and Animation tabs.
  */
+import { X } from "lucide-react";
 import { PresetSwatch } from "@/components/StyleFields";
 import { TILE_CARD, usePresetPreviews } from "@/lib/presetPreviews";
 import { BUILTIN_PRESETS } from "@/lib/presets";
@@ -55,6 +56,7 @@ export function TileStrip({
   testIdPrefix = "preset",
   className = "grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2.5 p-1",
   tileClassName = "",
+  remove,
 }: {
   tiles: readonly Tile[];
   activeId: string | undefined;
@@ -62,12 +64,14 @@ export function TileStrip({
   testIdPrefix?: string;
   className?: string;
   tileClassName?: string;
+  /** A small button on each tile that removes it (the user's own looks), and what it says. */
+  remove?: { onRemove: (id: string) => void; label: (tile: Tile) => string };
 }) {
   return (
     <div data-testid={`${testIdPrefix}-strip`} className={className}>
       {tiles.map((p) => {
         const active = p.id === activeId;
-        return (
+        const tile = (
           <button
             key={p.id}
             type="button"
@@ -93,8 +97,24 @@ export function TileStrip({
                 <PresetSwatch config={p.swatch} />
               ) : null}
             </span>
-            <span className="mt-1.5 block text-foreground">{p.label}</span>
+            <span className="mt-1.5 block truncate text-foreground">{p.label}</span>
           </button>
+        );
+        if (!remove) return tile;
+        return (
+          <div key={p.id} className="group relative">
+            {tile}
+            <button
+              type="button"
+              onClick={() => remove.onRemove(p.id)}
+              aria-label={remove.label(p)}
+              title={remove.label(p)}
+              data-testid={`${testIdPrefix}-remove-${p.id}`}
+              className="absolute top-2.5 right-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden />
+            </button>
+          </div>
         );
       })}
     </div>

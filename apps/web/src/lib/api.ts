@@ -17,6 +17,7 @@ import type {
   Project,
   ProjectList,
   RenderOptions,
+  SavedLook,
   StyleConfig,
   Transcript,
   TranscriptionProvider,
@@ -385,6 +386,21 @@ export async function createApiKey(name: string): Promise<ApiKeyCreated> {
 
 export async function revokeApiKey(id: string): Promise<void> {
   unwrap(await client.DELETE("/api/v1/api-keys/{key_id}", { params: { path: { key_id: id } } }));
+}
+
+// ---------- Saved looks ----------
+
+/** The looks the user saved, newest first. */
+export async function listLooks(): Promise<SavedLook[]> {
+  return unwrap(await client.GET("/api/v1/looks"));
+}
+
+export async function saveLook(name: string, config: StyleConfig): Promise<SavedLook> {
+  return unwrap(await client.POST("/api/v1/looks", { body: { name, config } }));
+}
+
+export async function deleteLook(id: string): Promise<void> {
+  unwrap(await client.DELETE("/api/v1/looks/{look_id}", { params: { path: { look_id: id } } }));
 }
 
 // ---------- Fonts ----------

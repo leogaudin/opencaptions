@@ -443,5 +443,15 @@
   "The most accurate, in about 100 languages; ~1.6 GB download.": "O mais preciso, em cerca de 100 idiomas; ~1,6 GB de download.",
   "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "O VP9 é lento para codificar: conte com 5 a 10 vezes a duração do vídeo em uma CPU moderna.",
   "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "Arquivos ProRes são muito grandes (~220 Mbps, cerca de 1 GB a cada 40 segundos de vídeo).",
-  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "Para idiomas que o Whisper transcreve mal, como hauçá, iorubá ou amárico: cerca de 1.600 idiomas, em minúsculas e sem pontuação; ~1 GB de download."
+  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "Para idiomas que o Whisper transcreve mal, como hauçá, iorubá ou amárico: cerca de 1.600 idiomas, em minúsculas e sem pontuação; ~1 GB de download.",
+  "Could not delete the preset.": "Não foi possível excluir a predefinição.",
+  "Could not load your presets.": "Não foi possível carregar suas predefinições.",
+  "Could not save the preset.": "Não foi possível salvar a predefinição.",
+  "Delete the preset “{name}”?": "Excluir a predefinição “{name}”?",
+  "Name, e.g. My podcast": "Nome, ex.: Meu podcast",
+  "Preset name": "Nome da predefinição",
+  "Save as a preset": "Salvar como predefinição",
+  "Save": "Salvar",
+  "Style a caption the way you like, then save it here to use on any video.": "Deixe uma legenda do jeito que você gosta e salve aqui para usar em qualquer vídeo.",
+  "Your presets": "Suas predefinições"
 }

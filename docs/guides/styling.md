@@ -60,6 +60,11 @@ redraws as you move a control, and the export uses exactly the same drawing.
 A preset sets the whole style, so pick it first and adjust after. Selecting one keeps your caption
 position, font size and words per line, which belong to your video.
 
+**Your presets**, above the built-in ones, are looks you saved: style a caption the way you like, choose
+**Save as a preset** and give it a name, and it is there for any video. On the web they are kept with your
+account; in the iPhone, iPad and Mac app, on that device. Hover a preset (or touch and hold it in the app) to
+delete it.
+
 ## Text
 
 - **Font**: pick one of the fonts in use, or **More fonts** to search the whole Google Fonts catalogue.
@@ -124,7 +129,7 @@ One offset, in milliseconds, that moves every caption earlier or later against t
 
 Drag the caption in the preview while the video is paused. It snaps to the centre lines of the picture, and to a margin on each side.
 
-## Your own looks
+## New built-in looks
 
 The built-in presets are plain data in the repository
 ([`presets.json`](https://github.com/leogaudin/opencaptions/blob/main/apps/web/src/lib/presets.json)),

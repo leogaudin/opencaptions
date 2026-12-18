@@ -284,7 +284,8 @@ takes 7% to 14% off the file and 1% off what is sent. None is worth its cost.
 
 - **Postgres:** `users`, `projects` (transcript and style as JSON, video
   metadata, timing offset), `jobs` (the owner, type, status, progress, message), and
-  `api_keys` (hashed). A project stores no state of its own: the project list reads what it is doing
+  `api_keys` (hashed), and `saved_looks` (a user's own presets: a name and a style, served at
+  `/api/v1/looks`, at most 100 each). A project stores no state of its own: the project list reads what it is doing
   (draft, transcribing, transcribed, failed) from its transcript and its transcription jobs, and a
   render's progress and failure are its job's.
 - **Object store:** everything under `projects/{id}/`, plus `fonts/`. Deleting
@@ -392,6 +393,9 @@ holds:
 - `source.<ext>`: copied in at import, so a project survives the clip being deleted from Photos;
 - `renders/`: cached videos named by a hash of what decides their pixels (local to the phone, not
   the server's hash), excluded from backup.
+
+The user's own presets are `Application Support/Presets.json` (`SavedPresets`): built-in presets'
+shape, so they draw and apply as those do. They stay on the device, as the web's stay with the account.
 
 Writes are atomic (a temporary file, then a rename). The project list is a scan of the folder, and
 an unreadable project is hidden rather than failing the list. Subtitle files (SRT, VTT) are

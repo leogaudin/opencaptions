@@ -443,5 +443,15 @@
   "The most accurate, in about 100 languages; ~1.6 GB download.": "Chính xác nhất, khoảng 100 ngôn ngữ; tải về ~1,6 GB.",
   "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 mã hóa chậm: trên CPU hiện đại, hãy dự tính mất 5 đến 10 lần thời lượng video.",
   "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "Tệp ProRes rất lớn (~220 Mbps, khoảng 1 GB cho mỗi 40 giây video).",
-  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "Dành cho các ngôn ngữ Whisper phiên âm kém, như tiếng Hausa, Yoruba hay Amhara: khoảng 1.600 ngôn ngữ, viết thường và không có dấu câu; tải về ~1 GB."
+  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "Dành cho các ngôn ngữ Whisper phiên âm kém, như tiếng Hausa, Yoruba hay Amhara: khoảng 1.600 ngôn ngữ, viết thường và không có dấu câu; tải về ~1 GB.",
+  "Could not delete the preset.": "Không thể xóa mẫu.",
+  "Could not load your presets.": "Không thể tải các mẫu của bạn.",
+  "Could not save the preset.": "Không thể lưu mẫu.",
+  "Delete the preset “{name}”?": "Xóa mẫu “{name}”?",
+  "Name, e.g. My podcast": "Tên, ví dụ: Podcast của tôi",
+  "Preset name": "Tên mẫu",
+  "Save as a preset": "Lưu thành mẫu",
+  "Save": "Lưu",
+  "Style a caption the way you like, then save it here to use on any video.": "Tạo kiểu phụ đề theo ý bạn, rồi lưu ở đây để dùng cho mọi video.",
+  "Your presets": "Mẫu của bạn"
 }

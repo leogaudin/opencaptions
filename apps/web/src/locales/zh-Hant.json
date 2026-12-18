@@ -443,5 +443,15 @@
   "The most accurate, in about 100 languages; ~1.6 GB download.": "最準確，支援約 100 種語言；下載約 1.6 GB。",
   "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 編碼很慢：在較新的 CPU 上，預計耗時為影片長度的 5 到 10 倍。",
   "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ProRes 檔案非常大（約 220 Mbps，每 40 秒影片約 1 GB）。",
-  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "適用於 Whisper 轉寫效果差的語言，如豪薩語、約魯巴語或阿姆哈拉語：約 1600 種語言，全部小寫且沒有標點；下載約 1 GB。"
+  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "適用於 Whisper 轉寫效果差的語言，如豪薩語、約魯巴語或阿姆哈拉語：約 1600 種語言，全部小寫且沒有標點；下載約 1 GB。",
+  "Could not delete the preset.": "無法刪除預設樣式。",
+  "Could not load your presets.": "無法載入你的預設樣式。",
+  "Could not save the preset.": "無法儲存預設樣式。",
+  "Delete the preset “{name}”?": "刪除預設樣式「{name}」？",
+  "Name, e.g. My podcast": "名稱，例如：我的 Podcast",
+  "Preset name": "預設樣式名稱",
+  "Save as a preset": "儲存為預設樣式",
+  "Save": "儲存",
+  "Style a caption the way you like, then save it here to use on any video.": "把字幕調成你喜歡的樣式，然後儲存在這裡，用於任何影片。",
+  "Your presets": "我的預設樣式"
 }

@@ -18,6 +18,7 @@ from app.api import (
     health,
     jobs,
     keys,
+    looks,
     project_files,
     projects,
     transcriptions,
@@ -140,6 +141,10 @@ def create_app() -> FastAPI:
                 "description": "Keys for calling the API from scripts. Managed from a signed-in browser.",
             },
             {
+                "name": "looks",
+                "description": "Caption looks a user saved, to apply again in any app.",
+            },
+            {
                 "name": "fonts",
                 "description": "Google Fonts, fetched once and served from this instance.",
             },
@@ -194,6 +199,7 @@ def create_app() -> FastAPI:
     v1.include_router(transcriptions.router)
     v1.include_router(fonts.router)
     v1.include_router(keys.router)
+    v1.include_router(looks.router)
     v1.include_router(settings_router.router)
     app.include_router(v1)
 

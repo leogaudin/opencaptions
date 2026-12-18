@@ -39,6 +39,10 @@ class ApiError(Enum):
     )
     API_KEY_NOT_FOUND = (404, "api_key_not_found", "No such key")
 
+    # Saved looks
+    LOOK_NOT_FOUND = (404, "look_not_found", "No such look")
+    TOO_MANY_LOOKS = (409, "too_many_looks", "You have saved as many looks as there is room for")
+
     # Projects and jobs
     PROJECT_NOT_FOUND = (404, "project_not_found", "No such project")
     JOB_NOT_FOUND = (404, "job_not_found", "No such job")

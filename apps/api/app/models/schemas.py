@@ -4,7 +4,14 @@ from datetime import datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 from pydantic.config import JsonDict
 
 # Transcript primitives
@@ -737,6 +744,24 @@ class LimitsSettings(BaseModel):
 
     max_upload_size_mb: int
     max_video_duration_s: int
+
+
+class SavedLookCreate(BaseModel):
+    """A look to keep: the name it is listed under and the style it applies."""
+
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+    config: StyleConfig
+
+
+class SavedLookRead(BaseModel):
+    """A saved look, as listed: newest first."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    config: StyleConfig
+    created_at: datetime
 
 
 class ApiKeyCreate(BaseModel):

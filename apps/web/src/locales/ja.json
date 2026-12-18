@@ -443,5 +443,15 @@
   "The most accurate, in about 100 languages; ~1.6 GB download.": "最も高精度。約100言語に対応。ダウンロードは約1.6 GB。",
   "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9はエンコードに時間がかかります。最新のCPUでも動画の長さの5〜10倍が目安です。",
   "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "ProResのファイルは非常に大きくなります（約220 Mbps、動画40秒あたり約1 GB）。",
-  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "ハウサ語、ヨルバ語、アムハラ語など、Whisperが苦手な言語向け。約1,600言語に対応し、小文字のみで句読点はなし。ダウンロードは約1 GB。"
+  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "ハウサ語、ヨルバ語、アムハラ語など、Whisperが苦手な言語向け。約1,600言語に対応し、小文字のみで句読点はなし。ダウンロードは約1 GB。",
+  "Could not delete the preset.": "プリセットを削除できませんでした。",
+  "Could not load your presets.": "プリセットを読み込めませんでした。",
+  "Could not save the preset.": "プリセットを保存できませんでした。",
+  "Delete the preset “{name}”?": "プリセット「{name}」を削除しますか？",
+  "Name, e.g. My podcast": "名前（例：マイポッドキャスト）",
+  "Preset name": "プリセット名",
+  "Save as a preset": "プリセットとして保存",
+  "Save": "保存",
+  "Style a caption the way you like, then save it here to use on any video.": "字幕を好きなスタイルに整えたら、ここに保存してどの動画にも使えます。",
+  "Your presets": "マイプリセット"
 }

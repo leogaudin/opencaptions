@@ -443,5 +443,15 @@
   "The most accurate, in about 100 languages; ~1.6 GB download.": "Найточніша, близько 100 мов; ~1,6 ГБ для завантаження.",
   "VP9 is slow to encode: expect 5 to 10 times the length of the video on a modern CPU.": "VP9 кодується повільно: на сучасному процесорі це триває в 5–10 разів довше, ніж саме відео.",
   "ProRes files are very large (~220 Mbps, roughly 1 GB per 40 seconds of video).": "Файли ProRes дуже великі (~220 Мбіт/с, приблизно 1 ГБ на 40 секунд відео).",
-  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "Для мов, які Whisper розпізнає погано, як-от хауса, йоруба чи амхарська: близько 1600 мов, малими літерами й без пунктуації; ~1 ГБ для завантаження."
+  "For languages Whisper transcribes poorly, such as Hausa, Yoruba or Amharic: about 1,600 languages, in lowercase without punctuation; ~1 GB download.": "Для мов, які Whisper розпізнає погано, як-от хауса, йоруба чи амхарська: близько 1600 мов, малими літерами й без пунктуації; ~1 ГБ для завантаження.",
+  "Could not delete the preset.": "Не вдалося видалити шаблон.",
+  "Could not load your presets.": "Не вдалося завантажити ваші шаблони.",
+  "Could not save the preset.": "Не вдалося зберегти шаблон.",
+  "Delete the preset “{name}”?": "Видалити шаблон «{name}»?",
+  "Name, e.g. My podcast": "Назва, наприклад «Мій подкаст»",
+  "Preset name": "Назва шаблону",
+  "Save as a preset": "Зберегти як шаблон",
+  "Save": "Зберегти",
+  "Style a caption the way you like, then save it here to use on any video.": "Оформте субтитри на свій смак і збережіть тут, щоб застосовувати до будь-якого відео.",
+  "Your presets": "Ваші шаблони"
 }
