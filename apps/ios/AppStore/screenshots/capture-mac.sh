@@ -17,7 +17,7 @@ lang=()
 if [ -n "${UI_LANG:-}" ]; then lang=(--args -AppleLanguages "($UI_LANG)" -AppleLocale "${UI_LANG//-/_}"); fi
 binary=$APP/Contents/MacOS/OpenCaptions
 # Not with -g: a SwiftUI app started in the background makes no window, so it takes the focus for a moment.
-open -n "${args[@]}" "$APP" "${lang[@]}"
+open -n "${args[@]}" "$APP" ${lang[@]+"${lang[@]}"}
 trap 'pkill -f "$binary"' EXIT
 id=
 for _ in $(seq 1 40); do
