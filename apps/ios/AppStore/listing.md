@@ -18,7 +18,7 @@ The privacy policy is `PRIVACY.md` in the repository root, at <https://github.co
 
 **Mac keywords:** transcribe,speech to text,whisper,srt,youtube,generator,burn in,open,word by word,animated,video
 
-**What's new:** Choose the spoken language first: OpenCaptions then shows only the speech models that understand it, and recommends one. New model: Cohere Transcribe 2 Nano, as accurate as Whisper Large and about five times faster, in 14 languages including Japanese, Korean and Chinese.
+**What's new:** Emphasize a word: it's set larger than the rest of its line, in every look. New Pro look, Ripple: each word sends a wave through its letters. On a vertical video, see where Reels, TikTok and Shorts put their buttons; new vertical videos start with the captions above them.
 
 **Description:**
 
@@ -54,7 +54,7 @@ OpenCaptions is open source (AGPL-3.0). Read the code, build it yourself, or hos
 
 **Mac keywords:** légendes,transcription,parole en texte,whisper,vidéo,animés,youtube,srt,générateur,incruster
 
-**What's new:** Choisissez d'abord la langue parlée : OpenCaptions ne montre ensuite que les modèles qui la comprennent, et en recommande un. Nouveau modèle : Cohere Transcribe 2 Nano, aussi précis que Whisper Large et environ cinq fois plus rapide, en 14 langues dont le japonais, le coréen et le chinois.
+**What's new:** Mettez un mot en valeur : il s'affiche plus grand que le reste de sa ligne, dans chaque style. Nouveau style Pro, Ripple : chaque mot fait onduler ses lettres. Sur une vidéo verticale, voyez où Reels, TikTok et Shorts placent leurs boutons ; les nouvelles vidéos verticales commencent avec les sous-titres au-dessus.
 
 **Description:**
 
@@ -88,7 +88,7 @@ OpenCaptions est open source (AGPL-3.0). Lisez le code, compilez-le vous-même o
 
 **Keywords:** transcribir,reels,tiktok,shorts,voz a texto,sin conexión,whisper,vídeo,animados,karaoke,srt,captions
 
-**What's new:** Elige primero el idioma hablado: OpenCaptions muestra solo los modelos que lo entienden y te recomienda uno. Nuevo modelo: Cohere Transcribe 2 Nano, tan preciso como Whisper Large y unas cinco veces más rápido, en 14 idiomas, entre ellos japonés, coreano y chino.
+**What's new:** Destaca una palabra: aparece más grande que el resto de su línea, en todos los estilos. Nuevo estilo Pro, Ripple: cada palabra hace ondular sus letras. En un vídeo vertical, mira dónde ponen sus botones Reels, TikTok y Shorts; los vídeos verticales nuevos empiezan con los subtítulos por encima.
 
 **Description:**
 
@@ -124,7 +124,7 @@ OpenCaptions es de código abierto (AGPL-3.0). Lee el código, compílalo tú mi
 
 **Mac keywords:** Transkription,Sprache zu Text,Whisper,Video,animiert,SRT,Captions,YouTube,Generator,einbrennen
 
-**What's new:** Wähle zuerst die gesprochene Sprache: OpenCaptions zeigt dann nur die Sprachmodelle, die sie verstehen, und empfiehlt eines. Neues Modell: Cohere Transcribe 2 Nano, so genau wie Whisper Large und etwa fünfmal schneller, in 14 Sprachen, darunter Japanisch, Koreanisch und Chinesisch.
+**What's new:** Hebe ein Wort hervor: Es erscheint größer als der Rest seiner Zeile, in jedem Stil. Neuer Pro-Stil Ripple: Jedes Wort schickt eine Welle durch seine Buchstaben. Bei einem Hochformatvideo siehst du, wo Reels, TikTok und Shorts ihre Buttons haben; neue Hochformatvideos beginnen mit den Untertiteln darüber.
 
 **Description:**
 
@@ -158,7 +158,7 @@ OpenCaptions ist Open Source (AGPL-3.0). Lies den Code, baue ihn selbst oder hos
 
 **Keywords:** transkrypcja,reels,tiktok,shorts,mowa na tekst,offline,whisper,wideo,animowane,karaoke,srt,captions
 
-**What's new:** Najpierw wybierz język mówiony: OpenCaptions pokaże tylko modele, które go rozumieją, i jeden poleci. Nowy model: Cohere Transcribe 2 Nano, tak dokładny jak Whisper Large i około pięć razy szybszy, w 14 językach, w tym japońskim, koreańskim i chińskim.
+**What's new:** Wyróżnij słowo: jest większe niż reszta wiersza, w każdym stylu. Nowy styl Pro, Ripple: każde słowo puszcza falę przez swoje litery. Na pionowym filmie widać, gdzie Reels, TikTok i Shorts mają przyciski; nowe pionowe filmy zaczynają z napisami nad nimi.
 
 **Description:**
 
@@ -192,7 +192,7 @@ OpenCaptions jest open source (AGPL-3.0). Czytaj kod, zbuduj go sam albo uruchom
 
 **Keywords:** transcrever,reels,tiktok,shorts,fala para texto,offline,whisper,vídeo,animadas,karaoke,srt,captions
 
-**What's new:** Escolha primeiro o idioma falado: o OpenCaptions mostra só os modelos que o entendem e recomenda um. Modelo novo: Cohere Transcribe 2 Nano, tão preciso quanto o Whisper Large e cerca de cinco vezes mais rápido, em 14 idiomas, entre eles japonês, coreano e chinês.
+**What's new:** Destaque uma palavra: ela fica maior que o resto da linha, em todos os estilos. Novo estilo Pro, Ripple: cada palavra faz suas letras ondularem. Num vídeo vertical, veja onde Reels, TikTok e Shorts colocam os botões; vídeos verticais novos começam com as legendas acima deles.
 
 **Description:**
 
@@ -226,7 +226,7 @@ O OpenCaptions é código aberto (AGPL-3.0). Leia o código, compile você mesmo
 
 **Keywords:** trascrizione,reels,tiktok,shorts,voce in testo,offline,whisper,video,animati,karaoke,srt,captions
 
-**What's new:** Scegli prima la lingua parlata: OpenCaptions mostra solo i modelli che la capiscono e ne consiglia uno. Nuovo modello: Cohere Transcribe 2 Nano, preciso quanto Whisper Large e circa cinque volte più veloce, in 14 lingue tra cui giapponese, coreano e cinese.
+**What's new:** Metti in risalto una parola: appare più grande del resto della riga, in ogni stile. Nuovo stile Pro, Ripple: ogni parola fa ondeggiare le sue lettere. Su un video verticale, vedi dove Reels, TikTok e Shorts mettono i loro pulsanti; i nuovi video verticali partono con i sottotitoli sopra di essi.
 
 **Description:**
 
@@ -260,7 +260,7 @@ OpenCaptions è open source (AGPL-3.0). Leggi il codice, compilalo da solo o osp
 
 **Keywords:** транскрибация,reels,tiktok,shorts,речь в текст,офлайн,whisper,видео,анимация,караоке,srt,captions
 
-**What's new:** Сначала выберите язык речи: OpenCaptions покажет только модели, которые его понимают, и порекомендует одну. Новая модель: Cohere Transcribe 2 Nano, точная, как Whisper Large, и примерно в пять раз быстрее, на 14 языках, включая японский, корейский и китайский.
+**What's new:** Выделите слово: оно станет крупнее остальной строки, в любом стиле. Новый стиль Pro, Ripple: по буквам каждого слова пробегает волна. На вертикальном видео видно, где Reels, TikTok и Shorts размещают кнопки; новые вертикальные видео начинаются с субтитрами над ними.
 
 **Description:**
 
@@ -294,7 +294,7 @@ OpenCaptions — проект с открытым кодом (AGPL-3.0). Чит�
 
 **Keywords:** deşifre,reels,tiktok,shorts,konuşmayı metne,çevrimdışı,whisper,video,animasyonlu,srt,captions,metin
 
-**What's new:** Önce konuşulan dili seçin: OpenCaptions yalnızca o dili anlayan modelleri gösterir ve birini önerir. Yeni model: Cohere Transcribe 2 Nano, Whisper Large kadar doğru ve yaklaşık beş kat daha hızlı; Japonca, Korece ve Çince dahil 14 dilde.
+**What's new:** Bir kelimeyi vurgulayın: her stilde satırın geri kalanından daha büyük görünür. Yeni Pro stil Ripple: her kelime harflerinde bir dalga gezdirir. Dikey bir videoda Reels, TikTok ve Shorts düğmelerinin nerede olduğunu görün; yeni dikey videolar altyazılar bunların üstünde başlar.
 
 **Description:**
 
@@ -330,7 +330,7 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 **Mac keywords:** 文字起こし,テロップ,音声認識,動画,動画編集,キャプション,アニメーション,whisper,srt,youtube,字幕生成,字幕入れ,オフライン
 
-**What's new:** まず話されている言語を選ぶと、OpenCaptions はその言語に対応したモデルだけを表示し、おすすめを示します。新しいモデル：Cohere Transcribe 2 Nano。Whisper Large と同等の精度で約5倍速く、日本語・韓国語・中国語を含む14言語に対応。
+**What's new:** 単語を強調：どのスタイルでも、その行のほかの文字より大きく表示されます。新しい Pro スタイル Ripple：単語ごとに文字が波打ちます。縦長の動画では Reels・TikTok・Shorts のボタンの位置が見え、新しい縦長の動画は字幕がその上から始まります。
 
 **Description:**
 
@@ -364,7 +364,7 @@ OpenCaptionsはオープンソース（AGPL-3.0）です。コードを読む、
 
 **Keywords:** 받아쓰기,릴스,틱톡,쇼츠,음성 텍스트,오프라인,whisper,동영상,캡션,애니메이션,노래방,srt,팟캐스트,영상 편집,자막 생성
 
-**What's new:** 먼저 말하는 언어를 고르면 OpenCaptions가 그 언어를 이해하는 모델만 보여 주고 하나를 추천합니다. 새 모델: Cohere Transcribe 2 Nano. Whisper Large만큼 정확하면서 약 5배 빠르며, 한국어·일본어·중국어를 포함한 14개 언어를 지원합니다.
+**What's new:** 단어 강조: 어떤 스타일에서든 그 줄의 나머지보다 크게 표시됩니다. 새 Pro 스타일 Ripple: 단어마다 글자에 물결이 지나갑니다. 세로 영상에서는 Reels, TikTok, Shorts 버튼 위치가 보이고, 새 세로 영상은 자막이 그 위에서 시작합니다.
 
 **Description:**
 
@@ -400,7 +400,7 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 
 **Mac keywords:** 转录,语音转文字,语音识别,加字幕,字幕生成,视频,视频编辑,whisper,srt,youtube,动画,离线,短视频,captions
 
-**What's new:** 先选择说话的语言：OpenCaptions 只会显示能听懂它的模型，并推荐其中一个。新模型：Cohere Transcribe 2 Nano，与 Whisper Large 一样准确，速度快约五倍，支持包括中文、日语和韩语在内的 14 种语言。
+**What's new:** 强调一个词：在每种样式中，它都比同一行的其他字更大。新的 Pro 样式 Ripple：每个词的字母都会荡起波纹。竖屏视频会显示 Reels、TikTok 和 Shorts 放按钮的位置，新的竖屏视频字幕默认位于按钮上方。
 
 **Description:**
 
@@ -434,7 +434,7 @@ OpenCaptions 是开源软件（AGPL-3.0）。你可以阅读代码、自行构�
 
 **Keywords:** teks,transkripsi,reels,tiktok,shorts,ucapan ke teks,offline,whisper,video,animasi,karaoke,caption
 
-**What's new:** Pilih dulu bahasa yang diucapkan: OpenCaptions hanya menampilkan model yang memahaminya, dan menyarankan satu. Model baru: Cohere Transcribe 2 Nano, seakurat Whisper Large dan sekitar lima kali lebih cepat, dalam 14 bahasa termasuk Jepang, Korea, dan Mandarin.
+**What's new:** Tonjolkan sebuah kata: ukurannya lebih besar dari sisa barisnya, di setiap gaya. Gaya Pro baru, Ripple: setiap kata mengirim gelombang lewat huruf-hurufnya. Di video vertikal, lihat letak tombol Reels, TikTok, dan Shorts; video vertikal baru dimulai dengan teks di atasnya.
 
 **Description:**
 
@@ -468,7 +468,7 @@ OpenCaptions adalah perangkat lunak sumber terbuka (AGPL-3.0). Baca kodenya, ban
 
 **Keywords:** транскрипція,reels,tiktok,shorts,голос у текст,офлайн,whisper,відео,анімація,караоке,srt,captions
 
-**What's new:** Спершу виберіть мову мовлення: OpenCaptions покаже лише моделі, які її розуміють, і порадить одну. Нова модель: Cohere Transcribe 2 Nano, точна, як Whisper Large, і приблизно вп'ятеро швидша, 14 мовами, серед них японська, корейська й китайська.
+**What's new:** Виділіть слово: воно стане більшим за решту рядка, у будь-якому стилі. Новий стиль Pro, Ripple: літерами кожного слова пробігає хвиля. На вертикальному відео видно, де Reels, TikTok і Shorts мають кнопки; нові вертикальні відео починаються із субтитрами над ними.
 
 **Description:**
 
@@ -502,7 +502,7 @@ OpenCaptions — проєкт із відкритим кодом (AGPL-3.0). Ч�
 
 **Keywords:** 影片字幕,語音轉文字,轉錄,聽打,reels,tiktok,shorts,離線,whisper,卡拉OK,srt,動態字幕,字幕製作,podcast,vlog
 
-**What's new:** 先選擇說話的語言：OpenCaptions 只會顯示聽得懂它的模型，並推薦其中一個。新模型：Cohere Transcribe 2 Nano，與 Whisper Large 一樣準確，速度快約五倍，支援包括中文、日文和韓文在內的 14 種語言。
+**What's new:** 強調一個詞：在每種樣式中，它都比同一行的其他字更大。新的 Pro 樣式 Ripple：每個詞的字母都會盪起波紋。直式影片會顯示 Reels、TikTok 和 Shorts 放按鈕的位置，新的直式影片字幕預設位於按鈕上方。
 
 **Description:**
 
@@ -537,7 +537,7 @@ OpenCaptions 是開源軟體（AGPL-3.0）。閱讀程式碼、自行建置，�
 
 **Keywords:** كتابة على الفيديو,تحويل الصوت إلى نص,تفريغ صوتي,reels,tiktok,shorts,whisper,srt,كاريوكي,بودكاست
 
-**What's new:** اختر اللغة المنطوقة أولًا: يعرض OpenCaptions بعدها النماذج التي تفهمها فقط، ويوصي بواحد منها. نموذج جديد: Cohere Transcribe 2 Nano، بدقة Whisper Large وأسرع بنحو خمس مرات، في 14 لغة منها العربية واليابانية والكورية والصينية.
+**What's new:** أبرز كلمة: تظهر أكبر من بقية سطرها، في كل نمط. نمط Pro جديد، Ripple: كل كلمة تُرسل موجة عبر حروفها. في الفيديو العمودي، شاهد أين تضع Reels وTikTok وShorts أزرارها؛ وتبدأ مقاطع الفيديو العمودية الجديدة بالترجمة فوقها.
 
 **Description:**
 
@@ -572,7 +572,7 @@ OpenCaptions مفتوح المصدر (AGPL-3.0). اقرأ الشيفرة، أو 
 
 **Keywords:** कैप्शन,सबटाइटल,वीडियो कैप्शन,ट्रांसक्राइब,आवाज़ से टेक्स्ट,reels,tiktok,shorts,whisper,srt,हिंदी
 
-**What's new:** पहले बोली गई भाषा चुनें: OpenCaptions सिर्फ़ वे मॉडल दिखाता है जो उसे समझते हैं, और एक की सिफ़ारिश करता है। नया मॉडल: Cohere Transcribe 2 Nano, Whisper Large जितना सटीक और लगभग पाँच गुना तेज़, जापानी, कोरियाई और चीनी समेत 14 भाषाओं में।
+**What's new:** किसी शब्द को उभारें: हर स्टाइल में वह अपनी पंक्ति के बाकी हिस्से से बड़ा दिखता है। नया Pro स्टाइल Ripple: हर शब्द के अक्षरों में एक लहर दौड़ती है। वर्टिकल वीडियो पर देखें कि Reels, TikTok और Shorts अपने बटन कहाँ रखते हैं; नए वर्टिकल वीडियो में कैप्शन उनके ऊपर से शुरू होते हैं।
 
 **Description:**
 
@@ -609,7 +609,7 @@ OpenCaptions ओपन सोर्स है (AGPL-3.0)। कोड पढ़�
 
 **Mac keywords:** phụ đề,chèn chữ video,giọng nói thành văn bản,chép lời,tạo phụ đề,youtube,whisper,srt,video
 
-**What's new:** Chọn ngôn ngữ nói trước: OpenCaptions chỉ hiện những mô hình hiểu được ngôn ngữ đó và đề xuất một mô hình. Mô hình mới: Cohere Transcribe 2 Nano, chính xác như Whisper Large và nhanh hơn khoảng năm lần, cho 14 ngôn ngữ, trong đó có tiếng Việt, Nhật, Hàn và Trung.
+**What's new:** Nhấn mạnh một từ: từ đó to hơn phần còn lại của dòng, trong mọi kiểu. Kiểu Pro mới, Ripple: mỗi từ gợn sóng qua các chữ cái. Trên video dọc, xem Reels, TikTok và Shorts đặt nút ở đâu; video dọc mới bắt đầu với phụ đề nằm phía trên các nút đó.
 
 **Description:**
 
@@ -644,7 +644,7 @@ OpenCaptions là phần mềm mã nguồn mở (AGPL-3.0). Đọc mã, tự buil
 
 **Keywords:** ซับ,ซับไตเติ้ล,ใส่ซับวิดีโอ,ถอดเสียง,เสียงเป็นข้อความ,reels,tiktok,shorts,whisper,srt,คาราโอเกะ
 
-**What's new:** เลือกภาษาที่พูดก่อน แล้ว OpenCaptions จะแสดงเฉพาะโมเดลที่เข้าใจภาษานั้น พร้อมแนะนำหนึ่งโมเดล โมเดลใหม่: Cohere Transcribe 2 Nano แม่นยำเท่า Whisper Large และเร็วกว่าราวห้าเท่า รองรับ 14 ภาษา รวมถึงญี่ปุ่น เกาหลี และจีน
+**What's new:** เน้นคำ: คำนั้นจะใหญ่กว่าส่วนอื่นของบรรทัด ในทุกสไตล์ สไตล์ Pro ใหม่ Ripple: ตัวอักษรของแต่ละคำจะพลิ้วเป็นคลื่น บนวิดีโอแนวตั้ง ดูได้ว่า Reels, TikTok และ Shorts วางปุ่มไว้ตรงไหน และวิดีโอแนวตั้งใหม่จะเริ่มด้วยคำบรรยายอยู่เหนือปุ่มเหล่านั้น
 
 **Description:**
 
