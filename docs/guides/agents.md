@@ -104,9 +104,10 @@ directory, which checks that it starts and answers.
 | `caption_video` | Transcribes a video (a file, or with a server a direct link), gives it a look and saves the captioned video next to it. |
 | `check_progress` | With a server, carries on with a long video: past about 45 seconds a tool returns a ticket rather than outlast the client's patience. |
 | `speech_models` | The speech models that can transcribe here, judged for the video's language: the error rate measured in it, speed, download size, strengths and limits, and the one to use, with why. An agent calls it before captioning a video that is not in English. |
-| `list_looks` | The built-in looks. |
+| `list_looks` | The built-in looks and your saved presets. |
 | `describe_style` | Every style setting, with its range and meaning. |
 | `set_style` | A look, or any settings over it: "higher up", "yellow", "bigger". |
+| `save_preset`, `delete_preset` | Saves a video's style under a name, to use as `look` on any later video. With a server they are the presets of your account, the ones the web editor shows; without one they are kept in `~/.config/opencaptions/presets.json`. |
 | `get_transcript` | The captions as they show, and every word with its index. |
 | `fix_words` | Corrects, removes or joins words, keeping their timing: two words heard for one become one word spoken across both. It also marks a word to stand out (`emphasis`), set larger in every look. |
 | `replace_words` | Replaces a word or phrase everywhere it is said, whatever its punctuation (and its capitals, unless `match_case`), each new word keeping the timing of the one it replaces; nothing removes it (a filler word). |

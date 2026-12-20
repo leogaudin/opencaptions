@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 import { captionerFromEnv } from "./captioner.ts";
 import type { CaptionRequest, Progress } from "./captions.ts";
 import { OpenCaptionsError } from "./client.ts";
-import { describeLook, describeStyle, LOOKS } from "./looks.ts";
+import { describeLooks, describeStyle } from "./looks.ts";
 import { compare } from "./models.ts";
 import { VERSION } from "./version.ts";
 
@@ -15,13 +15,15 @@ const HELP = `opencaptions ${VERSION}: animated captions for your videos.
 
   opencaptions caption <video or link> [options]   transcribe, style and save the captioned video
   opencaptions models <language>                    the speech models here, judged for a language
-  opencaptions looks                                the built-in looks
+  opencaptions looks                                the built-in looks and your saved presets
+  opencaptions looks save <name> <project>          save a captioned video's style as a preset
+  opencaptions looks delete <name>                  delete a saved preset
   opencaptions style                                every style setting, for --style
   opencaptions mcp                                  serve these to an agent over MCP (stdio)
 
 Options for caption:
   -o, --output <path>      where to write the video (default: <name>.captioned next to it)
-  --look <name>            a built-in look (default: Purple Punch)
+  --look <name>            a built-in look or saved preset (default: Purple Punch)
   --style <json>           style settings over the look, e.g. '{"position_y":0.7}'
   --language <code>        ISO 639-1, or auto (default)
   --model <id>             a speech model the server offers (without one: parakeet-ultra, or
@@ -114,6 +116,20 @@ async function models(language: string | undefined): Promise<void> {
   }
 }
 
+async function looks([action, name, project]: string[]): Promise<void> {
+  const captioner = await captionerFromEnv();
+  if (action === "save" && name && project) {
+    console.log(`Saved the preset "${(await captioner.savePreset(project, name)).name}".`);
+  } else if (action === "delete" && name) {
+    await captioner.deletePreset(name);
+    console.log(`Deleted the preset "${name}".`);
+  } else if (action) {
+    throw new OpenCaptionsError("opencaptions looks [save <name> <project> | delete <name>]");
+  } else {
+    console.log(describeLooks(await captioner.savedPresets()));
+  }
+}
+
 /** A mistyped option, as `parseArgs` reports it: a usage problem, not a crash. */
 function isUsageError(error: unknown): error is Error {
   const code = (error as { code?: unknown } | null)?.code;
@@ -132,8 +148,7 @@ async function main(argv: string[]): Promise<void> {
     case "models":
       return models(rest[0]);
     case "looks":
-      console.log(LOOKS.map(describeLook).join("\n"));
-      return;
+      return looks(rest);
     case "style":
       console.log(describeStyle());
       return;

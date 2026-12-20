@@ -40,12 +40,14 @@ test("the tools are listed, each with a schema", async () => {
   assert.deepEqual(tools.map((t) => t.name).sort(), [
     "caption_video",
     "check_progress",
+    "delete_preset",
     "describe_style",
     "export_subtitles",
     "fix_words",
     "get_transcript",
     "list_looks",
     "replace_words",
+    "save_preset",
     "save_video",
     "set_style",
     "speech_models",
@@ -85,6 +87,26 @@ test("caption_video saves the video and reports progress", async () => {
   assert.equal(result.isError, undefined);
   assert.match(text(result), /^Saved .*clip\.captioned\.mp4/);
   assert.ok(progress.length > 0);
+});
+
+test("a video's style is saved as a preset, used by name, and deleted", async () => {
+  const captioned = await client.callTool({
+    name: "caption_video",
+    arguments: { source: video, look: "Karaoke", style: { text_color: "#123456" } },
+  });
+  const { project_id } = JSON.parse(text(captioned).slice(text(captioned).indexOf("{")));
+  const use = (name: string, args: Record<string, unknown>) =>
+    client.callTool({ name, arguments: args });
+
+  assert.match(text(await use("save_preset", { project_id, name: "My podcast" })), /^Saved/);
+  assert.match(text(await use("list_looks", {})), /Your saved presets:\nMy podcast:/);
+  const again = await use("save_preset", { project_id, name: "my podcast" });
+  assert.equal(again.isError, true);
+  const set = await use("set_style", { project_id, look: "my podcast" });
+  assert.match(text(set), /#123456/);
+  assert.equal((await use("delete_preset", { name: "Karaoke" })).isError, true);
+  assert.match(text(await use("delete_preset", { name: "My podcast" })), /^Deleted/);
+  assert.doesNotMatch(text(await use("list_looks", {})), /Your saved presets/);
 });
 
 test("no word says rendering", async () => {

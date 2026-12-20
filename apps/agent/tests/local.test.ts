@@ -13,6 +13,7 @@ import type { SaveOptions } from "../src/captions.ts";
 import { Scene, type Word } from "../src/engine.ts";
 import { geometry, localCaptioner } from "../src/local/index.ts";
 import { probe } from "../src/local/media.ts";
+import { deletePreset, savedPresets, savePreset } from "../src/local/presets.ts";
 import {
   chooseModel,
   decodeWindow,
@@ -25,6 +26,17 @@ import { LOOKS, type Look } from "../src/looks.ts";
 
 const CLIP = new URL("../../web/tests/e2e/fixtures/blank-4s.webm", import.meta.url);
 const quiet = () => {};
+
+test("without a server, saved presets are kept in the configuration folder", async () => {
+  process.env.XDG_CONFIG_HOME = await mkdtemp(join(tmpdir(), "opencaptions-config-"));
+  const style = LOOKS[1]?.config as Look["config"];
+  assert.deepEqual(await savedPresets(), []);
+  const saved = await savePreset("Reels", style);
+  await assert.rejects(savePreset("reels", style), /already a look/);
+  assert.deepEqual(await savedPresets(), [saved]);
+  await deletePreset("Reels");
+  assert.deepEqual(await savedPresets(), []);
+});
 
 test("Parakeet's languages are the shared list the server and the app hold too", async () => {
   const shared = new URL("../../engine/testdata/parakeet-languages.json", import.meta.url);

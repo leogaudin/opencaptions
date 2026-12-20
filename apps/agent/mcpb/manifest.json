@@ -47,7 +47,7 @@
     },
     {
       "name": "list_looks",
-      "description": "The built-in looks."
+      "description": "The built-in looks and the saved presets."
     },
     {
       "name": "describe_style",
@@ -68,6 +68,14 @@
     {
       "name": "set_style",
       "description": "Change a project's look or style settings."
+    },
+    {
+      "name": "save_preset",
+      "description": "Save a video's style as a preset for later videos."
+    },
+    {
+      "name": "delete_preset",
+      "description": "Delete a saved preset."
     },
     {
       "name": "save_video",

@@ -26,10 +26,11 @@ import {
 import { OpenCaptionsError, type StyleConfig, type Transcript } from "../client.ts";
 import { Scene, subtitles } from "../engine.ts";
 import formats from "../generated/render_formats.json" with { type: "json" };
-import { LOOKS } from "../looks.ts";
+import { LOOKS, savedFor } from "../looks.ts";
 import { factsFor } from "../models.ts";
 import { ensureFont } from "./fonts.ts";
 import { encode, probe, type VideoInfo } from "./media.ts";
+import { deletePreset, savedPresets, savePreset } from "./presets.ts";
 import { LOCAL_MODELS, transcribe } from "./transcribe.ts";
 
 interface Project {
@@ -193,7 +194,8 @@ async function caption(request: CaptionRequest, progress: Progress): Promise<Out
     project.style_config = startingStyle(LOOKS[0]?.config as StyleConfig, width, height);
   }
   if (request.look !== undefined || request.style !== undefined) {
-    project.style_config = styled(project.style_config, request.look, request.style);
+    const saved = await savedFor(request.look, savedPresets);
+    project.style_config = styled(project.style_config, request.look, request.style, saved);
   }
   project.transcript = request.transcript
     ? await captionsFromFile(
@@ -220,10 +222,15 @@ export function localCaptioner(): Captioner {
     },
     setStyle: async (id, look, changes) => {
       const project = await read(id);
-      project.style_config = styled(project.style_config, look, changes);
+      const saved = await savedFor(look, savedPresets);
+      project.style_config = styled(project.style_config, look, changes, saved);
       await write(id, project);
       return project.style_config;
     },
+    savedPresets,
+    savePreset: async (id, name) =>
+      savePreset(name, styled((await read(id)).style_config, undefined)),
+    deletePreset,
     readTranscript: async (id) => {
       const project = await read(id);
       return viewTranscript(project.transcript, project.style_config, project.caption_offset_ms);

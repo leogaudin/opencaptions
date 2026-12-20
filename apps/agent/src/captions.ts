@@ -22,7 +22,7 @@ import {
   setWord,
 } from "./engine.ts";
 import zones from "./generated/safeZones.json" with { type: "json" };
-import { findLook, LOOKS } from "./looks.ts";
+import { findLook, LOOKS, type Look } from "./looks.ts";
 
 /** How far a job has got, from 0 to 1, and what it is doing. */
 export type Progress = (fraction: number, message: string) => void;
@@ -123,11 +123,12 @@ export function styled(
   current: StyleConfig | null | undefined,
   look: string | undefined,
   changes: Partial<StyleConfig> = {},
+  saved: Look[] = [],
 ): StyleConfig {
   // A project never styled draws as the first look, so changes alone go over that.
   let base = current ?? (LOOKS[0]?.config as StyleConfig);
   if (look) {
-    const config = findLook(look).config as StyleConfig;
+    const config = findLook(look, saved).config as StyleConfig;
     const { position_x, position_y, font_size, words_per_line, ...rest } = config;
     void [position_x, position_y, font_size, words_per_line];
     base = current

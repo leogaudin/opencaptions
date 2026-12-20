@@ -38,6 +38,7 @@ import {
   type Transcript,
   unwrap,
 } from "./client.ts";
+import { type Look, presetName, savedFor, savedPreset } from "./looks.ts";
 import { factsFor, type SpeechModel } from "./models.ts";
 
 /** How often a job is asked about, in milliseconds. */
@@ -162,8 +163,29 @@ export async function setStyle(
   changes: Partial<StyleConfig> = {},
 ): Promise<StyleConfig> {
   const project = await getProject(client, projectId);
-  const style = styled(project.style_config, look, changes);
+  const saved = await savedFor(look, () => savedPresets(client));
+  const style = styled(project.style_config, look, changes, saved);
   return (await update(client, projectId, { style_config: style })).style_config ?? style;
+}
+
+/** A server older than saved presets has none. */
+export async function savedPresets(client: Api): Promise<Look[]> {
+  const result = await client.GET("/api/v1/looks");
+  return result.response.status === 404 ? [] : (unwrap(result) as Look[]);
+}
+
+export async function savePreset(client: Api, projectId: string, name: string): Promise<Look> {
+  const project = await getProject(client, projectId);
+  const body = {
+    name: presetName(name, await savedPresets(client)),
+    config: styled(project.style_config, undefined),
+  };
+  return unwrap(await client.POST("/api/v1/looks", { body })) as Look;
+}
+
+export async function deletePreset(client: Api, name: string): Promise<void> {
+  const { id } = savedPreset(name, await savedPresets(client));
+  unwrap(await client.DELETE("/api/v1/looks/{look_id}", { params: { path: { look_id: id } } }));
 }
 
 export async function readTranscript(client: Api, projectId: string): Promise<TranscriptView> {
@@ -396,6 +418,9 @@ export function serverCaptioner(client: Api): Captioner {
     caption: (request, progress, deadline) => captionVideo(client, request, progress, deadline),
     resume: (ticket, progress, deadline) => resume(client, ticket, progress, deadline),
     setStyle: (id, look, changes) => setStyle(client, id, look, changes),
+    savedPresets: () => savedPresets(client),
+    savePreset: (id, name) => savePreset(client, id, name),
+    deletePreset: (name) => deletePreset(client, name),
     readTranscript: (id) => readTranscript(client, id),
     fixWords: (id, fixes) => fixWords(client, id, fixes),
     replaceWords: (id, find, replacement, matchCase) =>

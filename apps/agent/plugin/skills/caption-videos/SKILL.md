@@ -38,6 +38,7 @@ Whisper is better, which `speech_models` shows.
 - To make a few key words stand out ("emphasize the numbers", "make the punchline pop"), mark them with
   `fix_words` and `emphasis: true`: each is set larger than its line, in every look. Keep it to a word or
   two a line, or nothing stands out.
+- When the user wants to keep a style for later videos, `save_preset` it; a saved preset's name works as `look`.
 - For a change of style ("higher up", "yellow", "bigger"), use `set_style` with only the settings
   that change (`describe_style` lists them), then `save_video`. `position_y` is 0 at the top and 1
   at the bottom.

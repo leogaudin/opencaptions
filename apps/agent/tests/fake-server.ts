@@ -58,6 +58,7 @@ export async function startFake(): Promise<Fake> {
   const settings = { takes: 2 } as Fake["jobs"];
   const older = { server: false };
   let next = 0;
+  let looks: { id: string; name: string }[] = [];
 
   const send = (res: ServerResponse, status: number, body: unknown, headers = {}) => {
     res.writeHead(status, { "content-type": "application/json", ...headers });
@@ -96,6 +97,16 @@ export async function startFake(): Promise<Fake> {
     const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
     const project = parts[0] === "projects" && parts[1] ? projects.get(parts[1]) : undefined;
 
+    if (parts[0] === "looks") {
+      if (req.method === "GET") return send(res, 200, looks);
+      if (req.method === "DELETE") {
+        looks = looks.filter((l) => l.id !== parts[1]);
+        return send(res, 204, null);
+      }
+      const look = { id: `look-${looks.length + 1}`, ...JSON.parse((await body(req)).toString()) };
+      looks = [look, ...looks];
+      return send(res, 201, look);
+    }
     if (req.method === "GET" && url.pathname === "/api/v1/transcription/capabilities") {
       // Large v3 without its facts, as a server older than the measurements sends it.
       return send(res, 200, {

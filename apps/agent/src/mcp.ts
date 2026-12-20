@@ -20,7 +20,7 @@ import type {
   WordFix,
 } from "./captions.ts";
 import { OpenCaptionsError, type StyleConfig } from "./client.ts";
-import { describeLook, describeStyle, LOOKS, SAVE_SCHEMA, STYLE_SCHEMA } from "./looks.ts";
+import { describeLooks, describeStyle, LOOKS, SAVE_SCHEMA, STYLE_SCHEMA } from "./looks.ts";
 import { compare } from "./models.ts";
 import { VERSION } from "./version.ts";
 
@@ -76,7 +76,7 @@ const TOOLS: Tool[] = [
         },
         look: {
           type: "string",
-          description: `A built-in look (list_looks): ${LOOKS.map((l) => l.name).join(", ")}`,
+          description: `A saved preset (list_looks) or a built-in look: ${LOOKS.map((l) => l.name).join(", ")}`,
         },
         style: {
           ...STYLE_SCHEMA,
@@ -131,7 +131,9 @@ const TOOLS: Tool[] = [
   },
   {
     name: "list_looks",
-    description: "The built-in caption looks, each with its animation, font and colours.",
+    description:
+      "The built-in caption looks and the user's saved presets, each with its animation, font and " +
+      "colours.",
     inputSchema: { type: "object", properties: {} },
     annotations: READ_ONLY,
   },
@@ -217,11 +219,31 @@ const TOOLS: Tool[] = [
       type: "object",
       properties: {
         project_id: project,
-        look: { type: "string", description: "A built-in look (list_looks)" },
+        look: { type: "string", description: "A built-in look or saved preset (list_looks)" },
         style: { ...STYLE_SCHEMA, description: "Style settings (describe_style)" },
       },
       required: ["project_id"],
     },
+  },
+  {
+    name: "save_preset",
+    description:
+      "Saves a project's style as a preset under a name, to use as `look` on any later video.",
+    inputSchema: {
+      type: "object",
+      properties: { project_id: project, name: { type: "string", maxLength: 60 } },
+      required: ["project_id", "name"],
+    },
+  },
+  {
+    name: "delete_preset",
+    description: "Deletes a saved preset. Only when the user asks; built-in looks stay.",
+    inputSchema: {
+      type: "object",
+      properties: { name: { type: "string" } },
+      required: ["name"],
+    },
+    annotations: { destructiveHint: true },
   },
   {
     name: "save_video",
@@ -299,7 +321,7 @@ async function call(captioner: Captioner, name: string, args: Args, progress: Pr
       );
     }
     case "list_looks":
-      return said(LOOKS.map(describeLook).join("\n"));
+      return said(describeLooks(await captioner.savedPresets()));
     case "describe_style":
       return said(describeStyle());
     case "get_transcript":
@@ -332,6 +354,13 @@ async function call(captioner: Captioner, name: string, args: Args, progress: Pr
       );
       return said("The style is set. Call save_video to write the video again.", style);
     }
+    case "save_preset": {
+      const preset = await captioner.savePreset(id, args.name as string);
+      return said(`Saved the preset "${preset.name}". Use it as \`look\` on any video.`);
+    }
+    case "delete_preset":
+      await captioner.deletePreset(args.name as string);
+      return said(`Deleted the preset "${args.name}".`);
     case "save_video":
       return outcome(await captioner.save(id, saveArgs(args), progress, deadline));
     case "export_subtitles":

@@ -15,18 +15,56 @@ export interface Look {
 
 export const LOOKS = presets as Look[];
 
-/** A look by its name or id, in any case: "Bold", "bold" and "builtin:bold" are the same. */
-export function findLook(name: string): Look {
+function match(looks: Look[], name: string): Look | undefined {
   const wanted = name.trim().toLowerCase();
-  const look = LOOKS.find(
+  return looks.find(
     (l) => l.name.toLowerCase() === wanted || l.id === wanted || l.id === `builtin:${wanted}`,
   );
+}
+
+/**
+ * A look by its name or id, in any case: "Bold", "bold" and "builtin:bold" are the same. The
+ * built-in looks come first, then the user's saved presets.
+ */
+export function findLook(name: string, saved: Look[] = []): Look {
+  const look = match(LOOKS, name) ?? match(saved, name);
   if (!look) {
-    throw new OpenCaptionsError(
-      `There is no look called "${name}". The looks: ${LOOKS.map((l) => l.name).join(", ")}.`,
-    );
+    const names = [...LOOKS, ...saved].map((l) => l.name).join(", ");
+    throw new OpenCaptionsError(`There is no look called "${name}". The looks: ${names}.`);
   }
   return look;
+}
+
+/** The saved presets `look` may mean: none are read when it is a built-in look, or no look. */
+export async function savedFor(
+  look: string | undefined,
+  load: () => Promise<Look[]>,
+): Promise<Look[]> {
+  return look === undefined || match(LOOKS, look) ? [] : load();
+}
+
+/** The name a new preset may take: not empty, and not one a look or preset already has. */
+export function presetName(name: string, saved: Look[]): string {
+  const trimmed = name.trim().slice(0, 60);
+  if (!trimmed) throw new OpenCaptionsError("A preset needs a name.");
+  if (match(LOOKS, trimmed) || match(saved, trimmed)) {
+    throw new OpenCaptionsError(`There is already a look called "${trimmed}".`);
+  }
+  return trimmed;
+}
+
+/** The saved preset called `name`; a built-in look is not one, and cannot be deleted. */
+export function savedPreset(name: string, saved: Look[]): Look {
+  const look = match(saved, name);
+  if (!look) throw new OpenCaptionsError(`There is no saved preset called "${name}".`);
+  return look;
+}
+
+/** The built-in looks, then the user's saved presets under their own heading. */
+export function describeLooks(saved: Look[]): string {
+  const lines = LOOKS.map(describeLook);
+  if (saved.length > 0) lines.push("", "Your saved presets:", ...saved.map(describeLook));
+  return lines.join("\n");
 }
 
 /** One line on a look: its name, then what makes it what it is. */

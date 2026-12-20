@@ -13,6 +13,7 @@ import type {
   WordFix,
 } from "./captions.ts";
 import { api, connectionFromEnv, type StyleConfig } from "./client.ts";
+import type { Look } from "./looks.ts";
 import type { SpeechModel } from "./models.ts";
 import { serverCaptioner } from "./server.ts";
 
@@ -24,6 +25,11 @@ export interface Captioner {
     look: string | undefined,
     changes?: Partial<StyleConfig>,
   ): Promise<StyleConfig>;
+  /** The presets the user saved, newest first: on the server with the account, else on this computer. */
+  savedPresets(): Promise<Look[]>;
+  /** Saves the project's style under `name`, for any later video. */
+  savePreset(projectId: string, name: string): Promise<Look>;
+  deletePreset(name: string): Promise<void>;
   readTranscript(projectId: string): Promise<TranscriptView>;
   fixWords(projectId: string, fixes: WordFix[]): Promise<number>;
   /** Every run of the words `find` replaced by `replacement` (none removes them); how many runs. */
