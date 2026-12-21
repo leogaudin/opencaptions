@@ -18,7 +18,7 @@ The privacy policy is `PRIVACY.md` in the repository root, at <https://github.co
 
 **Mac keywords:** transcribe,speech to text,whisper,srt,youtube,generator,burn in,open,word by word,animated,video
 
-**What's new:** Emphasize a word: it's set larger than the rest of its line, in every look. New Pro look, Ripple: each word sends a wave through its letters. On a vertical video, see where Reels, TikTok and Shorts put their buttons; new vertical videos start with the captions above them.
+**What's new:** Save your own presets: keep a style you made and use it on your next videos in one tap.
 
 **Description:**
 
@@ -54,7 +54,7 @@ OpenCaptions is open source (AGPL-3.0). Read the code, build it yourself, or hos
 
 **Mac keywords:** légendes,transcription,parole en texte,whisper,vidéo,animés,youtube,srt,générateur,incruster
 
-**What's new:** Mettez un mot en valeur : il s'affiche plus grand que le reste de sa ligne, dans chaque style. Nouveau style Pro, Ripple : chaque mot fait onduler ses lettres. Sur une vidéo verticale, voyez où Reels, TikTok et Shorts placent leurs boutons ; les nouvelles vidéos verticales commencent avec les sous-titres au-dessus.
+**What's new:** Enregistrez vos préréglages : gardez un style que vous avez créé et appliquez-le à vos prochaines vidéos d'un toucher.
 
 **Description:**
 
@@ -88,7 +88,7 @@ OpenCaptions est open source (AGPL-3.0). Lisez le code, compilez-le vous-même o
 
 **Keywords:** transcribir,reels,tiktok,shorts,voz a texto,sin conexión,whisper,vídeo,animados,karaoke,srt,captions
 
-**What's new:** Destaca una palabra: aparece más grande que el resto de su línea, en todos los estilos. Nuevo estilo Pro, Ripple: cada palabra hace ondular sus letras. En un vídeo vertical, mira dónde ponen sus botones Reels, TikTok y Shorts; los vídeos verticales nuevos empiezan con los subtítulos por encima.
+**What's new:** Guarda tus preajustes: conserva un estilo que hayas creado y úsalo en tus próximos vídeos con un toque.
 
 **Description:**
 
@@ -124,7 +124,7 @@ OpenCaptions es de código abierto (AGPL-3.0). Lee el código, compílalo tú mi
 
 **Mac keywords:** Transkription,Sprache zu Text,Whisper,Video,animiert,SRT,Captions,YouTube,Generator,einbrennen
 
-**What's new:** Hebe ein Wort hervor: Es erscheint größer als der Rest seiner Zeile, in jedem Stil. Neuer Pro-Stil Ripple: Jedes Wort schickt eine Welle durch seine Buchstaben. Bei einem Hochformatvideo siehst du, wo Reels, TikTok und Shorts ihre Buttons haben; neue Hochformatvideos beginnen mit den Untertiteln darüber.
+**What's new:** Speichere eigene Vorlagen: Behalte einen Stil, den du erstellt hast, und nutze ihn mit einem Tippen für deine nächsten Videos.
 
 **Description:**
 
@@ -158,7 +158,7 @@ OpenCaptions ist Open Source (AGPL-3.0). Lies den Code, baue ihn selbst oder hos
 
 **Keywords:** transkrypcja,reels,tiktok,shorts,mowa na tekst,offline,whisper,wideo,animowane,karaoke,srt,captions
 
-**What's new:** Wyróżnij słowo: jest większe niż reszta wiersza, w każdym stylu. Nowy styl Pro, Ripple: każde słowo puszcza falę przez swoje litery. Na pionowym filmie widać, gdzie Reels, TikTok i Shorts mają przyciski; nowe pionowe filmy zaczynają z napisami nad nimi.
+**What's new:** Zapisuj własne szablony: zachowaj stworzony styl i użyj go w kolejnych filmach jednym dotknięciem.
 
 **Description:**
 
@@ -192,7 +192,7 @@ OpenCaptions jest open source (AGPL-3.0). Czytaj kod, zbuduj go sam albo uruchom
 
 **Keywords:** transcrever,reels,tiktok,shorts,fala para texto,offline,whisper,vídeo,animadas,karaoke,srt,captions
 
-**What's new:** Destaque uma palavra: ela fica maior que o resto da linha, em todos os estilos. Novo estilo Pro, Ripple: cada palavra faz suas letras ondularem. Num vídeo vertical, veja onde Reels, TikTok e Shorts colocam os botões; vídeos verticais novos começam com as legendas acima deles.
+**What's new:** Salve suas predefinições: guarde um estilo que você criou e use nos próximos vídeos com um toque.
 
 **Description:**
 
@@ -226,7 +226,7 @@ O OpenCaptions é código aberto (AGPL-3.0). Leia o código, compile você mesmo
 
 **Keywords:** trascrizione,reels,tiktok,shorts,voce in testo,offline,whisper,video,animati,karaoke,srt,captions
 
-**What's new:** Metti in risalto una parola: appare più grande del resto della riga, in ogni stile. Nuovo stile Pro, Ripple: ogni parola fa ondeggiare le sue lettere. Su un video verticale, vedi dove Reels, TikTok e Shorts mettono i loro pulsanti; i nuovi video verticali partono con i sottotitoli sopra di essi.
+**What's new:** Salva i tuoi preset: conserva uno stile che hai creato e usalo nei prossimi video con un tocco.
 
 **Description:**
 
@@ -260,7 +260,7 @@ OpenCaptions è open source (AGPL-3.0). Leggi il codice, compilalo da solo o osp
 
 **Keywords:** транскрибация,reels,tiktok,shorts,речь в текст,офлайн,whisper,видео,анимация,караоке,srt,captions
 
-**What's new:** Выделите слово: оно станет крупнее остальной строки, в любом стиле. Новый стиль Pro, Ripple: по буквам каждого слова пробегает волна. На вертикальном видео видно, где Reels, TikTok и Shorts размещают кнопки; новые вертикальные видео начинаются с субтитрами над ними.
+**What's new:** Сохраняйте свои шаблоны: оставьте созданный стиль и применяйте его к следующим видео одним касанием.
 
 **Description:**
 
@@ -294,7 +294,7 @@ OpenCaptions — проект с открытым кодом (AGPL-3.0). Чит�
 
 **Keywords:** deşifre,reels,tiktok,shorts,konuşmayı metne,çevrimdışı,whisper,video,animasyonlu,srt,captions,metin
 
-**What's new:** Bir kelimeyi vurgulayın: her stilde satırın geri kalanından daha büyük görünür. Yeni Pro stil Ripple: her kelime harflerinde bir dalga gezdirir. Dikey bir videoda Reels, TikTok ve Shorts düğmelerinin nerede olduğunu görün; yeni dikey videolar altyazılar bunların üstünde başlar.
+**What's new:** Kendi hazır ayarlarınızı kaydedin: oluşturduğunuz bir stili saklayın ve sonraki videolarınızda tek dokunuşla kullanın.
 
 **Description:**
 
@@ -330,7 +330,7 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 **Mac keywords:** 文字起こし,テロップ,音声認識,動画,動画編集,キャプション,アニメーション,whisper,srt,youtube,字幕生成,字幕入れ,オフライン
 
-**What's new:** 単語を強調：どのスタイルでも、その行のほかの文字より大きく表示されます。新しい Pro スタイル Ripple：単語ごとに文字が波打ちます。縦長の動画では Reels・TikTok・Shorts のボタンの位置が見え、新しい縦長の動画は字幕がその上から始まります。
+**What's new:** 自分のプリセットを保存できるようになりました。作ったスタイルを残して、次の動画にワンタップで使えます。
 
 **Description:**
 
@@ -364,7 +364,7 @@ OpenCaptionsはオープンソース（AGPL-3.0）です。コードを読む、
 
 **Keywords:** 받아쓰기,릴스,틱톡,쇼츠,음성 텍스트,오프라인,whisper,동영상,캡션,애니메이션,노래방,srt,팟캐스트,영상 편집,자막 생성
 
-**What's new:** 단어 강조: 어떤 스타일에서든 그 줄의 나머지보다 크게 표시됩니다. 새 Pro 스타일 Ripple: 단어마다 글자에 물결이 지나갑니다. 세로 영상에서는 Reels, TikTok, Shorts 버튼 위치가 보이고, 새 세로 영상은 자막이 그 위에서 시작합니다.
+**What's new:** 나만의 프리셋을 저장하세요. 직접 만든 스타일을 보관해 다음 영상에 한 번의 탭으로 적용할 수 있습니다.
 
 **Description:**
 
@@ -400,7 +400,7 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 
 **Mac keywords:** 转录,语音转文字,语音识别,加字幕,字幕生成,视频,视频编辑,whisper,srt,youtube,动画,离线,短视频,captions
 
-**What's new:** 强调一个词：在每种样式中，它都比同一行的其他字更大。新的 Pro 样式 Ripple：每个词的字母都会荡起波纹。竖屏视频会显示 Reels、TikTok 和 Shorts 放按钮的位置，新的竖屏视频字幕默认位于按钮上方。
+**What's new:** 保存你自己的预设：留住做好的样式，下一个视频轻点一下即可套用。
 
 **Description:**
 
@@ -434,7 +434,7 @@ OpenCaptions 是开源软件（AGPL-3.0）。你可以阅读代码、自行构�
 
 **Keywords:** teks,transkripsi,reels,tiktok,shorts,ucapan ke teks,offline,whisper,video,animasi,karaoke,caption
 
-**What's new:** Tonjolkan sebuah kata: ukurannya lebih besar dari sisa barisnya, di setiap gaya. Gaya Pro baru, Ripple: setiap kata mengirim gelombang lewat huruf-hurufnya. Di video vertikal, lihat letak tombol Reels, TikTok, dan Shorts; video vertikal baru dimulai dengan teks di atasnya.
+**What's new:** Simpan preset Anda sendiri: simpan gaya yang Anda buat dan pakai di video berikutnya dengan sekali ketuk.
 
 **Description:**
 
@@ -468,7 +468,7 @@ OpenCaptions adalah perangkat lunak sumber terbuka (AGPL-3.0). Baca kodenya, ban
 
 **Keywords:** транскрипція,reels,tiktok,shorts,голос у текст,офлайн,whisper,відео,анімація,караоке,srt,captions
 
-**What's new:** Виділіть слово: воно стане більшим за решту рядка, у будь-якому стилі. Новий стиль Pro, Ripple: літерами кожного слова пробігає хвиля. На вертикальному відео видно, де Reels, TikTok і Shorts мають кнопки; нові вертикальні відео починаються із субтитрами над ними.
+**What's new:** Зберігайте власні шаблони: залиште створений стиль і застосовуйте його до наступних відео одним дотиком.
 
 **Description:**
 
@@ -502,7 +502,7 @@ OpenCaptions — проєкт із відкритим кодом (AGPL-3.0). Ч�
 
 **Keywords:** 影片字幕,語音轉文字,轉錄,聽打,reels,tiktok,shorts,離線,whisper,卡拉OK,srt,動態字幕,字幕製作,podcast,vlog
 
-**What's new:** 強調一個詞：在每種樣式中，它都比同一行的其他字更大。新的 Pro 樣式 Ripple：每個詞的字母都會盪起波紋。直式影片會顯示 Reels、TikTok 和 Shorts 放按鈕的位置，新的直式影片字幕預設位於按鈕上方。
+**What's new:** 儲存自己的預設樣式：留下做好的樣式，下一支影片點一下即可套用。
 
 **Description:**
 
@@ -537,7 +537,7 @@ OpenCaptions 是開源軟體（AGPL-3.0）。閱讀程式碼、自行建置，�
 
 **Keywords:** كتابة على الفيديو,تحويل الصوت إلى نص,تفريغ صوتي,reels,tiktok,shorts,whisper,srt,كاريوكي,بودكاست
 
-**What's new:** أبرز كلمة: تظهر أكبر من بقية سطرها، في كل نمط. نمط Pro جديد، Ripple: كل كلمة تُرسل موجة عبر حروفها. في الفيديو العمودي، شاهد أين تضع Reels وTikTok وShorts أزرارها؛ وتبدأ مقاطع الفيديو العمودية الجديدة بالترجمة فوقها.
+**What's new:** احفظ أنماطك الجاهزة: احتفظ بنمط صمّمته واستخدمه في مقاطعك التالية بنقرة واحدة.
 
 **Description:**
 
@@ -572,7 +572,7 @@ OpenCaptions مفتوح المصدر (AGPL-3.0). اقرأ الشيفرة، أو 
 
 **Keywords:** कैप्शन,सबटाइटल,वीडियो कैप्शन,ट्रांसक्राइब,आवाज़ से टेक्स्ट,reels,tiktok,shorts,whisper,srt,हिंदी
 
-**What's new:** किसी शब्द को उभारें: हर स्टाइल में वह अपनी पंक्ति के बाकी हिस्से से बड़ा दिखता है। नया Pro स्टाइल Ripple: हर शब्द के अक्षरों में एक लहर दौड़ती है। वर्टिकल वीडियो पर देखें कि Reels, TikTok और Shorts अपने बटन कहाँ रखते हैं; नए वर्टिकल वीडियो में कैप्शन उनके ऊपर से शुरू होते हैं।
+**What's new:** अपने प्रीसेट सेव करें: अपनी बनाई शैली रखें और अगले वीडियो पर एक टैप में लगाएँ।
 
 **Description:**
 
@@ -609,7 +609,7 @@ OpenCaptions ओपन सोर्स है (AGPL-3.0)। कोड पढ़�
 
 **Mac keywords:** phụ đề,chèn chữ video,giọng nói thành văn bản,chép lời,tạo phụ đề,youtube,whisper,srt,video
 
-**What's new:** Nhấn mạnh một từ: từ đó to hơn phần còn lại của dòng, trong mọi kiểu. Kiểu Pro mới, Ripple: mỗi từ gợn sóng qua các chữ cái. Trên video dọc, xem Reels, TikTok và Shorts đặt nút ở đâu; video dọc mới bắt đầu với phụ đề nằm phía trên các nút đó.
+**What's new:** Lưu mẫu của riêng bạn: giữ lại kiểu bạn đã tạo và dùng cho các video tiếp theo chỉ với một chạm.
 
 **Description:**
 
@@ -644,7 +644,7 @@ OpenCaptions là phần mềm mã nguồn mở (AGPL-3.0). Đọc mã, tự buil
 
 **Keywords:** ซับ,ซับไตเติ้ล,ใส่ซับวิดีโอ,ถอดเสียง,เสียงเป็นข้อความ,reels,tiktok,shorts,whisper,srt,คาราโอเกะ
 
-**What's new:** เน้นคำ: คำนั้นจะใหญ่กว่าส่วนอื่นของบรรทัด ในทุกสไตล์ สไตล์ Pro ใหม่ Ripple: ตัวอักษรของแต่ละคำจะพลิ้วเป็นคลื่น บนวิดีโอแนวตั้ง ดูได้ว่า Reels, TikTok และ Shorts วางปุ่มไว้ตรงไหน และวิดีโอแนวตั้งใหม่จะเริ่มด้วยคำบรรยายอยู่เหนือปุ่มเหล่านั้น
+**What's new:** บันทึกพรีเซ็ตของคุณเอง: เก็บสไตล์ที่คุณสร้างไว้ แล้วใช้กับวิดีโอถัดไปได้ในแตะเดียว
 
 **Description:**
 

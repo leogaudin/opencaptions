@@ -22,7 +22,7 @@ PHOTOS=~/path/to/pexels SIM="iPhone 18 Pro" OUT=~/path/to/out ./make-slides.sh
 
 The words of every slide, in each language the store lists, are in `slides.json`. `LANGUAGES="fr de"` makes those
 languages (the app runs in that language, and a language other than English goes in `$OUT/<language>/`), and
-`SIZES="1206x2622"` makes fewer sizes. Poppins has no Cyrillic, Japanese, Korean or Chinese, so those name a face in
+`SIZES="1206x2622"` makes fewer sizes, and `SLIDES="2"` only those slides. Poppins has no Cyrillic, Japanese, Korean or Chinese, so those name a face in
 `slides.json`. `python3 scripts/asc.py push-screenshots <version> $OUT` sends the iPhone slides of each language to a
 draft version.
 
@@ -35,7 +35,7 @@ in `$OUT/work`.
 | # | Screen | Headline (`|` ends a line, `[ ]` boxes the words) | Background |
 |---|---|---|---|
 | 1 | The editor with the style sheet open, a man mid-sentence, in Glint | Captions that\|[stop the scroll] | yellow |
-| 2 | The transcribe sheet | [Nothing] leaves\|your phone | dark |
+| 2 | The transcribe sheet, on its models step | [Nothing] leaves\|your phone | dark |
 | 3 | A Polish clip captioned in Weight (cooking, "Złóż ciasto nad farszem...") | About [100 languages].\|One tap. | yellow |
 | 4 | The Save sheet, a cat, in Fill | Up to [4K].\|HDR stays HDR. | dark |
 | 5 | The finished caption on the cat, in Depth | [Open source].\|Pay once.\|No subscription. | yellow |

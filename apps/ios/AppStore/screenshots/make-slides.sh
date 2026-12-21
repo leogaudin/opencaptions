@@ -3,6 +3,7 @@
 # usage: PHOTOS=/path/to/pexels SIM="iPhone 18 Pro" OUT=/path/to/out ./make-slides.sh
 #   LANGUAGES="fr de" for others than English (the words are in slides.json; a language other than en goes
 #   in $OUT/<language>/), and SIZES="1206x2622" for fewer sizes.
+#   SLIDES="2" makes only those slides (all five by default).
 #   PLATFORM=mac makes the Mac's instead, from the debug Mac app on this screen: no simulator, one size.
 #   PLATFORM=ipad makes the iPad's, on an iPad simulator.
 set -euo pipefail
@@ -15,6 +16,7 @@ mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)  # absolute: the app reads files by the paths it is given
 WORK=$OUT/work
 read -r -a LANGS <<< "${LANGUAGES:-en}"
+wanted() { [[ " ${SLIDES:-1 2 3 4 5} " == *" $1 "* ]]; }
 mkdir -p "$WORK"
 
 if [ "$PLATFORM" = mac ]; then
@@ -120,6 +122,7 @@ if [ "$PLATFORM" = mac ]; then
 fi
 
 cap() {
+  wanted "${1#h}" || return 0
   if [ "$PLATFORM" = mac ]; then
     APP=$APP WINDOW=$WORK/window-id MAC_HOME=$WORK/mac-home "$HERE/capture-mac.sh" "$WORK/$1.png" "$WORK/$2" "${@:3}"
   else
@@ -130,7 +133,7 @@ for lang in "${LANGS[@]}"; do
   echo "==> five captures, $lang"
   export UI_LANG=$lang
   cap h1 "$first" "OC_SEED_TRANSCRIPT=$WORK/man-$lang.json" OC_SEED_PRESET=builtin:glint OC_OPEN_FIRST=1 "OC_SEEK=$(cat "$WORK/seek-man-$lang.txt")" ${STYLE[@]+"${STYLE[@]}"} ${bigger[@]+"${bigger[@]}"}
-  cap h2 pierogi.mp4 OC_OPEN_FIRST=1 OC_SHOW_TRANSCRIBE=1
+  cap h2 pierogi.mp4 OC_OPEN_FIRST=1 OC_SHOW_TRANSCRIBE=1 OC_MODEL_STEP=1
   cap h3 pierogi.mp4 "OC_SEED_TRANSCRIPT=$WORK/pierogi_pl.json" OC_SEED_PRESET=builtin:weight OC_OPEN_FIRST=1 OC_SEEK=1.8
   cap h4 cat.mp4 "OC_SEED_TRANSCRIPT=$WORK/cat-$lang.json" OC_SEED_PRESET=builtin:fill OC_OPEN_FIRST=1 OC_SEEK=1.6 OC_SHOW_SAVE=1
   cap h5 cat.mp4 "OC_SEED_TRANSCRIPT=$WORK/cat-$lang.json" OC_SEED_PRESET=builtin:depth OC_OPEN_FIRST=1 "OC_SEEK=$(cat "$WORK/seek-$lang.txt")"
@@ -145,6 +148,7 @@ for lang in "${LANGS[@]}"; do
     n=0
     while IFS= read -r headline; do
       n=$((n + 1))
+      wanted "$n" || continue
       background=yellow; [ $((n % 2)) -eq 0 ] && background=dark
       HEADLINE_FONT=$face "$WORK/compose" "$WORK/h$n.png" "$dest/$PLATFORM-$size/0$n.png" "$headline" "$background" "$W" "$H" ${SHAPE[@]+"${SHAPE[@]}"}
     done < "$WORK/headlines-$lang.txt"
