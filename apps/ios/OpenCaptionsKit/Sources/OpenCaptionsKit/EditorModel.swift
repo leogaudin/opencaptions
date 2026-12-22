@@ -396,12 +396,12 @@ public final class EditorModel {
     public func translated(_ lines: [String], to language: String, name: String) async throws -> Project {
         await flush()
         guard let transcript, lines.count == transcript.segments.count else { throw CocoaError(.featureUnsupported) }
-        var translated = try await engine.reword(
-            transcript, lines: lines.map { CaptionTranslation.words(of: $0, language: language) })
-        // Traditional Chinese keeps its script: the engine picks the typeface by it.
+        // Traditional Chinese keeps its script: the engine picks the typeface and the words by it.
         let tag = Locale.Language(identifier: language)
-        translated.language = tag.script == .init("Hant") ? "zh-Hant" : tag.languageCode?.identifier ?? language
-        translated.languageDetection = .manual
+        var target = transcript
+        target.language = tag.script == .init("Hant") ? "zh-Hant" : tag.languageCode?.identifier ?? language
+        target.languageDetection = .manual
+        let translated = try await engine.reword(target, lines: lines)
         return try store.copy(project, title: "\(project.title) (\(name))", transcript: translated)
     }
 

@@ -528,8 +528,8 @@ mod abi {
         )
     }
 
-    /// The transcript (JSON) with each segment's words replaced by those of the JSON array of arrays
-    /// at `lines_ptr`, one array of words per segment, left as JSON (`subtitles::reword`). Returns 0
+    /// The transcript (JSON) with each segment's words replaced by the text the JSON array at
+    /// `lines_ptr` has for it, in the transcript's language, left as JSON (`subtitles::reword`). Returns 0
     /// on failure with the reason.
     ///
     /// # Safety
@@ -543,8 +543,7 @@ mod abi {
     ) -> u32 {
         let lines = unsafe { take(lines_ptr, lines_len) };
         respond(unsafe { read_transcript(ptr, len) }.and_then(|t| {
-            let lines: Vec<Vec<String>> =
-                serde_json::from_slice(&lines).map_err(|e| e.to_string())?;
+            let lines: Vec<String> = serde_json::from_slice(&lines).map_err(|e| e.to_string())?;
             opencaptions_transcript::subtitles::reword(&t, &lines)
         }))
     }

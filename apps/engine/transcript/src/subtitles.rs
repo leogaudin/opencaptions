@@ -2,6 +2,7 @@
 //! subtitles someone already has. Writing them is the engine's: a file's cues are the caption
 //! lines it cuts.
 
+use crate::phrases::{cuts, split};
 use crate::{MIN_WORD_S, Segment, Transcript, Word};
 use serde_json::{Map, json};
 
@@ -26,7 +27,8 @@ pub fn import(t: &Transcript, file: &[u8]) -> Result<Transcript, String> {
         let end = cue.end.max(least).min(t.duration);
         end_before = end;
         let id = (segments.len() + 1).to_string();
-        segments.push(Segment::new(id, timed(cue.words, start, end)));
+        let words = phrased(cue.words, t.language());
+        segments.push(Segment::new(id, timed(words, start, end)));
     }
     if segments.is_empty() {
         return Err("no subtitles within the video".into());
@@ -34,10 +36,32 @@ pub fn import(t: &Transcript, file: &[u8]) -> Result<Transcript, String> {
     Ok(t.with_segments(segments))
 }
 
-/// The transcript with each segment said another way: `lines` has the words of each segment in turn
-/// (a translation's), timed across the segment's span by their length. A segment given no words is
-/// dropped; the loudness and everything else stay, the language for the caller to set.
-pub fn reword(t: &Transcript, lines: &[Vec<String>]) -> Result<Transcript, String> {
+/// The words, those of a script written without spaces parted into phrases; the first keeps the word's start.
+fn phrased(words: Vec<(String, Option<f32>)>, language: &str) -> Vec<(String, Option<f32>)> {
+    let whole: String = words.iter().map(|w| w.0.as_str()).collect();
+    words
+        .into_iter()
+        .flat_map(|(word, start)| {
+            let chars: Vec<char> = word.chars().collect();
+            let mut edges = cuts(&word, &whole, language);
+            edges.insert(0, 0);
+            edges.push(chars.len());
+            let part = |e: &[usize]| {
+                (
+                    chars[e[0]..e[1]].iter().collect(),
+                    start.filter(|_| e[0] == 0),
+                )
+            };
+            edges.windows(2).map(part).collect::<Vec<_>>()
+        })
+        .collect()
+}
+
+/// The transcript with each segment said another way: `lines` has the text of each segment in turn
+/// (a translation's), in the transcript's language, which the caller has set. Its words are timed across
+/// the segment's span by their length. A segment given no words is dropped; everything else stays, the
+/// loudness too.
+pub fn reword(t: &Transcript, lines: &[String]) -> Result<Transcript, String> {
     if lines.len() != t.segments.len() {
         return Err(format!(
             "{} lines for {} segments",
@@ -47,10 +71,8 @@ pub fn reword(t: &Transcript, lines: &[Vec<String>]) -> Result<Transcript, Strin
     }
     let mut segments = vec![];
     for (segment, line) in t.segments.iter().zip(lines) {
-        let words: Vec<_> = line
-            .iter()
-            .map(|w| w.split_whitespace().collect::<Vec<_>>().join(" "))
-            .filter(|w| !w.is_empty())
+        let words: Vec<_> = split(line, t.language())
+            .into_iter()
             .map(|w| (w, None))
             .collect();
         let (Some(first), Some(last)) = (segment.words.first(), segment.words.last()) else {
@@ -388,14 +410,14 @@ mod tests {
 
     #[test]
     fn a_time_begins_a_word_where_the_script_has_no_space() {
-        let file = "WEBVTT\n\n00:01.000 --> 00:03.000\n<00:01.000>没有<00:01.500>声音，<00:02.250>你也能看懂。\n";
+        let file = "WEBVTT\n\n00:01.000 --> 00:03.000\n<00:01.000>没有<00:01.500>声音，<00:02.250>看懂。\n";
         let t = import(&empty(10.0), file.as_bytes()).unwrap();
         assert_eq!(
             timing(&t),
             [
                 ("没有".into(), 1.0, 1.5),
                 ("声音，".into(), 1.5, 2.25),
-                ("你也能看懂。".into(), 2.25, 3.0)
+                ("看懂。".into(), 2.25, 3.0)
             ]
         );
     }
@@ -404,8 +426,8 @@ mod tests {
     fn a_translation_takes_each_segment_s_time() {
         let file = "1\n00:00:01,000 --> 00:00:02,000\nHello there.\n\n2\n00:00:04,000 --> 00:00:05,000\nBye.\n";
         let t = import(&empty(10.0), file.as_bytes()).unwrap();
-        let line = |words: &[&str]| words.iter().map(|w| w.to_string()).collect::<Vec<_>>();
-        let out = reword(&t, &[line(&["Bon", "jour."]), line(&["Au", " revoir "])]).unwrap();
+        let lines = |a: &str, b: &str| [a.to_owned(), b.to_owned()];
+        let out = reword(&t, &lines("Bon jour.", "Au  revoir ")).unwrap();
         assert_eq!(
             timing(&out),
             [
@@ -417,14 +439,11 @@ mod tests {
         );
         assert_eq!(out.loudness, t.loudness, "the voice is the same");
         // A segment with nothing to say goes; a count that does not match is refused.
-        assert_eq!(
-            reword(&t, &[line(&[]), line(&["Au"])])
-                .unwrap()
-                .segments
-                .len(),
-            1
-        );
-        assert!(reword(&t, &[line(&["Bon"])]).is_err());
-        assert!(reword(&t, &[line(&[]), line(&[" "])]).is_err());
+        assert_eq!(reword(&t, &lines("", "Au")).unwrap().segments.len(), 1);
+        assert!(reword(&t, &["Bon".to_owned()]).is_err());
+        assert!(reword(&t, &lines("", " ")).is_err());
+        // A script without spaces is parted into its phrases.
+        let words = reword(&t, &lines("没有声音，你也能看懂。", "再见。")).unwrap();
+        assert!(words.segments[0].words.len() > 3 && words.segments[0].words[0].text == "没有");
     }
 }

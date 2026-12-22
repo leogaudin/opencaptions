@@ -407,6 +407,110 @@
           "confidence": 1.0
         }
       ]
+    },
+    {
+      "name": "a script without spaces is parted into its phrases (Chinese)",
+      "tokens": [
+        {
+          "text": "这",
+          "start": 0.0,
+          "end": 0.1,
+          "confidence": 1.0
+        },
+        {
+          "text": "并",
+          "start": 0.1,
+          "end": 0.2,
+          "confidence": 1.0
+        },
+        {
+          "text": "不",
+          "start": 0.2,
+          "end": 0.3,
+          "confidence": 1.0
+        },
+        {
+          "text": "是",
+          "start": 0.3,
+          "end": 0.4,
+          "confidence": 1.0
+        },
+        {
+          "text": "告",
+          "start": 0.4,
+          "end": 0.5,
+          "confidence": 1.0
+        },
+        {
+          "text": "别",
+          "start": 0.5,
+          "end": 0.6,
+          "confidence": 1.0
+        }
+      ],
+      "words": [
+        {
+          "text": "这",
+          "start": 0.0,
+          "end": 0.1,
+          "confidence": 1.0
+        },
+        {
+          "text": "并不是",
+          "start": 0.1,
+          "end": 0.4,
+          "confidence": 1.0
+        },
+        {
+          "text": "告别",
+          "start": 0.4,
+          "end": 0.6,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "name": "a piece is never parted: a phrase that ends inside one waits for the next (Japanese)",
+      "tokens": [
+        {
+          "text": "おそらく現地",
+          "start": 0.0,
+          "end": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "text": "企業の",
+          "start": 0.6,
+          "end": 0.9,
+          "confidence": 1.0
+        },
+        {
+          "text": "住所が",
+          "start": 0.9,
+          "end": 1.2,
+          "confidence": 1.0
+        }
+      ],
+      "words": [
+        {
+          "text": "おそらく現地",
+          "start": 0.0,
+          "end": 0.6,
+          "confidence": 1.0
+        },
+        {
+          "text": "企業の",
+          "start": 0.6,
+          "end": 0.9,
+          "confidence": 1.0
+        },
+        {
+          "text": "住所が",
+          "start": 0.9,
+          "end": 1.2,
+          "confidence": 1.0
+        }
+      ]
     }
   ],
   "sentence_ends": [

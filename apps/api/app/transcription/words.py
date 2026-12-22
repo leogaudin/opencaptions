@@ -5,6 +5,7 @@ from __future__ import annotations
 from uuid import uuid4
 
 from app.models.schemas import Transcript, TranscriptSegment, Word
+from app.transcription import phrases
 
 # A silence is a pause when it is this many times the usual time from one word's start to the next's,
 # so it is judged against how fast the speaker talks, not against a clock. The engine holds the same
@@ -44,14 +45,14 @@ def segment_of(
 ) -> TranscriptSegment:
     """A segment holding `words` (at least one), spanning from the first's start to the last's end.
 
-    Its text is `text`, else the words joined by a space; its id is `segment_id`, else a new one.
+    Its text is `text`, else the words as their script writes them; its id is `segment_id`, else a new one.
     """
     return TranscriptSegment(
         id=segment_id or str(uuid4()),
         words=words,
         start=words[0].start,
         end=words[-1].end,
-        text=" ".join(w.text for w in words).strip() if text is None else text,
+        text=phrases.join([w.text for w in words]) if text is None else text,
     )
 
 

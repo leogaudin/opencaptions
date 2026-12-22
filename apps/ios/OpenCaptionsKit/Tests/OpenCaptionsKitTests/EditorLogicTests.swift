@@ -291,22 +291,6 @@ final class Counter { var value = 0 }
         await #expect(throws: (any Error).self) { try await model.translated([], to: "fr", name: "French") }
     }
 
-    @Test func aTranslationIsCutIntoWordsAsItsLanguageHasThem() {
-        func words(_ text: String, _ language: String) -> [String] { CaptionTranslation.words(of: text, language: language) }
-        #expect(words("Tu peux lire ça !", "fr") == ["Tu", "peux", "lire", "ça", "!"])
-        #expect(words("소리 없이도 읽어요.", "ko") == ["소리", "없이도", "읽어요."])
-        for (text, language) in [
-            ("音がなくても、「これ」は読めます。", "ja"), ("没有声音，你也能看懂（真的）。", "zh-Hans"),
-            ("沒有聲音，你也看得懂。", "zh-Hant"), ("คุณอ่านข้อความนี้ได้โดยไม่ต้องเปิดเสียง", "th"),
-        ] {
-            let cut = words(text, language)
-            #expect(cut.joined() == text, "nothing is lost")
-            #expect(cut.count > 2, "\(cut)")
-            #expect(!cut.contains { "，。、）」".contains($0.first ?? " ") }, "no word starts with a closing mark: \(cut)")
-            #expect(!cut.contains { "（「".contains($0.last ?? " ") }, "nor ends with an opening one: \(cut)")
-        }
-    }
-
     @Test func subtitlesAreWrittenToAFileNamedAfterTheProject() async throws {
         let (model, _) = try make()
         let url = try await model.subtitleFile(.srt)

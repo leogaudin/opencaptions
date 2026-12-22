@@ -16,6 +16,7 @@ from typing import Any
 import pytest
 
 from app.models.schemas import Word
+from app.transcription import phrases
 from app.transcription.sherpa import (
     _separate,
     ends_sentence,
@@ -63,3 +64,20 @@ def test_segments_end_where_the_shared_cases_say(case: dict[str, Any]) -> None:
     )
     words = [Word(text=text, start=s, end=e, confidence=c) for text, s, e, c in made]
     assert [seg.text for seg in segments_from_words(words)] == case["segments"]
+
+
+_PHRASES = json.loads(
+    (Path(__file__).resolve().parents[2] / "engine" / "testdata" / "phrases.json").read_text()
+)
+
+
+@pytest.mark.parametrize("case", _PHRASES, ids=lambda c: c["text"])
+def test_text_is_cut_into_the_phrases_the_shared_cases_say(case: dict[str, Any]) -> None:
+    text = case["text"]
+    words = []
+    for run in text.split():
+        edges = [0, *phrases.cuts(run, text, case["language"]), len(run)]
+        words += [run[a:b] for a, b in zip(edges, edges[1:], strict=False)]
+    assert words == case["words"]
+    if text != "今日は iPhone で撮影します。":  # a space the writer chose is not kept
+        assert phrases.join(words) == text

@@ -394,8 +394,8 @@ holds:
 - `renders/`: cached videos named by a hash of what decides their pixels (local to the phone, not
   the server's hash), excluded from backup.
 
-**Translate captions** (`TranslateSheet`) gives Apple's Translation framework each segment, cuts the answer into words
-(`CaptionTranslation`: `NLTokenizer` where the script has no spaces) and has the engine time them (`oc_reword`). It is saved
+**Translate captions** (`TranslateSheet`) gives Apple's Translation framework each segment, and has the engine cut the
+answer into words and time them (`oc_reword`). It is saved
 as a project of its own (`ProjectStore.copy`), whose video is a clone that takes no room on APFS.
 
 **Several videos at once**, on the Mac (`BatchSheet`): more than one file chosen or dropped goes to `CaptionBatch`, which
