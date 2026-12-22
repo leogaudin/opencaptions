@@ -64,13 +64,13 @@ def words_from_tokens(
     """SentencePiece tokens grouped into timed words.
 
     A leading space (or the SentencePiece mark ▁) starts a word, and so does a piece of nothing but
-    that mark: the piece after it begins the word. A run in a script written without spaces is parted
-    into its phrases (`phrases.cuts`), each at the first piece to begin there or after. An empty piece and a special one (`<blank>`)
+    that mark: the piece after it begins the word. The pieces of a script written without spaces
+    are each a word, which `phrases.regroup` then makes into phrases. An empty piece and a special one (`<blank>`)
     are ignored. A word's confidence is the geometric mean of its pieces' probabilities. The
-    transcript crate's `tokens::words` (apps/engine/transcript) is the same rule, and both are held to
+    transcript crate's `tokens::words` (apps/engine/transcript) is both steps, and the two are held to
     apps/engine/testdata/token-words.json.
     """
-    runs: list[list[_Piece]] = []
+    words: list[list[Any]] = []  # [text, start, end, [log prob, ...]]
     boundary = True  # the next piece begins a word
     for index, token in enumerate(tokens):
         piece = token.replace("\u2581", " ")
@@ -81,44 +81,21 @@ def words_from_tokens(
         start = float(starts[index])
         end = start + (float(durations[index]) if index < len(durations) else 0.0)
         log_prob = float(log_probs[index]) if index < len(log_probs) else 0.0
-        if boundary or piece.startswith(" ") or not runs:
-            runs.append([])
+        # A piece of a script without spaces is a word until `phrases.regroup` makes phrases of them.
+        alone = bool(words) and not phrases.spaced(words[-1][0], text)
+        if boundary or piece.startswith(" ") or not words or alone:
+            words.append([text, start, end, [log_prob]])
             boundary = False
-        runs[-1].append((text, start, end, log_prob))
-    whole = " ".join(_text(run) for run in runs)
-    return [
-        _word(pieces) for run in runs for pieces in _parted(run, phrases.cuts(_text(run), whole))
-    ]
-
-
-# A piece on its way into a word: its text, its start and end, and its log probability.
-_Piece = tuple[str, float, float, float]
-
-
-def _text(pieces: list[_Piece]) -> str:
-    return "".join(piece[0] for piece in pieces)
-
-
-def _word(pieces: list[_Piece]) -> tuple[str, float, float, float]:
-    start = max(0.0, pieces[0][1])
-    confidence = math.exp(sum(piece[3] for piece in pieces) / len(pieces))
-    return (_text(pieces), start, max(pieces[-1][2], start), min(1.0, max(0.0, confidence)))
-
-
-def _parted(pieces: list[_Piece], cuts: list[int]) -> list[list[_Piece]]:
-    """A run of pieces parted at `cuts`; a piece has one time, so it is never parted itself."""
-    words: list[list[_Piece]] = []
-    at = 0
-    for piece in pieces:
-        begins = not words
-        while cuts and cuts[0] <= at:
-            cuts = cuts[1:]
-            begins = True
-        at += len(piece[0])
-        if begins:
-            words.append([])
-        words[-1].append(piece)
-    return words
+        else:
+            words[-1][0] += text
+            words[-1][2] = end
+            words[-1][3].append(log_prob)
+    out: Words = []
+    for text, start, end, probs in words:
+        start = max(0.0, start)
+        confidence = math.exp(sum(probs) / len(probs)) if probs else 1.0
+        out.append((text, start, max(end, start), min(1.0, max(0.0, confidence))))
+    return out
 
 
 # The pause that ends a segment when the words have no sentence ends (the crate's `tokens::PAUSE_S`).
@@ -277,6 +254,7 @@ class SherpaEngine(TranscriptionProvider):
                 )
 
         _separate(all_words)
+        all_words = phrases.regroup(all_words, language)
         logger.info(
             "transcribed %.1fs of audio with %s: %d windows, %d words, last word at %.1fs",
             duration,

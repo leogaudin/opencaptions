@@ -5,7 +5,10 @@
 //! between two characters is scored by the characters around it. The server cuts with the same version
 //! of the BudouX package, held to the same cases (apps/engine/testdata/phrases.json).
 
-use crate::text::is_unspaced;
+use crate::text::{is_unspaced, join, spaced};
+use crate::tokens::PAUSE_S;
+use crate::{Transcript, Word};
+use serde_json::{Map, Value, json};
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -89,6 +92,77 @@ pub fn cuts(run: &str, whole: &str, language: &str) -> Vec<usize> {
         .collect()
 }
 
+/// Words of a script written without spaces made into its phrases, whatever a speech model made of them:
+/// one word a character (Whisper), or a sentence in one (a model that only parts words at spaces). Words
+/// with no pause between them are read as one run, in which a word's time is shared evenly by its
+/// characters; a phrase lasts from its first character to its last. Other scripts' words are kept, and
+/// phrases already made stay as they are.
+pub fn regroup(words: Vec<Word>, language: &str) -> Vec<Word> {
+    let whole = join(words.iter().map(|w| w.text.as_str()));
+    let mut out = vec![];
+    let mut run: Vec<Word> = vec![];
+    for word in words {
+        if let Some(last) = run.last()
+            && (spaced(&last.text, &word.text) || word.start - last.end >= PAUSE_S)
+        {
+            phrases_of(std::mem::take(&mut run), &whole, language, &mut out);
+        }
+        run.push(word);
+    }
+    phrases_of(run, &whole, language, &mut out);
+    out
+}
+
+fn phrases_of(run: Vec<Word>, whole: &str, language: &str, out: &mut Vec<Word>) {
+    let text: String = run.iter().map(|w| w.text.as_str()).collect();
+    let mut edges = cuts(&text, whole, language);
+    if run.len() < 2 && edges.is_empty() {
+        out.extend(run);
+        return;
+    }
+    // Each character with when it is said and how sure the model was of its word.
+    let chars: Vec<(char, f32, f32, f64)> = run
+        .iter()
+        .flat_map(|word| {
+            let n = word.text.chars().count() as f32;
+            let at = move |i: usize| word.start + (word.end - word.start) * i as f32 / n;
+            let sure = word
+                .rest
+                .get("confidence")
+                .and_then(Value::as_f64)
+                .unwrap_or(1.0);
+            let letters = word.text.chars().enumerate();
+            letters.map(move |(i, c)| (c, at(i), at(i + 1), sure))
+        })
+        .collect();
+    edges.insert(0, 0);
+    edges.push(chars.len());
+    out.extend(edges.windows(2).filter(|e| e[0] < e[1]).map(|edge| {
+        let part = &chars[edge[0]..edge[1]];
+        let sure = part.iter().map(|c| c.3).sum::<f64>() / part.len() as f64;
+        Word {
+            text: part.iter().map(|c| c.0).collect(),
+            start: part[0].1,
+            end: part[part.len() - 1].2,
+            rest: Map::from_iter([("confidence".to_owned(), json!(sure))]),
+        }
+    }));
+}
+
+/// The transcript with the words of each segment regrouped (`regroup`), in its own language.
+pub fn rephrase(t: &Transcript) -> Transcript {
+    let segments = t.segments.iter().map(|segment| {
+        let mut segment = segment.clone();
+        let before = segment.words.len();
+        segment.words = regroup(std::mem::take(&mut segment.words), t.language());
+        if segment.words.len() != before {
+            segment.refresh();
+        }
+        segment
+    });
+    t.with_segments(segments.collect())
+}
+
 /// Text as words: at its spaces, and at its phrases where the script has none.
 pub fn split(text: &str, language: &str) -> Vec<String> {
     text.split_whitespace()
@@ -124,6 +198,35 @@ mod tests {
                 "{}",
                 case.language
             );
+        }
+    }
+
+    #[test]
+    fn words_become_the_phrases_the_shared_cases_say() {
+        #[derive(serde::Deserialize)]
+        struct Case {
+            name: String,
+            language: String,
+            words: Vec<Word>,
+            phrases: Vec<Word>,
+        }
+        let cases: Vec<Case> =
+            serde_json::from_str(include_str!("../../testdata/regroup.json")).unwrap();
+        for case in cases {
+            let made = regroup(case.words, &case.language);
+            let texts = |words: &[Word]| words.iter().map(|w| w.text.clone()).collect::<Vec<_>>();
+            assert_eq!(texts(&made), texts(&case.phrases), "{}", case.name);
+            for (got, want) in made.iter().zip(&case.phrases) {
+                assert!(
+                    (got.start - want.start).abs() < 1e-4,
+                    "{}: {got:?}",
+                    case.name
+                );
+                assert!((got.end - want.end).abs() < 1e-4, "{}: {got:?}", case.name);
+            }
+            // Phrases stay as they are.
+            let again = regroup(made.clone(), &case.language);
+            assert_eq!(texts(&again), texts(&made), "{}", case.name);
         }
     }
 }

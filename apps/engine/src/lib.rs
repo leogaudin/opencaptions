@@ -548,6 +548,19 @@ mod abi {
         }))
     }
 
+    /// The transcript (JSON) with its words in a script written without spaces regrouped into phrases,
+    /// left as JSON (`phrases::rephrase`). Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_rephrase(ptr: *mut u8, len: usize) -> u32 {
+        respond(
+            unsafe { read_transcript(ptr, len) }
+                .map(|t| opencaptions_transcript::phrases::rephrase(&t)),
+        )
+    }
+
     /// The link that shares a preset (JSON `{name, config}`), left as a JSON string
     /// (`preset_link::link`). Returns 0 on failure with the reason.
     ///
@@ -879,7 +892,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 42);
+        assert_eq!(exported.len(), 43);
         assert_eq!(exported, declared);
     }
 }

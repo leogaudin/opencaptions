@@ -7,8 +7,8 @@
 use serde::Deserialize;
 use serde_json::{Map, json};
 
-use crate::phrases::cuts;
-use crate::text::ends_sentence;
+use crate::phrases::regroup;
+use crate::text::{ends_sentence, spaced};
 use crate::{Segment, Word};
 
 /// A piece of text with when it was said, in seconds, and how sure the model was of it, 0 to 1.
@@ -22,13 +22,20 @@ pub struct Token {
 
 /// Pieces joined into words, each ending no later than the next begins. A leading space (or the
 /// SentencePiece mark ▁) starts a word, and so does a piece of nothing but that mark: the piece
-/// after it begins the word. A run in a script written without spaces is parted into its phrases
-/// (`phrases::cuts`). An empty piece and a special one (`<blank>`) are skipped. A word's
+/// after it begins the word. Those of a script written without spaces are its phrases
+/// (`phrases::regroup`). An empty piece and a special one (`<blank>`) are skipped. A word's
 /// confidence is the geometric mean of its pieces'.
 pub fn words(tokens: &[Token]) -> Vec<Word> {
+    struct Open {
+        text: String,
+        start: f32,
+        end: f32,
+        log_sum: f64,
+        pieces: u32,
+    }
+    let mut open: Vec<Open> = vec![];
     // Whether the next piece begins a word.
     let mut boundary = true;
-    let mut open: Vec<Vec<Piece>> = vec![];
     for token in tokens {
         let piece = token.text.replace('▁', " ");
         let text = piece.trim();
@@ -36,70 +43,44 @@ pub fn words(tokens: &[Token]) -> Vec<Word> {
             boundary |= piece.starts_with(' ');
             continue;
         }
-        let next = Piece {
-            text: text.to_owned(),
-            start: token.start,
-            end: token.end,
-            log: f64::from(token.confidence.max(1e-9)).ln(),
-        };
+        let log = f64::from(token.confidence.max(1e-9)).ln();
+        // A piece of a script without spaces is a word until `regroup` makes phrases of them, so that
+        // each phrase gets its own pieces' times.
+        let alone = |word: &Open| !spaced(&word.text, text);
         match open.last_mut() {
-            Some(word) if !boundary && !piece.starts_with(' ') => word.push(next),
+            Some(word) if !boundary && !piece.starts_with(' ') && !alone(word) => {
+                word.text.push_str(text);
+                word.end = token.end;
+                word.log_sum += log;
+                word.pieces += 1;
+            }
             _ => {
-                open.push(vec![next]);
+                open.push(Open {
+                    text: text.to_owned(),
+                    start: token.start,
+                    end: token.end,
+                    log_sum: log,
+                    pieces: 1,
+                });
                 boundary = false;
             }
         }
     }
-    let said: Vec<String> = open.iter().map(|word| text_of(word)).collect();
-    let whole = said.join(" ");
     let mut words: Vec<Word> = open
         .into_iter()
-        .zip(&said)
-        .flat_map(|(pieces, text)| parted(pieces, &cuts(text, &whole, "")))
-        .map(|pieces| {
-            let start = pieces[0].start.max(0.0);
-            let log = pieces.iter().map(|p| p.log).sum::<f64>() / pieces.len() as f64;
+        .map(|w| {
+            let start = w.start.max(0.0);
+            let confidence = (w.log_sum / f64::from(w.pieces)).exp().clamp(0.0, 1.0);
             Word {
-                text: text_of(&pieces),
+                text: w.text,
                 start,
-                end: pieces[pieces.len() - 1].end.max(start),
-                rest: Map::from_iter([("confidence".to_owned(), json!(log.exp().clamp(0.0, 1.0)))]),
+                end: w.end.max(start),
+                rest: Map::from_iter([("confidence".to_owned(), json!(confidence))]),
             }
         })
         .collect();
     separate(&mut words);
-    words
-}
-
-/// A piece on its way into a word.
-struct Piece {
-    text: String,
-    start: f32,
-    end: f32,
-    log: f64,
-}
-
-fn text_of(pieces: &[Piece]) -> String {
-    pieces.iter().map(|p| p.text.as_str()).collect()
-}
-
-/// A run of pieces parted at `cuts` (character positions), each at the first piece to begin there or
-/// after: a piece has one time, so it is never parted itself.
-fn parted(pieces: Vec<Piece>, cuts: &[usize]) -> Vec<Vec<Piece>> {
-    let mut words: Vec<Vec<Piece>> = vec![];
-    let (mut at, mut cuts) = (0, cuts.iter().peekable());
-    for piece in pieces {
-        let mut begins = words.is_empty();
-        while cuts.next_if(|&&cut| cut <= at).is_some() {
-            begins = true;
-        }
-        at += piece.text.chars().count();
-        match words.last_mut() {
-            Some(word) if !begins => word.push(piece),
-            _ => words.push(vec![piece]),
-        }
-    }
-    words
+    regroup(words, "")
 }
 
 /// The pause that ends a segment when the words have no sentence ends to end it at.

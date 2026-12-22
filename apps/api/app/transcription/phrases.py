@@ -10,6 +10,8 @@ from functools import cache
 
 import budoux
 
+from app.models.schemas import Word
+
 _THAI = re.compile("[\u0e00-\u0e7f]")
 _KANA = re.compile("[\u3041-\u30fa]")
 # Thai, Lao, Burmese, Khmer, Chinese and Japanese: the crate's `text::is_unspaced`.
@@ -53,11 +55,60 @@ def cuts(run: str, whole: str, language: str = "") -> list[int]:
     ]
 
 
+def spaced(before: str, after: str) -> bool:
+    """Whether a space is written between two words that follow one another (the crate's
+    `text::spaced`)."""
+    return not (_UNSPACED.match(before[-1:]) and _UNSPACED.match(after[:1]))
+
+
 def join(words: list[str]) -> str:
     """Words as they are written one after the other, with a space where the script has one (the
     crate's `text::join`)."""
     text = ""
     for word in words:
-        spaced = text and word and not (_UNSPACED.match(text[-1]) and _UNSPACED.match(word[0]))
-        text += f" {word}" if spaced else word
+        text += f" {word}" if text and spaced(text, word) else word
     return text.strip()
+
+
+# The pause that parts two words whatever their letters say (the crate's `tokens::PAUSE_S`).
+_PAUSE_S = 0.8
+
+
+def regroup(words: list[Word], language: str = "") -> list[Word]:
+    """Words of a script written without spaces made into its phrases, whatever a speech model made of
+    them: one word a character (Whisper), or a sentence in one. Words with no pause between them are
+    read as one run, in which a word's time is shared evenly by its characters. The transcript crate's
+    `phrases::regroup` is the same rule, held to apps/engine/testdata/regroup.json."""
+    whole = join([w.text for w in words])
+    runs: list[list[Word]] = []
+    for word in words:
+        last = runs[-1][-1] if runs else None
+        if last is None or spaced(last.text, word.text) or word.start - last.end >= _PAUSE_S:
+            runs.append([])
+        runs[-1].append(word)
+    return [phrase for run in runs for phrase in _phrases_of(run, whole, language)]
+
+
+def _phrases_of(run: list[Word], whole: str, language: str) -> list[Word]:
+    text = "".join(w.text for w in run)
+    edges = cuts(text, whole, language)
+    if len(run) < 2 and not edges:
+        return run
+    # Each character with when it is said and how sure the model was of its word.
+    chars: list[tuple[float, float, float]] = []
+    for word in run:
+        step = (word.end - word.start) / len(word.text)
+        chars += [
+            (word.start + i * step, word.start + (i + 1) * step, word.confidence)
+            for i in range(len(word.text))
+        ]
+    spans = zip([0, *edges], [*edges, len(chars)], strict=True)
+    return [
+        Word(
+            text=text[a:b],
+            start=chars[a][0],
+            end=chars[b - 1][1],
+            confidence=min(1.0, sum(c[2] for c in chars[a:b]) / (b - a)),
+        )
+        for a, b in spans
+    ]

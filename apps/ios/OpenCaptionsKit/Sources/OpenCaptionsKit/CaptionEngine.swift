@@ -389,6 +389,13 @@ public actor CaptionEngine {
         return try decoded(oc_reword(ptr, len, lp, ll), as: Transcript.self)
     }
 
+    /// `t` with its words in Japanese, Chinese or Thai regrouped into phrases, whatever the speech model made
+    /// of them (a word a character, or a sentence in one). Other languages' words are kept.
+    public func rephrase(_ t: Transcript) throws -> Transcript {
+        let (ptr, len) = try put(json: t)
+        return try decoded(oc_rephrase(ptr, len), as: Transcript.self)
+    }
+
     /// The link that gives a preset to someone else: its name and the whole style, stored nowhere.
     public func link(for preset: SharedPreset) throws -> URL {
         let (ptr, len) = try put(json: preset)

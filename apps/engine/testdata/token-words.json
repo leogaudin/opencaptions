@@ -470,7 +470,7 @@
       ]
     },
     {
-      "name": "a piece is never parted: a phrase that ends inside one waits for the next (Japanese)",
+      "name": "a phrase may begin inside a piece, whose time its characters share (Japanese)",
       "tokens": [
         {
           "text": "おそらく現地",
@@ -493,14 +493,14 @@
       ],
       "words": [
         {
-          "text": "おそらく現地",
+          "text": "おそらく",
           "start": 0.0,
-          "end": 0.6,
+          "end": 0.4,
           "confidence": 1.0
         },
         {
-          "text": "企業の",
-          "start": 0.6,
+          "text": "現地企業の",
+          "start": 0.4,
           "end": 0.9,
           "confidence": 1.0
         },

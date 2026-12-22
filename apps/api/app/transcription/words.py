@@ -72,11 +72,22 @@ def _segment_of(
     )
 
 
-def clean_transcript(transcript: Transcript) -> Transcript:
-    """The transcript with every segment ended at a pause.
+def _rephrased(segment: TranscriptSegment, language: str) -> TranscriptSegment:
+    made = phrases.regroup(segment.words, language)
+    if [w.text for w in made] == [w.text for w in segment.words]:
+        return segment
+    return _segment_of(segment, made, segment.id)
 
-    A segment with no pause inside it is passed through as it came.
+
+def clean_transcript(transcript: Transcript) -> Transcript:
+    """The transcript with the words of a script written without spaces made into its phrases
+    (`phrases.regroup`), and every segment ended at a pause.
+
+    A segment with nothing to change is passed through as it came.
     """
+    transcript = transcript.model_copy(
+        update={"segments": [_rephrased(s, transcript.language) for s in transcript.segments]}
+    )
     breaks = set(pauses([word for segment in transcript.segments for word in segment.words]))
     segments: list[TranscriptSegment] = []
     first = 0

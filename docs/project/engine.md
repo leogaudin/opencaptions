@@ -93,10 +93,11 @@ The drawing is `src/scene/`:
   the segment by their length as a subtitle file's cue is. Words are joined, on the picture and in text, as their
   script writes them (`text::spaced`): Chinese, Japanese, Thai, Lao, Burmese and Khmer have no space between two words,
   except in a look that puts each word in a box of its own.
-- **Phrases.** Those scripts have no words to light up one by one, so a run of Japanese, Chinese or Thai is cut into its
-  phrases (`phrases::cuts`, BudouX's models) wherever text becomes words: a speech model's pieces, a subtitle file and a
-  translation. Without it a whole sentence was one word, wider than the picture. The server cuts with the same version of
-  the BudouX package, held to `testdata/phrases.json`.
+- **Phrases.** Those scripts have no words to light up one by one, and speech models disagree on what one is: Whisper
+  gives a word a character, others a sentence in one, wider than the picture. `phrases::regroup` makes both into phrases
+  (BudouX's models, `phrases::cuts`), each timed by its characters. It runs on every transcription (in `tokens::words`, and
+  `oc_rephrase` for the app's other models), and a subtitle file and a translation are cut the same way. The server's
+  `phrases.py` mirrors it with the same version of the BudouX package, held to `testdata/phrases.json` and `regroup.json`.
 
 ## Styles
 

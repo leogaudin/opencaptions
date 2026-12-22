@@ -82,3 +82,14 @@ def test_a_pause_is_judged_against_the_speakers_own_tempo() -> None:
     # The same 0.8 s of quiet: a pause between fast words, not between slow ones.
     assert len(clean_transcript(talk(0.2, 0.8)).segments) == 2
     assert len(clean_transcript(talk(0.6, 0.8)).segments) == 1
+
+
+def test_a_word_a_character_becomes_phrases_and_the_text_has_no_spaces() -> None:
+    letters = "音がなくても、これは読めます。"
+    words = [
+        Word(text=c, start=i / 10, end=(i + 1) / 10, confidence=1.0) for i, c in enumerate(letters)
+    ]
+    transcript = Transcript(language="ja", duration=2.0, segments=[segment_of(words)])
+    (segment,) = clean_transcript(transcript).segments
+    assert [w.text for w in segment.words] == ["音が", "なくても、", "これは", "読めます。"]
+    assert segment.text == letters

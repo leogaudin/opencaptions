@@ -365,6 +365,7 @@ public final class EditorModel {
     ) async throws -> Transcript {
         var transcript = try await transcriber.transcribe(source: source, language: language, model: model, progress: progress)
         try Task.checkCancellation()
+        transcript = try await engine.rephrase(transcript)
         if transcript.loudness == nil {
             transcript.loudness = await loudness(of: source, for: transcript, engine: engine)
         }

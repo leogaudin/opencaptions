@@ -40,6 +40,7 @@ def test_tokens_make_the_words_the_shared_cases_say(case: dict[str, Any]) -> Non
     )
     words = [Word(text=text, start=s, end=e, confidence=c) for text, s, e, c in made]
     _separate(words)
+    words = phrases.regroup(words)
     want = case["words"]
     assert [w.text for w in words] == [w["text"] for w in want]
     for got, expected in zip(words, want, strict=True):
@@ -81,3 +82,19 @@ def test_text_is_cut_into_the_phrases_the_shared_cases_say(case: dict[str, Any])
     assert words == case["words"]
     if text != "今日は iPhone で撮影します。":  # a space the writer chose is not kept
         assert phrases.join(words) == text
+
+
+_REGROUP = json.loads(
+    (Path(__file__).resolve().parents[2] / "engine" / "testdata" / "regroup.json").read_text()
+)
+
+
+@pytest.mark.parametrize("case", _REGROUP, ids=lambda c: c["name"])
+def test_words_become_the_phrases_the_shared_cases_say(case: dict[str, Any]) -> None:
+    made = phrases.regroup([Word(**w) for w in case["words"]], case["language"])
+    assert [w.text for w in made] == [w["text"] for w in case["phrases"]]
+    for got, want in zip(made, case["phrases"], strict=True):
+        assert got.start == pytest.approx(want["start"], abs=1e-4)
+        assert got.end == pytest.approx(want["end"], abs=1e-4)
+    again = phrases.regroup(made, case["language"])
+    assert [w.text for w in again] == [w.text for w in made], "phrases stay as they are"

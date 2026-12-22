@@ -104,6 +104,9 @@ uint32_t oc_import_subtitles(uint8_t *json_ptr, size_t json_len, uint8_t *file_p
 /* The transcript with each segment said another way (a translation): lines is a JSON array with the text of
  * each segment, in the transcript's language, its words timed across the segment by their length. Leaves the transcript. */
 uint32_t oc_reword(uint8_t *json_ptr, size_t json_len, uint8_t *lines_ptr, size_t lines_len);
+/* The transcript with its words in Japanese, Chinese or Thai regrouped into phrases, whatever the speech
+ * model made of them; other languages' words are kept. Leaves the transcript. */
+uint32_t oc_rephrase(uint8_t *json_ptr, size_t json_len);
 /* A preset as a link: the link that shares one ({name, config}, config a style), left as a JSON string;
  * and the preset a link holds, every value checked against the style's limits, left as {name, config}. */
 uint32_t oc_preset_link(uint8_t *json_ptr, size_t json_len);
