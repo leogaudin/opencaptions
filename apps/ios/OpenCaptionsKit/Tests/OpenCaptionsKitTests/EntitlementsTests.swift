@@ -9,6 +9,10 @@ import Testing
             videoHeight: height, videoFps: fps, videoDuration: 10, hdrTransfer: hdr)
     }
 
+    @Test func severalVideosInOneGoArePro() {
+        #expect(Entitlements.free.locksBatch && !Entitlements.pro.locksBatch)
+    }
+
     @Test func aFreeSaveIsBroughtWithin1080pAnd30fpsWithoutHDRAndIsMarked() throws {
         let big = try project(width: 2160, height: 3840, fps: 60, hdr: .hlg)
         let asked = ExportOptions(codec: .hevc, resolution: .original, keepHDR: true, frameRate: .fps60)

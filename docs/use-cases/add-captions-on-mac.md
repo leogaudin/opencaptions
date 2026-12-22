@@ -29,7 +29,7 @@ your work is saved by itself as you go.
 
 ## Several videos in one go
 
-From version 1.10: choose several videos in the import panel (⌘-click, or ⇧-click for a run of them), or drop them on
+From version 1.10, with Pro: choose several videos in the import panel (⌘-click, or ⇧-click for a run of them), or drop them on
 the window together. Pick the language and the look once, then a folder, and the Mac transcribes and saves them one after
 the other. One that fails says why and does not stop the rest. Each is kept as a project too, so you can fix a word and
 save that video again.
@@ -37,8 +37,8 @@ save that video again.
 ## What is free
 
 The free app has everything needed to caption a video and save it up to 1080p at 30 frames per second, with a small mark
-in the corner. **Pro** is one purchase, with no subscription: it removes the mark and adds 4K, 60 fps, HDR and every
-caption style, and one purchase covers the Mac, the iPhone and the iPad. All the code is open source, and a build you
+in the corner. **Pro** is one purchase, with no subscription: it removes the mark and adds 4K, 60 fps, HDR, every
+caption style and, from version 1.10, several videos in one go, and one purchase covers the Mac, the iPhone and the iPad. All the code is open source, and a build you
 make yourself has everything unlocked.
 
 ## Which speech model

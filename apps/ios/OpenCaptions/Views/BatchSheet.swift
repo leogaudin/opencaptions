@@ -17,6 +17,7 @@
         @State private var models: [TranscriptionChoice.Model] = []
         @State private var look = ""
         @State private var choosingFolder = false
+        @State private var showPro = false
         @State private var downloading: Double?
         @State private var failure: String?
 
@@ -35,7 +36,10 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Caption \(batch.items.count) videos").scaledFont(22, weight: .heavy)
+                HStack(spacing: 8) {
+                    Text("Caption \(batch.items.count) videos").scaledFont(22, weight: .heavy)
+                    if app.entitlements.locksBatch { ProBadge() }
+                }
                 Text("They are transcribed and saved one after the other, on this Mac. Each is kept as a project too, so you can fix a word and save it again.")
                     .scaledFont(13, weight: .medium).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -77,6 +81,7 @@
             .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
                 if case .success(let url) = result { Task { await start(in: url) } }
             }
+            .sheet(isPresented: $showPro) { ProSheet() }
             .onAppear { if look.isEmpty { look = app.presets.first?.id ?? "" } }
             .onChange(of: batch.isRunning) { _, running in KeepAwake.set(running) }
             .onDisappear {
@@ -107,7 +112,9 @@
                     Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
                 } else {
                     Button("Cancel") { dismiss() }.buttonStyle(SecondaryButtonStyle())
-                    Button("Choose a folder and start") { choosingFolder = true }
+                    Button("Choose a folder and start") {
+                        if app.entitlements.locksBatch { showPro = true } else { choosingFolder = true }
+                    }
                         .buttonStyle(PrimaryButtonStyle()).disabled(choice == nil)
                 }
             }

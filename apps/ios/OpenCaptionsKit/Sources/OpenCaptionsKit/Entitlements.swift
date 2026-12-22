@@ -54,6 +54,9 @@ public struct Entitlements: Equatable, Sendable {
         !isPro && (frameRate.value ?? project.videoFps ?? 30) > Self.freeFrameRate + 0.5
     }
 
+    /// Whether captioning several videos in one go is Pro.
+    public var locksBatch: Bool { !isPro }
+
     /// Whether keeping an HDR video HDR is Pro (a standard video is not).
     public func locksHDR(for project: Project) -> Bool { !isPro && project.hdrTransfer != nil }
 

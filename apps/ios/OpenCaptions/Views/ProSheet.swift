@@ -20,6 +20,7 @@ struct ProSheet: View {
                 benefit("speedometer", "60 frames per second")
                 benefit("sun.max.fill", "HDR videos stay HDR")
                 benefit("textformat", "Every caption style")
+                benefit("square.stack.3d.up.fill", "Several videos in one go, on the Mac")
                 benefit("drop.degreesign.slash", "No watermark on your videos")
             }
             .card()
