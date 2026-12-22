@@ -18,6 +18,14 @@ struct SharedPresetTests {
         #expect(try await CaptionEngine.shared.preset(from: opened) == made)
     }
 
+    @Test func everyBuiltInPresetCanBeShared() async throws {
+        for preset in try Presets.load(from: Repo.presets) {
+            let made = SharedPreset(name: preset.name, config: preset.config)
+            let link = try await CaptionEngine.shared.link(for: made)
+            #expect(try await CaptionEngine.shared.preset(from: link) == made, "\(preset.name)")
+        }
+    }
+
     @Test func aLinkThatHoldsNoPresetIsRefused() async throws {
         let broken = try #require(URL(string: "opencaptions://preset#bm90IGEgcHJlc2V0"))
         await #expect(throws: (any Error).self) { try await CaptionEngine.shared.preset(from: broken) }

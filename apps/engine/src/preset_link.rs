@@ -319,14 +319,4 @@ mod tests {
         }
         assert!(link(&preset("a", json!({"animation": "not a look"}))).is_err());
     }
-
-    #[test]
-    fn every_built_in_preset_can_be_shared() {
-        let presets: Vec<SharedPreset> =
-            serde_json::from_str(include_str!("../../web/src/lib/presets.json")).unwrap();
-        for p in presets {
-            let opened = open(&link(&p).unwrap()).unwrap();
-            assert_same(&opened, &p);
-        }
-    }
 }
