@@ -1,6 +1,20 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.9.1 (2026-12-22)
+
+### Features
+- Share a preset as a link, which shows it moving on the site and adds it to your own in the app (from 1.10)
+- A safe zone checker, to see what Reels, TikTok and Shorts cover on any vertical video
+- Translate captions, on the device, into a copy of the project (in the app, from 1.10)
+
+### Fixes
+- Save as a preset reads on a light background, and goes under its title where the language is long
+- Chinese, Japanese and Korean captions are drawn with their fonts, and a save no longer hangs with FFmpeg 9
+- No space between words in Chinese, Japanese, Thai, Lao, Burmese and Khmer, as those scripts are written
+
+### Tests
+- Every built-in preset survives being shared, held where both the engine and the presets are
 ## 1.9.0 (2026-12-22)
 
 ### Documentation
