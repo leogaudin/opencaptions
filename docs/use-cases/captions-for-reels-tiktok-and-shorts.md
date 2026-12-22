@@ -25,7 +25,8 @@ The platforms draw their own buttons and text over the picture, mostly near the 
 vertical video starts with its captions above that area, and the phone button next to the timeline's controls (in the
 app, **Show where Reels, TikTok and Shorts put their buttons** in the **⋯** menu) shades where they go, so you can keep
 clear of them ([more](../guides/editing.md#keep-clear-of-the-apps-buttons)). Drag the caption where you want it: it snaps to the centre lines and the
-margins. Look at the saved video in the platform's own app before you post.
+margins. The [safe zone checker](https://opencaptions.app/safe-zones/) shows the same areas
+over any video, in your browser. Look at the saved video in the platform's own app before you post.
 
 ## Fix the words
 

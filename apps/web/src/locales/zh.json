@@ -460,5 +460,6 @@
   "Open it in the app to keep it, then use it on any video.": "在 App 中打开即可保存，并用于任何视频。",
   "This link holds no preset, or part of it is missing. Ask for it again.": "此链接不含预设，或缺少一部分。请对方重新发送。",
   "This is how your next video could look": "你的下一个视频可以是这样",
-  "Its font, {font}, shows in the app.": "其字体 {font} 会在 App 中显示。"
+  "Its font, {font}, shows in the app.": "其字体 {font} 会在 App 中显示。",
+  "Safe zone checker": "安全区检查"
 }

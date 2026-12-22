@@ -460,5 +460,6 @@
   "Open it in the app to keep it, then use it on any video.": "เปิดในแอปเพื่อเก็บไว้ แล้วใช้กับวิดีโอใดก็ได้",
   "This link holds no preset, or part of it is missing. Ask for it again.": "ลิงก์นี้ไม่มีพรีเซ็ต หรือบางส่วนหายไป โปรดขอใหม่อีกครั้ง",
   "This is how your next video could look": "วิดีโอถัดไปของคุณอาจเป็นแบบนี้",
-  "Its font, {font}, shows in the app.": "ฟอนต์ {font} จะแสดงในแอป"
+  "Its font, {font}, shows in the app.": "ฟอนต์ {font} จะแสดงในแอป",
+  "Safe zone checker": "ตรวจพื้นที่ปลอดภัย"
 }

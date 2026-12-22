@@ -460,5 +460,6 @@
   "Open it in the app to keep it, then use it on any video.": "アプリで開いて保存すれば、どの動画にも使えます。",
   "This link holds no preset, or part of it is missing. Ask for it again.": "このリンクにはプリセットがないか、一部が欠けています。もう一度送ってもらってください。",
   "This is how your next video could look": "次の動画はこんなふうになります",
-  "Its font, {font}, shows in the app.": "フォント（{font}）はアプリで表示されます。"
+  "Its font, {font}, shows in the app.": "フォント（{font}）はアプリで表示されます。",
+  "Safe zone checker": "セーフゾーンチェッカー"
 }

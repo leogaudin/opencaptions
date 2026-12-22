@@ -3,7 +3,7 @@
 // TrueType at the weight nearest 800 (what the server and the iOS app ask for), into
 // demo-public/demo/fonts/<slug>.ttf. They are committed: the demo build reads files, not Google.
 // Run again, and commit, when a preset changes its font.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 

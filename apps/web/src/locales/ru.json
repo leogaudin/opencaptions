@@ -460,5 +460,6 @@
   "Open it in the app to keep it, then use it on any video.": "Откройте его в приложении, чтобы сохранить, и используйте в любом видео.",
   "This link holds no preset, or part of it is missing. Ask for it again.": "В этой ссылке нет шаблона, или она неполная. Попросите её ещё раз.",
   "This is how your next video could look": "Так может выглядеть ваше следующее видео",
-  "Its font, {font}, shows in the app.": "Его шрифт, {font}, виден в приложении."
+  "Its font, {font}, shows in the app.": "Его шрифт, {font}, виден в приложении.",
+  "Safe zone checker": "Проверка безопасной зоны"
 }

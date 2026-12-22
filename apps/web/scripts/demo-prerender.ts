@@ -85,9 +85,15 @@ export function fillPage(html: string, page: DemoHtml, code = "en", withBody = t
  * The built English page (its scripts and styles are the same in every language) as the page of
  * another language: its head tags, its body and its `lang`.
  */
-export function localizePage(built: string, english: DemoHtml, page: DemoHtml, code: string): string {
+export function localizePage(
+  built: string,
+  english: DemoHtml,
+  page: DemoHtml,
+  code: string,
+): string {
   for (const part of [english.head, english.body, '<html lang="en">']) {
-    if (!built.includes(part)) throw new Error("the built demo page is not the one that was prerendered");
+    if (!built.includes(part))
+      throw new Error("the built demo page is not the one that was prerendered");
   }
   return built
     .replace('<html lang="en">', () => htmlTag(code, page))

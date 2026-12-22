@@ -22,6 +22,7 @@
     "vite.config.ts",
     "vite.demo.config.ts",
     "scripts/demo-prerender.ts",
+    "scripts/safe-zone-sizes.ts",
     "playwright.config.ts",
     "tests/**/*.ts",
     "demo-worker.ts",

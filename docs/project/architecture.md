@@ -658,6 +658,9 @@ the same engine (WebAssembly) as in the editor and the download; nothing is draw
   rebuilt by `scripts/make-og-image.swift`). `tests/unit/demo-seo.test.ts` checks all of it. When the
   App Store link exists, set `APP_STORE_URL` in `links.ts` (the page and the structured data follow)
   and update `llms.txt`.
+- The safe zone checker (`safe-zones.html`, `src/demo/safe-zones.ts`) lays the editor's own zones
+  (`safeZones.json`) over a visitor's video, which stays in the browser. The sizes in its text are filled in
+  from the same file at build (`scripts/safe-zone-sizes.ts`).
 - The fonts in `demo-public/demo/fonts` are the families the presets use (OFL), fetched once by
   `apps/web/scripts/fetch-demo-fonts.mjs`; a family missing there is drawn in the default face.
 - It offers presets only: no upload, no export, no Pro or account feature exists in it to abuse.

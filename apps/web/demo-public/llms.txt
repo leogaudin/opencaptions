@@ -19,6 +19,7 @@ Key facts:
 - [Green screen captions](https://docs.opencaptions.app/use-cases/green-screen-captions/): the captions alone for Premiere Pro, Final Cut or DaVinci Resolve
 - [Self-hosted Whisper captions with Docker](https://docs.opencaptions.app/use-cases/self-hosted-whisper-captions/): one compose file, no GPU needed
 - [Captions on an iPhone](https://docs.opencaptions.app/use-cases/add-captions-on-iphone/) and [on a Mac](https://docs.opencaptions.app/use-cases/add-captions-on-mac/): on the device, with no upload
+- [Safe zone checker](https://opencaptions.app/safe-zones/): see what Reels, TikTok and Shorts cover on your own vertical video, in the browser with no upload, with the sizes in pixels and a transparent guide to download.
 - [Alternatives to Submagic, Captions, Zeemo and CapCut](https://opencaptions.app/alternatives/): what each one's pricing page says (24 November 2026), and where each is ahead
 - [Documentation site](https://docs.opencaptions.app/llms.txt): the guides, self-hosting, the HTTP API and the reference, every page as Markdown (all of them in one file: https://docs.opencaptions.app/llms-full.txt)
 - [README](https://raw.githubusercontent.com/leogaudin/opencaptions/main/README.md): features and quick start

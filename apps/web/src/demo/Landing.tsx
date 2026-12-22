@@ -339,6 +339,9 @@ function Footer({ credits }: { credits?: ReactNode }) {
         <a href="/alternatives/" className={linkClass}>
           {t("Alternatives")}
         </a>
+        <a href="/safe-zones/" className={linkClass}>
+          {t("Safe zone checker")}
+        </a>
         <a href="/blog/" className={linkClass}>
           {t("Blog")}
         </a>
