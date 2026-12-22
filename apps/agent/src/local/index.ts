@@ -24,7 +24,7 @@ import {
   viewTranscript,
 } from "../captions.ts";
 import { OpenCaptionsError, type StyleConfig, type Transcript } from "../client.ts";
-import { Scene, subtitles } from "../engine.ts";
+import { fallbackFonts, Scene, subtitles } from "../engine.ts";
 import formats from "../generated/render_formats.json" with { type: "json" };
 import { LOOKS, savedFor } from "../looks.ts";
 import { factsFor } from "../models.ts";
@@ -124,6 +124,15 @@ async function saveVideo(
   const { width, height, fps } = geometry(info, options);
   const style = project.style_config ?? (LOOKS[0]?.config as StyleConfig);
   if (style.font) await ensureFont(style.font);
+  // One family at a time: a Chinese, Japanese or Korean one is several megabytes.
+  const fallbacks = await fallbackFonts(project.transcript);
+  for (const family of fallbacks) {
+    if (!(await ensureFont(family))) {
+      throw new OpenCaptionsError(
+        `These captions need the font ${family}, which could not be downloaded from Google Fonts. Check the connection and try again.`,
+      );
+    }
+  }
   const output =
     options.output ??
     `${defaultOutput(project.source, backgroundOf(options) !== "video")}${fmt.extension}`;
@@ -134,6 +143,7 @@ async function saveVideo(
     width,
     height,
     caption_offset_ms: project.caption_offset_ms,
+    fallback_fonts: fallbacks,
   });
   try {
     const plan = scene.plan({

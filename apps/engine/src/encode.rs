@@ -101,7 +101,18 @@ pub fn audio_args(codec: &str) -> &'static [&'static str] {
     match codec {
         "vp9" => &["-c:a", "libopus", "-b:a", "160k"],
         "prores" => &["-c:a", "pcm_s16le"],
-        _ => &["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"],
+        // The coder is named because FFmpeg 9's default (nmr) never ends on some sounds: a mono voice at
+        // 48 kHz with clean silences, at this rate. This one was every earlier version's default.
+        _ => &[
+            "-c:a",
+            "aac",
+            "-aac_coder",
+            "twoloop",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+        ],
     }
 }
 
@@ -420,7 +431,7 @@ mod tests {
         assert!(args.contains(&format!("overlay=x={bx}:y={by}:")));
         assert!(args.contains("-map 0:a? -t 2.000 -colorspace bt709"));
         assert!(args.ends_with(
-            "-c:v libx264 -preset medium -crf 15 -c:a aac -b:a 192k -movflags +faststart out.mp4"
+            "-c:v libx264 -preset medium -crf 15 -c:a aac -aac_coder twoloop -b:a 192k -movflags +faststart out.mp4"
         ));
     }
 

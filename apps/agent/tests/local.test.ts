@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { SaveOptions } from "../src/captions.ts";
-import { Scene, type Word } from "../src/engine.ts";
+import { fallbackFonts, Scene, type Word } from "../src/engine.ts";
 import { geometry, localCaptioner } from "../src/local/index.ts";
 import { probe } from "../src/local/media.ts";
 import { deletePreset, savedPresets, savePreset } from "../src/local/presets.ts";
@@ -211,6 +211,26 @@ test("a video is captioned on this computer, fixed and saved again, beside the s
   assert.match(await readFile(srt, "utf8"), /threefour/);
 });
 
+test("words the bundled faces lack are drawn with the families every side fetches", async () => {
+  const shared = new URL("../../engine/testdata/script_fonts.json", import.meta.url);
+  const cases = JSON.parse(await readFile(shared, "utf8")) as {
+    words: string[];
+    language: string;
+    families: string[];
+  }[];
+  for (const c of cases) {
+    const words = c.words.map((text, i) => ({ text, start: i, end: i + 1, confidence: 1 }));
+    const transcript = {
+      schema_version: 1,
+      language: c.language,
+      language_detection: "manual" as const,
+      duration: words.length,
+      segments: [{ id: "s", start: 0, end: words.length, text: c.words.join(" "), words }],
+    };
+    assert.deepEqual(await fallbackFonts(transcript), c.families, c.words.join(" "));
+  }
+});
+
 test("a look that blends is laid over the video as the shared cases say, through FFmpeg", async () => {
   const shared = new URL("../../engine/testdata/blends.json", import.meta.url);
   const { cases } = JSON.parse(await readFile(shared, "utf8")) as {
@@ -245,6 +265,7 @@ test("a look that blends is laid over the video as the shared cases say, through
       width: 64,
       height: 64,
       caption_offset_ms: 0,
+      fallback_fonts: [],
     });
     // The plan the server runs, over a picture of one colour, with every pixel of its band the case's
     // caption pixel: what is tested is how the captions are laid, not how they are drawn.

@@ -39,6 +39,7 @@ interface Exports {
   oc_loudness_finish(meter: number, ptr: number, len: number): number;
   oc_add_font(ptr: number, len: number): number;
   oc_has_font(namePtr: number, nameLen: number): number;
+  oc_fallback_fonts(ptr: number, len: number): number;
   oc_add_requested_font(namePtr: number, nameLen: number, ptr: number, len: number): number;
   oc_scene_new(ptr: number, len: number): number;
   oc_scene_free(scene: number): void;
@@ -244,6 +245,12 @@ export async function addFont(family: string, bytes: Uint8Array): Promise<boolea
   return x.oc_add_requested_font(...text(x, family), ...copyIn(x, bytes)) === 1;
 }
 
+/** The families the words need beyond the bundled faces (Noto Sans JP for a Japanese caption). */
+export async function fallbackFonts(t: Transcript): Promise<string[]> {
+  const x = await exports();
+  return result(x, x.oc_fallback_fonts(...json(x, t)));
+}
+
 /** What `encode::plan` answers: FFmpeg's arguments, and the band of each frame to pipe in. */
 export interface EncodePlan {
   args: string[];
@@ -285,6 +292,8 @@ export class Scene {
     width: number;
     height: number;
     caption_offset_ms: number;
+    /** Families registered with `addFont` that draw what the style's font cannot (`fallbackFonts`). */
+    fallback_fonts: string[];
   }): Promise<Scene> {
     const x = await exports();
     await bundledFonts(x);
