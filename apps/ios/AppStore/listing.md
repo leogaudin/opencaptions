@@ -2,7 +2,7 @@
 
 The text for App Store Connect, per language: what to paste into each field, within Apple's limits (name and subtitle 30 characters, promotional text 170, keywords 100, description 4000). Keep it true to the app: the free tier and what Pro adds are in `OpenCaptionsKit/.../Entitlements.swift`.
 
-`python3 scripts/asc.py check-listing` holds this file to those limits, and `push-listing <version>` sends it to a draft of that version in App Store Connect. What differs on the Mac is in `listing-mac.json`, sent with `push-listing <version> mac`.
+`python3 scripts/asc.py check-listing` holds this file to those limits, and `push-listing <version>` sends it to a draft of that version in App Store Connect. What differs on the Mac is in `listing-mac.json` and the fields that begin with Mac, sent with `push-listing <version> mac`.
 
 The privacy policy is `PRIVACY.md` in the repository root, at <https://github.com/leogaudin/opencaptions/blob/main/PRIVACY.md>.
 
@@ -18,7 +18,9 @@ The privacy policy is `PRIVACY.md` in the repository root, at <https://github.co
 
 **Mac keywords:** transcribe,speech to text,whisper,srt,youtube,generator,burn in,open,word by word,animated,video
 
-**What's new:** Save your own presets: keep a style you made and use it on your next videos in one tap.
+**What's new:** Translate your captions into another language, on your device. Emphasize key words: the app enlarges the word that carries each sentence. Share a preset as a link. Japanese, Chinese and Thai captions break where they should.
+
+**Mac what's new:** Caption several videos in one go, with Pro. Translate your captions into another language, on your device. Emphasize key words: the app enlarges the word that carries each sentence. Share a preset as a link. Japanese, Chinese and Thai captions break where they should.
 
 **Description:**
 
@@ -26,6 +28,7 @@ Add animated captions to any video in a minute, and keep it private: OpenCaption
 
 WHAT YOU GET
 • Automatic captions in about 100 languages, made on your phone with Whisper
+• Translate your captions into another language, on your device
 • Word-by-word highlighting, with styles from clean and quiet to loud and bold
 • Your fonts: pick from the Google Fonts library
 • A timeline to fix a word, move a caption or retime it
@@ -54,7 +57,9 @@ OpenCaptions is open source (AGPL-3.0). Read the code, build it yourself, or hos
 
 **Mac keywords:** légendes,transcription,parole en texte,whisper,vidéo,animés,youtube,srt,générateur,incruster
 
-**What's new:** Enregistrez vos préréglages : gardez un style que vous avez créé et appliquez-le à vos prochaines vidéos d'un toucher.
+**What's new:** Traduisez vos sous-titres dans une autre langue, sur votre appareil. Mettez en avant les mots clés : l'app agrandit le mot qui porte chaque phrase. Partagez un préréglage par un lien. Les sous-titres en japonais, chinois et thaï se coupent au bon endroit.
+
+**Mac what's new:** Sous-titrez plusieurs vidéos d'un coup, avec Pro. Traduisez vos sous-titres dans une autre langue, sur votre appareil. Mettez en avant les mots clés : l'app agrandit le mot qui porte chaque phrase. Partagez un préréglage par un lien. Les sous-titres en japonais, chinois et thaï se coupent au bon endroit.
 
 **Description:**
 
@@ -62,6 +67,7 @@ Ajoutez des sous-titres animés à n'importe quelle vidéo en une minute, en tou
 
 CE QUE VOUS OBTENEZ
 • Des sous-titres automatiques dans une centaine de langues, créés sur votre téléphone avec Whisper
+• La traduction de vos sous-titres dans une autre langue, sur votre appareil
 • Mot par mot en surbrillance, avec des styles du plus discret au plus percutant
 • Vos polices : choisissez dans la bibliothèque Google Fonts
 • Une frise chronologique pour corriger un mot, déplacer un sous-titre ou le recaler
@@ -88,7 +94,9 @@ OpenCaptions est open source (AGPL-3.0). Lisez le code, compilez-le vous-même o
 
 **Keywords:** transcribir,reels,tiktok,shorts,voz a texto,sin conexión,whisper,vídeo,animados,karaoke,srt,captions
 
-**What's new:** Guarda tus preajustes: conserva un estilo que hayas creado y úsalo en tus próximos vídeos con un toque.
+**What's new:** Traduce tus subtítulos a otro idioma, en tu dispositivo. Destaca las palabras clave: la app agranda la palabra que lleva el peso de cada frase. Comparte un preajuste con un enlace. Los subtítulos en japonés, chino y tailandés se cortan donde deben.
+
+**Mac what's new:** Subtitula varios vídeos de una vez, con Pro. Traduce tus subtítulos a otro idioma, en tu dispositivo. Destaca las palabras clave: la app agranda la palabra que lleva el peso de cada frase. Comparte un preajuste con un enlace. Los subtítulos en japonés, chino y tailandés se cortan donde deben.
 
 **Description:**
 
@@ -96,6 +104,7 @@ Añade subtítulos animados a cualquier vídeo en un minuto y con total privacid
 
 QUÉ INCLUYE
 • Subtítulos automáticos en unos 100 idiomas, creados en tu teléfono con Whisper
+• Traducción de los subtítulos a otro idioma, en tu dispositivo
 • Palabra a palabra resaltada, con estilos desde los discretos hasta los llamativos
 • Tus tipografías: elige de la biblioteca de Google Fonts
 • Una línea de tiempo para corregir una palabra, mover un subtítulo o ajustar su tiempo
@@ -124,7 +133,9 @@ OpenCaptions es de código abierto (AGPL-3.0). Lee el código, compílalo tú mi
 
 **Mac keywords:** Transkription,Sprache zu Text,Whisper,Video,animiert,SRT,Captions,YouTube,Generator,einbrennen
 
-**What's new:** Speichere eigene Vorlagen: Behalte einen Stil, den du erstellt hast, und nutze ihn mit einem Tippen für deine nächsten Videos.
+**What's new:** Übersetze deine Untertitel in eine andere Sprache, auf deinem Gerät. Hebe Schlüsselwörter hervor: Die App vergrößert das Wort, das jeden Satz trägt. Teile eine Vorlage als Link. Japanische, chinesische und thailändische Untertitel werden an der richtigen Stelle umbrochen.
+
+**Mac what's new:** Untertitle mehrere Videos auf einmal, mit Pro. Übersetze deine Untertitel in eine andere Sprache, auf deinem Gerät. Hebe Schlüsselwörter hervor: Die App vergrößert das Wort, das jeden Satz trägt. Teile eine Vorlage als Link. Japanische, chinesische und thailändische Untertitel werden an der richtigen Stelle umbrochen.
 
 **Description:**
 
@@ -132,6 +143,7 @@ Füge jedem Video in einer Minute animierte Untertitel hinzu, und das privat: Op
 
 DAS BEKOMMST DU
 • Automatische Untertitel in rund 100 Sprachen, mit Whisper auf deinem Handy erstellt
+• Übersetzung der Untertitel in eine andere Sprache, auf deinem Gerät
 • Wort für Wort hervorgehoben, mit Stilen von dezent bis auffällig
 • Deine Schriften: wähle aus der Google-Fonts-Bibliothek
 • Eine Zeitleiste, um ein Wort zu korrigieren, einen Untertitel zu verschieben oder neu zu takten
@@ -158,7 +170,9 @@ OpenCaptions ist Open Source (AGPL-3.0). Lies den Code, baue ihn selbst oder hos
 
 **Keywords:** transkrypcja,reels,tiktok,shorts,mowa na tekst,offline,whisper,wideo,animowane,karaoke,srt,captions
 
-**What's new:** Zapisuj własne szablony: zachowaj stworzony styl i użyj go w kolejnych filmach jednym dotknięciem.
+**What's new:** Przetłumacz napisy na inny język, na swoim urządzeniu. Wyróżnij kluczowe słowa: aplikacja powiększa słowo, które niesie każde zdanie. Udostępnij szablon jako link. Napisy po japońsku, chińsku i tajsku dzielą się tam, gdzie powinny.
+
+**Mac what's new:** Dodaj napisy do wielu filmów naraz, z Pro. Przetłumacz napisy na inny język, na swoim urządzeniu. Wyróżnij kluczowe słowa: aplikacja powiększa słowo, które niesie każde zdanie. Udostępnij szablon jako link. Napisy po japońsku, chińsku i tajsku dzielą się tam, gdzie powinny.
 
 **Description:**
 
@@ -166,6 +180,7 @@ Dodaj animowane napisy do dowolnego filmu w minutę i zachowaj prywatność: Ope
 
 CO DOSTAJESZ
 • Automatyczne napisy w około 100 językach, tworzone na telefonie przez Whisper
+• Tłumaczenie napisów na inny język, na Twoim urządzeniu
 • Podświetlanie słowo po słowie i style od stonowanych po wyraziste
 • Twoje czcionki: wybieraj z biblioteki Google Fonts
 • Oś czasu do poprawiania słów, przesuwania napisów i zmiany ich czasu
@@ -192,7 +207,9 @@ OpenCaptions jest open source (AGPL-3.0). Czytaj kod, zbuduj go sam albo uruchom
 
 **Keywords:** transcrever,reels,tiktok,shorts,fala para texto,offline,whisper,vídeo,animadas,karaoke,srt,captions
 
-**What's new:** Salve suas predefinições: guarde um estilo que você criou e use nos próximos vídeos com um toque.
+**What's new:** Traduza suas legendas para outro idioma, no seu dispositivo. Destaque palavras-chave: o app aumenta a palavra que carrega cada frase. Compartilhe uma predefinição por link. Legendas em japonês, chinês e tailandês quebram onde devem.
+
+**Mac what's new:** Legende vários vídeos de uma vez, com o Pro. Traduza suas legendas para outro idioma, no seu dispositivo. Destaque palavras-chave: o app aumenta a palavra que carrega cada frase. Compartilhe uma predefinição por link. Legendas em japonês, chinês e tailandês quebram onde devem.
 
 **Description:**
 
@@ -200,6 +217,7 @@ Adicione legendas animadas a qualquer vídeo em um minuto, com privacidade: o Op
 
 O QUE VOCÊ TEM
 • Legendas automáticas em cerca de 100 idiomas, feitas no celular com Whisper
+• Tradução das legendas para outro idioma, no seu dispositivo
 • Destaque palavra por palavra, com estilos do discreto ao marcante
 • Suas fontes: escolha na biblioteca Google Fonts
 • Uma linha do tempo para corrigir uma palavra, mover uma legenda ou ajustar o tempo
@@ -226,7 +244,9 @@ O OpenCaptions é código aberto (AGPL-3.0). Leia o código, compile você mesmo
 
 **Keywords:** trascrizione,reels,tiktok,shorts,voce in testo,offline,whisper,video,animati,karaoke,srt,captions
 
-**What's new:** Salva i tuoi preset: conserva uno stile che hai creato e usalo nei prossimi video con un tocco.
+**What's new:** Traduci i sottotitoli in un'altra lingua, sul tuo dispositivo. Metti in risalto le parole chiave: l'app ingrandisce la parola che regge ogni frase. Condividi un preset con un link. I sottotitoli in giapponese, cinese e thailandese vanno a capo al punto giusto.
+
+**Mac what's new:** Sottotitola più video in una volta, con Pro. Traduci i sottotitoli in un'altra lingua, sul tuo dispositivo. Metti in risalto le parole chiave: l'app ingrandisce la parola che regge ogni frase. Condividi un preset con un link. I sottotitoli in giapponese, cinese e thailandese vanno a capo al punto giusto.
 
 **Description:**
 
@@ -234,6 +254,7 @@ Aggiungi sottotitoli animati a qualsiasi video in un minuto, in privato: OpenCap
 
 COSA OTTIENI
 • Sottotitoli automatici in circa 100 lingue, creati sul telefono con Whisper
+• Traduzione dei sottotitoli in un'altra lingua, sul tuo dispositivo
 • Evidenziazione parola per parola, con stili dal discreto all'audace
 • I tuoi font: scegli dalla libreria Google Fonts
 • Una timeline per correggere una parola, spostare un sottotitolo o cambiarne i tempi
@@ -260,7 +281,9 @@ OpenCaptions è open source (AGPL-3.0). Leggi il codice, compilalo da solo o osp
 
 **Keywords:** транскрибация,reels,tiktok,shorts,речь в текст,офлайн,whisper,видео,анимация,караоке,srt,captions
 
-**What's new:** Сохраняйте свои шаблоны: оставьте созданный стиль и применяйте его к следующим видео одним касанием.
+**What's new:** Переводите субтитры на другой язык прямо на устройстве. Выделяйте ключевые слова: приложение увеличивает слово, на котором держится фраза. Делитесь шаблоном по ссылке. Японские, китайские и тайские субтитры переносятся там, где нужно.
+
+**Mac what's new:** Добавляйте субтитры сразу к нескольким видео, с Pro. Переводите субтитры на другой язык прямо на устройстве. Выделяйте ключевые слова: приложение увеличивает слово, на котором держится фраза. Делитесь шаблоном по ссылке. Японские, китайские и тайские субтитры переносятся там, где нужно.
 
 **Description:**
 
@@ -268,6 +291,7 @@ OpenCaptions è open source (AGPL-3.0). Leggi il codice, compilalo da solo o osp
 
 ЧТО ВЫ ПОЛУЧАЕТЕ
 • Автоматические субтитры примерно на 100 языках, создаются на телефоне с помощью Whisper
+• Перевод субтитров на другой язык прямо на устройстве
 • Подсветка слово за словом и стили от сдержанных до ярких
 • Ваши шрифты: выбирайте из библиотеки Google Fonts
 • Шкала времени, чтобы исправить слово, переместить субтитр или сдвинуть его по времени
@@ -294,7 +318,9 @@ OpenCaptions — проект с открытым кодом (AGPL-3.0). Чит�
 
 **Keywords:** deşifre,reels,tiktok,shorts,konuşmayı metne,çevrimdışı,whisper,video,animasyonlu,srt,captions,metin
 
-**What's new:** Kendi hazır ayarlarınızı kaydedin: oluşturduğunuz bir stili saklayın ve sonraki videolarınızda tek dokunuşla kullanın.
+**What's new:** Altyazılarınızı cihazınızda başka bir dile çevirin. Önemli kelimeleri vurgulayın: uygulama her cümleyi taşıyan kelimeyi büyütür. Bir hazır ayarı bağlantıyla paylaşın. Japonca, Çince ve Tayca altyazılar doğru yerden bölünür.
+
+**Mac what's new:** Pro ile birden çok videoya tek seferde altyazı ekleyin. Altyazılarınızı cihazınızda başka bir dile çevirin. Önemli kelimeleri vurgulayın: uygulama her cümleyi taşıyan kelimeyi büyütür. Bir hazır ayarı bağlantıyla paylaşın. Japonca, Çince ve Tayca altyazılar doğru yerden bölünür.
 
 **Description:**
 
@@ -302,6 +328,7 @@ Herhangi bir videoya bir dakikada animasyonlu altyazı ekleyin ve gizliliğinizi
 
 NELER SUNAR
 • Whisper ile telefonunuzda oluşturulan, yaklaşık 100 dilde otomatik altyazı
+• Altyazılarınızı cihazınızda başka bir dile çevirme
 • Sade olandan iddialı olana stillerle kelime kelime vurgulama
 • Yazı tipleriniz: Google Fonts kitaplığından seçin
 • Bir kelimeyi düzeltmek, altyazıyı taşımak veya zamanlamasını değiştirmek için zaman çizelgesi
@@ -330,7 +357,9 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 **Mac keywords:** 文字起こし,テロップ,音声認識,動画,動画編集,キャプション,アニメーション,whisper,srt,youtube,字幕生成,字幕入れ,オフライン
 
-**What's new:** 自分のプリセットを保存できるようになりました。作ったスタイルを残して、次の動画にワンタップで使えます。
+**What's new:** 字幕をデバイス上で別の言語に翻訳できます。「大事な言葉を強調」で、各文の要となる言葉を大きくします。プリセットをリンクで共有できます。日本語、中国語、タイ語の字幕が自然な位置で区切られるようになりました。
+
+**Mac what's new:** Proなら複数の動画にまとめて字幕を付けられます。字幕をデバイス上で別の言語に翻訳できます。「大事な言葉を強調」で、各文の要となる言葉を大きくします。プリセットをリンクで共有できます。日本語、中国語、タイ語の字幕が自然な位置で区切られるようになりました。
 
 **Description:**
 
@@ -338,6 +367,7 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 できること
 • Whisperによる約100言語の自動字幕を、iPhone上で作成
+• 字幕をデバイス上で別の言語に翻訳
 • 一語ずつのハイライトと、控えめなものから目立つものまでのスタイル
 • フォントはGoogle Fontsライブラリから選択
 • タイムラインで単語の修正、字幕の移動、タイミング調整
@@ -364,7 +394,9 @@ OpenCaptionsはオープンソース（AGPL-3.0）です。コードを読む、
 
 **Keywords:** 받아쓰기,릴스,틱톡,쇼츠,음성 텍스트,오프라인,whisper,동영상,캡션,애니메이션,노래방,srt,팟캐스트,영상 편집,자막 생성
 
-**What's new:** 나만의 프리셋을 저장하세요. 직접 만든 스타일을 보관해 다음 영상에 한 번의 탭으로 적용할 수 있습니다.
+**What's new:** 기기에서 자막을 다른 언어로 번역하세요. 핵심 단어 강조: 문장마다 중심이 되는 단어를 크게 보여 줍니다. 프리셋을 링크로 공유하세요. 일본어, 중국어, 태국어 자막이 알맞은 곳에서 나뉩니다.
+
+**Mac what's new:** Pro로 여러 동영상에 한 번에 자막을 넣으세요. 기기에서 자막을 다른 언어로 번역하세요. 핵심 단어 강조: 문장마다 중심이 되는 단어를 크게 보여 줍니다. 프리셋을 링크로 공유하세요. 일본어, 중국어, 태국어 자막이 알맞은 곳에서 나뉩니다.
 
 **Description:**
 
@@ -372,6 +404,7 @@ OpenCaptionsはオープンソース（AGPL-3.0）です。コードを読む、
 
 주요 기능
 • Whisper로 휴대폰에서 만드는 약 100개 언어의 자동 자막
+• 기기에서 자막을 다른 언어로 번역
 • 차분한 스타일부터 강렬한 스타일까지, 단어별 강조
 • 나만의 글꼴: Google Fonts 라이브러리에서 선택
 • 타임라인에서 단어 수정, 자막 이동, 타이밍 조정
@@ -400,7 +433,9 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 
 **Mac keywords:** 转录,语音转文字,语音识别,加字幕,字幕生成,视频,视频编辑,whisper,srt,youtube,动画,离线,短视频,captions
 
-**What's new:** 保存你自己的预设：留住做好的样式，下一个视频轻点一下即可套用。
+**What's new:** 在设备上将字幕翻译成其他语言。强调关键词：放大每句话中最关键的词。通过链接分享预设。日语、中文和泰语字幕会在合适的位置断开。
+
+**Mac what's new:** 使用 Pro，可一次为多个视频添加字幕。在设备上将字幕翻译成其他语言。强调关键词：放大每句话中最关键的词。通过链接分享预设。日语、中文和泰语字幕会在合适的位置断开。
 
 **Description:**
 
@@ -408,6 +443,7 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 
 你将获得
 • 使用 Whisper 在手机上生成约 100 种语言的自动字幕
+• 在设备上将字幕翻译成其他语言
 • 逐字高亮，样式从低调到醒目
 • 你的字体：从 Google Fonts 字库中挑选
 • 时间轴，可修改单词、移动字幕或调整时间
@@ -434,7 +470,9 @@ OpenCaptions 是开源软件（AGPL-3.0）。你可以阅读代码、自行构�
 
 **Keywords:** teks,transkripsi,reels,tiktok,shorts,ucapan ke teks,offline,whisper,video,animasi,karaoke,caption
 
-**What's new:** Simpan preset Anda sendiri: simpan gaya yang Anda buat dan pakai di video berikutnya dengan sekali ketuk.
+**What's new:** Terjemahkan teks ke bahasa lain, di perangkat Anda. Tonjolkan kata kunci: aplikasi memperbesar kata yang menjadi inti setiap kalimat. Bagikan preset lewat tautan. Teks bahasa Jepang, Mandarin, dan Thai kini terpotong di tempat yang tepat.
+
+**Mac what's new:** Beri teks pada beberapa video sekaligus, dengan Pro. Terjemahkan teks ke bahasa lain, di perangkat Anda. Tonjolkan kata kunci: aplikasi memperbesar kata yang menjadi inti setiap kalimat. Bagikan preset lewat tautan. Teks bahasa Jepang, Mandarin, dan Thai kini terpotong di tempat yang tepat.
 
 **Description:**
 
@@ -442,6 +480,7 @@ Tambahkan teks animasi ke video apa pun dalam semenit, dan tetap privat: OpenCap
 
 YANG KAMU DAPAT
 • Teks otomatis dalam sekitar 100 bahasa, dibuat di ponselmu dengan Whisper
+• Terjemahan teks ke bahasa lain, di perangkat Anda
 • Sorotan kata demi kata, dengan gaya dari yang tenang sampai yang tegas
 • Fontmu: pilih dari pustaka Google Fonts
 • Lini masa untuk memperbaiki kata, memindahkan teks, atau mengatur waktunya
@@ -468,7 +507,9 @@ OpenCaptions adalah perangkat lunak sumber terbuka (AGPL-3.0). Baca kodenya, ban
 
 **Keywords:** транскрипція,reels,tiktok,shorts,голос у текст,офлайн,whisper,відео,анімація,караоке,srt,captions
 
-**What's new:** Зберігайте власні шаблони: залиште створений стиль і застосовуйте його до наступних відео одним дотиком.
+**What's new:** Перекладайте субтитри іншою мовою просто на пристрої. Виділяйте ключові слова: застосунок збільшує слово, на якому тримається фраза. Діліться шаблоном за посиланням. Японські, китайські й тайські субтитри переносяться там, де треба.
+
+**Mac what's new:** Додавайте субтитри одразу до кількох відео, з Pro. Перекладайте субтитри іншою мовою просто на пристрої. Виділяйте ключові слова: застосунок збільшує слово, на якому тримається фраза. Діліться шаблоном за посиланням. Японські, китайські й тайські субтитри переносяться там, де треба.
 
 **Description:**
 
@@ -476,6 +517,7 @@ OpenCaptions adalah perangkat lunak sumber terbuka (AGPL-3.0). Baca kodenya, ban
 
 ЩО ВИ ОТРИМУЄТЕ
 • Автоматичні субтитри приблизно 100 мовами, створені на телефоні за допомогою Whisper
+• Переклад субтитрів іншою мовою просто на пристрої
 • Підсвічування слово за словом і стилі від стриманих до яскравих
 • Ваші шрифти: обирайте з бібліотеки Google Fonts
 • Шкала часу, щоб виправити слово, перемістити субтитр або змінити його час
@@ -502,7 +544,9 @@ OpenCaptions — проєкт із відкритим кодом (AGPL-3.0). Ч�
 
 **Keywords:** 影片字幕,語音轉文字,轉錄,聽打,reels,tiktok,shorts,離線,whisper,卡拉OK,srt,動態字幕,字幕製作,podcast,vlog
 
-**What's new:** 儲存自己的預設樣式：留下做好的樣式，下一支影片點一下即可套用。
+**What's new:** 在裝置上將字幕翻譯成其他語言。強調關鍵字詞：放大每句話中最關鍵的字詞。透過連結分享預設樣式。日文、中文和泰文字幕會在適當的位置斷開。
+
+**Mac what's new:** 使用 Pro，可一次為多部影片加上字幕。在裝置上將字幕翻譯成其他語言。強調關鍵字詞：放大每句話中最關鍵的字詞。透過連結分享預設樣式。日文、中文和泰文字幕會在適當的位置斷開。
 
 **Description:**
 
@@ -510,6 +554,7 @@ OpenCaptions — проєкт із відкритим кодом (AGPL-3.0). Ч�
 
 你會得到
 • 約 100 種語言的自動字幕，在手機上用 Whisper 製作
+• 在裝置上將字幕翻譯成其他語言
 • 逐字強調效果，樣式從簡潔低調到大膽搶眼
 • 你的字型：從 Google Fonts 字型庫中挑選
 • 時間軸，用來修正字詞、移動字幕或調整時間
@@ -537,7 +582,9 @@ OpenCaptions 是開源軟體（AGPL-3.0）。閱讀程式碼、自行建置，�
 
 **Keywords:** كتابة على الفيديو,تحويل الصوت إلى نص,تفريغ صوتي,reels,tiktok,shorts,whisper,srt,كاريوكي,بودكاست
 
-**What's new:** احفظ أنماطك الجاهزة: احتفظ بنمط صمّمته واستخدمه في مقاطعك التالية بنقرة واحدة.
+**What's new:** ترجم تسمياتك التوضيحية إلى لغة أخرى على جهازك. أبرز الكلمات المهمة: يكبّر التطبيق الكلمة التي تحمل معنى كل جملة. شارك نمطًا جاهزًا عبر رابط. تنقسم التسميات اليابانية والصينية والتايلاندية في مواضعها الصحيحة.
+
+**Mac what's new:** أضف تسميات توضيحية إلى عدة مقاطع دفعة واحدة مع Pro. ترجم تسمياتك التوضيحية إلى لغة أخرى على جهازك. أبرز الكلمات المهمة: يكبّر التطبيق الكلمة التي تحمل معنى كل جملة. شارك نمطًا جاهزًا عبر رابط. تنقسم التسميات اليابانية والصينية والتايلاندية في مواضعها الصحيحة.
 
 **Description:**
 
@@ -545,6 +592,7 @@ OpenCaptions 是開源軟體（AGPL-3.0）。閱讀程式碼、自行建置，�
 
 ما الذي تحصل عليه
 • تسميات توضيحية تلقائية بنحو 100 لغة، تُصنع على هاتفك باستخدام Whisper
+• ترجمة التسميات التوضيحية إلى لغة أخرى على جهازك
 • إبراز كلمة بكلمة، بأنماط من الهادئ البسيط إلى الجريء اللافت
 • خطوطك: اختر من مكتبة Google Fonts
 • مخطط زمني لتصحيح كلمة أو نقل تسمية توضيحية أو ضبط توقيتها
@@ -572,7 +620,9 @@ OpenCaptions مفتوح المصدر (AGPL-3.0). اقرأ الشيفرة، أو 
 
 **Keywords:** कैप्शन,सबटाइटल,वीडियो कैप्शन,ट्रांसक्राइब,आवाज़ से टेक्स्ट,reels,tiktok,shorts,whisper,srt,हिंदी
 
-**What's new:** अपने प्रीसेट सेव करें: अपनी बनाई शैली रखें और अगले वीडियो पर एक टैप में लगाएँ।
+**What's new:** अपने डिवाइस पर ही कैप्शन का दूसरी भाषा में अनुवाद करें। मुख्य शब्दों पर ज़ोर दें: ऐप हर वाक्य के सबसे अहम शब्द को बड़ा करता है। प्रीसेट को लिंक से शेयर करें। जापानी, चीनी और थाई कैप्शन अब सही जगह पर टूटते हैं।
+
+**Mac what's new:** Pro के साथ एक साथ कई वीडियो में कैप्शन जोड़ें। अपने डिवाइस पर ही कैप्शन का दूसरी भाषा में अनुवाद करें। मुख्य शब्दों पर ज़ोर दें: ऐप हर वाक्य के सबसे अहम शब्द को बड़ा करता है। प्रीसेट को लिंक से शेयर करें। जापानी, चीनी और थाई कैप्शन अब सही जगह पर टूटते हैं।
 
 **Description:**
 
@@ -580,6 +630,7 @@ OpenCaptions مفتوح المصدر (AGPL-3.0). اقرأ الشيفرة، أو 
 
 आपको क्या मिलता है
 • लगभग 100 भाषाओं में अपने-आप कैप्शन, आपके फ़ोन पर Whisper से बने
+• आपके डिवाइस पर ही कैप्शन का दूसरी भाषा में अनुवाद
 • शब्द-दर-शब्द हाइलाइट, सादे और शांत से लेकर बोल्ड और चटक स्टाइल तक
 • आपके फ़ॉन्ट: Google Fonts लाइब्रेरी से चुनें
 • कोई शब्द ठीक करने, कैप्शन खिसकाने या उसका समय बदलने के लिए टाइमलाइन
@@ -609,7 +660,9 @@ OpenCaptions ओपन सोर्स है (AGPL-3.0)। कोड पढ़�
 
 **Mac keywords:** phụ đề,chèn chữ video,giọng nói thành văn bản,chép lời,tạo phụ đề,youtube,whisper,srt,video
 
-**What's new:** Lưu mẫu của riêng bạn: giữ lại kiểu bạn đã tạo và dùng cho các video tiếp theo chỉ với một chạm.
+**What's new:** Dịch phụ đề sang ngôn ngữ khác ngay trên thiết bị. Nhấn mạnh từ khóa: ứng dụng phóng to từ mang ý chính của mỗi câu. Chia sẻ mẫu bằng liên kết. Phụ đề tiếng Nhật, tiếng Trung và tiếng Thái được ngắt đúng chỗ.
+
+**Mac what's new:** Thêm phụ đề cho nhiều video cùng lúc, với Pro. Dịch phụ đề sang ngôn ngữ khác ngay trên thiết bị. Nhấn mạnh từ khóa: ứng dụng phóng to từ mang ý chính của mỗi câu. Chia sẻ mẫu bằng liên kết. Phụ đề tiếng Nhật, tiếng Trung và tiếng Thái được ngắt đúng chỗ.
 
 **Description:**
 
@@ -617,6 +670,7 @@ Thêm phụ đề hoạt hình cho mọi video chỉ trong một phút, mà vẫ
 
 BẠN NHẬN ĐƯỢC GÌ
 • Phụ đề tự động cho khoảng 100 ngôn ngữ, làm ngay trên điện thoại với Whisper
+• Dịch phụ đề sang ngôn ngữ khác ngay trên thiết bị
 • Làm nổi bật từng từ, với các kiểu từ nhẹ nhàng tinh tế đến nổi bật mạnh mẽ
 • Phông chữ của bạn: chọn từ thư viện Google Fonts
 • Dòng thời gian để sửa một từ, di chuyển phụ đề hoặc chỉnh thời gian
@@ -644,7 +698,9 @@ OpenCaptions là phần mềm mã nguồn mở (AGPL-3.0). Đọc mã, tự buil
 
 **Keywords:** ซับ,ซับไตเติ้ล,ใส่ซับวิดีโอ,ถอดเสียง,เสียงเป็นข้อความ,reels,tiktok,shorts,whisper,srt,คาราโอเกะ
 
-**What's new:** บันทึกพรีเซ็ตของคุณเอง: เก็บสไตล์ที่คุณสร้างไว้ แล้วใช้กับวิดีโอถัดไปได้ในแตะเดียว
+**What's new:** แปลคำบรรยายเป็นภาษาอื่นบนอุปกรณ์ของคุณ เน้นคำสำคัญ: แอปขยายคำที่สำคัญที่สุดของแต่ละประโยค แชร์พรีเซ็ตเป็นลิงก์ คำบรรยายภาษาญี่ปุ่น จีน และไทยตัดคำในจุดที่เหมาะสม
+
+**Mac what's new:** ใส่คำบรรยายให้หลายวิดีโอในครั้งเดียวด้วย Pro แปลคำบรรยายเป็นภาษาอื่นบนอุปกรณ์ของคุณ เน้นคำสำคัญ: แอปขยายคำที่สำคัญที่สุดของแต่ละประโยค แชร์พรีเซ็ตเป็นลิงก์ คำบรรยายภาษาญี่ปุ่น จีน และไทยตัดคำในจุดที่เหมาะสม
 
 **Description:**
 
@@ -652,6 +708,7 @@ OpenCaptions là phần mềm mã nguồn mở (AGPL-3.0). Đọc mã, tự buil
 
 สิ่งที่คุณได้รับ
 • คำบรรยายอัตโนมัติราว 100 ภาษา ทำบนโทรศัพท์ด้วย Whisper
+• แปลคำบรรยายเป็นภาษาอื่นบนอุปกรณ์ของคุณ
 • ไฮไลต์ทีละคำ พร้อมสไตล์ตั้งแต่เรียบง่ายไปจนถึงโดดเด่นจัดจ้าน
 • ฟอนต์ของคุณ: เลือกจากคลัง Google Fonts
 • ไทม์ไลน์สำหรับแก้คำ ย้ายคำบรรยาย หรือปรับเวลา
