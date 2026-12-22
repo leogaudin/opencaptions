@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "Questo link non contiene un preset, o ne manca una parte. Chiedilo di nuovo.",
   "This is how your next video could look": "Il tuo prossimo video potrebbe essere così",
   "Its font, {font}, shows in the app.": "Il suo font, {font}, si vede nell'app.",
-  "Safe zone checker": "Verifica della zona sicura"
+  "Safe zone checker": "Verifica della zona sicura",
+  "Emphasize key words": "Metti in risalto le parole chiave",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Ingrandisce la parola che regge ogni frase. Annulla torna indietro."
 }

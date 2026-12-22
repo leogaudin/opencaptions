@@ -37,6 +37,11 @@ the line's baseline. Press it again (or turn the switch off) to set it back. The
 word, as `"emphasis": true` in the [transcript](../reference/transcript-format.md), so it shows in the
 export and in the other apps.
 
+**Emphasize key words** (in the toolbar on the web, in the **⋯** menu of the app from version 1.10) does it for the whole
+video: it marks the word that carries each sentence. It goes by how the word is said (louder, slower), how long and how
+rare it is, and whether it is a figure or a name, so it works in any language. A sentence where nothing stands out is left
+alone, and so is one with a word you marked yourself. **Undo** takes it back in one step.
+
 ## Keep clear of the apps' buttons
 
 Instagram Reels, TikTok and YouTube Shorts lay their own text and buttons over a vertical video: a bar at

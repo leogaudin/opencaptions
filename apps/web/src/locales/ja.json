@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "このリンクにはプリセットがないか、一部が欠けています。もう一度送ってもらってください。",
   "This is how your next video could look": "次の動画はこんなふうになります",
   "Its font, {font}, shows in the app.": "フォント（{font}）はアプリで表示されます。",
-  "Safe zone checker": "セーフゾーンチェッカー"
+  "Safe zone checker": "セーフゾーンチェッカー",
+  "Emphasize key words": "大事な言葉を強調",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "各文の要となる言葉を大きくします。取り消しで元に戻せます。"
 }

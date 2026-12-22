@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "इस लिंक में कोई प्रीसेट नहीं है, या इसका कुछ हिस्सा गायब है। इसे फिर से माँगें।",
   "This is how your next video could look": "आपका अगला वीडियो ऐसा दिख सकता है",
   "Its font, {font}, shows in the app.": "इसका फ़ॉन्ट {font} ऐप में दिखता है।",
-  "Safe zone checker": "सेफ़ ज़ोन जाँच"
+  "Safe zone checker": "सेफ़ ज़ोन जाँच",
+  "Emphasize key words": "मुख्य शब्दों पर ज़ोर दें",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "हर वाक्य के सबसे अहम शब्द को बड़ा करता है। पहले जैसा करने के लिए पूर्ववत करें।"
 }

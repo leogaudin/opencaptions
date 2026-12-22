@@ -6,6 +6,7 @@
 //! and same fonts, so the preview is the export.
 
 pub mod edit;
+pub mod emphasis;
 pub mod encode;
 pub mod fonts;
 pub mod loudness;
@@ -665,6 +666,16 @@ mod abi {
         )
     }
 
+    /// The transcript (JSON) with the word that carries each sentence marked to stand out, left as JSON
+    /// (`emphasis::auto`). Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_auto_emphasize(ptr: *mut u8, len: usize) -> u32 {
+        respond(unsafe { read_transcript(ptr, len) }.map(|t| crate::emphasis::auto(&t)))
+    }
+
     /// Replaces every run of the words at `find_ptr` with the words at `with_ptr` (`edit::replace_words`;
     /// none removes them), both UTF-8, their case matched when `match_case` is 1; left as JSON `{transcript, count, at}`: the runs replaced, and the
     /// flat index of each one's first word in the transcript given.
@@ -869,7 +880,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 41);
+        assert_eq!(exported.len(), 42);
         assert_eq!(exported, declared);
     }
 }

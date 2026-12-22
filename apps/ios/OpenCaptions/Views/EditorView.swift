@@ -294,6 +294,8 @@ struct EditorView: View {
                 .disabled(model.isTranscribing || exporter?.isRunning == true)
                 Button("Replace words", systemImage: "text.magnifyingglass") { showReplace = true }
                     .disabled(model.transcript == nil || model.isTranscribing)
+                Button("Emphasize key words", systemImage: "textformat.size") { model.emphasizeKeyWords() }
+                    .disabled(model.transcript == nil || model.isTranscribing)
                 Button("Translate captions", systemImage: "translate") { showTranslate = true }
                     .disabled(model.transcript?.segments.isEmpty != false || model.isTranscribing)
                 if !Self.safeZones.zones(forRatio: ratio).isEmpty {

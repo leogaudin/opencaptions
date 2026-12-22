@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "Tautan ini tidak berisi preset, atau ada bagian yang hilang. Minta lagi.",
   "This is how your next video could look": "Video Anda berikutnya bisa terlihat seperti ini",
   "Its font, {font}, shows in the app.": "Font-nya, {font}, tampil di aplikasi.",
-  "Safe zone checker": "Pemeriksa zona aman"
+  "Safe zone checker": "Pemeriksa zona aman",
+  "Emphasize key words": "Tonjolkan kata kunci",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Memperbesar kata yang menjadi inti setiap kalimat. Urungkan untuk mengembalikannya."
 }

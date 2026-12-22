@@ -22,6 +22,7 @@ import { Download, FileText, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AutosaveIndicator } from "@/components/AutosaveIndicator";
 import { DownloadDialog } from "@/components/DownloadDialog";
+import { EmphasizeButton } from "@/components/EmphasizeButton";
 import { ReplaceWordsDialog } from "@/components/ReplaceWordsDialog";
 import { RetranscribeDialog } from "@/components/RetranscribeDialog";
 import { TranscriptTextDialog } from "@/components/TranscriptTextDialog";
@@ -156,6 +157,7 @@ export function EditorToolbar() {
             </span>
             <AutosaveIndicator />
             <ReplaceWordsDialog />
+            <EmphasizeButton />
             <TranscriptTextDialog />
             <RetranscribeDialog current={transcript.language} />
           </>

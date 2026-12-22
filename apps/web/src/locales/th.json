@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "ลิงก์นี้ไม่มีพรีเซ็ต หรือบางส่วนหายไป โปรดขอใหม่อีกครั้ง",
   "This is how your next video could look": "วิดีโอถัดไปของคุณอาจเป็นแบบนี้",
   "Its font, {font}, shows in the app.": "ฟอนต์ {font} จะแสดงในแอป",
-  "Safe zone checker": "ตรวจพื้นที่ปลอดภัย"
+  "Safe zone checker": "ตรวจพื้นที่ปลอดภัย",
+  "Emphasize key words": "เน้นคำสำคัญ",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "ขยายคำที่สำคัญที่สุดของแต่ละประโยค เลิกทำเพื่อย้อนกลับ"
 }

@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "이 링크에 프리셋이 없거나 일부가 빠졌습니다. 다시 보내 달라고 하세요.",
   "This is how your next video could look": "다음 영상은 이렇게 보일 수 있어요",
   "Its font, {font}, shows in the app.": "글꼴({font})은 앱에서 표시됩니다.",
-  "Safe zone checker": "세이프존 확인"
+  "Safe zone checker": "세이프존 확인",
+  "Emphasize key words": "핵심 단어 강조",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "문장마다 핵심이 되는 단어를 크게 합니다. 실행 취소로 되돌립니다."
 }

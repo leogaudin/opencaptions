@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "لا يحتوي هذا الرابط على نمط جاهز، أو أن جزءًا منه مفقود. اطلبه مرة أخرى.",
   "This is how your next video could look": "هكذا قد يبدو مقطعك القادم",
   "Its font, {font}, shows in the app.": "يظهر خطه {font} في التطبيق.",
-  "Safe zone checker": "فاحص المنطقة الآمنة"
+  "Safe zone checker": "فاحص المنطقة الآمنة",
+  "Emphasize key words": "إبراز الكلمات المهمة",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "يكبّر الكلمة التي تحمل معنى كل جملة. التراجع يعيدها كما كانت."
 }

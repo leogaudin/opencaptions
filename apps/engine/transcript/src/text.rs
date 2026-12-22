@@ -14,7 +14,7 @@ const CLOSERS: &[char] = &['"', '\'', ')', ']', '”', '’', '»', '」', '』'
 
 /// The letters and marks of the scripts written without spaces between words: Thai, Lao, Burmese,
 /// Khmer, Chinese and Japanese (Korean has spaces).
-fn unspaced(c: char) -> bool {
+pub fn is_unspaced(c: char) -> bool {
     matches!(c,
         '\u{0E00}'..='\u{0EFF}'
         | '\u{1000}'..='\u{109F}'
@@ -31,8 +31,8 @@ fn unspaced(c: char) -> bool {
 /// Whether a space is written between two words that follow one another: not where both sides are
 /// of a script that has none.
 pub fn spaced(before: &str, after: &str) -> bool {
-    !(before.chars().next_back().is_some_and(unspaced)
-        && after.chars().next().is_some_and(unspaced))
+    !(before.chars().next_back().is_some_and(is_unspaced)
+        && after.chars().next().is_some_and(is_unspaced))
 }
 
 /// Words as they are written one after the other, with a space where the script has one.

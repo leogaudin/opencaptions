@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "此連結不含預設樣式，或缺少一部分。請對方重新傳送。",
   "This is how your next video could look": "你的下一支影片可以是這樣",
   "Its font, {font}, shows in the app.": "其字型 {font} 會在 App 中顯示。",
-  "Safe zone checker": "安全區檢查"
+  "Safe zone checker": "安全區檢查",
+  "Emphasize key words": "強調關鍵字詞",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "放大每句話中最關鍵的字詞。還原即可恢復。"
 }

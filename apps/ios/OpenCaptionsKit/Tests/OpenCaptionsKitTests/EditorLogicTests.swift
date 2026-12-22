@@ -261,6 +261,17 @@ final class Counter { var value = 0 }
         }
     }
 
+    @Test func keyWordsAreEmphasizedInOneStep() async throws {
+        let (model, _) = try make()
+        let vtt = "WEBVTT\n\n00:00.500 --> 00:03.500\nIt stopped because everyone was terrified.\n"
+        try await model.importSubtitles(Data(vtt.utf8), language: "en")
+        model.emphasizeKeyWords()
+        await model.settled()
+        #expect(model.transcript?.words.filter { $0.emphasis == true }.map(\.text) == ["terrified."])
+        model.undo()
+        #expect(model.transcript?.words.contains { $0.emphasis == true } == false)
+    }
+
     @Test func aTranslationIsAProjectOfItsOwnBesideTheOriginal() async throws {
         let (model, store) = try make()
         let segments = try #require(model.transcript?.segments)

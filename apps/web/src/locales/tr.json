@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "Bu bağlantıda hazır ayar yok ya da bir kısmı eksik. Yeniden isteyin.",
   "This is how your next video could look": "Bir sonraki videonuz böyle görünebilir",
   "Its font, {font}, shows in the app.": "Yazı tipi {font} uygulamada görünür.",
-  "Safe zone checker": "Güvenli alan denetleyicisi"
+  "Safe zone checker": "Güvenli alan denetleyicisi",
+  "Emphasize key words": "Önemli kelimeleri vurgula",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Her cümleyi taşıyan kelimeyi büyütür. Geri al eski haline döndürür."
 }

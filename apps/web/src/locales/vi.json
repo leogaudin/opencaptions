@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "Liên kết này không chứa mẫu nào, hoặc bị thiếu một phần. Hãy xin lại.",
   "This is how your next video could look": "Video tiếp theo của bạn có thể trông như thế này",
   "Its font, {font}, shows in the app.": "Phông chữ {font} của mẫu hiển thị trong ứng dụng.",
-  "Safe zone checker": "Kiểm tra vùng an toàn"
+  "Safe zone checker": "Kiểm tra vùng an toàn",
+  "Emphasize key words": "Nhấn mạnh từ khóa",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Phóng to từ mang ý chính của mỗi câu. Hoàn tác để trở lại như cũ."
 }

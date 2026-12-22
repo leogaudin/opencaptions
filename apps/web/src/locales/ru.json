@@ -461,5 +461,7 @@
   "This link holds no preset, or part of it is missing. Ask for it again.": "В этой ссылке нет шаблона, или она неполная. Попросите её ещё раз.",
   "This is how your next video could look": "Так может выглядеть ваше следующее видео",
   "Its font, {font}, shows in the app.": "Его шрифт, {font}, виден в приложении.",
-  "Safe zone checker": "Проверка безопасной зоны"
+  "Safe zone checker": "Проверка безопасной зоны",
+  "Emphasize key words": "Выделить ключевые слова",
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Увеличивает слово, на котором держится фраза. «Отменить» вернёт как было."
 }
