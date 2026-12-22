@@ -95,11 +95,17 @@ struct StylePanel: View {
     /// this device, and deleted from a tile's menu.
     private var savedPresets: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("Your presets").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
-                Spacer()
-                Button("Save as a preset", systemImage: "bookmark") { naming = "" }
-                    .scaledFont(13, weight: .semibold)
+            // Side by side where both fit on a line; in a longer language, the button goes under the title.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    presetsTitle
+                    Spacer()
+                    saveButton
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    presetsTitle
+                    saveButton
+                }
             }
             .padding(.horizontal, 4)
             if app.savedPresets.presets.isEmpty {
@@ -123,6 +129,15 @@ struct StylePanel: View {
             }
         }
         .task(id: app.savedPresets.presets.map(\.id)) { await makeLinks() }
+    }
+
+    private var presetsTitle: some View {
+        Text("Your presets").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary).lineLimit(1)
+    }
+
+    private var saveButton: some View {
+        Button("Save as a preset", systemImage: "bookmark") { naming = "" }
+            .buttonStyle(PillButtonStyle())
     }
 
     private func makeLinks() async {
