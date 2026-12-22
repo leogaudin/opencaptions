@@ -1,6 +1,17 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.9.0 (2026-12-22)
+
+### Documentation
+- What's new for 1.9.0, and remake slide 2 alone, on the model step
+
+### Features
+- Save your own presets, kept with your account on the web and on the device in the apps
+- Save a video's style as a preset, and use it on later videos
+
+### Fixes
+- The Mac capture script runs with no language set
 ## 1.8.0 (2026-12-18)
 
 ### Documentation
