@@ -336,13 +336,9 @@ public final class EditorModel {
         }
         transcriptionTask = Task { [weak self] in
             do {
-                var transcript = try await transcriber.transcribe(
-                    source: source, language: language, model: model, progress: report)
-                try Task.checkCancellation()
-                if transcript.loudness == nil, let engine = self?.engine {
-                    transcript.loudness = await Self.loudness(of: source, for: transcript, engine: engine)
-                }
-                try Task.checkCancellation()
+                let transcript = try await Self.transcript(
+                    of: source, with: transcriber, model: model, language: language, engine: self?.engine ?? .shared,
+                    progress: report)
                 if let self { self.record(self.step()) }
                 self?.project.transcript = transcript
                 self?.transcription = .idle
@@ -354,6 +350,20 @@ public final class EditorModel {
                 self?.transcription = .failed(error.localizedDescription)
             }
         }
+    }
+
+    /// What is said in a video, with how loud (measured here unless it came with the transcription).
+    public nonisolated static func transcript(
+        of source: URL, with transcriber: any Transcriber, model: String, language: String?,
+        engine: CaptionEngine = .shared, progress: @escaping @Sendable (Double, String) -> Void
+    ) async throws -> Transcript {
+        var transcript = try await transcriber.transcribe(source: source, language: language, model: model, progress: progress)
+        try Task.checkCancellation()
+        if transcript.loudness == nil {
+            transcript.loudness = await loudness(of: source, for: transcript, engine: engine)
+        }
+        try Task.checkCancellation()
+        return transcript
     }
 
     /// Captions from subtitles someone already has: a SubRip or WebVTT file's words in place of the
@@ -392,7 +402,7 @@ public final class EditorModel {
     /// The voice's loudness for the Pulse look, measured from the audio the transcript was made from
     /// (a server's transcription comes with it). None if the audio cannot be read: Pulse then swells
     /// on the words' timing alone.
-    private static func loudness(of source: URL, for t: Transcript, engine: CaptionEngine) async -> Loudness? {
+    private nonisolated static func loudness(of source: URL, for t: Transcript, engine: CaptionEngine) async -> Loudness? {
         guard let samples = try? await AudioExtractor.samples(from: source) else { return nil }
         return try? await engine.loudness(samples: samples, sampleRate: AudioExtractor.sampleRate, for: t)
     }

@@ -127,8 +127,13 @@ struct TranslateSheet: View {
                 await availability.status(from: source, to: language) != .unsupported
             else { continue }
             let shown = ["zh": "zh-Hans", "zh-TW": "zh-Hant"][id] ?? id
-            choices.append(Choice(id: shown, label: name(of: shown).localizedCapitalized))
+            choices.append(Choice(id: shown, label: name(of: shown).capitalizedAtStart))
         }
         return choices.sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }
     }
+}
+
+private extension String {
+    /// A name at the start of a line: "Chinois simplifié", where the system writes "chinois simplifié".
+    var capitalizedAtStart: String { prefix(1).localizedUppercase + dropFirst() }
 }

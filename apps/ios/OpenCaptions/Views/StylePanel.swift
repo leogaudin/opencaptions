@@ -537,7 +537,7 @@ struct StylePanel: View {
 // MARK: Components
 
 /// A label at the left and a control at the right.
-private struct Row<Control: View>: View {
+struct Row<Control: View>: View {
     let title: LocalizedStringKey
     @ViewBuilder let control: Control
 

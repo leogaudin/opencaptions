@@ -398,6 +398,11 @@ holds:
 (`CaptionTranslation`: `NLTokenizer` where the script has no spaces) and has the engine time them (`oc_reword`). It is saved
 as a project of its own (`ProjectStore.copy`), whose video is a clone that takes no room on APFS.
 
+**Several videos at once**, on the Mac (`BatchSheet`): more than one file chosen or dropped goes to `CaptionBatch`, which
+transcribes them all, lets the speech model go, then saves them all, one at a time. A failure is kept on its own video.
+Each is an ordinary project whose saved video is copied to the folder chosen, never over a file already there.
+`OC_BATCH=<folder>` runs one at launch in a debug build.
+
 The user's own presets are `Application Support/Presets.json` (`SavedPresets`): built-in presets'
 shape, so they draw and apply as those do. They stay on the device, as the web's stay with the account.
 One is shared as a link the engine makes and reads (`preset_link.rs`): the name and the style's values, by

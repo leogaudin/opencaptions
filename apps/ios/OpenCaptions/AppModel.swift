@@ -63,6 +63,9 @@ final class AppModel {
         #endif
         Diagnostics.recordUncaughtExceptions()
         Diagnostics.log("launch")
+        #if DEBUG && os(macOS)
+            Task { await runBatchForTesting() }
+        #endif
     }
 
     private static func startingEntitlements() -> Entitlements {

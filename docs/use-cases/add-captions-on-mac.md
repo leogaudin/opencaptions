@@ -27,6 +27,13 @@ and macOS 15 or later.
 The video and the style controls sit side by side with the timeline under them, the Space bar plays and pauses, and
 your work is saved by itself as you go.
 
+## Several videos in one go
+
+From version 1.10: choose several videos in the import panel (⌘-click, or ⇧-click for a run of them), or drop them on
+the window together. Pick the language and the look once, then a folder, and the Mac transcribes and saves them one after
+the other. One that fails says why and does not stop the rest. Each is kept as a project too, so you can fix a word and
+save that video again.
+
 ## What is free
 
 The free app has everything needed to caption a video and save it up to 1080p at 30 frames per second, with a small mark

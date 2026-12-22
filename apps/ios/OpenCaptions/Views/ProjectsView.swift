@@ -36,6 +36,8 @@ struct ProjectsView: View {
     @State private var path: [UUID] = []
     @State private var deleting: Project?
     @State private var renaming: Project?
+    /// Several videos chosen at once, to caption in one go (on the Mac).
+    @State private var batch: BatchVideos?
 
     private let columns = [GridItem(.adaptive(minimum: 158, maximum: 240), spacing: 14)]
 
@@ -79,7 +81,13 @@ struct ProjectsView: View {
         }
         .modifier(
             VideoFileImport(
-                show: $showFileImporter, canImport: path.isEmpty, load: { url in Task { await load(file: url) } }))
+                show: $showFileImporter, canImport: path.isEmpty, load: { url in Task { await load(file: url) } },
+                loadSeveral: { batch = BatchVideos(files: $0) }))
+        #if os(macOS)
+            .sheet(item: $batch, onDismiss: app.reload) { videos in
+                BatchSheet(files: videos.files).presentationBackground(Theme.background).presentationCornerRadius(24)
+            }
+        #endif
         .onChange(of: path) { _, path in
             if path.isEmpty { app.reload() }
         }
@@ -536,6 +544,12 @@ struct RenameSheet: View {
     }
 }
 
+/// Several videos to caption in one go.
+struct BatchVideos: Identifiable {
+    let id = UUID()
+    let files: [URL]
+}
+
 /// A video file, from Finder or Files: chosen in a panel (which the menu's Import Video opens too), or dropped
 /// on the window.
 private struct VideoFileImport: ViewModifier {
@@ -543,17 +557,29 @@ private struct VideoFileImport: ViewModifier {
     /// False while a project is open: the project list is not what the menu's Import acts on then.
     let canImport: Bool
     let load: (URL) -> Void
+    /// Several at once, on the Mac.
+    let loadSeveral: ([URL]) -> Void
+
+    #if os(macOS)
+        private static let severalAtOnce = true
+    #else
+        private static let severalAtOnce = false
+    #endif
+
+    private func take(_ urls: [URL]) -> Bool {
+        guard let first = urls.first else { return false }
+        if Self.severalAtOnce, urls.count > 1 { loadSeveral(urls) } else { load(first) }
+        return true
+    }
 
     func body(content: Content) -> some View {
         let action = canImport ? MenuAction { show = true } : nil
         return content
-            .fileImporter(isPresented: $show, allowedContentTypes: [.movie]) { result in
-                if case .success(let url) = result { load(url) }
+            .fileImporter(isPresented: $show, allowedContentTypes: [.movie], allowsMultipleSelection: Self.severalAtOnce) { result in
+                if case .success(let urls) = result { _ = take(urls) }
             }
             .dropDestination(for: URL.self) { urls, _ in
-                guard let url = urls.first(where: { $0.isFileURL }) else { return false }
-                load(url)
-                return true
+                take(urls.filter(\.isFileURL))
             }
             .focusedSceneValue(\.importVideo, action)
     }
