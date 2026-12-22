@@ -375,6 +375,18 @@ public actor CaptionEngine {
         return try decoded(oc_import_subtitles(ptr, len, fp, fl), as: Transcript.self)
     }
 
+    /// The link that gives a preset to someone else: its name and the whole style, stored nowhere.
+    public func link(for preset: SharedPreset) throws -> URL {
+        let (ptr, len) = try put(json: preset)
+        return try decoded(oc_preset_link(ptr, len), as: URL.self)
+    }
+
+    /// The preset a link holds, every value checked. Throws if it holds none this app can draw.
+    public func preset(from link: URL) throws -> SharedPreset {
+        let (ptr, len) = put(Data(link.absoluteString.utf8))
+        return try decoded(oc_open_preset_link(ptr, len), as: SharedPreset.self)
+    }
+
     /// How loud the voice is through `samples` (mono, at `sampleRate`), for the Pulse look: the
     /// engine's meter, fed a buffer at a time and finished for the transcript of the same audio.
     public func loudness(samples: [Float], sampleRate: Double, for t: Transcript) throws -> Loudness {

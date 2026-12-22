@@ -453,5 +453,12 @@
   "Save as a preset": "儲存為預設樣式",
   "Save": "儲存",
   "Style a caption the way you like, then save it here to use on any video.": "把字幕調成你喜歡的樣式，然後儲存在這裡，用於任何影片。",
-  "Your presets": "我的預設樣式"
+  "Your presets": "我的預設樣式",
+  "A caption style shared with you": "分享給你的字幕樣式",
+  "Open in OpenCaptions": "在 OpenCaptions 中打開",
+  "Get the app": "取得 App",
+  "Open it in the app to keep it, then use it on any video.": "在 App 中打開即可儲存，並用於任何影片。",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "此連結不含預設樣式，或缺少一部分。請對方重新傳送。",
+  "This is how your next video could look": "你的下一支影片可以是這樣",
+  "Its font, {font}, shows in the app.": "其字型 {font} 會在 App 中顯示。"
 }

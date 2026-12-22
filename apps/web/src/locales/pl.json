@@ -453,5 +453,12 @@
   "Save as a preset": "Zapisz jako szablon",
   "Save": "Zapisz",
   "Style a caption the way you like, then save it here to use on any video.": "Nadaj napisom styl, jaki lubisz, i zapisz go tutaj, by używać go w każdym filmie.",
-  "Your presets": "Twoje szablony"
+  "Your presets": "Twoje szablony",
+  "A caption style shared with you": "Styl napisów udostępniony Tobie",
+  "Open in OpenCaptions": "Otwórz w OpenCaptions",
+  "Get the app": "Pobierz aplikację",
+  "Open it in the app to keep it, then use it on any video.": "Otwórz go w aplikacji, aby go zachować, i używaj w dowolnym filmie.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "Ten link nie zawiera szablonu lub brakuje jego części. Poproś o niego ponownie.",
+  "This is how your next video could look": "Tak może wyglądać Twój następny film",
+  "Its font, {font}, shows in the app.": "Jego czcionkę, {font}, zobaczysz w aplikacji."
 }

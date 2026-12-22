@@ -23,6 +23,10 @@ final class AppModel {
     /// Tiles of the presets drawn by the engine, made once.
     let presetPreviews = PresetPreviews()
     private(set) var presets: [Preset] = []
+    /// A preset from a link the app was opened with, until the user says whether to keep it.
+    var pendingPreset: SharedPreset?
+    /// Why a shared preset could not be opened or kept, while the user is told.
+    var presetProblem: String?
     /// The user's own presets, kept on this device.
     let savedPresets: SavedPresets
     private(set) var projects: [Project] = []
@@ -104,13 +108,31 @@ final class AppModel {
         useServer = use
     }
 
-    /// Something opened with the app: a video from another app or from Files, or a pairing link, which is
-    /// asked about before it is trusted with the user's audio.
+    /// Something opened with the app: a video from another app or from Files, a preset someone shared, or a
+    /// pairing link, which is asked about before it is trusted with the user's audio.
     func handle(link: URL) {
         if link.isFileURL {
             incomingVideo = link
         } else if let connection = ServerConnection.parse(link: link) {
             pendingConnection = connection
+        } else if SharedPreset.isLink(link) {
+            Task {
+                do {
+                    pendingPreset = try await CaptionEngine.shared.preset(from: link)
+                } catch {
+                    presetProblem = String(
+                        localized: "This link holds no preset, or it was made by a newer version of OpenCaptions.")
+                }
+            }
+        }
+    }
+
+    /// Keeps the preset a link brought with the user's own.
+    func keep(_ shared: SharedPreset) {
+        do {
+            try savedPresets.save(name: shared.name, config: shared.config)
+        } catch {
+            presetProblem = SavedPresets.explain(error)
         }
     }
 

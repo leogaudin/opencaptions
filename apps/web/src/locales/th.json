@@ -453,5 +453,12 @@
   "Save as a preset": "บันทึกเป็นพรีเซ็ต",
   "Save": "บันทึก",
   "Style a caption the way you like, then save it here to use on any video.": "ตกแต่งคำบรรยายตามที่ชอบ แล้วบันทึกไว้ที่นี่เพื่อใช้กับวิดีโอไหนก็ได้",
-  "Your presets": "พรีเซ็ตของคุณ"
+  "Your presets": "พรีเซ็ตของคุณ",
+  "A caption style shared with you": "สไตล์คำบรรยายที่แชร์ให้คุณ",
+  "Open in OpenCaptions": "เปิดใน OpenCaptions",
+  "Get the app": "รับแอป",
+  "Open it in the app to keep it, then use it on any video.": "เปิดในแอปเพื่อเก็บไว้ แล้วใช้กับวิดีโอใดก็ได้",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "ลิงก์นี้ไม่มีพรีเซ็ต หรือบางส่วนหายไป โปรดขอใหม่อีกครั้ง",
+  "This is how your next video could look": "วิดีโอถัดไปของคุณอาจเป็นแบบนี้",
+  "Its font, {font}, shows in the app.": "ฟอนต์ {font} จะแสดงในแอป"
 }

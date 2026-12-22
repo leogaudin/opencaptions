@@ -453,5 +453,12 @@
   "Save as a preset": "Lưu thành mẫu",
   "Save": "Lưu",
   "Style a caption the way you like, then save it here to use on any video.": "Tạo kiểu phụ đề theo ý bạn, rồi lưu ở đây để dùng cho mọi video.",
-  "Your presets": "Mẫu của bạn"
+  "Your presets": "Mẫu của bạn",
+  "A caption style shared with you": "Kiểu phụ đề được chia sẻ với bạn",
+  "Open in OpenCaptions": "Mở trong OpenCaptions",
+  "Get the app": "Tải ứng dụng",
+  "Open it in the app to keep it, then use it on any video.": "Mở trong ứng dụng để giữ lại, rồi dùng cho bất kỳ video nào.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "Liên kết này không chứa mẫu nào, hoặc bị thiếu một phần. Hãy xin lại.",
+  "This is how your next video could look": "Video tiếp theo của bạn có thể trông như thế này",
+  "Its font, {font}, shows in the app.": "Phông chữ {font} của mẫu hiển thị trong ứng dụng."
 }

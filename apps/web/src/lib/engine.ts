@@ -64,6 +64,7 @@ interface Exports {
   oc_emphasize_word(ptr: number, len: number, index: number, on: number): number;
   oc_import_subtitles(ptr: number, len: number, filePtr: number, fileLen: number): number;
   oc_transcription_choice(ptr: number, len: number): number;
+  oc_open_preset_link(ptr: number, len: number): number;
   oc_replace_words(
     ptr: number,
     len: number,
@@ -193,6 +194,14 @@ export interface CaptionEditor {
    * past which cues are dropped) included. Throws for a file with no cues within the video.
    */
   importSubtitles(t: Transcript, file: Uint8Array): Transcript;
+  /** The preset a link holds, every value checked (`preset_link::open`). Throws if it holds none. */
+  openPresetLink(link: string): SharedPreset;
+}
+
+/** A preset someone shared: a style under a name. */
+export interface SharedPreset {
+  name: string;
+  config: StyleConfig;
 }
 
 export interface CaptionRenderer {
@@ -587,6 +596,7 @@ export function loadCaptionEditor(): Promise<CaptionEditor> {
           ),
         ),
       importSubtitles: (t, file) => parse(x.oc_import_subtitles(...json(t), ...copyIn(x, file))),
+      openPresetLink: (link) => parse(x.oc_open_preset_link(...copyIn(x, encoder.encode(link)))),
       snapAxis: (position, extent, anchor, size, threshold, margin) => {
         x.oc_snap_axis(position, extent, anchor, size, threshold, margin, snapOut);
         const [snapped, line] = new Float32Array(x.memory.buffer, snapOut, 2);

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- One page for every shared preset: which one is after the "#", which only the visitor's browser sees. -->
+    <title>A caption style shared with you | OpenCaptions</title>
+    <meta name="description" content="Open it in OpenCaptions and use it on any of your videos." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="A caption style shared with you" />
+    <meta property="og:description" content="Open it in OpenCaptions and use it on any of your videos." />
+    <meta property="og:image" content="https://opencaptions.app/og.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("opencaptions:theme");
+          var dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) { /* localStorage may be blocked */ }
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/demo/preset.tsx"></script>
+  </body>
+</html>

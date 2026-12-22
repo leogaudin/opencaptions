@@ -46,6 +46,7 @@ struct OpenCaptionsApp: App {
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                 // Inside the environment, which it reads the app model from.
                 .modifier(PairingConfirmation())
+                .modifier(SharedPresetConfirmation())
                 .environment(app)
                 .task { await app.bootstrap() }
                 .onOpenURL { app.handle(link: $0) }

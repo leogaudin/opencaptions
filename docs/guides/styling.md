@@ -65,6 +65,10 @@ position, font size and words per line, which belong to your video.
 account; in the iPhone, iPad and Mac app, on that device. Hover a preset (or touch and hold it in the app) to
 delete it.
 
+In the iPhone, iPad and Mac app, that same menu has **Share**. It makes a link that holds the whole style: whoever
+opens it sees it move on a sample line, and can add it to their own presets in the app. The style is in the link
+itself, so nothing is uploaded and the link never expires.
+
 ## Text
 
 - **Font**: pick one of the fonts in use, or **More fonts** to search the whole Google Fonts catalogue.

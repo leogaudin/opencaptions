@@ -10,6 +10,7 @@ pub mod encode;
 pub mod fonts;
 pub mod loudness;
 pub mod model;
+pub mod preset_link;
 pub mod scene;
 pub mod scripts;
 pub mod subtitles;
@@ -526,6 +527,26 @@ mod abi {
         )
     }
 
+    /// The link that shares a preset (JSON `{name, config}`), left as a JSON string
+    /// (`preset_link::link`). Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled with UTF-8 JSON.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_preset_link(ptr: *mut u8, len: usize) -> u32 {
+        respond(unsafe { read_json(ptr, len) }.and_then(|p| crate::preset_link::link(&p)))
+    }
+
+    /// The preset a link holds (UTF-8), checked, left as JSON `{name, config}` (`preset_link::open`).
+    /// Returns 0 on failure with the reason.
+    ///
+    /// # Safety
+    /// `ptr` must come from `oc_alloc(len)` and be filled.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_open_preset_link(ptr: *mut u8, len: usize) -> u32 {
+        respond(crate::preset_link::open(&unsafe { take_text(ptr, len) }))
+    }
+
     /// The words a transducer model's tokens make (JSON array of `{text, start, end, confidence}`),
     /// left as a JSON array of words (`tokens::words`). Returns 0 on failure with the reason.
     ///
@@ -827,7 +848,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 38);
+        assert_eq!(exported.len(), 40);
         assert_eq!(exported, declared);
     }
 }

@@ -453,5 +453,12 @@
   "Save as a preset": "प्रीसेट के रूप में सेव करें",
   "Save": "सेव करें",
   "Style a caption the way you like, then save it here to use on any video.": "कैप्शन को अपनी पसंद के अनुसार सजाएँ, फिर किसी भी वीडियो पर इस्तेमाल करने के लिए यहाँ सेव करें।",
-  "Your presets": "आपके प्रीसेट"
+  "Your presets": "आपके प्रीसेट",
+  "A caption style shared with you": "आपके साथ शेयर की गई कैप्शन शैली",
+  "Open in OpenCaptions": "OpenCaptions में खोलें",
+  "Get the app": "ऐप पाएँ",
+  "Open it in the app to keep it, then use it on any video.": "इसे रखने के लिए ऐप में खोलें, फिर किसी भी वीडियो पर इस्तेमाल करें।",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "इस लिंक में कोई प्रीसेट नहीं है, या इसका कुछ हिस्सा गायब है। इसे फिर से माँगें।",
+  "This is how your next video could look": "आपका अगला वीडियो ऐसा दिख सकता है",
+  "Its font, {font}, shows in the app.": "इसका फ़ॉन्ट {font} ऐप में दिखता है।"
 }

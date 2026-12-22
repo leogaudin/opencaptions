@@ -453,5 +453,12 @@
   "Save as a preset": "Simpan sebagai preset",
   "Save": "Simpan",
   "Style a caption the way you like, then save it here to use on any video.": "Atur gaya teks sesuai selera Anda, lalu simpan di sini untuk dipakai di video mana pun.",
-  "Your presets": "Preset Anda"
+  "Your presets": "Preset Anda",
+  "A caption style shared with you": "Gaya teks yang dibagikan kepada Anda",
+  "Open in OpenCaptions": "Buka di OpenCaptions",
+  "Get the app": "Dapatkan aplikasinya",
+  "Open it in the app to keep it, then use it on any video.": "Buka di aplikasi untuk menyimpannya, lalu pakai di video apa pun.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "Tautan ini tidak berisi preset, atau ada bagian yang hilang. Minta lagi.",
+  "This is how your next video could look": "Video Anda berikutnya bisa terlihat seperti ini",
+  "Its font, {font}, shows in the app.": "Font-nya, {font}, tampil di aplikasi."
 }

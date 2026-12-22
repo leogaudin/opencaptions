@@ -453,5 +453,12 @@
   "Save as a preset": "حفظ كنمط جاهز",
   "Save": "حفظ",
   "Style a caption the way you like, then save it here to use on any video.": "نسّق الترجمة كما تحب، ثم احفظها هنا لاستخدامها في أي فيديو.",
-  "Your presets": "أنماطك الجاهزة"
+  "Your presets": "أنماطك الجاهزة",
+  "A caption style shared with you": "نمط ترجمة تمت مشاركته معك",
+  "Open in OpenCaptions": "افتح في OpenCaptions",
+  "Get the app": "احصل على التطبيق",
+  "Open it in the app to keep it, then use it on any video.": "افتحه في التطبيق لتحتفظ به، ثم استخدمه في أي فيديو.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "لا يحتوي هذا الرابط على نمط جاهز، أو أن جزءًا منه مفقود. اطلبه مرة أخرى.",
+  "This is how your next video could look": "هكذا قد يبدو مقطعك القادم",
+  "Its font, {font}, shows in the app.": "يظهر خطه {font} في التطبيق."
 }

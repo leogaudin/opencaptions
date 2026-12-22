@@ -1,6 +1,23 @@
 import Foundation
 import Observation
 
+/// A preset someone shared, as its link holds it (`CaptionEngine.preset(from:)`).
+public struct SharedPreset: Codable, Equatable, Sendable {
+    public var name: String
+    public var config: StyleConfig
+
+    public init(name: String, config: StyleConfig) {
+        self.name = name
+        self.config = config
+    }
+
+    /// Whether a link opened with the app is a preset's: `opencaptions://preset#…`, as the page at
+    /// opencaptions.app/preset opens it.
+    public static func isLink(_ link: URL) -> Bool {
+        link.scheme == "opencaptions" && link.host == "preset"
+    }
+}
+
 /// The user's own presets: a style saved under a name, to apply again to any video, kept in a file on
 /// this device. They are `Preset`s, so they show, draw and apply exactly as the built-in ones do
 /// (applying keeps where the caption is, its size and the words per line: `EditorModel.apply`). The web
@@ -12,7 +29,7 @@ public final class SavedPresets {
     /// Enough for anyone's own collection; the server holds the same bound.
     public static let limit = 100
     /// Ids carry this prefix, so a saved preset can never take a built-in one's id.
-    public static let idPrefix = "saved:"
+    public nonisolated static let idPrefix = "saved:"
     private let file: URL
 
     public enum Failure: Error, Equatable { case emptyName, full }

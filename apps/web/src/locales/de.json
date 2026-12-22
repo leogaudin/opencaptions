@@ -453,5 +453,12 @@
   "Save as a preset": "Als Vorlage speichern",
   "Save": "Speichern",
   "Style a caption the way you like, then save it here to use on any video.": "Gestalte einen Untertitel nach deinem Geschmack und speichere ihn hier, um ihn für jedes Video zu nutzen.",
-  "Your presets": "Deine Vorlagen"
+  "Your presets": "Deine Vorlagen",
+  "A caption style shared with you": "Ein Untertitelstil, der mit dir geteilt wurde",
+  "Open in OpenCaptions": "In OpenCaptions öffnen",
+  "Get the app": "App laden",
+  "Open it in the app to keep it, then use it on any video.": "Öffne ihn in der App, um ihn zu behalten, und nutze ihn für jedes Video.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "Dieser Link enthält keine Vorlage, oder ein Teil fehlt. Bitte noch einmal darum.",
+  "This is how your next video could look": "So könnte dein nächstes Video aussehen",
+  "Its font, {font}, shows in the app.": "Seine Schrift, {font}, erscheint in der App."
 }

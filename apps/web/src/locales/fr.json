@@ -453,5 +453,12 @@
   "Save as a preset": "Enregistrer comme préréglage",
   "Save": "Enregistrer",
   "Style a caption the way you like, then save it here to use on any video.": "Mettez en forme un sous-titre à votre goût, puis enregistrez-le ici pour l'utiliser sur n'importe quelle vidéo.",
-  "Your presets": "Vos préréglages"
+  "Your presets": "Vos préréglages",
+  "A caption style shared with you": "Un style de sous-titres partagé avec vous",
+  "Open in OpenCaptions": "Ouvrir dans OpenCaptions",
+  "Get the app": "Obtenir l'app",
+  "Open it in the app to keep it, then use it on any video.": "Ouvrez-le dans l'app pour le garder, puis utilisez-le sur n'importe quelle vidéo.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "Ce lien ne contient pas de préréglage, ou il en manque une partie. Demandez-le à nouveau.",
+  "This is how your next video could look": "Voici à quoi pourrait ressembler votre prochaine vidéo",
+  "Its font, {font}, shows in the app.": "Sa police, {font}, s'affiche dans l'app."
 }

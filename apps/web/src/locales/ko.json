@@ -453,5 +453,12 @@
   "Save as a preset": "프리셋으로 저장",
   "Save": "저장",
   "Style a caption the way you like, then save it here to use on any video.": "자막을 원하는 스타일로 꾸민 뒤 여기에 저장해 어떤 영상에서든 쓰세요.",
-  "Your presets": "내 프리셋"
+  "Your presets": "내 프리셋",
+  "A caption style shared with you": "공유받은 자막 스타일",
+  "Open in OpenCaptions": "OpenCaptions에서 열기",
+  "Get the app": "앱 받기",
+  "Open it in the app to keep it, then use it on any video.": "앱에서 열어 저장한 뒤 어떤 영상에든 사용하세요.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "이 링크에 프리셋이 없거나 일부가 빠졌습니다. 다시 보내 달라고 하세요.",
+  "This is how your next video could look": "다음 영상은 이렇게 보일 수 있어요",
+  "Its font, {font}, shows in the app.": "글꼴({font})은 앱에서 표시됩니다."
 }

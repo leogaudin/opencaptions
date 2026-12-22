@@ -50,6 +50,21 @@ import Testing
         #expect(again == presets)
     }
 
+    /// Every Pro preset can be sent as a link; opening one must not unlock it.
+    @Test func aProLookSavedAsOnesOwnIsStillPro() throws {
+        let presets = try Presets.load(from: Repo.presets)
+        for preset in presets {
+            var config = preset.config
+            config.positionY = 0.3
+            let saved = Preset(id: SavedPresets.idPrefix + "1", name: "Mine", config: config)
+            #expect(Entitlements.free.locks(saved: saved, among: presets) == preset.pro, "\(preset.name)")
+            #expect(!Entitlements.pro.locks(saved: saved, among: presets))
+        }
+        var blended = try Repo.defaultStyle()
+        blended.blend = .screen
+        #expect(Entitlements.free.locks(saved: Preset(id: "saved:2", name: "Blend", config: blended), among: presets))
+    }
+
     @Test func aMarkedSaveIsAnotherFile() throws {
         let p = try project(width: 1080, height: 1920, fps: 30)
         #expect(ExportKey.hash(for: p, options: ExportOptions()) != ExportKey.hash(for: p, options: ExportOptions(watermark: "x")))

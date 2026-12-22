@@ -396,6 +396,12 @@ holds:
 
 The user's own presets are `Application Support/Presets.json` (`SavedPresets`): built-in presets'
 shape, so they draw and apply as those do. They stay on the device, as the web's stay with the account.
+One is shared as a link the engine makes and reads (`preset_link.rs`): the name and the style's values, by
+position, in the address after the `#`, which a browser never sends. `style_fields.json` holds the order
+and what each value may be, equal to the API's schema by a test: **a new style field goes last in both**, or
+links already shared are read wrong. The link opens `opencaptions.app/preset/` (`src/demo/preset.tsx`), which
+draws it and hands the same code to the app as `opencaptions://preset#…`; the app asks before keeping it, and
+a Pro look that arrives this way is still locked (`Entitlements.locks(saved:among:)`).
 
 Writes are atomic (a temporary file, then a rename). The project list is a scan of the folder, and
 an unreadable project is hidden rather than failing the list. Subtitle files (SRT, VTT) are

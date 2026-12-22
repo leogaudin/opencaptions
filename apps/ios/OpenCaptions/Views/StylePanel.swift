@@ -12,6 +12,8 @@ struct StylePanel: View {
     /// The name a new preset of the user's is being given, while they are asked for one.
     @State private var naming: String?
     @State private var presetError: String?
+    /// The link of each of the user's presets, to share it with.
+    @State private var links: [String: URL] = [:]
     /// The background, animation and blend choices, each drawn in the caption's current look.
     @State private var backgroundTiles: [Background: CGImage] = [:]
     @State private var animationTiles: [CaptionAnimation: CGImage] = [:]
@@ -105,11 +107,27 @@ struct StylePanel: View {
                     .scaledFont(12).foregroundStyle(Theme.textSecondary).padding(.horizontal, 4)
             } else {
                 PresetStrip(
-                    presets: app.savedPresets.presets, active: { style.matches($0) }, apply: { model.apply($0) },
-                    delete: { try? app.savedPresets.delete(id: $0.id) }
+                    presets: app.savedPresets.presets, active: { style.matches($0) },
+                    apply: { preset in
+                        if app.entitlements.locks(saved: preset, among: app.presets) {
+                            showPro = true
+                        } else {
+                            model.apply(preset)
+                        }
+                    },
+                    delete: { try? app.savedPresets.delete(id: $0.id) }, links: links
                 )
                 .card()
+                Text(ThisDevice.presetMenuHint)
+                    .scaledFont(12).foregroundStyle(Theme.textSecondary).padding(.horizontal, 4)
             }
+        }
+        .task(id: app.savedPresets.presets.map(\.id)) { await makeLinks() }
+    }
+
+    private func makeLinks() async {
+        for preset in app.savedPresets.presets where links[preset.id] == nil {
+            links[preset.id] = try? await CaptionEngine.shared.link(for: .init(name: preset.name, config: preset.config))
         }
     }
 
@@ -118,12 +136,8 @@ struct StylePanel: View {
         naming = nil
         do {
             try app.savedPresets.save(name: name, config: style)
-        } catch SavedPresets.Failure.emptyName {
-            presetError = String(localized: "A preset needs a name.")
-        } catch SavedPresets.Failure.full {
-            presetError = String(localized: "You have saved as many presets as there is room for. Delete one to save another.")
         } catch {
-            presetError = error.localizedDescription
+            presetError = SavedPresets.explain(error)
         }
     }
 

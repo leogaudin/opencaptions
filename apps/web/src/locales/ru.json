@@ -453,5 +453,12 @@
   "Save as a preset": "Сохранить как шаблон",
   "Save": "Сохранить",
   "Style a caption the way you like, then save it here to use on any video.": "Оформите субтитры по своему вкусу и сохраните здесь, чтобы применять к любому видео.",
-  "Your presets": "Ваши шаблоны"
+  "Your presets": "Ваши шаблоны",
+  "A caption style shared with you": "С вами поделились стилем субтитров",
+  "Open in OpenCaptions": "Открыть в OpenCaptions",
+  "Get the app": "Скачать приложение",
+  "Open it in the app to keep it, then use it on any video.": "Откройте его в приложении, чтобы сохранить, и используйте в любом видео.",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "В этой ссылке нет шаблона, или она неполная. Попросите её ещё раз.",
+  "This is how your next video could look": "Так может выглядеть ваше следующее видео",
+  "Its font, {font}, shows in the app.": "Его шрифт, {font}, виден в приложении."
 }

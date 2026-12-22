@@ -96,6 +96,15 @@ enum ThisDevice {
         #endif
     }
 
+    /// How the user's own presets are shared and deleted: from a menu nothing on the tile shows.
+    static var presetMenuHint: LocalizedStringKey {
+        #if os(macOS)
+            "Right-click a preset to share or delete it."
+        #else
+            "Touch and hold a preset to share or delete it."
+        #endif
+    }
+
     /// Apple's speech model, which comes with the system.
     static var appleSpeech: LocalizedStringKey {
         #if os(macOS)

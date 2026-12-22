@@ -101,6 +101,10 @@ uint32_t oc_subtitles(uint8_t *json_ptr, size_t json_len, uint32_t words_per_lin
  * Latin-1), each cue a segment, its words timed across it or by WebVTT's word tags. Leaves the
  * transcript; everything but its words, its duration (the video's length) included, is kept. */
 uint32_t oc_import_subtitles(uint8_t *json_ptr, size_t json_len, uint8_t *file_ptr, size_t file_len);
+/* A preset as a link: the link that shares one ({name, config}, config a style), left as a JSON string;
+ * and the preset a link holds, every value checked against the style's limits, left as {name, config}. */
+uint32_t oc_preset_link(uint8_t *json_ptr, size_t json_len);
+uint32_t oc_open_preset_link(uint8_t *text_ptr, size_t text_len);
 /* Transcription: a transducer model's tokens (a JSON array of {text, start, end, confidence}) as words,
  * each ending no later than the next begins, left as a JSON array. */
 uint32_t oc_words_from_tokens(uint8_t *json_ptr, size_t json_len);

@@ -18,6 +18,8 @@ const demoAsIndex: Plugin = {
     server.middlewares.use((req, _res, next) => {
       if (req.url === "/" || req.url?.startsWith("/?") || LANGUAGE_PATH.test(req.url ?? "")) {
         req.url = "/demo.html";
+      } else if (/^\/preset\/?(\?.*)?$/.test(req.url ?? "")) {
+        req.url = "/preset.html";
       }
       next();
     });
@@ -34,6 +36,8 @@ const demoPage: Plugin = {
     outDir = config.command === "build" ? path.resolve(config.root, config.build.outDir) : "";
   },
   async transformIndexHtml(html, ctx) {
+    // A shared preset's page is the visitor's own: there is nothing in it for a crawler to read.
+    if (ctx.path === "/preset.html") return html;
     const code = LANGUAGE_PATH.exec(ctx.originalUrl ?? "")?.[1] ?? "en";
     const pages = await renderDemo({ only: code, server: ctx.server });
     const page = pages[code] ?? (pages.en as NonNullable<(typeof pages)[string]>);
@@ -49,7 +53,10 @@ const demoPage: Plugin = {
     for (const [code, page] of Object.entries(pages)) {
       if (code === "en") continue;
       mkdirSync(path.join(outDir, code), { recursive: true });
-      writeFileSync(path.join(outDir, code, "index.html"), localizePage(built, english, page, code));
+      writeFileSync(
+        path.join(outDir, code, "index.html"),
+        localizePage(built, english, page, code),
+      );
     }
   },
 };
@@ -63,6 +70,8 @@ export default defineConfig({
   build: {
     outDir: "dist-demo",
     sourcemap: false,
-    rollupOptions: { input: path.resolve(import.meta.dirname, "demo.html") },
+    rollupOptions: {
+      input: ["demo.html", "preset.html"].map((f) => path.resolve(import.meta.dirname, f)),
+    },
   },
 });

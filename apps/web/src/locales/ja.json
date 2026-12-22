@@ -453,5 +453,12 @@
   "Save as a preset": "プリセットとして保存",
   "Save": "保存",
   "Style a caption the way you like, then save it here to use on any video.": "字幕を好きなスタイルに整えたら、ここに保存してどの動画にも使えます。",
-  "Your presets": "マイプリセット"
+  "Your presets": "マイプリセット",
+  "A caption style shared with you": "あなたに共有された字幕スタイル",
+  "Open in OpenCaptions": "OpenCaptionsで開く",
+  "Get the app": "アプリを入手",
+  "Open it in the app to keep it, then use it on any video.": "アプリで開いて保存すれば、どの動画にも使えます。",
+  "This link holds no preset, or part of it is missing. Ask for it again.": "このリンクにはプリセットがないか、一部が欠けています。もう一度送ってもらってください。",
+  "This is how your next video could look": "次の動画はこんなふうになります",
+  "Its font, {font}, shows in the app.": "フォント（{font}）はアプリで表示されます。"
 }

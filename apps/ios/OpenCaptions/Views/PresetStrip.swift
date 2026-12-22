@@ -10,19 +10,31 @@ struct PresetStrip: View {
     let presets: [Preset]
     let active: (Preset) -> Bool
     let apply: (Preset) -> Void
-    /// The user's own presets can be deleted, from the tile's menu (a long press, or a right click).
+    /// The user's own presets can be shared and deleted, from the tile's menu (a long press, or a right click).
     var delete: ((Preset) -> Void)? = nil
+    /// The link of each preset that can be shared, by its id.
+    var links: [String: URL] = [:]
+
+    private func locked(_ preset: Preset) -> Bool {
+        preset.id.hasPrefix(SavedPresets.idPrefix)
+            ? app.entitlements.locks(saved: preset, among: app.presets) : app.entitlements.locks(preset: preset)
+    }
 
     var body: some View {
         LazyVGrid(columns: tileColumns, spacing: 10) {
             ForEach(presets) { preset in
                 PresetTile(
                     preset: preset, image: app.presetPreviews.images[preset.id], active: active(preset),
-                    locked: app.entitlements.locks(preset: preset)
+                    locked: locked(preset)
                 ) {
                     apply(preset)
                 }
                 .contextMenu {
+                    if let link = links[preset.id] {
+                        ShareLink(item: link, subject: Text(preset.name), message: Text(preset.name)) {
+                            Label("Share", systemImage: "square.and.arrow.up")
+                        }
+                    }
                     if let delete {
                         Button("Delete", systemImage: "trash", role: .destructive) { delete(preset) }
                     }
