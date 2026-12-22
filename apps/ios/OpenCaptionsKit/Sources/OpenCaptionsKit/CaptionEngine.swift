@@ -375,6 +375,14 @@ public actor CaptionEngine {
         return try decoded(oc_import_subtitles(ptr, len, fp, fl), as: Transcript.self)
     }
 
+    /// `t` with each segment said another way: `lines` has the words of each segment in turn, timed across
+    /// it by their length. Throws unless there is a line for every segment and a word among them.
+    public func reword(_ t: Transcript, lines: [[String]]) throws -> Transcript {
+        let (ptr, len) = try put(json: t)
+        let (lp, ll) = try put(json: lines)
+        return try decoded(oc_reword(ptr, len, lp, ll), as: Transcript.self)
+    }
+
     /// The link that gives a preset to someone else: its name and the whole style, stored nowhere.
     public func link(for preset: SharedPreset) throws -> URL {
         let (ptr, len) = try put(json: preset)

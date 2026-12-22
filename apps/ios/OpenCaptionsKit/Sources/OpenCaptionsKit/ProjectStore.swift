@@ -125,6 +125,27 @@ public struct ProjectStore: Sendable {
         try FileManager.default.removeItem(at: directory(for: id))
     }
 
+    /// A new project with the same video and look as `project`, and other captions: a translation, beside
+    /// the original. On any failure nothing is left behind. (On the system's file system the copy of the
+    /// video takes no room of its own.)
+    public func copy(_ project: Project, title: String, transcript: Transcript) throws -> Project {
+        guard let source = sourceURL(for: project.id) else { throw CocoaError(.fileNoSuchFile) }
+        var copy = project
+        copy.id = UUID()
+        copy.title = title
+        copy.transcript = transcript
+        copy.createdAt = Date()
+        let dir = directory(for: copy.id)
+        do {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try FileManager.default.copyItem(at: source, to: dir.appendingPathComponent(source.lastPathComponent))
+            return try save(copy)
+        } catch {
+            try? FileManager.default.removeItem(at: dir)
+            throw error
+        }
+    }
+
     /// Copies a video into a new project and reads its size, rate and duration. On any
     /// failure nothing is left behind. `move` takes the file instead of copying it, for a
     /// temporary one the caller owns: a long video is not written twice. With `zones`, a vertical video's

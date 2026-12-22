@@ -97,7 +97,14 @@ struct ProjectsView: View {
         .overlay { if importing != nil { importingCard } }
         .navigationDestination(for: UUID.self) { id in
             if let project = app.projects.first(where: { $0.id == id }) {
-                EditorView(model: app.editor(for: project), close: { path.removeAll() })
+                EditorView(
+                    model: app.editor(for: project), close: { path.removeAll() },
+                    open: { made in
+                        app.reload()
+                        path = [made.id]
+                    })
+                    // Another project in its place starts its own player and state.
+                    .id(id)
             }
         }
     }

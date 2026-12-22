@@ -89,6 +89,10 @@ The drawing is `src/scene/`:
   (its timing, fields and punctuation), the last for the rest of the run, so it invents no timing either; the
   editors' Replace words and the agent's `replace_words` call it. The web calls them through WebAssembly, and
   the phone calls the same code natively.
+- **Another language.** `subtitles::reword` gives each segment other words (the app's Translate captions), timed across
+  the segment by their length as a subtitle file's cue is. Words are joined, on the picture and in text, as their
+  script writes them (`text::spaced`): Chinese, Japanese, Thai, Lao, Burmese and Khmer have no space between two words,
+  except in a look that puts each word in a box of its own.
 
 ## Styles
 

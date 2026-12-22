@@ -66,7 +66,7 @@ browser, on the server and on the phone.
 
 OpenCaptions does the same core job, animated word-by-word captions on a video, for free: the iPhone, iPad and Mac
 app saves up to 1080p with a small mark (a one-time Pro purchase removes it, with no subscription), and hosting it
-yourself costs nothing but your own hardware, with every look and every size. It does not translate, add emoji or
+yourself costs nothing but your own hardware, with every look and every size. It does not add emoji or
 B-roll, or edit the cut for you, which the hosted tools do. The [comparison](./use-cases/caption-app-alternatives.md)
 puts their pricing pages and what each is ahead on side by side.
 
@@ -92,8 +92,10 @@ agents, on your computer with no server, or on your server: see
 
 ## Can I translate the captions into another language?
 
-No. OpenCaptions writes down what is said, in the language it is said in, and does not translate it. You can
-import subtitles you have translated elsewhere: see [Editing](./guides/editing.md#edit-as-text-and-import-subtitles).
+In the iPhone, iPad and Mac app, from version 1.10: **Translate captions** makes a copy of the project with its captions
+in another language, on the device. See [Editing](./guides/editing.md#translate-the-captions). The web editor and the
+package do not translate, but take subtitles you have translated elsewhere:
+[import them](./guides/editing.md#edit-as-text-and-import-subtitles).
 
 ## What is the license?
 

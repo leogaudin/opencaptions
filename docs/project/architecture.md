@@ -394,6 +394,10 @@ holds:
 - `renders/`: cached videos named by a hash of what decides their pixels (local to the phone, not
   the server's hash), excluded from backup.
 
+**Translate captions** (`TranslateSheet`) gives Apple's Translation framework each segment, cuts the answer into words
+(`CaptionTranslation`: `NLTokenizer` where the script has no spaces) and has the engine time them (`oc_reword`). It is saved
+as a project of its own (`ProjectStore.copy`), whose video is a clone that takes no room on APFS.
+
 The user's own presets are `Application Support/Presets.json` (`SavedPresets`): built-in presets'
 shape, so they draw and apply as those do. They stay on the device, as the web's stay with the account.
 One is shared as a link the engine makes and reads (`preset_link.rs`): the name and the style's values, by

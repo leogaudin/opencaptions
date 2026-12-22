@@ -34,6 +34,39 @@ pub fn import(t: &Transcript, file: &[u8]) -> Result<Transcript, String> {
     Ok(t.with_segments(segments))
 }
 
+/// The transcript with each segment said another way: `lines` has the words of each segment in turn
+/// (a translation's), timed across the segment's span by their length. A segment given no words is
+/// dropped; the loudness and everything else stay, the language for the caller to set.
+pub fn reword(t: &Transcript, lines: &[Vec<String>]) -> Result<Transcript, String> {
+    if lines.len() != t.segments.len() {
+        return Err(format!(
+            "{} lines for {} segments",
+            lines.len(),
+            t.segments.len()
+        ));
+    }
+    let mut segments = vec![];
+    for (segment, line) in t.segments.iter().zip(lines) {
+        let words: Vec<_> = line
+            .iter()
+            .map(|w| w.split_whitespace().collect::<Vec<_>>().join(" "))
+            .filter(|w| !w.is_empty())
+            .map(|w| (w, None))
+            .collect();
+        let (Some(first), Some(last)) = (segment.words.first(), segment.words.last()) else {
+            continue;
+        };
+        if !words.is_empty() {
+            let id = (segments.len() + 1).to_string();
+            segments.push(Segment::new(id, timed(words, first.start, last.end)));
+        }
+    }
+    if segments.is_empty() {
+        return Err("no words".into());
+    }
+    Ok(t.with_segments(segments))
+}
+
 /// A cue as the file has it: its span, and its words, each with the start a WebVTT tag gives it.
 struct Cue {
     start: f32,
@@ -365,5 +398,33 @@ mod tests {
                 ("你也能看懂。".into(), 2.25, 3.0)
             ]
         );
+    }
+
+    #[test]
+    fn a_translation_takes_each_segment_s_time() {
+        let file = "1\n00:00:01,000 --> 00:00:02,000\nHello there.\n\n2\n00:00:04,000 --> 00:00:05,000\nBye.\n";
+        let t = import(&empty(10.0), file.as_bytes()).unwrap();
+        let line = |words: &[&str]| words.iter().map(|w| w.to_string()).collect::<Vec<_>>();
+        let out = reword(&t, &[line(&["Bon", "jour."]), line(&["Au", " revoir "])]).unwrap();
+        assert_eq!(
+            timing(&out),
+            [
+                ("Bon".into(), 1.0, 1.375),
+                ("jour.".into(), 1.375, 2.0),
+                ("Au".into(), 4.0, 4.25),
+                ("revoir".into(), 4.25, 5.0)
+            ]
+        );
+        assert_eq!(out.loudness, t.loudness, "the voice is the same");
+        // A segment with nothing to say goes; a count that does not match is refused.
+        assert_eq!(
+            reword(&t, &[line(&[]), line(&["Au"])])
+                .unwrap()
+                .segments
+                .len(),
+            1
+        );
+        assert!(reword(&t, &[line(&["Bon"])]).is_err());
+        assert!(reword(&t, &[line(&[]), line(&[" "])]).is_err());
     }
 }

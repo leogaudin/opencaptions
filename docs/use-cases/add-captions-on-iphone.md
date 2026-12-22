@@ -47,8 +47,8 @@ The [speech model benchmarks](../project/speech-model-benchmarks.md) show how th
 
 ## Limits
 
-There is no Android app. The app transcribes speech and styles it, with no translation, and no automatic emoji or
-B-roll. If you need those, a hosted tool is the better fit: see the
+There is no Android app. The app transcribes speech, styles it and, from version 1.10, translates it, with no
+automatic emoji or B-roll. If you need those, a hosted tool is the better fit: see the
 [comparison](./caption-app-alternatives.md).
 
 ## More

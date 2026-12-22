@@ -261,6 +261,41 @@ final class Counter { var value = 0 }
         }
     }
 
+    @Test func aTranslationIsAProjectOfItsOwnBesideTheOriginal() async throws {
+        let (model, store) = try make()
+        let segments = try #require(model.transcript?.segments)
+        let source = store.directory(for: model.project.id).appendingPathComponent("source.mp4")
+        try Data("video".utf8).write(to: source)
+        let lines = segments.map { _ in "你好，世界。" }
+        let made = try await model.translated(lines, to: "zh-Hans", name: "Chinese")
+        #expect(made.id != model.project.id && made.title == "\(model.project.title) (Chinese)")
+        #expect(made.transcript?.language == "zh" && made.styleConfig == model.project.styleConfig)
+        #expect(made.transcript?.segments.map(\.text) == lines, "written as Chinese is, with no spaces")
+        #expect(made.transcript?.segments.first?.words.map(\.text) == ["你好，", "世界。"])
+        for (new, old) in zip(made.transcript?.segments ?? [], segments) {
+            #expect(abs(new.start - old.start) < 0.001 && abs(new.end - old.end) < 0.001, "each sentence keeps its time")
+        }
+        #expect(try Data(contentsOf: #require(store.sourceURL(for: made.id))) == Data("video".utf8))
+        #expect(model.transcript?.words.map(\.text) == ["one", "two", "three.", "Four"], "the original is as it was")
+        await #expect(throws: (any Error).self) { try await model.translated([], to: "fr", name: "French") }
+    }
+
+    @Test func aTranslationIsCutIntoWordsAsItsLanguageHasThem() {
+        func words(_ text: String, _ language: String) -> [String] { CaptionTranslation.words(of: text, language: language) }
+        #expect(words("Tu peux lire ça !", "fr") == ["Tu", "peux", "lire", "ça", "!"])
+        #expect(words("소리 없이도 읽어요.", "ko") == ["소리", "없이도", "읽어요."])
+        for (text, language) in [
+            ("音がなくても、「これ」は読めます。", "ja"), ("没有声音，你也能看懂（真的）。", "zh-Hans"),
+            ("沒有聲音，你也看得懂。", "zh-Hant"), ("คุณอ่านข้อความนี้ได้โดยไม่ต้องเปิดเสียง", "th"),
+        ] {
+            let cut = words(text, language)
+            #expect(cut.joined() == text, "nothing is lost")
+            #expect(cut.count > 2, "\(cut)")
+            #expect(!cut.contains { "，。、）」".contains($0.first ?? " ") }, "no word starts with a closing mark: \(cut)")
+            #expect(!cut.contains { "（「".contains($0.last ?? " ") }, "nor ends with an opening one: \(cut)")
+        }
+    }
+
     @Test func subtitlesAreWrittenToAFileNamedAfterTheProject() async throws {
         let (model, _) = try make()
         let url = try await model.subtitleFile(.srt)

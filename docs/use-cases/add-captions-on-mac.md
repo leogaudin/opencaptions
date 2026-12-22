@@ -54,8 +54,8 @@ French". Claude Desktop installs it from one file. It uses the same caption engi
 ## Limits
 
 The Mac app needs Apple silicon: there is no version for Intel Macs, where
-[hosting OpenCaptions yourself](./self-hosted-alternative.md) with Docker is the way. It transcribes speech and styles
-it, with no translation and no automatic emoji or B-roll; if you need those, a hosted tool is the better fit (see the
+[hosting OpenCaptions yourself](./self-hosted-alternative.md) with Docker is the way. It transcribes speech, styles
+it and, from version 1.10, translates it, with no automatic emoji or B-roll; if you need those, a hosted tool is the better fit (see the
 [comparison](./caption-app-alternatives.md)).
 
 ## More

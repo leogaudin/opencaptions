@@ -11,6 +11,8 @@ struct EditorView: View {
     /// it here re-rendered this screen without end on iOS 26.7 (never on the iOS 27 simulator), which froze
     /// the app with nothing to tap.
     let close: () -> Void
+    /// Shows another project in this one's place: the copy a translation makes.
+    let open: (Project) -> Void
     @State private var playback = Playback()
     @State private var showTranscribe = false
     @State private var showSaveOptions = false
@@ -20,6 +22,7 @@ struct EditorView: View {
     @State private var exporter: ExportController?
     @State private var showExport = false
     @State private var showReplace = false
+    @State private var showTranslate = false
     /// Whether the preview shades where the short-video apps put their buttons; kept between launches.
     @AppStorage("showSafeZones") private var showSafeZones = false
     private static let safeZones = SafeZones.builtin()
@@ -92,6 +95,9 @@ struct EditorView: View {
         .sheet(isPresented: $showReplace) {
             ReplaceWordsSheet(model: model).presentationBackground(Theme.background).presentationCornerRadius(24)
         }
+        .sheet(isPresented: $showTranslate) {
+            TranslateSheet(model: model, open: open).presentationBackground(Theme.background).presentationCornerRadius(24)
+        }
         .sheet(isPresented: $showStyle) {
             VStack(spacing: 0) {
                 HStack {
@@ -150,6 +156,7 @@ struct EditorView: View {
             #if DEBUG
                 if ProcessInfo.processInfo.environment["OC_SHOW_STYLE"] != nil { showStyle = true }
                 if ProcessInfo.processInfo.environment["OC_SHOW_TRANSCRIBE"] != nil { showTranscribe = true }
+                if ProcessInfo.processInfo.environment["OC_SHOW_TRANSLATE"] != nil { showTranslate = true }
                 if ProcessInfo.processInfo.environment["OC_SHOW_SAVE"] != nil { showSaveOptions = true }
                 if ProcessInfo.processInfo.environment["OC_EDIT_WORD"] != nil {
                     edit = WordEdit(index: 1, word: model.transcript?.words[safe: 1])
@@ -287,6 +294,8 @@ struct EditorView: View {
                 .disabled(model.isTranscribing || exporter?.isRunning == true)
                 Button("Replace words", systemImage: "text.magnifyingglass") { showReplace = true }
                     .disabled(model.transcript == nil || model.isTranscribing)
+                Button("Translate captions", systemImage: "translate") { showTranslate = true }
+                    .disabled(model.transcript?.segments.isEmpty != false || model.isTranscribing)
                 if !Self.safeZones.zones(forRatio: ratio).isEmpty {
                     Toggle(
                         "Show where Reels, TikTok and Shorts put their buttons", systemImage: "iphone",

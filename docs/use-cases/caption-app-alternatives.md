@@ -35,9 +35,9 @@ From each tool's pricing page on 24 November 2026. Prices and limits change, so 
 
 ## Where they are ahead
 
-- **Translation.** OpenCaptions transcribes in the spoken language and does not translate, though you can
-  [import subtitles](../guides/editing.md#edit-as-text-and-import-subtitles) translated elsewhere. Zeemo's pricing
-  page lists translation in 124+ languages.
+- **Translation.** From version 1.10 the OpenCaptions app [translates captions](../guides/editing.md#translate-the-captions)
+  into the languages Apple's own translation has, about twenty. Zeemo's pricing page lists translation in 124+
+  languages.
 - **Languages.** Captions lists captions in 100+ languages and Zeemo 95. OpenCaptions covers about 100 with Whisper,
   and 25 European languages with the fastest model.
 - **Android.** Zeemo lists apps for the App Store and Google Play. OpenCaptions has no Android app.
@@ -50,7 +50,7 @@ From each tool's pricing page on 24 November 2026. Prices and limits change, so 
 
 Choose OpenCaptions if you caption videos now and then and would rather pay once, if the footage should stay on your
 phone, or if you want to run or change the software yourself. Choose a hosted tool if you want the most templates,
-translation, or an Android app.
+translation into a language Apple does not have, or an Android app.
 
 ## Next
 

@@ -527,6 +527,27 @@ mod abi {
         )
     }
 
+    /// The transcript (JSON) with each segment's words replaced by those of the JSON array of arrays
+    /// at `lines_ptr`, one array of words per segment, left as JSON (`subtitles::reword`). Returns 0
+    /// on failure with the reason.
+    ///
+    /// # Safety
+    /// Both pointers must come from `oc_alloc` with their lengths, filled as described.
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oc_reword(
+        ptr: *mut u8,
+        len: usize,
+        lines_ptr: *mut u8,
+        lines_len: usize,
+    ) -> u32 {
+        let lines = unsafe { take(lines_ptr, lines_len) };
+        respond(unsafe { read_transcript(ptr, len) }.and_then(|t| {
+            let lines: Vec<Vec<String>> =
+                serde_json::from_slice(&lines).map_err(|e| e.to_string())?;
+            opencaptions_transcript::subtitles::reword(&t, &lines)
+        }))
+    }
+
     /// The link that shares a preset (JSON `{name, config}`), left as a JSON string
     /// (`preset_link::link`). Returns 0 on failure with the reason.
     ///
@@ -848,7 +869,7 @@ mod tests {
             ))
             .cloned()
             .collect::<BTreeSet<_>>();
-        assert_eq!(exported.len(), 40);
+        assert_eq!(exported.len(), 41);
         assert_eq!(exported, declared);
     }
 }

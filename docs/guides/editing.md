@@ -63,6 +63,17 @@ in the toolbar (in the iPhone app, the **⋯** menu) puts it right everywhere in
 - Replacing with nothing removes the words, a filler word everywhere for instance.
 - It is one step, which **Undo** takes back.
 
+## Translate the captions
+
+In the iPhone, iPad and Mac app, from version 1.10. **Translate captions**, in the **⋯** menu, makes a copy of the
+project with its captions in the language you pick, with the same video, look and place. The original stays as it is, so
+one video can have a version for each language.
+
+- Apple's translation does it on your device. The first time you use a language, the system offers to download it.
+- Each sentence is translated whole and keeps its time in the video. Inside it, the words share that time by their
+  length, since a translation has other words, in another order, than the ones said.
+- Read it before you post, and fix a word as in any other project: the translation is automatic.
+
 ## Move the caption
 
 While the video is paused, drag the caption block in the preview. It is pulled towards the centre lines

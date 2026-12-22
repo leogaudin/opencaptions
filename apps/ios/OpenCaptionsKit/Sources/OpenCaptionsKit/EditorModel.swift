@@ -375,6 +375,20 @@ public final class EditorModel {
         changed()
     }
 
+    /// A new project with these captions in `language` (a BCP 47 tag), beside this one, which stays as it
+    /// is. `lines` has the translation of each segment in turn, and `name` the language as the user reads it.
+    public func translated(_ lines: [String], to language: String, name: String) async throws -> Project {
+        await flush()
+        guard let transcript, lines.count == transcript.segments.count else { throw CocoaError(.featureUnsupported) }
+        var translated = try await engine.reword(
+            transcript, lines: lines.map { CaptionTranslation.words(of: $0, language: language) })
+        // Traditional Chinese keeps its script: the engine picks the typeface by it.
+        let tag = Locale.Language(identifier: language)
+        translated.language = tag.script == .init("Hant") ? "zh-Hant" : tag.languageCode?.identifier ?? language
+        translated.languageDetection = .manual
+        return try store.copy(project, title: "\(project.title) (\(name))", transcript: translated)
+    }
+
     /// The voice's loudness for the Pulse look, measured from the audio the transcript was made from
     /// (a server's transcription comes with it). None if the audio cannot be read: Pulse then swells
     /// on the words' timing alone.
