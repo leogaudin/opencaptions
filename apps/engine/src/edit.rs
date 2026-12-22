@@ -314,7 +314,7 @@ fn rebuild(t: &Transcript, entries: Vec<(usize, Word)>) -> Transcript {
 }
 
 fn join<'a>(words: impl Iterator<Item = &'a Word>) -> String {
-    words.map(|w| w.text.as_str()).collect::<Vec<_>>().join(" ")
+    opencaptions_transcript::text::join(words.map(|w| w.text.as_str()))
 }
 
 #[cfg(test)]

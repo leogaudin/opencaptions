@@ -301,6 +301,29 @@ fn an_italic_leans_over_the_right_edge() {
 }
 
 #[test]
+fn a_script_without_spaces_is_drawn_without_them() {
+    let gap = |a: &str, b: &str, animation: &str| {
+        let words = [(a, 0.0, 0.5), (b, 0.5, 1.0)];
+        let scene = Scene::new(&book(), input(animation, &words, 3));
+        let words = &scene.lines[0].words;
+        words[1].slot.left() - words[0].slot.right()
+    };
+    assert!(gap("one", "two", "word_highlight") > 5.0);
+    assert!(
+        gap("คุณ", "อ่าน", "word_highlight").abs() < 0.1,
+        "Thai has no spaces"
+    );
+    assert!(
+        gap("คุณ", "two", "word_highlight") > 5.0,
+        "another script beside it does"
+    );
+    assert!(
+        gap("คุณ", "อ่าน", "highlight_box") > 1.0,
+        "a boxed word keeps its box apart"
+    );
+}
+
+#[test]
 fn a_word_with_a_space_in_it_is_drawn_as_one_wider_word() {
     let book = book();
     let one = Scene::new(&book, input("word_highlight", &[("hello", 0.0, 0.5)], 3));

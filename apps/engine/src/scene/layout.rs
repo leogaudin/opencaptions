@@ -1,4 +1,5 @@
 use super::*;
+use opencaptions_transcript::text::spaced;
 
 /// Outline, shadow and glow values are tuned on letters up to this size (every built-in look is). Past
 /// it they grow with the letters, so a caption at 200 keeps the weight of one at 100 instead of
@@ -111,7 +112,7 @@ impl Scene {
         } else {
             shape_tracked(face, " ", fs, tracking).1
         };
-        let sep = base_gap + fs * style.word_spacing;
+        let word_gap = base_gap + fs * style.word_spacing;
         let max_row = MAX_WIDTH * width as f32 - 2.0 * pad_bx;
         let reach = |dx: f32, dy: f32| dx.abs().max(dy.abs());
         // What a caption's drawing reaches past its block: the soft edges of a shadow and a glow, the
@@ -255,6 +256,15 @@ impl Scene {
                         }
                     })
                     .collect();
+                // The gap between two words side by side, in reading order: a boxed word keeps its own, and
+                // a script written without spaces has none.
+                let sep = |a: usize, b: usize| {
+                    if boxed || spaced(&texts[a.min(b)], &texts[a.max(b)]) {
+                        word_gap
+                    } else {
+                        (fs * style.word_spacing).max(0.0)
+                    }
+                };
                 // A word marked to stand out is set larger, on the row's baseline like the others.
                 let emph: Vec<f32> = chunk
                     .iter()
@@ -272,7 +282,7 @@ impl Scene {
                 let mut rows: Vec<(Vec<usize>, f32)> = vec![];
                 for (i, (_, adv)) in shaped.iter().enumerate() {
                     let slot = (adv + 2.0 * pads[i].0) * emph[i];
-                    let gap = sep;
+                    let gap = if i > 0 { sep(i - 1, i) } else { 0.0 };
                     match rows.last_mut() {
                         Some((row, w)) if *w + gap + slot <= limit => {
                             row.push(i);
@@ -375,7 +385,7 @@ impl Scene {
                     } else {
                         row.clone()
                     };
-                    for i in order {
+                    for (n, &i) in order.iter().enumerate() {
                         let (glyphs, adv) = &shaped[i];
                         let size = *scale * emph[i];
                         biggest = biggest.max(size);
@@ -414,7 +424,7 @@ impl Scene {
                                 .collect(),
                             weights: weighed[i].take(),
                         });
-                        x += slot_w + sep * size;
+                        x += slot_w + order.get(n + 1).map_or(0.0, |&next| sep(i, next) * size);
                     }
                     top += row_h;
                 }

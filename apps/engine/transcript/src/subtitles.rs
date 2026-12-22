@@ -130,6 +130,10 @@ fn words(text: &str) -> Vec<(String, Option<f32>)> {
             '<' => {
                 let tag: String = chars.by_ref().take_while(|&c| c != '>').collect();
                 if let Some(at) = seconds(&tag) {
+                    // A time begins a word, in a script with no space before it too.
+                    if !word.is_empty() {
+                        words.push((references(&std::mem::take(&mut word)), start.take()));
+                    }
                     mark = Some(at);
                 }
             }
@@ -346,6 +350,20 @@ mod tests {
         assert!(
             import(&empty(5.0), past.as_bytes()).is_err(),
             "all after the video"
+        );
+    }
+
+    #[test]
+    fn a_time_begins_a_word_where_the_script_has_no_space() {
+        let file = "WEBVTT\n\n00:01.000 --> 00:03.000\n<00:01.000>没有<00:01.500>声音，<00:02.250>你也能看懂。\n";
+        let t = import(&empty(10.0), file.as_bytes()).unwrap();
+        assert_eq!(
+            timing(&t),
+            [
+                ("没有".into(), 1.0, 1.5),
+                ("声音，".into(), 1.5, 2.25),
+                ("你也能看懂。".into(), 2.25, 3.0)
+            ]
         );
     }
 }

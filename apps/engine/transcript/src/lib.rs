@@ -66,8 +66,7 @@ impl Segment {
     /// Sets what is worked out from the words (at least one): the span and the text.
     pub fn refresh(&mut self) {
         let (start, end) = (self.words[0].start, self.words[self.words.len() - 1].end);
-        let text: Vec<&str> = self.words.iter().map(|w| w.text.as_str()).collect();
-        let text = text.join(" ");
+        let text = text::join(self.words.iter().map(|w| w.text.as_str()));
         self.rest.insert("start".into(), start.into());
         self.rest.insert("end".into(), end.into());
         self.rest.insert("text".into(), text.into());

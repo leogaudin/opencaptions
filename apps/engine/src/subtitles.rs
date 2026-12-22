@@ -7,6 +7,7 @@
 
 use crate::edit::lines;
 use crate::model::{Transcript, shifted};
+use opencaptions_transcript::text::spaced;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
@@ -58,17 +59,14 @@ pub fn subtitles(t: &Transcript, words_per_line: u32, offset_ms: i32, format: Fo
         match format {
             Format::Srt => out.push_str(&cue.text),
             Format::Vtt => {
-                let tagged: Vec<String> = words[cue.from..cue.from + cue.count]
-                    .iter()
-                    .map(|w| {
-                        format!(
-                            "<{}>{}",
-                            timestamp(shifted(w.start, offset_ms), sep),
-                            w.text
-                        )
-                    })
-                    .collect();
-                out.push_str(&tagged.join(" "));
+                let words = &words[cue.from..cue.from + cue.count];
+                for (i, w) in words.iter().enumerate() {
+                    if i > 0 && spaced(&words[i - 1].text, &w.text) {
+                        out.push(' ');
+                    }
+                    let start = timestamp(shifted(w.start, offset_ms), sep);
+                    out.push_str(&format!("<{start}>{}", w.text));
+                }
             }
         }
         out.push_str("\n\n");
@@ -190,5 +188,21 @@ mod tests {
     fn a_time_is_rounded_to_the_millisecond() {
         assert_eq!(timestamp(3661.2349, ','), "01:01:01,235");
         assert_eq!(timestamp(-1.0, '.'), "00:00:00.000");
+    }
+
+    #[test]
+    fn a_script_without_spaces_is_written_without_them() {
+        let t: Transcript = serde_json::from_value(json!({
+            "schema_version": 1, "language": "zh", "duration": 5.0,
+            "segments": [{ "id": "a", "start": 0.0, "end": 1.0, "text": "", "words": [
+                { "text": "没有", "start": 0.0, "end": 0.5 },
+                { "text": "声音。", "start": 0.5, "end": 1.0 }] }]
+        }))
+        .unwrap();
+        assert!(subtitles(&t, 3, 0, Format::Srt).contains("\n没有声音。\n"));
+        let vtt = subtitles(&t, 3, 0, Format::Vtt);
+        assert!(vtt.contains("没有<"), "{vtt}");
+        let back = import(&t, vtt.as_bytes()).unwrap();
+        assert_eq!(back.words().count(), 2, "the words come back as they were");
     }
 }
