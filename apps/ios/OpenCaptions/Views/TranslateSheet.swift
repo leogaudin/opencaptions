@@ -15,10 +15,13 @@ struct TranslateSheet: View {
     @State private var configuration: TranslationSession.Configuration?
     @State private var phase = Phase.choosing
     @State private var failure: String?
+    /// Which session this is. A session whose window was closed can stay silent for ever, so each try gets a new one.
+    @State private var attempt = 0
 
     private enum Phase {
         case choosing
-        /// Apple is fetching the language, in its own window or, once that is closed, behind ours.
+        /// The language is not on this device: Apple's window offers it. iOS says neither that the window was
+        /// closed nor that a download is under way, so the screen claims neither.
         case fetching
         case translating
     }
@@ -35,30 +38,30 @@ struct TranslateSheet: View {
             Text("Translate captions").scaledFont(22, weight: .heavy)
             Text("Makes a copy of this project with its captions in another language. Check it before you post: the translation is automatic.")
                 .scaledFont(13, weight: .medium).foregroundStyle(Theme.textSecondary)
-            ScrollView {
-                LazyVStack(spacing: 8) {
-                    ForEach(languages) { row($0) }
-                }
-            }
-            .disabled(phase == .translating)
             if phase == .fetching {
-                HStack(alignment: .top, spacing: 10) {
-                    Spinner().controlSize(.small)
-                    Text("Apple is downloading the language, which can take several minutes. The translation starts by itself when it is here.")
-                        .scaledFont(13, weight: .medium).foregroundStyle(Theme.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                waiting
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 8) {
+                        ForEach(languages) { row($0) }
+                    }
                 }
+                .disabled(phase == .translating)
             }
             if let failure {
                 Text(failure).scaledFont(13, weight: .medium).foregroundStyle(Theme.danger)
             }
             HStack(spacing: 10) {
                 Button("Cancel") { dismiss() }.buttonStyle(SecondaryButtonStyle())
-                Button(action: start) {
-                    if phase == .translating { Spinner() } else { Text("Translate") }
+                if phase == .fetching {
+                    Button("Open Apple's window") { attempt += 1 }.buttonStyle(PrimaryButtonStyle())
+                } else {
+                    Button(action: start) {
+                        if phase == .translating { Spinner() } else { Text("Translate") }
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(target == nil || phase != .choosing)
                 }
-                .buttonStyle(PrimaryButtonStyle())
-                .disabled(target == nil || phase != .choosing)
             }
         }
         .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 12)
@@ -67,30 +70,7 @@ struct TranslateSheet: View {
         .presentationDragIndicator(.visible)
         .tint(Theme.accent)
         .task { languages = await Self.languages(from: source) }
-        // The session stays where the system hands it over; only text crosses to and from this screen.
-        .translationTask(configuration) { @Sendable [texts = model.transcript?.segments.map(\.text) ?? []] session in
-            guard let pair = await pair else { return }
-            do {
-                if await !Self.isHere(pair) {
-                    // Apple's window, which offers the download. Closing it ends this wait with an error while the
-                    // download goes on, and a session asked again then never answers: `fetch` watches for the
-                    // language itself, and starts a new session when it is here.
-                    await fetch()
-                    try await session.prepareTranslation()
-                    guard await Self.isHere(pair) else { return }
-                }
-                await translating()
-                await finish(.success(try await Self.translate(texts, with: session)))
-            } catch {
-                // This session was replaced, or its screen closed: not this one's to report.
-                guard !Task.isCancelled else { return }
-                guard await phase == .translating else {
-                    Diagnostics.log("translation: Apple's window closed: \(error.localizedDescription)")
-                    return
-                }
-                await finish(.failure(error))
-            }
-        }
+        .background { session.id(attempt) }
         // Until the language is here, whatever became of Apple's window.
         .task(id: phase == .fetching) {
             guard phase == .fetching, let pair else { return }
@@ -101,10 +81,52 @@ struct TranslateSheet: View {
                     Diagnostics.log("translation: \(pair.target.minimalIdentifier) here after \(Int(Date().timeIntervalSince(began))) s")
                     // Apple's window, if it is still open, hands over by itself.
                     try? await Task.sleep(for: .seconds(1.5))
-                    if !Task.isCancelled, phase == .fetching { configuration?.invalidate() }
+                    if !Task.isCancelled, phase == .fetching { attempt += 1 }
                     return
                 }
                 try? await Task.sleep(for: .seconds(2))
+            }
+        }
+    }
+
+    /// The language is the one chosen until it is here or the screen is closed: Apple's download is for it.
+    private var waiting: some View {
+        VStack(spacing: 14) {
+            Spacer(minLength: 0)
+            Image(systemName: "arrow.down.circle").scaledFont(40, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            Text(languages.first { $0.id == target }?.label ?? "").scaledFont(20, weight: .heavy)
+            Text("This language is not on your device yet. Download it in Apple's window, which can take several minutes. The translation starts by itself as soon as it is here.")
+                .scaledFont(14, weight: .medium).foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Text("You can close Apple's window once the download has started.")
+                .scaledFont(13).foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity).padding(.horizontal, 12)
+    }
+
+    /// Where the system hands over a session, which stays here: only text crosses to and from the screen.
+    private var session: some View {
+        Color.clear.translationTask(configuration) { @Sendable [texts = model.transcript?.segments.map(\.text) ?? []] session in
+            guard let pair = await pair else { return }
+            do {
+                if await !Self.isHere(pair) {
+                    await fetch()
+                    try await session.prepareTranslation()
+                    guard await Self.isHere(pair) else { return }
+                }
+                guard !Task.isCancelled else { return }
+                await translating()
+                await finish(.success(try await Self.translate(texts, with: session)))
+            } catch {
+                // This session was replaced, or its screen closed: not this one's to report.
+                guard !Task.isCancelled else { return }
+                guard await phase == .translating else {
+                    Diagnostics.log("translation: Apple's window ended with: \(error)")
+                    return
+                }
+                await finish(.failure(error))
             }
         }
     }
@@ -135,18 +157,16 @@ struct TranslateSheet: View {
         await LanguageAvailability().status(from: pair.source, to: pair.target) == .installed
     }
 
-    /// Another language ends the wait for the one before (Apple may still finish its download).
     private func choose(_ id: String) {
-        guard id != target else { return }
+        guard phase == .choosing else { return }
         target = id
         failure = nil
-        phase = .choosing
-        configuration = nil
     }
 
     private func start() {
         guard let pair else { return }
         failure = nil
+        attempt += 1
         configuration = .init(source: pair.source, target: pair.target)
     }
 

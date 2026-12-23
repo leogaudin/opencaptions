@@ -43126,119 +43126,6 @@
         }
       }
     },
-    "Apple is downloading the language, which can take several minutes. The translation starts by itself when it is here.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple télécharge la langue, ce qui peut prendre plusieurs minutes. La traduction démarre toute seule ensuite."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple está descargando el idioma, lo que puede tardar varios minutos. Después, la traducción empieza sola."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple lädt die Sprache, das kann mehrere Minuten dauern. Danach startet die Übersetzung von selbst."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple pobiera język, co może potrwać kilka minut. Potem tłumaczenie zacznie się samo."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Apple está baixando o idioma, o que pode levar vários minutos. Depois, a tradução começa sozinha."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple sta scaricando la lingua, possono volerci alcuni minuti. Poi la traduzione parte da sola."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple загружает язык, это может занять несколько минут. Затем перевод начнётся сам."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple dili indiriyor; bu birkaç dakika sürebilir. Bitince çeviri kendiliğinden başlar."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appleが言語をダウンロードしています。数分かかることがあります。完了すると翻訳が自動で始まります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple에서 언어를 다운로드하고 있으며 몇 분 걸릴 수 있습니다. 완료되면 번역이 자동으로 시작됩니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 正在下载语言，可能需要几分钟。完成后会自动开始翻译。"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple sedang mengunduh bahasa, bisa memakan beberapa menit. Setelah itu terjemahan dimulai sendiri."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple завантажує мову, це може тривати кілька хвилин. Потім переклад почнеться сам."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تنزّل Apple اللغة، وقد يستغرق ذلك عدة دقائق. ثم تبدأ الترجمة تلقائيًا."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple भाषा डाउनलोड कर रहा है, इसमें कई मिनट लग सकते हैं। इसके बाद अनुवाद अपने-आप शुरू होगा।"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple đang tải ngôn ngữ, có thể mất vài phút. Sau đó bản dịch sẽ tự bắt đầu."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple กำลังดาวน์โหลดภาษา ซึ่งอาจใช้เวลาหลายนาที เมื่อเสร็จแล้วจะเริ่มแปลเอง"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 正在下載語言，可能需要幾分鐘。完成後會自動開始翻譯。"
-          }
-        }
-      }
-    },
     "Show what the apps cover": {
       "extractionState": "manual",
       "localizations": {
@@ -43348,6 +43235,345 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示會被 App 遮住的部分"
+          }
+        }
+      }
+    },
+    "Open Apple's window": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la fenêtre d'Apple"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la ventana de Apple"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple-Fenster öffnen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz okno Apple"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir a janela da Apple"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la finestra di Apple"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть окно Apple"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple penceresini aç"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appleの画面を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 창 열기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Apple 窗口"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka jendela Apple"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити вікно Apple"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح نافذة Apple"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple की विंडो खोलें"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở cửa sổ của Apple"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดหน้าต่างของ Apple"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開 Apple 視窗"
+          }
+        }
+      }
+    },
+    "This language is not on your device yet. Download it in Apple's window, which can take several minutes. The translation starts by itself as soon as it is here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette langue n'est pas encore sur votre appareil. Téléchargez-la dans la fenêtre d'Apple, ce qui peut prendre plusieurs minutes. La traduction démarre toute seule dès qu'elle est là."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este idioma aún no está en tu dispositivo. Descárgalo en la ventana de Apple, lo que puede tardar varios minutos. La traducción empieza sola en cuanto esté."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sprache ist noch nicht auf deinem Gerät. Lade sie im Apple-Fenster, das kann mehrere Minuten dauern. Die Übersetzung startet von selbst, sobald sie da ist."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tego języka nie ma jeszcze na urządzeniu. Pobierz go w oknie Apple, co może potrwać kilka minut. Tłumaczenie zacznie się samo, gdy język będzie gotowy."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este idioma ainda não está no seu dispositivo. Baixe-o na janela da Apple, o que pode levar vários minutos. A tradução começa sozinha assim que ele chegar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa lingua non è ancora sul tuo dispositivo. Scaricala nella finestra di Apple, possono volerci alcuni minuti. La traduzione parte da sola appena è pronta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этого языка ещё нет на устройстве. Загрузите его в окне Apple, это может занять несколько минут. Перевод начнётся сам, как только язык появится."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dil henüz cihazınızda değil. Apple penceresinden indirin; birkaç dakika sürebilir. Dil gelir gelmez çeviri kendiliğinden başlar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この言語はまだデバイスにありません。Appleの画面でダウンロードしてください。数分かかることがあります。準備ができると翻訳が自動で始まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 언어는 아직 기기에 없습니다. Apple 창에서 다운로드하세요. 몇 분 걸릴 수 있습니다. 준비되면 번역이 자동으로 시작됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的设备上还没有这种语言。请在 Apple 窗口中下载，可能需要几分钟。下载完成后会自动开始翻译。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahasa ini belum ada di perangkat Anda. Unduh di jendela Apple, bisa memakan beberapa menit. Terjemahan dimulai sendiri begitu bahasanya siap."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цієї мови ще немає на пристрої. Завантажте її у вікні Apple, це може тривати кілька хвилин. Переклад почнеться сам, щойно мова з'явиться."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه اللغة ليست على جهازك بعد. نزّلها من نافذة Apple، وقد يستغرق ذلك عدة دقائق. تبدأ الترجمة تلقائيًا فور وصولها."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह भाषा अभी आपके डिवाइस पर नहीं है। इसे Apple की विंडो में डाउनलोड करें, इसमें कई मिनट लग सकते हैं। भाषा आते ही अनुवाद अपने-आप शुरू होगा।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngôn ngữ này chưa có trên thiết bị. Hãy tải trong cửa sổ của Apple, có thể mất vài phút. Bản dịch tự bắt đầu ngay khi tải xong."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาษานี้ยังไม่มีในอุปกรณ์ ดาวน์โหลดในหน้าต่างของ Apple ซึ่งอาจใช้เวลาหลายนาที เมื่อพร้อมแล้วจะเริ่มแปลเอง"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的裝置上還沒有這種語言。請在 Apple 視窗中下載，可能需要幾分鐘。下載完成後會自動開始翻譯。"
+          }
+        }
+      }
+    },
+    "You can close Apple's window once the download has started.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez fermer la fenêtre d'Apple une fois le téléchargement lancé."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes cerrar la ventana de Apple cuando la descarga haya empezado."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst das Apple-Fenster schließen, sobald der Download läuft."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okno Apple możesz zamknąć, gdy pobieranie się rozpocznie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode fechar a janela da Apple depois que o download começar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi chiudere la finestra di Apple dopo l'avvio del download."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Окно Apple можно закрыть, когда загрузка начнётся."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme başlayınca Apple penceresini kapatabilirsiniz."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードが始まったら、Appleの画面は閉じてもかまいません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드가 시작되면 Apple 창을 닫아도 됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载开始后即可关闭 Apple 窗口。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda bisa menutup jendela Apple setelah unduhan dimulai."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вікно Apple можна закрити, щойно почнеться завантаження."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك إغلاق نافذة Apple بعد بدء التنزيل."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड शुरू होने के बाद आप Apple की विंडो बंद कर सकते हैं।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn có thể đóng cửa sổ của Apple sau khi bắt đầu tải."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิดหน้าต่างของ Apple ได้เมื่อเริ่มดาวน์โหลดแล้ว"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下載開始後即可關閉 Apple 視窗。"
           }
         }
       }
