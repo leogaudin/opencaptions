@@ -88,16 +88,6 @@ enum ThisDevice {
         #endif
     }
 
-    /// Apple's window did not open for a language to translate into. The Translate app shares its languages with
-    /// every app.
-    static var noAppleWindow: LocalizedStringKey {
-        #if os(macOS)
-            "Nothing opened? Apple may already be downloading the language."
-        #else
-            "Nothing opened? Apple may already be downloading the language. You can also download it in Apple's Translate app."
-        #endif
-    }
-
     static func noRoom(need: String, free: String) -> LocalizedStringKey {
         #if os(macOS)
             "There is not enough room: this needs about \(need) and the Mac has \(free) free. Choose a smaller size or frame rate, or free up space."

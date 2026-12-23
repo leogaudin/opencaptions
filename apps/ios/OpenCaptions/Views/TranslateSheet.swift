@@ -19,20 +19,25 @@ struct TranslateSheet: View {
     /// has had, on this screen or a later one, and once Apple's window is closed that is what asking again
     /// was: each is made unlike all the others.
     private static var requests = 0
-    /// Asked again, and nothing to see for it: the person is told why that can be, and where to look.
-    @State private var silent = false
+
+    /// Whether the window that was closed has been followed up once (`answered`).
+    @State private var checked = false
 
     private enum Phase {
         case choosing
-        /// The language is not on this device: Apple's window offers it. iOS says neither that the window was
-        /// closed nor that a download is under way, so the screen claims neither.
+        /// The language is not on this device, and Apple's window offers it. Once that is closed nothing says
+        /// whether the download was started, so the screen does not claim it.
         case fetching
+        /// It is on its way: asked again, the system answered at once and opened no window (`answered`).
+        case downloading
         case translating
     }
 
     private struct Choice: Identifiable {
         let id: String
         let label: String
+        /// Already on this device: it translates at once.
+        let isHere: Bool
     }
 
     private var source: Locale.Language { Locale.Language(identifier: model.transcript?.language ?? "en") }
@@ -42,7 +47,7 @@ struct TranslateSheet: View {
             Text("Translate captions").scaledFont(22, weight: .heavy)
             Text("Makes a copy of this project with its captions in another language. Check it before you post: the translation is automatic.")
                 .scaledFont(13, weight: .medium).foregroundStyle(Theme.textSecondary)
-            if phase == .fetching {
+            if phase == .fetching || phase == .downloading {
                 waiting
             } else {
                 ScrollView {
@@ -56,10 +61,14 @@ struct TranslateSheet: View {
                 Text(failure).scaledFont(13, weight: .medium).foregroundStyle(Theme.danger)
             }
             HStack(spacing: 10) {
-                Button("Cancel") { dismiss() }.buttonStyle(SecondaryButtonStyle())
-                if phase == .fetching {
-                    Button("Download", action: askAgain).buttonStyle(PrimaryButtonStyle())
-                } else {
+                switch phase {
+                case .downloading:
+                    Button("Close") { dismiss() }.buttonStyle(SecondaryButtonStyle())
+                case .fetching:
+                    Button("Cancel") { dismiss() }.buttonStyle(SecondaryButtonStyle())
+                    Button("Download", action: request).buttonStyle(PrimaryButtonStyle())
+                case .choosing, .translating:
+                    Button("Cancel") { dismiss() }.buttonStyle(SecondaryButtonStyle())
                     Button(action: start) {
                         if phase == .translating { Spinner() } else { Text("Translate") }
                     }
@@ -76,16 +85,16 @@ struct TranslateSheet: View {
         .task { languages = await Self.languages(from: source) }
         .background { session }
         // Until the language is here, whatever became of Apple's window.
-        .task(id: phase == .fetching) {
-            guard phase == .fetching, let pair else { return }
+        .task(id: isWaiting) {
+            guard isWaiting, let pair else { return }
             let began = Date()
             Diagnostics.log("translation: waiting for \(pair.target.minimalIdentifier)")
-            while !Task.isCancelled, phase == .fetching {
+            while !Task.isCancelled, isWaiting {
                 if await Self.isHere(pair) {
                     Diagnostics.log("translation: \(pair.target.minimalIdentifier) here after \(Int(Date().timeIntervalSince(began))) s")
                     // Apple's window, if it is still open, hands over by itself.
                     try? await Task.sleep(for: .seconds(1.5))
-                    if !Task.isCancelled, phase == .fetching { request() }
+                    if !Task.isCancelled, isWaiting { request() }
                     return
                 }
                 try? await Task.sleep(for: .seconds(2))
@@ -97,19 +106,21 @@ struct TranslateSheet: View {
     private var waiting: some View {
         VStack(spacing: 14) {
             Spacer(minLength: 0)
-            Image(systemName: "arrow.down.circle").scaledFont(40, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            if phase == .downloading {
+                Spinner().controlSize(.large).frame(height: 44)
+            } else {
+                Image(systemName: "arrow.down.circle").scaledFont(40, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            }
             Text(languages.first { $0.id == target }?.label ?? "").scaledFont(20, weight: .heavy)
-            Text("This language is not on your device yet. Download it in Apple's window, which can take several minutes. The translation starts by itself as soon as it is here.")
-                .scaledFont(14, weight: .medium).foregroundStyle(Theme.textSecondary)
-                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Group {
-                if silent {
-                    Text(ThisDevice.noAppleWindow).foregroundStyle(Theme.textPrimary)
+                if phase == .downloading {
+                    Text("Apple is downloading this language, which can take several minutes. Keep this open and the translation starts by itself, or come back later.")
                 } else {
-                    Text("You can close Apple's window once the download has started.").foregroundStyle(Theme.textSecondary)
+                    Text("This language is not on your device yet. Download it in Apple's window, which can take several minutes. The translation starts by itself as soon as it is here.")
                 }
             }
-            .scaledFont(13).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            .scaledFont(14, weight: .medium).foregroundStyle(Theme.textSecondary)
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity).padding(.horizontal, 12)
@@ -122,14 +133,13 @@ struct TranslateSheet: View {
             do {
                 if await !Self.isHere(pair) {
                     await fetch()
-                    Diagnostics.log("translation: asking for \(pair.target.minimalIdentifier)")
+                    let asked = Date()
                     // A request left open keeps the next one from being heard.
                     try await withTaskCancellationHandler {
                         try await session.prepareTranslation()
                     } onCancel: { [ended = Ended(session)] in ended.end() }
-                    let here = await Self.isHere(pair)
-                    Diagnostics.log("translation: answered, \(here ? "here" : "not here")")
-                    guard here else { return }
+                    guard !Task.isCancelled else { return }
+                    guard await Self.isHere(pair) else { return await answered(after: Date().timeIntervalSince(asked)) }
                 }
                 guard !Task.isCancelled else { return }
                 await translating()
@@ -151,6 +161,10 @@ struct TranslateSheet: View {
             HStack {
                 Text(choice.label).scaledFont(16, weight: .semibold)
                 Spacer()
+                if choice.isHere {
+                    Image(systemName: "arrow.down.circle.fill").foregroundStyle(Theme.textSecondary)
+                        .accessibilityLabel("Downloaded")
+                }
                 if target == choice.id { Image(systemName: "checkmark").foregroundStyle(Theme.accent) }
             }
             .padding(.horizontal, 14).padding(.vertical, 12)
@@ -180,16 +194,8 @@ struct TranslateSheet: View {
 
     private func start() {
         failure = nil
+        checked = false
         request()
-    }
-
-    private func askAgain() {
-        request()
-        silent = false
-        Task {
-            try? await Task.sleep(for: .seconds(2))
-            if phase == .fetching { withAnimation { silent = true } }
-        }
     }
 
     /// Asks the system for a session, with Apple's window if the language is missing.
@@ -202,7 +208,28 @@ struct TranslateSheet: View {
         configuration = next
     }
 
-    private func fetch() { phase = .fetching }
+    private var isWaiting: Bool { phase == .fetching || phase == .downloading }
+
+    private func fetch() { if phase != .downloading { phase = .fetching } }
+
+    /// The system is done with a request and the language is not here. After Apple's window, which nobody closes
+    /// in under a second, that is the window closed. At once, there was no window: the language is already on
+    /// its way, and that is all the system ever says about it.
+    private func answered(after seconds: TimeInterval) {
+        guard isWaiting else { return }
+        Diagnostics.log(String(format: "translation: answered after %.1f s, not here", seconds))
+        if seconds < 1 {
+            phase = .downloading
+        } else {
+            phase = .fetching
+            // Open long enough to have started the download: asked once more, the system says so at once. If it
+            // was not started, its window comes back this one time.
+            if seconds > 4, !checked {
+                checked = true
+                request()
+            }
+        }
+    }
     private func translating() { phase = .translating }
 
     /// Each text in the session's language, in the same order.
@@ -249,10 +276,10 @@ struct TranslateSheet: View {
         for language in await availability.supportedLanguages {
             let id = language.minimalIdentifier
             guard !id.contains("-") || ["pt-PT", "zh-TW"].contains(id),
-                await availability.status(from: source, to: language) != .unsupported
+                case let status = await availability.status(from: source, to: language), status != .unsupported
             else { continue }
             let shown = ["zh": "zh-Hans", "zh-TW": "zh-Hant"][id] ?? id
-            choices.append(Choice(id: shown, label: name(of: shown).capitalizedAtStart))
+            choices.append(Choice(id: shown, label: name(of: shown).capitalizedAtStart, isHere: status == .installed))
         }
         return choices.sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }
     }
