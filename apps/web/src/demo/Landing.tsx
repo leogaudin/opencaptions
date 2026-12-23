@@ -18,9 +18,10 @@ import {
   Terminal,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { getLanguage, LANGUAGES, rememberLanguage, useT } from "@/lib/i18n";
+import { getLanguage, LANGUAGES, msg, rememberLanguage, useT } from "@/lib/i18n";
 import { iconButtonClass } from "@/lib/ui";
 import { useTheme } from "@/lib/useTheme";
+import type { Device } from "./device";
 import { FAQ } from "./faq";
 import { AGENTS_URL, APP_STORE_URL, DOCS_URL, GITHUB_URL, PRIVACY_URL } from "./links";
 import { HREFLANG, pagePath, safeZonesPath } from "./pages";
@@ -84,8 +85,19 @@ function Nav() {
   );
 }
 
-function Hero() {
+/** The App Store button's words. On another device, or before the device is known, it is just "the app". */
+function appLabel(device?: Device): string {
+  if (device === "iphone") return msg("Get the iPhone app");
+  if (device === "mac") return msg("Get the Mac app");
+  return msg("Get the app");
+}
+
+/** The way in that works on this visitor's device comes first. */
+function Hero({ device }: { device?: Device }) {
   const t = useT();
+  const app = { href: APP_STORE_URL, label: t(appLabel(device)) };
+  const server = { href: GITHUB_URL, label: t("Self-host it") };
+  const inOrder = device === "other" ? [server, app] : [app, server];
   return (
     <section className="mx-auto max-w-3xl px-4 pb-8 pt-4 text-center sm:pt-8">
       <h1 className="font-[Montserrat] text-4xl font-black leading-[1.3] tracking-tight sm:text-5xl">
@@ -99,20 +111,20 @@ function Hero() {
       </h1>
       <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
         {t(
-          "Add word-by-word captions to any video. Open source and private: transcribe on your iPhone or on your own server, with the speech model you choose.",
+          "Add word-by-word captions to any video. Open source and private: transcribe on your iPhone, your Mac or your own server, with the speech model you choose.",
         )}
       </p>
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a
-          href={GITHUB_URL}
-          {...external}
-          className={`${buttonClass} bg-primary text-primary-foreground`}
-        >
-          {t("Self-host it")}
-        </a>
-        <a href={APP_STORE_URL} {...external} className={`${buttonClass} bg-muted text-foreground`}>
-          {t("Get the iPhone app")}
-        </a>
+        {inOrder.map(({ href, label }, i) => (
+          <a
+            key={href}
+            href={href}
+            {...external}
+            className={`${buttonClass} ${i === 0 ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"}`}
+          >
+            {label}
+          </a>
+        ))}
       </div>
     </section>
   );
@@ -222,7 +234,7 @@ function Facts() {
   );
 }
 
-function Ways() {
+function Ways({ device }: { device?: Device }) {
   const t = useT();
   return (
     <section className="mx-auto max-w-5xl px-4 pb-16">
@@ -232,14 +244,14 @@ function Ways() {
           <IconBadge icon={Smartphone} />
           <h3 className="text-lg font-bold">{t("iPhone, iPad and Mac")}</h3>
           <p className="flex-1 text-sm text-muted-foreground">
-            {t("Caption, retime and save right on the phone.")}
+            {t("Caption, retime and save right on your device.")}
           </p>
           <a
             href={APP_STORE_URL}
             {...external}
             className={`${buttonClass} bg-primary text-primary-foreground`}
           >
-            {t("Get the iPhone app")}
+            {t(appLabel(device))}
           </a>
         </article>
         <article className="flex min-w-0 flex-col gap-3 rounded-2xl bg-muted p-6">
@@ -355,17 +367,28 @@ function Footer({ credits }: { credits?: ReactNode }) {
   );
 }
 
-/** The whole page. `demo` is the player and its looks; `credits` the clips' attribution. */
-export function Page({ demo, credits }: { demo: ReactNode; credits?: ReactNode }) {
+/**
+ * The whole page. `demo` is the player and its looks; `credits` the clips' attribution; `device` what
+ * the visitor is on, which the prerendered page does not know.
+ */
+export function Page({
+  demo,
+  credits,
+  device,
+}: {
+  demo: ReactNode;
+  credits?: ReactNode;
+  device?: Device;
+}) {
   return (
     <div className="min-h-screen">
       <Nav />
       <main>
-        <Hero />
+        <Hero device={device} />
         {demo}
         <HowItWorks />
         <Facts />
-        <Ways />
+        <Ways device={device} />
         <Faq />
       </main>
       <Footer credits={credits} />

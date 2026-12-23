@@ -12,6 +12,7 @@ import { PlaybackProvider, useVideo } from "@/lib/playback";
 import { BUILTIN_PRESETS, presetLook, presetMatches } from "@/lib/presets";
 import { useEditorStore } from "@/store/editorStore";
 import { type Clip, loadClip, loadManifest } from "./clips";
+import { deviceOf } from "./device";
 import { demoFrameClass, external, Page, playerBoxClass } from "./Landing";
 
 /**
@@ -219,5 +220,5 @@ function Credits() {
 }
 
 export function DemoApp() {
-  return <Page demo={<Demo />} credits={<Credits />} />;
+  return <Page demo={<Demo />} credits={<Credits />} device={deviceOf(navigator)} />;
 }
