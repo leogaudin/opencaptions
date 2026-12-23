@@ -26,6 +26,7 @@ final class PreviewCore {
     nonisolated(unsafe) private var timeObserver: Any?
 
     var onTogglePlay: () -> Void = {}
+    var onMark: () -> Void = {}
     var onAdjust: ((x: Double, y: Double)?, Int?) -> Void = { _, _ in }
     var onEditWord: (Int) -> Void = { _ in }
     /// Told when the engine's picture has been put on screen (the UI tests wait for it).
@@ -316,7 +317,10 @@ final class PreviewCore {
         touchDown = (point, caption?.bounds)
     }
 
-    func tap() { onTogglePlay() }
+    /// A tap on the mark asks about it (it is a free tier's); anywhere else it plays or pauses.
+    func tap(at point: CGPoint) {
+        if !markLayer.isHidden, markLayer.frame.insetBy(dx: -12, dy: -12).contains(point) { onMark() } else { onTogglePlay() }
+    }
 
     func doubleTap(at point: CGPoint) {
         guard !isPlaying, let caption,

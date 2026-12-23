@@ -20,6 +20,8 @@ struct PreviewView: UIViewRepresentable {
     /// A mark drawn on the picture by the engine (a free tier's), as in the saved video.
     var watermark: String?
     let onTogglePlay: () -> Void
+    /// The mark was tapped.
+    let onMark: () -> Void
     /// Where a drag and a pinch settled (either may be nil), once the fingers are up.
     let onAdjust: (_ position: (x: Double, y: Double)?, _ fontSize: Int?) -> Void
     let onEditWord: (_ index: Int) -> Void
@@ -28,6 +30,7 @@ struct PreviewView: UIViewRepresentable {
         let area = PreviewArea(player: playback.player)
         let view = area.preview
         view.core.onTogglePlay = onTogglePlay
+        view.core.onMark = onMark
         view.core.onAdjust = onAdjust
         view.core.onEditWord = onEditWord
         return area
@@ -37,6 +40,7 @@ struct PreviewView: UIViewRepresentable {
         area.ratio = ratio
         let view = area.preview
         view.core.onTogglePlay = onTogglePlay
+        view.core.onMark = onMark
         view.core.onAdjust = onAdjust
         view.core.onEditWord = onEditWord
         view.core.configure(
@@ -142,7 +146,7 @@ final class PreviewUIView: UIView, UIGestureRecognizerDelegate {
         core.layOut(in: bounds.size)
     }
 
-    @objc private func tapped() { core.tap() }
+    @objc private func tapped(_ g: UITapGestureRecognizer) { core.tap(at: g.location(in: self)) }
 
     @objc private func doubleTapped(_ g: UITapGestureRecognizer) {
         core.doubleTap(at: g.location(in: self))
@@ -192,6 +196,8 @@ struct PreviewView: NSViewRepresentable {
     /// A mark drawn on the picture by the engine (a free tier's), as in the saved video.
     var watermark: String?
     let onTogglePlay: () -> Void
+    /// The mark was tapped.
+    let onMark: () -> Void
     /// Where a drag and a pinch settled (either may be nil), once the pointer is up.
     let onAdjust: (_ position: (x: Double, y: Double)?, _ fontSize: Int?) -> Void
     let onEditWord: (_ index: Int) -> Void
@@ -212,6 +218,7 @@ struct PreviewView: NSViewRepresentable {
 
     private func wire(_ core: PreviewCore) {
         core.onTogglePlay = onTogglePlay
+        core.onMark = onMark
         core.onAdjust = onAdjust
         core.onEditWord = onEditWord
     }
@@ -305,7 +312,7 @@ final class PreviewNSView: NSView, NSGestureRecognizerDelegate {
         gestureRecognizer === single && other === double
     }
 
-    @objc private func clicked(_ g: NSClickGestureRecognizer) { core.tap() }
+    @objc private func clicked(_ g: NSClickGestureRecognizer) { core.tap(at: fromTop(g.location(in: self))) }
 
     @objc private func doubleClicked(_ g: NSClickGestureRecognizer) {
         core.doubleTap(at: fromTop(g.location(in: self)))

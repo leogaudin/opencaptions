@@ -108,6 +108,8 @@ mark in the corner. **Pro** is a single purchase, with no subscription: it remov
 and a [build you make yourself](https://github.com/leogaudin/opencaptions/blob/main/apps/ios/README.md) has
 everything unlocked.
 
+To see what Pro adds from a video, tap the mark in the preview, or choose **No watermark** when you save.
+
 ## Accessibility
 
 Text follows the size you set in iOS, up to more than twice the default, and the screens scroll when it needs the

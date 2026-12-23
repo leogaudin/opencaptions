@@ -48,6 +48,7 @@ struct SaveOptionsSheet: View {
                     sizeSection
                     if rates.count > 1 { frameRateSection }
                     backgroundSection
+                    if tier.watermark != nil { markSection }
                     estimate
                 }
                 .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 18)
@@ -98,6 +99,15 @@ struct SaveOptionsSheet: View {
                     case .transparent: "Transparent"
                     }
                 })
+        }
+    }
+
+    /// The mark of a free tier's video, and the way to have none.
+    private var markSection: some View {
+        section("Watermark", note: "Pro removes it, with a one-time purchase.") {
+            SegmentedPills(
+                options: [true, false], selection: .constant(true), label: { $0 ? "Small mark" : "No watermark" },
+                locked: { !$0 }, onLocked: { showPro = true })
         }
     }
 

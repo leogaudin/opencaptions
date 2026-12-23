@@ -23,6 +23,7 @@ struct EditorView: View {
     @State private var showExport = false
     @State private var showReplace = false
     @State private var showTranslate = false
+    @State private var showPro = false
     /// Whether the preview shades where the short-video apps put their buttons; kept between launches.
     @AppStorage("showSafeZones") private var showSafeZones = false
     private static let safeZones = SafeZones.builtin()
@@ -98,6 +99,7 @@ struct EditorView: View {
         .sheet(isPresented: $showTranslate) {
             TranslateSheet(model: model, open: open).presentationBackground(Theme.background).presentationCornerRadius(24)
         }
+        .sheet(isPresented: $showPro) { ProSheet() }
         .sheet(isPresented: $showStyle) {
             VStack(spacing: 0) {
                 HStack {
@@ -220,6 +222,10 @@ struct EditorView: View {
                 playback: playback, project: model.project, fonts: app.fontCache, ratio: ratio,
                 suspended: exporter?.isRunning == true, watermark: app.entitlements.watermark,
                 onTogglePlay: { playback.toggle() },
+                onMark: {
+                    playback.pause()
+                    showPro = true
+                },
                 onAdjust: { position, size in model.adjustCaption(position: position, fontSize: size) },
                 onEditWord: { index in
                     playback.pause()
