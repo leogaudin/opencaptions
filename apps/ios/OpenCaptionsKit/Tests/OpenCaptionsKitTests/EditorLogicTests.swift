@@ -310,6 +310,24 @@ final class Counter { var value = 0 }
         #expect(try store.load(model.project.id).styleConfig.positionX == 0.3, "and it was written")
     }
 
+    /// The project knows its look is Pro through every change to it, and undoing the look undoes that too.
+    @Test func aProLookIsRememberedUntilAnotherReplacesItAndFollowsUndo() async throws {
+        let (model, _) = try make()
+        var look = try Repo.defaultStyle()
+        look.font = "Anton"
+        model.apply(Preset(id: "p", name: "P", config: look, pro: true), isPro: true)
+        model.updateStyle { $0.textColor = "#123456" }
+        #expect(model.project.isProStyle)
+        model.undo()
+        #expect(model.project.isProStyle, "the colour is undone, not the look")
+        model.undo()
+        #expect(!model.project.isProStyle && model.project.styleConfig.font != "Anton")
+        model.redo()
+        #expect(model.project.isProStyle && model.project.styleConfig.font == "Anton")
+        model.apply(Preset(id: "f", name: "F", config: try Repo.defaultStyle()), isPro: false)
+        #expect(!model.project.isProStyle)
+    }
+
     @Test func aPresetChangesTheLookButNotWhereHowBigOrHowManyWords() async throws {
         let (model, _) = try make()
         model.setPosition(x: 0.3, y: 0.2)
@@ -322,7 +340,7 @@ final class Counter { var value = 0 }
         look.positionX = 0.5
         look.positionY = 0.9
         let preset = Preset(id: "p", name: "P", config: look)
-        model.apply(preset)
+        model.apply(preset, isPro: false)
         let style = model.project.styleConfig
         #expect(style.font == "Anton" && style.highlightColors == ["#123456", "#654321"], "the look")
         #expect(style.fontSize == 77 && style.positionX == 0.3 && style.positionY == 0.2, "not the placement")
@@ -335,12 +353,12 @@ final class Counter { var value = 0 }
         model.setPosition(x: 0.3, y: 0.2)
         var look = try Repo.defaultStyle()
         look.align = .left
-        model.apply(Preset(id: "l", name: "L", config: look))
+        model.apply(Preset(id: "l", name: "L", config: look), isPro: false)
         #expect(model.project.styleConfig.positionX == 0.06 && model.project.styleConfig.positionY == 0.2)
         model.setAlign(.right)
         #expect(model.project.styleConfig.positionX == 0.94 && model.project.styleConfig.align == .right)
         look.align = .center
-        model.apply(Preset(id: "c", name: "C", config: look))
+        model.apply(Preset(id: "c", name: "C", config: look), isPro: false)
         #expect(model.project.styleConfig.positionX == 0.5)
     }
 
@@ -462,7 +480,7 @@ final class Counter { var value = 0 }
         model.setPosition(x: 1.4, y: -0.2)
         #expect(model.project.styleConfig.positionX == 1 && model.project.styleConfig.positionY == 0)
         let presets = try Presets.load(from: Repo.presets)
-        model.apply(presets[1])
+        model.apply(presets[1], isPro: false)
         #expect(model.project.styleConfig.matches(presets[1]))
         #expect(model.project.styleConfig.positionX == 1 && model.project.styleConfig.positionY == 0)
     }

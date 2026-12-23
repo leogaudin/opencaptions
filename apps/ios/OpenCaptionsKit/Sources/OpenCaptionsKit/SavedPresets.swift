@@ -41,13 +41,14 @@ public final class SavedPresets {
         }
     }
 
-    /// Keeps `config` under `name` (trimmed, at most 60 characters), first in the list.
+    /// Keeps `config` under `name` (trimmed, at most 60 characters), first in the list. `pro` says it was made
+    /// from a Pro look.
     @discardableResult
-    public func save(name: String, config: StyleConfig) throws -> Preset {
+    public func save(name: String, config: StyleConfig, pro: Bool = false) throws -> Preset {
         let trimmed = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(60))
         guard !trimmed.isEmpty else { throw Failure.emptyName }
         guard presets.count < Self.limit else { throw Failure.full }
-        let preset = Preset(id: Self.idPrefix + UUID().uuidString, name: trimmed, config: config)
+        let preset = Preset(id: Self.idPrefix + UUID().uuidString, name: trimmed, config: config, pro: pro)
         try write([preset] + presets)
         return preset
     }

@@ -15,6 +15,11 @@ public struct Preset: Codable, Equatable, Sendable, Identifiable {
         self.pro = pro
     }
 
+    /// Whether this is a Pro look: marked so, a Pro one saved or shared as it is, or one that blends.
+    public func isPro(among builtIn: [Preset]) -> Bool {
+        pro || config.blend != .normal || builtIn.contains { $0.pro && config.matches($0) }
+    }
+
     enum CodingKeys: String, CodingKey {
         case id, name, config, pro
     }

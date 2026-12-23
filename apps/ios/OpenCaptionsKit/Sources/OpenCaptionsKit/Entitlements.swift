@@ -35,7 +35,13 @@ public struct Entitlements: Equatable, Sendable {
     /// Whether one of the user's own presets is Pro: a Pro look saved or shared as it is, or one that
     /// blends. A link must not hand out what the presets beside it lock.
     public func locks(saved preset: Preset, among builtIn: [Preset]) -> Bool {
-        locks(blend: preset.config.blend) || builtIn.contains { locks(preset: $0) && preset.config.matches($0) }
+        !isPro && preset.isPro(among: builtIn)
+    }
+
+    /// Whether a project wears a style that is Pro. Any style can be tried on a video; saving that video asks
+    /// for Pro.
+    public func locks(styleOf project: Project) -> Bool {
+        !isPro && (project.isProStyle || project.styleConfig.blend != .normal)
     }
 
     /// Whether a blend is Pro: every one but normal is. A free video carries the mark, which a blend

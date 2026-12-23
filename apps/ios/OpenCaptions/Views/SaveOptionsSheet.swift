@@ -42,6 +42,7 @@ struct SaveOptionsSheet: View {
                         Spacer()
                         subtitlesMenu
                     }
+                    if tier.locks(styleOf: project) { proStyle }
                     if isHDR && background == .video { hdrSection }
                     // Over nothing, the file is HEVC with alpha whatever the format chosen.
                     if background != .transparent && (!isHDR || !keepHDR || background == .green) { formatSection }
@@ -58,8 +59,12 @@ struct SaveOptionsSheet: View {
             .frame(idealHeight: choicesHeight)
             HStack(spacing: 10) {
                 Button("Cancel", action: cancel).buttonStyle(SecondaryButtonStyle())
-                Button("Save") { save(options) }.buttonStyle(PrimaryButtonStyle())
-                    .disabled(!fits).opacity(fits ? 1 : 0.4)
+                if tier.locks(styleOf: project) {
+                    Button("Unlock Pro") { showPro = true }.buttonStyle(PrimaryButtonStyle())
+                } else {
+                    Button("Save") { save(options) }.buttonStyle(PrimaryButtonStyle())
+                        .disabled(!fits).opacity(fits ? 1 : 0.4)
+                }
             }
             .padding(.horizontal, 18).padding(.bottom, 8)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { buttonsHeight = $0 }
@@ -76,6 +81,16 @@ struct SaveOptionsSheet: View {
             let allowed = tier.limit(options, for: project)
             (resolution, frameRate, keepHDR) = (allowed.resolution, allowed.frameRate, allowed.keepHDR)
         }
+    }
+
+    private var proStyle: some View {
+        HStack(alignment: .top, spacing: 10) {
+            ProBadge()
+            Text("This style is part of Pro. Unlock Pro to save with it, or choose a style without this badge.")
+                .scaledFont(14, weight: .semibold).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .card()
     }
 
     private var hdrSection: some View {

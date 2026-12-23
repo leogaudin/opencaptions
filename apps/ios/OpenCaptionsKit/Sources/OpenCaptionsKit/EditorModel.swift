@@ -36,6 +36,7 @@ public final class EditorModel {
     private struct Snapshot: Equatable {
         var transcript: Transcript?
         var style: StyleConfig
+        var isProStyle: Bool
         var offsetMs: Int
     }
     private var undoStack: [Snapshot] = []
@@ -72,7 +73,7 @@ public final class EditorModel {
     public var canRedo: Bool { !redoStack.isEmpty }
 
     private var snapshot: Snapshot {
-        Snapshot(transcript: project.transcript, style: project.styleConfig, offsetMs: project.captionOffsetMs)
+        Snapshot(transcript: project.transcript, style: project.styleConfig, isProStyle: project.isProStyle, offsetMs: project.captionOffsetMs)
     }
 
     /// Called just before a change: remembers how things were, unless this continues a change of
@@ -108,6 +109,7 @@ public final class EditorModel {
         queue.removeAll()  // edits still waiting were made against the state being left
         project.transcript = state.transcript
         project.styleConfig = state.style
+        project.isProStyle = state.isProStyle
         project.captionOffsetMs = state.offsetMs
         lastRecord = nil
         selectedLine = nil
@@ -281,7 +283,15 @@ public final class EditorModel {
     /// Applies a preset's look. The position, the size and the words per line stay as the user set
     /// them: a preset is a look (font, colours, background, animation), and changing it must not move
     /// the caption the user placed, resize what they sized or cut the lines differently.
-    public func apply(_ preset: Preset) {
+    /// `isPro` says the look is (`Preset.isPro(among:)`): the project remembers it until another is applied.
+    public func apply(_ preset: Preset, isPro: Bool) {
+        // After the change, whose undo step keeps what it was.
+        defer {
+            if project.isProStyle != isPro {
+                project.isProStyle = isPro
+                changed(affectsLines: false)
+            }
+        }
         updateStyle(as: step()) {
             // A look aligned to an edge needs the block there, so the place follows the alignment.
             let (x, y, size, words) = ($0.positionX(afterAligning: preset.config.align), $0.positionY, $0.fontSize, $0.wordsPerLine)

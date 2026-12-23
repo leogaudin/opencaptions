@@ -108,7 +108,8 @@ mark in the corner. **Pro** is a single purchase, with no subscription: it remov
 and a [build you make yourself](https://github.com/leogaudin/opencaptions/blob/main/apps/ios/README.md) has
 everything unlocked.
 
-To see what Pro adds from a video, tap the mark in the preview, or choose **No watermark** when you save.
+Every caption style can be tried on your own video, Pro ones included: only saving the video with one needs Pro. To see
+what Pro adds, tap the mark in the preview, or choose **No watermark** when you save.
 
 ## Accessibility
 

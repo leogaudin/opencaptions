@@ -511,7 +511,9 @@ factors differ to look the same.
   name. The iOS preview asks the engine where it is (`oc_watermark_rect`) and keeps it on a layer of
   its own, so dragging or pinching a caption never moves it;
 - saves at up to 1080p and 30 fps, and turns an HDR video into an ordinary one;
-- locks the styles marked `"pro": true` in `presets.json` (the web ignores the flag).
+- does not save with a Pro style: one marked `"pro": true` in `presets.json` (the web ignores the flag), or any
+  blend. It can be tried on a video, which `Project.isProStyle` remembers through later changes to the style, until
+  a free one is applied (`Entitlements.locks(styleOf:)`).
 
 The screens lock what the tier lacks and show `ProSheet`; the save also passes its options through
 `Entitlements.limit`, so a remembered choice cannot get past a screen. Nothing else is gated: the

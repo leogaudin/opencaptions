@@ -12,6 +12,8 @@ public struct Project: Codable, Equatable, Sendable, Identifiable {
     public var title: String
     public var transcript: Transcript?
     public var styleConfig: StyleConfig
+    /// Whether the style came from a Pro look, however it was changed since (`Entitlements.locks(styleOf:)`).
+    public var isProStyle = false
     /// Global caption timing offset in ms; positive shows captions later.
     public var captionOffsetMs: Int
     public var videoWidth: Int?
@@ -51,8 +53,27 @@ public struct Project: Codable, Equatable, Sendable, Identifiable {
         case videoFps = "video_fps"
         case videoDuration = "video_duration"
         case hdrTransfer = "hdr_transfer"
+        case isProStyle = "pro_style"
         case createdAt = "created_at"
         case updatedAt = "updated_at"
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        title = try c.decode(String.self, forKey: .title)
+        transcript = try c.decodeIfPresent(Transcript.self, forKey: .transcript)
+        styleConfig = try c.decode(StyleConfig.self, forKey: .styleConfig)
+        captionOffsetMs = try c.decode(Int.self, forKey: .captionOffsetMs)
+        videoWidth = try c.decodeIfPresent(Int.self, forKey: .videoWidth)
+        videoHeight = try c.decodeIfPresent(Int.self, forKey: .videoHeight)
+        videoFps = try c.decodeIfPresent(Double.self, forKey: .videoFps)
+        videoDuration = try c.decodeIfPresent(Double.self, forKey: .videoDuration)
+        hdrTransfer = try c.decodeIfPresent(HDRTransfer.self, forKey: .hdrTransfer)
+        createdAt = try c.decode(Date.self, forKey: .createdAt)
+        updatedAt = try c.decode(Date.self, forKey: .updatedAt)
+        // Projects from before 1.11 do not say.
+        isProStyle = try c.decodeIfPresent(Bool.self, forKey: .isProStyle) ?? false
     }
 
     public static var encoder: JSONEncoder {

@@ -198,9 +198,9 @@ final class PreviewCore {
             sceneKey = nil  // draw it again in the new format
         }
         style = project.styleConfig
-        // Laid over the video with the look's blend, as the export lays it; the mark is drawn over it, and
-        // a marked video is not blended at all (`ExportOptions.plan`).
-        let blend = watermark == nil ? project.styleConfig.blend.compositingFilter : nil
+        // Laid over the video with the look's blend, as the export lays it; the mark is drawn over it. A free
+        // tier can only try a blend: its marked video is never saved with one (`Entitlements.locks(styleOf:)`).
+        let blend = project.styleConfig.blend.compositingFilter
         if (overlay.compositingFilter as? String) != blend { overlay.compositingFilter = blend }
         applyLive()
         guard let transcript = project.transcript, bounds.width > 0, bounds.height > 0 else { return }

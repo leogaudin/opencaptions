@@ -69,6 +69,31 @@ import Testing
         #expect(Entitlements.free.locks(saved: Preset(id: "saved:2", name: "Blend", config: blended), among: presets))
     }
 
+    /// A Pro look can be tried by anyone: what it was changed to since is still Pro, until a free one replaces it.
+    @Test func aProStyleOnAProjectIsLockedForAFreeSaveHoweverItWasChanged() throws {
+        var p = try project(width: 1080, height: 1920, fps: 30)
+        #expect(!Entitlements.free.locks(styleOf: p))
+        p.isProStyle = true
+        p.styleConfig.textColor = "#123456"
+        #expect(Entitlements.free.locks(styleOf: p) && !Entitlements.pro.locks(styleOf: p))
+        let again = try Project.decoder.decode(Project.self, from: Project.encoder.encode(p))
+        #expect(again.isProStyle, "kept with the project")
+        p.isProStyle = false
+        #expect(!Entitlements.free.locks(styleOf: p))
+        p.styleConfig.blend = .screen
+        #expect(Entitlements.free.locks(styleOf: p), "a blend is Pro whatever the look")
+        let changed = Preset(id: "saved:3", name: "Mine", config: try Repo.defaultStyle(), pro: true)
+        #expect(Entitlements.free.locks(saved: changed, among: []), "saved while trying")
+    }
+
+    @Test func aProjectFromBeforeProStylesCouldBeTriedStillOpens() throws {
+        let p = try project(width: 1080, height: 1920, fps: 30)
+        var json = try #require(try JSONSerialization.jsonObject(with: Project.encoder.encode(p)) as? [String: Any])
+        json["pro_style"] = nil
+        let old = try Project.decoder.decode(Project.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(!old.isProStyle && old.styleConfig == p.styleConfig && old.title == p.title)
+    }
+
     @Test func aMarkedSaveIsAnotherFile() throws {
         let p = try project(width: 1080, height: 1920, fps: 30)
         #expect(ExportKey.hash(for: p, options: ExportOptions()) != ExportKey.hash(for: p, options: ExportOptions(watermark: "x")))

@@ -43916,6 +43916,232 @@
           }
         }
       }
+    },
+    "This style is part of Pro. Unlock Pro to save with it, or choose a style without this badge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce style fait partie de Pro. Débloquez Pro pour enregistrer avec, ou choisissez un style sans ce badge."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este estilo es parte de Pro. Desbloquea Pro para guardar con él o elige un estilo sin esta insignia."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Stil gehört zu Pro. Schalte Pro frei, um damit zu sichern, oder wähle einen Stil ohne dieses Abzeichen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten styl należy do Pro. Odblokuj Pro, aby zapisać z nim film, albo wybierz styl bez tej odznaki."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este estilo faz parte do Pro. Desbloqueie o Pro para salvar com ele ou escolha um estilo sem este selo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo stile fa parte di Pro. Sblocca Pro per salvare con questo stile, o scegline uno senza questo badge."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот стиль входит в Pro. Разблокируйте Pro, чтобы сохранить с ним, или выберите стиль без этого значка."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu stil Pro'ya dahildir. Bununla kaydetmek için Pro'nun kilidini açın ya da bu rozeti taşımayan bir stil seçin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このスタイルは Pro に含まれます。保存するには Pro のロックを解除するか、このバッジのないスタイルを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 스타일은 Pro에 포함됩니다. 저장하려면 Pro를 잠금 해제하거나 이 배지가 없는 스타일을 선택하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此样式属于 Pro。解锁 Pro 后即可用它保存，或选择没有此标记的样式。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaya ini bagian dari Pro. Buka Pro untuk menyimpan dengannya, atau pilih gaya tanpa lencana ini."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей стиль входить до Pro. Розблокуйте Pro, щоб зберегти з ним, або виберіть стиль без цього значка."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا النمط جزء من Pro. افتح Pro للحفظ به، أو اختر نمطًا بدون هذه الشارة."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह शैली Pro का हिस्सा है। इसके साथ सेव करने के लिए Pro अनलॉक करें, या बिना इस बैज वाली शैली चुनें।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểu này thuộc Pro. Mở khóa Pro để lưu với kiểu này, hoặc chọn kiểu không có huy hiệu này."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สไตล์นี้เป็นส่วนหนึ่งของ Pro ปลดล็อก Pro เพื่อบันทึกด้วยสไตล์นี้ หรือเลือกสไตล์ที่ไม่มีป้ายนี้"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此樣式屬於 Pro。解鎖 Pro 即可用它儲存，或選擇沒有此標記的樣式。"
+          }
+        }
+      }
+    },
+    "Trying a Pro style": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai d'un style Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probando un estilo Pro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro-Stil zum Ausprobieren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbujesz stylu Pro"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testando um estilo Pro"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova di uno stile Pro"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проба стиля Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Pro stili deniyorsunuz"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro スタイルを試用中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro 스타일 체험 중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在试用 Pro 样式"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mencoba gaya Pro"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проба стилю Pro"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجربة نمط Pro"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro शैली आज़मा रहे हैं"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang thử kiểu Pro"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังลองสไตล์ Pro"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在試用 Pro 樣式"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

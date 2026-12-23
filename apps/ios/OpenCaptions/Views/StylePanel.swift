@@ -8,7 +8,6 @@ struct StylePanel: View {
 
     @State private var choosingFont = false
     @State private var tab = Tab.presets
-    @State private var showPro = false
     /// The name a new preset of the user's is being given, while they are asked for one.
     @State private var naming: String?
     @State private var presetError: String?
@@ -67,7 +66,6 @@ struct StylePanel: View {
                 if let name = env["OC_STYLE_TAB"], let shown = Tab.allCases.first(where: { "\($0)" == name.lowercased() }) { tab = shown }
             }
         #endif
-        .sheet(isPresented: $showPro) { ProSheet() }
         .alert("Save as a preset", isPresented: Binding(get: { naming != nil }, set: { if !$0 { naming = nil } })) {
             TextField("Name, e.g. My podcast", text: Binding(get: { naming ?? "" }, set: { naming = $0 }))
             Button("Cancel", role: .cancel) {}
@@ -114,13 +112,7 @@ struct StylePanel: View {
             } else {
                 PresetStrip(
                     presets: app.savedPresets.presets, active: { style.matches($0) },
-                    apply: { preset in
-                        if app.entitlements.locks(saved: preset, among: app.presets) {
-                            showPro = true
-                        } else {
-                            model.apply(preset)
-                        }
-                    },
+                    apply: { model.apply($0, isPro: $0.isPro(among: app.presets)) },
                     delete: { try? app.savedPresets.delete(id: $0.id) }, links: links
                 )
                 .card()
@@ -141,7 +133,7 @@ struct StylePanel: View {
     }
 
     private func makeLinks() async {
-        for preset in app.savedPresets.presets where links[preset.id] == nil {
+        for preset in app.savedPresets.presets where links[preset.id] == nil && !app.entitlements.locks(saved: preset, among: app.presets) {
             links[preset.id] = try? await CaptionEngine.shared.link(for: .init(name: preset.name, config: preset.config))
         }
     }
@@ -150,7 +142,7 @@ struct StylePanel: View {
         let name = naming ?? ""
         naming = nil
         do {
-            try app.savedPresets.save(name: name, config: style)
+            try app.savedPresets.save(name: name, config: style, pro: model.project.isProStyle)
         } catch {
             presetError = SavedPresets.explain(error)
         }
@@ -161,9 +153,7 @@ struct StylePanel: View {
         case .presets:
             savedPresets
             section {
-                PresetStrip(presets: presets, active: { style.matches($0) }, apply: { preset in
-                    if app.entitlements.locks(preset: preset) { showPro = true } else { model.apply(preset) }
-                })
+                PresetStrip(presets: presets, active: { style.matches($0) }, apply: { model.apply($0, isPro: $0.pro) })
             }
         case .text:
             section {
@@ -250,9 +240,7 @@ struct StylePanel: View {
                 ChoiceStrip(
                     options: CaptionBlend.allCases, selection: style.blend, title: blendName, images: blendTiles,
                     locked: { app.entitlements.locks(blend: $0) },
-                    pick: { choice in
-                        if app.entitlements.locks(blend: choice) { showPro = true } else { model.updateStyle { $0.blend = choice } }
-                    })
+                    pick: { choice in model.updateStyle { $0.blend = choice } })
             }
         case .timing:
             section(footer: "Moves every caption against the audio, without transcribing again.") {

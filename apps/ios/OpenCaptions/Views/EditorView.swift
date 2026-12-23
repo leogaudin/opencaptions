@@ -24,6 +24,8 @@ struct EditorView: View {
     @State private var showReplace = false
     @State private var showTranslate = false
     @State private var showPro = false
+    /// Pro was asked about over the style sheet, which has to go first: a screen shows one sheet at a time.
+    @State private var proAfterStyle = false
     /// Whether the preview shades where the short-video apps put their buttons; kept between launches.
     @AppStorage("showSafeZones") private var showSafeZones = false
     private static let safeZones = SafeZones.builtin()
@@ -100,7 +102,10 @@ struct EditorView: View {
             TranslateSheet(model: model, open: open).presentationBackground(Theme.background).presentationCornerRadius(24)
         }
         .sheet(isPresented: $showPro) { ProSheet() }
-        .sheet(isPresented: $showStyle) {
+        .sheet(isPresented: $showStyle, onDismiss: {
+            if proAfterStyle { showPro = true }
+            proAfterStyle = false
+        }) {
             VStack(spacing: 0) {
                 HStack {
                     Text("Style").scaledFont(20, weight: .heavy)
@@ -192,6 +197,10 @@ struct EditorView: View {
     /// Saves what is on screen: pending edits land first, and the preview lets go of the
     /// engine while the export uses it.
     private func saveVideo(_ chosen: ExportOptions) async {
+        guard !app.entitlements.locks(styleOf: model.project) else {
+            offerPro()
+            return
+        }
         // Whatever the screen allowed, what is saved is within this tier.
         let options = app.entitlements.limit(chosen, for: model.project)
         guard let source = app.store.sourceURL(for: model.project.id) else { return }
@@ -222,10 +231,7 @@ struct EditorView: View {
                 playback: playback, project: model.project, fonts: app.fontCache, ratio: ratio,
                 suspended: exporter?.isRunning == true, watermark: app.entitlements.watermark,
                 onTogglePlay: { playback.toggle() },
-                onMark: {
-                    playback.pause()
-                    showPro = true
-                },
+                onMark: offerPro,
                 onAdjust: { position, size in model.adjustCaption(position: position, fontSize: size) },
                 onEditWord: { index in
                     playback.pause()
@@ -239,6 +245,9 @@ struct EditorView: View {
                     .allowsHitTesting(false)
                     .environment(\.layoutDirection, .leftToRight)
             }
+        }
+        .overlay(alignment: .topLeading) {
+            if !fullScreen, app.entitlements.locks(styleOf: model.project) { tryingPro }
         }
         .overlay(alignment: .topTrailing) {
             Button {
@@ -260,6 +269,34 @@ struct EditorView: View {
                     .accessibilityIdentifier("debug-style")
             }
         #endif
+    }
+
+    /// Said on the video while a Pro style is tried, so that saving holds no surprise.
+    private var tryingPro: some View {
+        Button(action: offerPro) {
+            HStack(spacing: 7) {
+                ProBadge()
+                Text("Trying a Pro style").scaledFont(13, weight: .semibold).foregroundStyle(.white)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .padding(.horizontal, 12).frame(height: 40)
+            .background(.black.opacity(0.65), in: .capsule)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .padding(10)
+        // Clear of the full screen button.
+        .padding(.trailing, 60)
+    }
+
+    private func offerPro() {
+        playback.pause()
+        if showStyle {
+            proAfterStyle = true
+            showStyle = false
+        } else {
+            showPro = true
+        }
     }
 
     /// The timeline sits on a flat dark panel, set off by a hairline, that runs down under the home
