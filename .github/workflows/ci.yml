@@ -365,7 +365,13 @@ jobs:
           curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.4/mcp-publisher_linux_amd64.tar.gz \
             | tar -xz mcp-publisher
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish
+          # The registry can still be answered from a copy without the version: 1.9.2 was refused that way.
+          for try in $(seq 10); do
+            ./mcp-publisher publish && exit 0
+            echo "try $try refused, again in 30 s"
+            sleep 30
+          done
+          exit 1
       # The Claude Desktop extension (one file: double-click to install), and the compose file the install
       # command downloads from the latest release, so the file and the images it names are one version.
       # The release is a draft, for the maintainer to read and publish (`gh release edit vX.Y.Z
