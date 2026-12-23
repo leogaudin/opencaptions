@@ -23,7 +23,9 @@ struct TranscribeSheet: View {
     /// What to offer, from the engine; nil until it has answered.
     @State private var choice: TranscriptionChoice?
     @State private var models: [TranscriptionChoice.Model] = []
-    @State private var downloading: Double?
+    /// The model being downloaded, which is not the one chosen once another is picked, and how far it is.
+    @State private var download: (model: SpeechModel, fraction: Double)?
+    @State private var downloadTask: Task<Void, Never>?
     @State private var askAboutData = false
     @State private var failure: String?
     @State private var connecting = false
@@ -40,7 +42,7 @@ struct TranscribeSheet: View {
     /// With a server in use, nothing is downloaded: it has its own models and runs them.
     private var onServer: Bool { (sourceChoice ?? app.useServer) && app.serverConnection != nil }
     private var downloaded: Bool { onServer || app.transcriber.isDownloaded(modelID) }
-    private var busy: Bool { downloading != nil || model.isTranscribing }
+    private var busy: Bool { download != nil || model.isTranscribing }
     @State private var serverModels: ServerCapabilities?
     @State private var serverProblem: String?
 
@@ -70,7 +72,7 @@ struct TranscribeSheet: View {
         .background(Theme.background)
         .tint(Theme.accent)
         .presentationDetents([.large])
-        .interactiveDismissDisabled(downloading != nil)
+        .interactiveDismissDisabled(download != nil)
         .onDisappear { model.dismissTranscriptionFailure() }
         .sheet(isPresented: $connecting, onDismiss: { if app.serverConnection != nil { sourceChoice = true } }) {
             ConnectServerSheet().presentationBackground(Theme.background).presentationCornerRadius(24)
@@ -86,7 +88,9 @@ struct TranscribeSheet: View {
                 let offered = serverModels.leanModels.map(\.choice)
                 models = offered.isEmpty ? [.init(id: "", languages: nil, recommendedFor: nil)] : offered
             } else {
-                for option in SpeechModels.all { models.append(await TranscriptionLanguages.choice(of: option)) }
+                let offered = await TranscriptionLanguages.choices()
+                guard !Task.isCancelled else { return }
+                models = offered
             }
         }
         // The engine answers for what is offered and what was picked; the language it starts at is kept.
@@ -107,7 +111,7 @@ struct TranscribeSheet: View {
         }
         .alert("Download \(chosen.megabytes) MB on a metered connection?", isPresented: $askAboutData) {
             Button("Cancel", role: .cancel) {}
-            Button("Download") { Task { await begin(allowMetered: true) } }
+            Button("Download") { start(allowMetered: true) }
         } message: {
             Text("You are on cellular or a hotspot. A Wi‑Fi connection would avoid using your data.")
         }
@@ -242,7 +246,7 @@ struct TranscribeSheet: View {
             .padding(.horizontal, 18).padding(.top, 22).padding(.bottom, 10)
             ScrollView(.vertical) {
                 VStack(spacing: 16) {
-                    if let downloading { downloadCard(downloading) }
+                    if let download { downloadCard(download.model, download.fraction) }
                     if let failure {
                         Text(failure).scaledFont(14).foregroundStyle(Theme.danger).card()
                     }
@@ -260,7 +264,7 @@ struct TranscribeSheet: View {
             .scrollIndicators(.hidden)
             footer(VStack(spacing: 8) {
                 Button(downloaded ? (onServer ? "Transcribe on \(app.serverConnection?.displayName ?? "the server")" : "Transcribe") : "Download and transcribe") {
-                    Task { await begin(allowMetered: false) }
+                    start(allowMetered: false)
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 Button("Use a subtitles file", systemImage: "captions.bubble") { pickingSubtitles = true }
@@ -279,9 +283,17 @@ struct TranscribeSheet: View {
 
     /// The download is the first thing on the screen while it runs: it is what everything waits for. At the
     /// end the bytes are all here and the files are being put in place, which has no fraction to show.
-    private func downloadCard(_ fraction: Double) -> some View {
+    private func downloadCard(_ model: SpeechModel, _ fraction: Double) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Downloading the model").scaledFont(15, weight: .bold)
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Downloading the model").scaledFont(15, weight: .bold)
+                    Text(model.label).scaledFont(13).foregroundStyle(Theme.textSecondary)
+                }
+                Spacer(minLength: 12)
+                Button("Cancel", action: cancelDownload)
+                    .scaledFont(13, weight: .bold).foregroundStyle(Theme.danger)
+            }
             if fraction >= 0.99 {
                 HStack(spacing: 10) {
                     Spinner().controlSize(.small)
@@ -289,7 +301,7 @@ struct TranscribeSheet: View {
                 }
             } else {
                 ProgressBar(value: fraction)
-                Text("\(Int(fraction * 100))% of \(chosen.megabytes) MB")
+                Text("\(Int(fraction * 100))% of \(model.megabytes) MB")
                     .scaledFont(13).monospacedDigit().foregroundStyle(Theme.textSecondary)
             }
         }
@@ -371,6 +383,8 @@ struct TranscribeSheet: View {
         let local = onServer ? nil : SpeechModels.model(id)
         let server = onServer ? serverModels?.leanModels.first { $0.id == id } : nil
         return Button {
+            // Another model instead of the one on its way: that download is not wanted any more.
+            if let download, download.model.id != id { cancelDownload() }
             pickedModel = id
             var models = remembered
             models[language] = id
@@ -460,6 +474,19 @@ struct TranscribeSheet: View {
         }
     }
 
+    private func start(allowMetered: Bool) {
+        downloadTask = Task { await begin(allowMetered: allowMetered) }
+    }
+
+    /// The screen is free at once; what is already here is kept, for the next time.
+    private func cancelDownload() {
+        if let download { Diagnostics.log("model download cancelled \(download.model.id) at \(Int(download.fraction * 100))%") }
+        downloadTask?.cancel()
+        downloadTask = nil
+        download = nil
+        KeepAwake.set(false)
+    }
+
     private func begin(allowMetered: Bool) async {
         failure = nil
         if onServer {
@@ -475,23 +502,28 @@ struct TranscribeSheet: View {
                 askAboutData = true
                 return
             }
+            let wanted = chosen
             KeepAwake.set(true)
-            defer { KeepAwake.set(false) }
-            downloading = 0
+            download = (wanted, 0)
             let started = Date()
-            Diagnostics.log("model download start \(modelID)")
+            Diagnostics.log("model download start \(wanted.id)")
             do {
-                try await app.transcriber.download(modelID) { fraction in
-                    Task { @MainActor in downloading = fraction }
+                try await app.transcriber.download(wanted.id) { fraction in
+                    // A report that was on its way when the download was cancelled is not the next one's.
+                    Task { @MainActor in if download?.model.id == wanted.id { download?.fraction = fraction } }
                 }
-                Diagnostics.log("model download done \(modelID) in \(Int(Date().timeIntervalSince(started)))s")
+                guard !Task.isCancelled else { return }
+                Diagnostics.log("model download done \(wanted.id) in \(Int(Date().timeIntervalSince(started)))s")
             } catch {
-                Diagnostics.log("model download failed \(modelID): \(error)")
-                downloading = nil
+                guard !Task.isCancelled else { return }
+                Diagnostics.log("model download failed \(wanted.id): \(error)")
+                KeepAwake.set(false)
+                download = nil
                 failure = String(localized: "The model could not be downloaded: \(error.localizedDescription)")
                 return
             }
-            downloading = nil
+            KeepAwake.set(false)
+            download = nil
         }
         model.startTranscription(
             with: app.transcriber, model: modelID, language: language)

@@ -42335,119 +42335,6 @@
         }
       }
     },
-    "Choose a folder and start": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisir un dossier et lancer"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elegir una carpeta y empezar"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ordner wählen und starten"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz folder i zacznij"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolher uma pasta e começar"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli una cartella e avvia"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выбрать папку и начать"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klasör seç ve başlat"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "フォルダを選んで開始"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "폴더를 선택하고 시작"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择文件夹并开始"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pilih folder dan mulai"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вибрати теку й почати"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختيار مجلد والبدء"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ोल्डर चुनें और शुरू करें"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chọn thư mục và bắt đầu"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เลือกโฟลเดอร์แล้วเริ่ม"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "選擇檔案夾並開始"
-          }
-        }
-      }
-    },
     "Waiting": {
       "extractionState": "manual",
       "localizations": {
@@ -43122,6 +43009,345 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Mac 上一次處理多部影片"
+          }
+        }
+      }
+    },
+    "Choose a folder…": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un dossier…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir una carpeta…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner wählen …"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher uma pasta…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una cartella…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать папку…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasör seç…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダを選択…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더 선택…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择文件夹…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih folder…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вибрати теку…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار مجلد…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर चुनें…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn thư mục…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกโฟลเดอร์…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇檔案夾…"
+          }
+        }
+      }
+    },
+    "Photos may be downloading it from iCloud, which takes a while for a large video.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos la télécharge peut-être depuis iCloud, ce qui prend du temps pour une grande vidéo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede que Fotos lo esté descargando de iCloud, y un vídeo grande tarda un rato."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos lädt es vielleicht aus iCloud, was bei einem großen Video dauert."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcia mogą właśnie pobierać go z iCloud, co przy dużym filmie trochę trwa."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fotos pode estar baixando do iCloud, o que demora em um vídeo grande."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto potrebbe scaricarlo da iCloud: per un video grande ci vuole un po'."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возможно, «Фото» загружает его из iCloud: для большого видео это небыстро."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflar onu iCloud'dan indiriyor olabilir; büyük bir videoda bu biraz sürer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真アプリがiCloudからダウンロード中かもしれません。大きな動画では時間がかかります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진 앱이 iCloud에서 다운로드하는 중일 수 있습니다. 큰 동영상은 시간이 걸립니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“照片”可能正在从 iCloud 下载，大视频需要一些时间。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto mungkin sedang mengunduhnya dari iCloud, dan video besar butuh waktu."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можливо, «Фото» завантажує його з iCloud: велике відео потребує часу."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قد يكون تطبيق الصور ينزّله من iCloud، ويستغرق ذلك وقتًا للفيديو الكبير."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हो सकता है फ़ोटो इसे iCloud से डाउनलोड कर रहा हो, बड़े वीडियो में समय लगता है।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng Ảnh có thể đang tải video từ iCloud, video lớn sẽ mất một lúc."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปรูปภาพอาจกำลังดาวน์โหลดจาก iCloud ซึ่งใช้เวลาสักครู่สำหรับวิดีโอขนาดใหญ่"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「照片」可能正從 iCloud 下載，大型影片需要一些時間。"
+          }
+        }
+      }
+    },
+    "Apple is downloading the language, which can take several minutes. The translation starts by itself when it is here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple télécharge la langue, ce qui peut prendre plusieurs minutes. La traduction démarre toute seule ensuite."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple está descargando el idioma, lo que puede tardar varios minutos. Después, la traducción empieza sola."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple lädt die Sprache, das kann mehrere Minuten dauern. Danach startet die Übersetzung von selbst."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple pobiera język, co może potrwać kilka minut. Potem tłumaczenie zacznie się samo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Apple está baixando o idioma, o que pode levar vários minutos. Depois, a tradução começa sozinha."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple sta scaricando la lingua, possono volerci alcuni minuti. Poi la traduzione parte da sola."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple загружает язык, это может занять несколько минут. Затем перевод начнётся сам."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple dili indiriyor; bu birkaç dakika sürebilir. Bitince çeviri kendiliğinden başlar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appleが言語をダウンロードしています。数分かかることがあります。完了すると翻訳が自動で始まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple에서 언어를 다운로드하고 있으며 몇 분 걸릴 수 있습니다. 완료되면 번역이 자동으로 시작됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 正在下载语言，可能需要几分钟。完成后会自动开始翻译。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple sedang mengunduh bahasa, bisa memakan beberapa menit. Setelah itu terjemahan dimulai sendiri."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple завантажує мову, це може тривати кілька хвилин. Потім переклад почнеться сам."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنزّل Apple اللغة، وقد يستغرق ذلك عدة دقائق. ثم تبدأ الترجمة تلقائيًا."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple भाषा डाउनलोड कर रहा है, इसमें कई मिनट लग सकते हैं। इसके बाद अनुवाद अपने-आप शुरू होगा।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple đang tải ngôn ngữ, có thể mất vài phút. Sau đó bản dịch sẽ tự bắt đầu."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple กำลังดาวน์โหลดภาษา ซึ่งอาจใช้เวลาหลายนาที เมื่อเสร็จแล้วจะเริ่มแปลเอง"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 正在下載語言，可能需要幾分鐘。完成後會自動開始翻譯。"
           }
         }
       }

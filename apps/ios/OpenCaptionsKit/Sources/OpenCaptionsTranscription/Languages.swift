@@ -19,6 +19,14 @@ public enum TranscriptionLanguages {
         .sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }
     }
 
+    /// Every model of this device as the choice sees it. Made whole before it is shown: a screen that asks
+    /// twice at once must not add one answer to the other.
+    public static func choices() async -> [TranscriptionChoice.Model] {
+        var choices: [TranscriptionChoice.Model] = []
+        for model in SpeechModels.all { choices.append(await choice(of: model)) }
+        return choices
+    }
+
     /// A model as the choice sees it (`TranscriptionChoice`): Apple's covers only the languages this iOS has
     /// it for.
     public static func choice(of model: SpeechModel) async -> TranscriptionChoice.Model {

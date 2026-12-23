@@ -30,8 +30,11 @@ struct ProjectsView: View {
     @State private var picked: PhotosPickerItem?
     @State private var showFileImporter = false
     @State private var importing: String?  // what the spinner says, while there is one
-    /// How much of the picked video the system has handed over (it may have to fetch it from iCloud).
-    @State private var importFraction: Double?
+    /// Photos handing over the picked video, which it may first have to fetch from iCloud: minutes, for a
+    /// large one. Its own fraction jumps and stands still, so the card shows none, but it can be stopped.
+    @State private var handover: Progress?
+    @State private var handoverIsSlow = false
+    @State private var stopped = false
     @State private var pending: PendingImport?
     @State private var path: [UUID] = []
     @State private var deleting: Project?
@@ -240,12 +243,20 @@ struct ProjectsView: View {
 
     private var importingCard: some View {
         VStack(spacing: 12) {
-            if let fraction = importFraction, fraction > 0 {
-                ProgressBar(value: fraction).frame(width: 180)
-            } else {
-                Spinner()
-            }
+            Spinner()
             Text(importing ?? "").scaledFont(15, weight: .semibold)
+            if let handover {
+                if handoverIsSlow {
+                    Text("Photos may be downloading it from iCloud, which takes a while for a large video.")
+                        .scaledFont(13).foregroundStyle(Theme.textSecondary).multilineTextAlignment(.center)
+                        .frame(maxWidth: 240).fixedSize(horizontal: false, vertical: true)
+                }
+                Button("Cancel") {
+                    stopped = true
+                    handover.cancel()
+                }
+                .scaledFont(14, weight: .bold).foregroundStyle(Theme.danger)
+            }
         }
         .padding(.horizontal, 28).padding(.vertical, 22)
         .background(Theme.raised, in: .rect(cornerRadius: Theme.radius))
@@ -256,14 +267,16 @@ struct ProjectsView: View {
     /// decides: nothing is imported until they say so.
     private func load(_ item: PhotosPickerItem) async {
         importing = String(localized: "Preparing your video…")
-        importFraction = nil
         defer {
             importing = nil
-            importFraction = nil
-            picked = nil
+                picked = nil
         }
         let began = Date()
+        stopped = false
         guard let movie = await receive(item) else {
+            let waited = Int(Date().timeIntervalSince(began))
+            Diagnostics.log("import: \(stopped ? "stopped" : "failed") after \(waited) s waiting for Photos")
+            if stopped { return }
             app.errorMessage = String(localized: "That video could not be read.")
             return
         }
@@ -279,11 +292,9 @@ struct ProjectsView: View {
     /// one, and then imported by the same road.
     private func load(file: URL) async {
         importing = String(localized: "Preparing your video…")
-        importFraction = nil
         defer {
             importing = nil
-            importFraction = nil
-        }
+            }
         // A file picked in a sandboxed app is opened for as long as it is asked for.
         let scoped = file.startAccessingSecurityScopedResource()
         defer { if scoped { file.stopAccessingSecurityScopedResource() } }
@@ -312,20 +323,21 @@ struct ProjectsView: View {
         return true
     }
 
-    /// The picked video as a file of ours. The system makes the file (from iCloud if it has to), and says
-    /// how far it is, which the card shows.
+    /// The picked video as a file of ours, which the system makes (from iCloud if it has to). Nil if it could
+    /// not, or was stopped.
     private func receive(_ item: PhotosPickerItem) async -> PickedMovie? {
-        var watcher: Task<Void, Never>?
-        defer { watcher?.cancel() }
+        handoverIsSlow = false
+        let patience = Task {
+            try? await Task.sleep(for: .seconds(5))
+            if !Task.isCancelled { withAnimation { handoverIsSlow = true } }
+        }
+        defer {
+            patience.cancel()
+            handover = nil
+        }
         return await withCheckedContinuation { (continuation: CheckedContinuation<PickedMovie?, Never>) in
-            let progress = item.loadTransferable(type: PickedMovie.self) { result in
+            handover = item.loadTransferable(type: PickedMovie.self) { result in
                 continuation.resume(returning: try? result.get())
-            }
-            watcher = Task { @MainActor in
-                while !Task.isCancelled {
-                    importFraction = progress.fractionCompleted
-                    try? await Task.sleep(for: .milliseconds(120))
-                }
             }
         }
     }

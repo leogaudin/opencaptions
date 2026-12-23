@@ -32,8 +32,25 @@
                 locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [.audioTimeRange])
             // The language's model is Apple's to download, once, the first time it is wanted.
             if let installation = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
-                progress(0, KitStrings.localized("Downloading the language from Apple…"))
-                try await installation.downloadAndInstall()
+                let message = KitStrings.localized("Downloading the language from Apple…")
+                progress(0, message)
+                let started = Date()
+                Diagnostics.log("Apple Speech \(locale.identifier): language download start")
+                let system = installation.progress
+                let watcher = Task {
+                    while !Task.isCancelled {
+                        try? await Task.sleep(for: .milliseconds(500))
+                        progress(min(0.99, system.fractionCompleted), message)
+                    }
+                }
+                defer { watcher.cancel() }
+                do {
+                    try await installation.downloadAndInstall()
+                } catch {
+                    Diagnostics.log("Apple Speech \(locale.identifier): language download failed: \(error)")
+                    throw error
+                }
+                Diagnostics.log("Apple Speech \(locale.identifier): language here in \(Int(Date().timeIntervalSince(started)))s")
             }
 
             progress(0, KitStrings.localized("Transcribing…"))

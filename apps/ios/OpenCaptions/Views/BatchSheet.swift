@@ -43,25 +43,22 @@
                 Text("They are transcribed and saved one after the other, on this Mac. Each is kept as a project too, so you can fix a word and save it again.")
                     .scaledFont(13, weight: .medium).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                VStack(spacing: 12) {
-                    Row("Spoken language") {
-                        Picker("Spoken language", selection: $language) {
-                            ForEach(TranscriptionLanguages.all) { Text($0.label).tag($0.code) }
+                VStack(spacing: 0) {
+                    setting("Spoken language", value: languageName) {
+                        ForEach(TranscriptionLanguages.all) { option in
+                            Button { language = option.code } label: { checked(option.label, option.code == language) }
                         }
-                        .labelsHidden().fixedSize()
                     }
-                    Row("Look") {
-                        Picker("Look", selection: $look) {
-                            ForEach(looks) { preset in
-                                Text(preset.id.hasPrefix(SavedPresets.idPrefix) ? "\(preset.name)" : LocalizedStringKey(preset.name)).tag(preset.id)
-                            }
+                    Rectangle().fill(Theme.stroke).frame(height: 1).padding(.leading, 16)
+                    setting("Look", value: Text(lookName)) {
+                        ForEach(looks) { preset in
+                            Button { look = preset.id } label: { checked(name(of: preset), preset.id == look) }
                         }
-                        .labelsHidden().fixedSize()
                     }
                 }
-                .scaledFont(15, weight: .medium)
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.radius))
+                .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.stroke, lineWidth: 1))
                 .disabled(busy)
-                .card()
                 ScrollView {
                     VStack(spacing: 8) { ForEach(batch.items) { row($0) } }
                 }
@@ -74,8 +71,9 @@
                 if let failure { Text(failure).scaledFont(13, weight: .medium).foregroundStyle(Theme.danger) }
                 buttons
             }
-            .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 14)
-            .frame(width: 520, height: 620)
+            .padding(24)
+            .frame(width: 540)
+            .frame(minHeight: 420, maxHeight: 640)
             .tint(Theme.accent)
             .interactiveDismissDisabled(busy)
             .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
@@ -89,7 +87,7 @@
                 KeepAwake.set(false)
             }
             .task {
-                for option in SpeechModels.all { models.append(await TranscriptionLanguages.choice(of: option)) }
+                models = await TranscriptionLanguages.choices()
             }
             // The engine picks the model for the language, as on the transcribe screen.
             .task(id: request) {
@@ -98,6 +96,37 @@
                 if language.isEmpty { language = answer.language }
             }
         }
+
+        private var languageName: Text {
+            Text(TranscriptionLanguages.all.first { $0.code == language }?.label.localizedCapitalized ?? "…")
+        }
+        private var lookName: LocalizedStringKey { looks.first { $0.id == look }.map(name(of:)) ?? "…" }
+
+        private func name(of preset: Preset) -> LocalizedStringKey {
+            preset.id.hasPrefix(SavedPresets.idPrefix) ? "\(preset.name)" : LocalizedStringKey(preset.name)
+        }
+
+        /// A whole row that opens a menu: its name on the left, what is chosen on the right.
+        private func setting(_ title: LocalizedStringKey, value: Text, @ViewBuilder choices: () -> some View) -> some View {
+            Menu(content: choices) {
+                HStack(spacing: 8) {
+                    Text(title).scaledFont(15, weight: .medium)
+                    Spacer(minLength: 16)
+                    value.scaledFont(15, weight: .semibold).foregroundStyle(Theme.textSecondary).lineLimit(1)
+                    Image(systemName: "chevron.up.chevron.down").scaledFont(11, weight: .semibold)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                .padding(.horizontal, 16).frame(height: 48)
+                .contentShape(.rect)
+            }
+            .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)
+        }
+
+        @ViewBuilder
+        private func checked(_ label: LocalizedStringKey, _ on: Bool) -> some View {
+            if on { Label(label, systemImage: "checkmark") } else { Text(label) }
+        }
+        private func checked(_ label: String, _ on: Bool) -> some View { checked("\(label)" as LocalizedStringKey, on) }
 
         private var buttons: some View {
             HStack(spacing: 10) {
@@ -112,7 +141,7 @@
                     Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
                 } else {
                     Button("Cancel") { dismiss() }.buttonStyle(SecondaryButtonStyle())
-                    Button("Choose a folder and start") {
+                    Button("Choose a folder…") {
                         if app.entitlements.locksBatch { showPro = true } else { choosingFolder = true }
                     }
                         .buttonStyle(PrimaryButtonStyle()).disabled(choice == nil)
