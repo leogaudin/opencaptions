@@ -1,10 +1,10 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { fillPage, localizePage, renderDemo } from "./scripts/demo-prerender.ts";
-import { fillSizes } from "./scripts/safe-zone-sizes.ts";
+import { PAGE_LANGUAGES, safeZonePage } from "./scripts/safe-zone-page.ts";
 
 // The public demo (opencaptions.app), a second entry of this app with no API: static files for
 // a Cloudflare Worker. `demo-public/` replaces `public/` so the application's own assets stay out.
@@ -12,6 +12,7 @@ import { fillSizes } from "./scripts/safe-zone-sizes.ts";
 // "/": the app, with no API behind it. The demo is demo.html.
 // A page's address names its language: "/" is English, "/fr/" French, and so on.
 const LANGUAGE_PATH = /^\/([a-z]{2})\/(\?.*)?$/;
+const SAFE_ZONES_PATH = /^\/safe-zones(?:\/([a-z]{2}))?\/?(\?.*)?$/;
 
 const demoAsIndex: Plugin = {
   name: "demo-as-index",
@@ -21,7 +22,7 @@ const demoAsIndex: Plugin = {
         req.url = "/demo.html";
       } else if (/^\/preset\/?(\?.*)?$/.test(req.url ?? "")) {
         req.url = "/preset.html";
-      } else if (/^\/safe-zones\/?(\?.*)?$/.test(req.url ?? "")) {
+      } else if (SAFE_ZONES_PATH.test(req.url ?? "")) {
         req.url = "/safe-zones.html";
       }
       next();
@@ -41,7 +42,11 @@ const demoPage: Plugin = {
   async transformIndexHtml(html, ctx) {
     // A shared preset's page is the visitor's own: there is nothing in it for a crawler to read.
     if (ctx.path === "/preset.html") return html;
-    if (ctx.path === "/safe-zones.html") return fillSizes(html);
+    if (ctx.path === "/safe-zones.html") {
+      // The build fills it in once its script has a name, one page a language (closeBundle).
+      if (!ctx.server) return html;
+      return safeZonePage(html, SAFE_ZONES_PATH.exec(ctx.originalUrl ?? "")?.[1] ?? "en");
+    }
     const code = LANGUAGE_PATH.exec(ctx.originalUrl ?? "")?.[1] ?? "en";
     const pages = await renderDemo({ only: code, server: ctx.server });
     const page = pages[code] ?? (pages.en as NonNullable<(typeof pages)[string]>);
@@ -54,18 +59,24 @@ const demoPage: Plugin = {
     const pages = await renderDemo();
     const english = pages.en;
     if (!english) throw new Error("no English page was prerendered");
-    // A page of its own folder, so its address has no ".html".
-    for (const name of ["preset", "safe-zones"]) {
-      mkdirSync(path.join(outDir, name), { recursive: true });
-      renameSync(path.join(outDir, `${name}.html`), path.join(outDir, name, "index.html"));
+    // A page has a folder of its own, so its address has no ".html".
+    const pageAt = (folder: string, html: string) => {
+      mkdirSync(path.join(outDir, folder), { recursive: true });
+      writeFileSync(path.join(outDir, folder, "index.html"), html);
+    };
+    const take = (name: string) => {
+      const file = path.join(outDir, `${name}.html`);
+      const html = readFileSync(file, "utf8");
+      rmSync(file);
+      return html;
+    };
+    pageAt("preset", take("preset"));
+    const safeZones = take("safe-zones");
+    for (const code of PAGE_LANGUAGES) {
+      pageAt(code === "en" ? "safe-zones" : `safe-zones/${code}`, safeZonePage(safeZones, code));
     }
     for (const [code, page] of Object.entries(pages)) {
-      if (code === "en") continue;
-      mkdirSync(path.join(outDir, code), { recursive: true });
-      writeFileSync(
-        path.join(outDir, code, "index.html"),
-        localizePage(built, english, page, code),
-      );
+      if (code !== "en") pageAt(code, localizePage(built, english, page, code));
     }
   },
 };

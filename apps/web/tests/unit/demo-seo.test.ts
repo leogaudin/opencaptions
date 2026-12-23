@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { before, describe, test } from "node:test";
 import { type DemoHtml, fillPage, localizePage, renderDemo } from "../../scripts/demo-prerender.ts";
+import { PAGE_LANGUAGES } from "../../scripts/safe-zone-page.ts";
 import { DOCS_URL, GITHUB_URL, SITE_URL } from "../../src/demo/links.ts";
 
 /**
@@ -89,14 +90,14 @@ describe("demo pages: one for each language", () => {
     assert.match(html.en as string, /<html lang="en">/);
   });
 
-  test("the sitemap lists each page once: one per language, the alternatives and the safe zone checker", () => {
+  test("the sitemap lists each page once: one per language, the alternatives and the safe zone checker in its own", () => {
     const sitemap = read("sitemap.xml");
     assert.match(sitemap, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.deepEqual(locs, [
       ...codes().map(urlOf),
       `${SITE_URL}alternatives/`,
-      `${SITE_URL}safe-zones/`,
+      ...PAGE_LANGUAGES.map((c) => `${SITE_URL}safe-zones/${c === "en" ? "" : `${c}/`}`),
     ]);
   });
 });

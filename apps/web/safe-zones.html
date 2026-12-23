@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="%lang%">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Safe zone checker for Reels, TikTok and Shorts | OpenCaptions</title>
-<meta name="description" content="Drop in a vertical video and see what Instagram Reels, TikTok and YouTube Shorts cover with their buttons and text. Free, nothing is uploaded. With the sizes in pixels and a guide to download." />
-<link rel="canonical" href="https://opencaptions.app/safe-zones/" />
+<title>{{Safe zone checker for Reels, TikTok and Shorts}} | OpenCaptions</title>
+<meta name="description" content="{{Drop in a vertical video and see what Instagram Reels, TikTok and YouTube Shorts cover with their buttons and text. Free, nothing is uploaded. With the sizes in pixels and a guide to download.}}" />
+<link rel="canonical" href="%url%" />
+%alternates%
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="OpenCaptions" />
-<meta property="og:title" content="Will the buttons cover it?" />
-<meta property="og:description" content="Drop in a vertical video and see what Reels, TikTok and Shorts cover. Free, nothing is uploaded." />
-<meta property="og:url" content="https://opencaptions.app/safe-zones/" />
+<meta property="og:title" content="{{Will the buttons cover it?}}" />
+<meta property="og:description" content="{{Drop in a vertical video and see what Reels, TikTok and Shorts cover. Free, nothing is uploaded.}}" />
+<meta property="og:url" content="%url%" />
 <meta property="og:image" content="https://opencaptions.app/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -56,57 +57,60 @@
 </head>
 <body>
 <main>
-<nav class="top"><a href="/">OpenCaptions</a><a href="https://docs.opencaptions.app/use-cases/captions-for-reels-tiktok-and-shorts/">Caption guide</a></nav>
+<nav class="top"><a href="%home%">OpenCaptions</a><a href="https://docs.opencaptions.app/use-cases/captions-for-reels-tiktok-and-shorts/">{{Caption guide}}</a></nav>
 
-<h1>Will the buttons cover it?</h1>
-<p class="lead">Drop in a vertical video or a picture and see what Instagram Reels, TikTok and YouTube Shorts put on
-top of it. It opens in your browser and is never uploaded.</p>
+<h1>{{Will the buttons cover it?}}</h1>
+<p class="lead">{{Drop in a vertical video or a picture and see what Instagram Reels, TikTok and YouTube Shorts put on
+top of it. It opens in your browser and is never uploaded.}}</p>
 
 <div class="tool">
-  <div id="stage"><p id="sample">Can you still<br />read this caption?</p></div>
+  <div id="stage"><p id="sample">{{Can you still<br />read this caption?}}</p></div>
   <div>
     <div class="actions">
-      <label class="button main">Choose a video or picture<input id="file" type="file" accept="video/*,image/*" /></label>
-      <button class="button" id="toggle" type="button" aria-pressed="true">Hide the zones</button>
-      <button class="button" id="guide" type="button">Download the guide (PNG)</button>
+      <label class="button main">{{Choose a video or picture}}<input id="file" type="file" accept="video/*,image/*" /></label>
+      <button class="button" id="toggle" type="button" aria-pressed="true">{{Hide the zones}}</button>
+      <button class="button" id="guide" type="button">{{Download the guide (PNG)}}</button>
     </div>
-    <p id="message" aria-live="polite">The striped areas are where the apps draw their own buttons, name and text. Keep faces,
-    captions and logos out of them.</p>
+    <p id="message" aria-live="polite">{{The striped areas are where the apps draw their own buttons, name and text. Keep faces,
+    captions and logos out of them.}}</p>
 
-    <h2>The safe zone in pixels</h2>
-    <p>For a 1080 × 1920 video, one layout that stays clear in all three apps:</p>
+    <h2>{{The safe zone in pixels}}</h2>
+    <p>{{For a 1080 × 1920 video, one layout that stays clear in all three apps:}}</p>
     <div class="table"><table>
-      <thead><tr><th>Area</th><th>Leave free</th><th>What is there</th></tr></thead>
+      <thead><tr><th>{{Area}}</th><th>{{Leave free}}</th><th>{{What is there}}</th></tr></thead>
       <tbody>
-        <tr><td>Top</td><td>%top% px</td><td>Tabs, search and the status bar</td></tr>
-        <tr><td>Bottom</td><td>%bottom% px</td><td>Name, description and sound</td></tr>
-        <tr><td>Right side</td><td>%right% px, from %rightFrom% px down</td><td>Like, comment and share</td></tr>
+        <tr><td>{{Top}}</td><td>%top% px</td><td>{{Tabs, search and the status bar}}</td></tr>
+        <tr><td>{{Bottom}}</td><td>%bottom% px</td><td>{{Name, description and sound}}</td></tr>
+        <tr><td>{{Right side}}</td><td>{{%right% px, from %rightFrom% px down}}</td><td>{{Like, comment and share}}</td></tr>
       </tbody>
     </table></div>
-    <p class="note">These cover all three apps at once, so a single app may take a little less. The apps change their
-    layout and it varies from phone to phone, so look at the post in the app before you publish it.</p>
+    <p class="note">{{These cover all three apps at once, so a single app may take a little less. The apps change their
+    layout and it varies from phone to phone, so look at the post in the app before you publish it.}}</p>
   </div>
 </div>
 
-<h2>Where to put captions</h2>
-<p>The middle of the frame or just under it works in every app: around %caption% px from the top on a 1080 × 1920 video. The
-very bottom, where subtitles usually go, is the part the apps cover the most.</p>
+<h2>{{Where to put captions}}</h2>
+<p>{{The middle of the frame or just under it works in every app: around %caption% px from the top on a 1080 × 1920 video. The
+very bottom, where subtitles usually go, is the part the apps cover the most.}}</p>
 
-<h2>Using the guide in another editor</h2>
-<p>The guide is a transparent 1080 × 1920 picture. Put it on the top track in CapCut, Premiere, DaVinci Resolve or
-Final Cut, place your text around it, and remove it before you export.</p>
+<h2>{{Using the guide in another editor}}</h2>
+<p>{{The guide is a transparent 1080 × 1920 picture. Put it on the top track in CapCut, Premiere, DaVinci Resolve or
+Final Cut, place your text around it, and remove it before you export.}}</p>
 
 <div class="promo">
-  <h2>Captions that avoid the buttons by themselves</h2>
-  <p>OpenCaptions adds word-by-word captions to your video and starts them above these areas. It runs on your iPhone, iPad
-  or Mac, it's open source, and there's no subscription.</p>
-  <a class="button main" href="/app/safezones">Get the app</a>
-  <a class="button" href="/">See the looks</a>
+  <h2>{{Captions that avoid the buttons by themselves}}</h2>
+  <p>{{OpenCaptions adds word-by-word captions to your video and starts them above these areas. It runs on your iPhone, iPad
+  or Mac, it's open source, and there's no subscription.}}</p>
+  <a class="button main" href="/app/safezones">{{Get the app}}</a>
+  <a class="button" href="%home%">{{See the looks}}</a>
 </div>
 
-<footer>OpenCaptions is free software, AGPL-3.0. Not affiliated with Instagram, TikTok or YouTube.
-<a href="https://github.com/leogaudin/opencaptions">GitHub</a> · <a href="https://docs.opencaptions.app/">Docs</a> · <a href="/">Home</a></footer>
+%languages%
+
+<footer>{{OpenCaptions is free software, AGPL-3.0. Not affiliated with Instagram, TikTok or YouTube.}}
+<a href="https://github.com/leogaudin/opencaptions">GitHub</a> · <a href="https://docs.opencaptions.app/">{{Docs}}</a> · <a href="%home%">{{Home}}</a></footer>
 </main>
+<script type="application/json" id="texts">%texts%</script>
 <script type="module" src="/src/demo/safe-zones.ts"></script>
 </body>
 </html>

@@ -64,3 +64,10 @@ export function languageFromPath(pathname: string): LanguageCode | null {
 
 /** Every language the page is in, English first. */
 export const PAGE_LANGUAGES = LANGUAGES.map((l) => l.code);
+
+/** The languages the safe zone checker is also written in (`safe-zones.locales.json`). */
+export const SAFE_ZONE_LANGUAGES = ["es", "pt", "fr", "de", "it", "id", "tr", "ja"];
+
+/** The safe zone checker in the page's language, or in English. */
+export const safeZonesPath = (code: string): string =>
+  SAFE_ZONE_LANGUAGES.includes(code) ? `/safe-zones/${code}/` : "/safe-zones/";

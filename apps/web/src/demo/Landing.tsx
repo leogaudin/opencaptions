@@ -23,7 +23,7 @@ import { iconButtonClass } from "@/lib/ui";
 import { useTheme } from "@/lib/useTheme";
 import { FAQ } from "./faq";
 import { AGENTS_URL, APP_STORE_URL, DOCS_URL, GITHUB_URL, PRIVACY_URL } from "./links";
-import { HREFLANG, pagePath } from "./pages";
+import { HREFLANG, pagePath, safeZonesPath } from "./pages";
 
 const linkClass =
   "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
@@ -339,7 +339,7 @@ function Footer({ credits }: { credits?: ReactNode }) {
         <a href="/alternatives/" className={linkClass}>
           {t("Alternatives")}
         </a>
-        <a href="/safe-zones/" className={linkClass}>
+        <a href={safeZonesPath(getLanguage())} className={linkClass}>
           {t("Safe zone checker")}
         </a>
         <a href="/blog/" className={linkClass}>

@@ -13,6 +13,10 @@ function element<T extends HTMLElement>(id: string): T {
   return found as T;
 }
 
+/** The page's own language, written into it by the build (`scripts/safe-zone-page.ts`); English is the key. */
+const own = JSON.parse(element("texts").textContent || "{}") as Record<string, string>;
+const t = (english: string, size = "") => (own[english] ?? english).replace("{size}", size);
+
 const stage = element("stage");
 const message = element("message");
 const toggle = element<HTMLButtonElement>("toggle");
@@ -31,7 +35,7 @@ let shown = true;
 let vertical = true;
 function drawZones(): void {
   for (const zone of zones) zone.hidden = !shown || !vertical;
-  toggle.textContent = shown ? "Hide the zones" : "Show the zones";
+  toggle.textContent = shown ? t("Hide the zones") : t("Show the zones");
   toggle.setAttribute("aria-pressed", String(shown));
 }
 toggle.addEventListener("click", () => {
@@ -43,9 +47,13 @@ toggle.addEventListener("click", () => {
 function fit(width: number, height: number): void {
   stage.style.aspectRatio = `${width} / ${height}`;
   vertical = width / height <= data.max_ratio;
+  const size = `${width} × ${height}`;
   message.textContent = vertical
-    ? `${width} × ${height}. Anything under the stripes can be hidden by an app's buttons or text.`
-    : `${width} × ${height} is not vertical, so the apps show it smaller, with space around it for their buttons. Use a vertical video (1080 × 1920) to fill the screen.`;
+    ? t("{size}. Anything under the stripes can be hidden by an app's buttons or text.", size)
+    : t(
+        "{size} is not vertical, so the apps show it smaller, with space around it for their buttons. Use a vertical video (1080 × 1920) to fill the screen.",
+        size,
+      );
   drawZones();
 }
 
@@ -53,8 +61,9 @@ let opened: { url: string; view: HTMLElement } | undefined;
 function open(picked: File): void {
   const url = URL.createObjectURL(picked);
   const fail = () => {
-    message.textContent =
-      "This browser cannot open that file. Try an MP4 video, or a JPEG or PNG picture.";
+    message.textContent = t(
+      "This browser cannot open that file. Try an MP4 video, or a JPEG or PNG picture.",
+    );
   };
   let view: HTMLVideoElement | HTMLImageElement;
   if (picked.type.startsWith("image/")) {
