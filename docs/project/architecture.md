@@ -431,7 +431,10 @@ disk.
   (`SpeechModel.engine`) and `LocalTranscriber` routes to it; adding a model is listing it. The
   reasons, with measurements, are in the [speech model benchmarks](./speech-model-benchmarks.md).
 - **Downloads.** On demand, into a backup-excluded folder, never bundled. The model offered is the one
-  recommended for the language, or the one last picked for it (`transcribeModels`); Parakeet Ultra is kept
+  recommended for the language, or the one last picked for it (`transcribeModels`). Until a model has been downloaded,
+  Apple's is offered instead where it covers the language, so the first captions come without a large download
+  (`TranscribeSheet.startsBuiltIn`); Apple holds five languages for an app at most, so one is given back for a sixth
+  (`AppleSpeechTranscriber.makeRoom`). Parakeet Ultra is kept
   loaded at launch. A Parakeet download fetches the
   files only (`ModelHub.download`): FluidAudio's own `AsrModels.download` also compiles each model, minutes with
   nothing to show, so that is left to the first load, which says what it is doing. A metered connection asks

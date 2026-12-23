@@ -30,6 +30,7 @@
 
             let transcriber = SpeechTranscriber(
                 locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [.audioTimeRange])
+            await Self.makeRoom(for: locale)
             // The language's model is Apple's to download, once, the first time it is wanted.
             if let installation = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
                 let message = KitStrings.localized("Downloading the language from Apple…")
@@ -82,9 +83,33 @@
             Set(await SpeechTranscriber.supportedLocales.compactMap { $0.language.languageCode?.identifier })
         }
 
-        /// The supported locale for a language code (the first, if Apple lists several regions).
+        /// The supported locale for a language code.
         private static func locale(for code: String) async -> Locale? {
-            await SpeechTranscriber.supportedLocales.first { $0.language.languageCode?.identifier == code }
+            region(of: code, among: await SpeechTranscriber.supportedLocales, preferring: Locale.preferredLanguages.map(Locale.init(identifier:)) + [.current])
+        }
+
+        /// Apple lists a language once per region, in no useful order: the user's own region of it, else the one
+        /// the language is most associated with (American English, Brazilian Portuguese), else any.
+        static func region(of code: String, among supported: [Locale], preferring own: [Locale]) -> Locale? {
+            let offered = supported.filter { $0.language.languageCode?.identifier == code }
+            func first(_ wanted: Locale.Language) -> Locale? {
+                offered.first { $0.language.region != nil && $0.language.region == wanted.region }
+            }
+            for locale in own where locale.language.languageCode?.identifier == code {
+                if let mine = first(locale.language) { return mine }
+            }
+            return first(Locale.Language(identifier: Locale.Language(identifier: code).maximalIdentifier)) ?? offered.first
+        }
+
+        /// Apple holds only so many languages for an app at once, and refuses the next one ("Too many allocated
+        /// locales"): one of the others is given back. Wanted again, it is downloaded again if Apple let it go.
+        private static func makeRoom(for locale: Locale) async {
+            let held = await AssetInventory.reservedLocales
+            guard !held.contains(where: { $0.identifier == locale.identifier }) else { return }
+            for old in held.prefix(max(0, held.count - AssetInventory.maximumReservedLocales + 1)) {
+                Diagnostics.log("Apple Speech: gives back \(old.identifier) for \(locale.identifier)")
+                await AssetInventory.release(reservedLocale: old)
+            }
         }
 
         /// The words of a result. Each run carries its own time range when Apple gave one; a run without

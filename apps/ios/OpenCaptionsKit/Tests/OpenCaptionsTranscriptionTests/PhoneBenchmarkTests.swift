@@ -36,8 +36,14 @@ struct PhoneBenchmarkTests {
         for clip in clips where covered.covers(clip.lang) {
             let began = Date()
             let source = folder.appendingPathComponent("clips/\(clip.name).wav")
-            let transcript = try? await transcriber.transcribe(
-                source: source, language: clip.lang, model: model, progress: { _, _ in })
+            var transcript: Transcript?
+            do {
+                transcript = try await transcriber.transcribe(
+                    source: source, language: clip.lang, model: model, progress: { _, _ in })
+            } catch {
+                // Scored as a clip with no words, which a failure must not pass for.
+                print("\(clip.name) failed: \(error)")
+            }
             results[clip.name] = Result(
                 words: (transcript?.words ?? []).map { Word(text: $0.text, start: $0.start) },
                 seconds: Date().timeIntervalSince(began))

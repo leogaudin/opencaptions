@@ -22,7 +22,7 @@ final class TranscribeSheetTests: XCTestCase {
         ]
         app.launch()
 
-        let next = app.buttons["Next"]
+        let next = app.buttons["model-step"]
         XCTAssertTrue(next.waitForExistence(timeout: 30), "the sheet did not open on its first step")
         next.tap()
         let back = app.buttons["model-back"]

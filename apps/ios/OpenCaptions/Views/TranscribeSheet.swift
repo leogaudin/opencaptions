@@ -53,8 +53,21 @@ struct TranscribeSheet: View {
     private var request: TranscriptionChoice.Request {
         .init(
             models: models, languages: TranscriptionLanguages.all.map(\.code), language: language.isEmpty ? nil : language,
-            model: pickedModel, remembered: remembered)
+            model: pickedModel, remembered: startsBuiltIn ? remembered.merging(builtInForAll) { picked, _ in picked } : remembered)
     }
+
+    /// Someone with no model yet starts with Apple's, where it covers the language: the first captions come
+    /// without a download of hundreds of MB. The recommended model is a tap away, and stays the one offered to
+    /// anyone who has downloaded a model.
+    private var startsBuiltIn: Bool {
+        !onServer && !SpeechModels.all.contains { !$0.isBuiltIn && app.transcriber.isDownloaded($0.id) }
+    }
+    /// As if it had been used for every language: the engine passes over a model that does not cover the one chosen.
+    private var builtInForAll: [String: String] {
+        Dictionary(uniqueKeysWithValues: TranscriptionLanguages.all.map { ($0.code, SpeechModels.appleSpeechID) })
+    }
+    /// Whether the first step is enough: nothing to download, so no model to weigh up.
+    private var quickStart: Bool { startsBuiltIn && chosen.isBuiltIn && choice?.model != nil }
 
     var body: some View {
         NavigationStack {
@@ -166,11 +179,30 @@ struct TranscribeSheet: View {
                 // The list opens on the chosen language, far down it.
                 .task(id: choice == nil) { proxy.scrollTo(language, anchor: .center) }
             }
-            footer(Button("Next") { showModels = true }
-                .buttonStyle(PrimaryButtonStyle())
-                .disabled(model.isTranscribing || choice?.models.isEmpty != false))
+            if quickStart {
+                footer(VStack(spacing: 8) {
+                    Button("Transcribe") { start(allowMetered: false) }
+                        .buttonStyle(PrimaryButtonStyle())
+                    Button("Choose another model") { showModels = true }
+                        .buttonStyle(SecondaryButtonStyle())
+                        .accessibilityIdentifier("model-step")
+                }
+                // The engine's answer is for the language on screen, not the one before it.
+                .disabled(busy || choice?.language != language), note: builtInNote)
+            } else {
+                footer(Button("Next") { showModels = true }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .accessibilityIdentifier("model-step")
+                    .disabled(model.isTranscribing || choice?.models.isEmpty != false))
+            }
         }
         .background(Theme.background)
+    }
+
+    /// What starting with Apple's model gives up, when another is recommended for the language.
+    private var builtInNote: LocalizedStringKey? {
+        guard let id = choice?.recommended, id != modelID, let better = SpeechModels.model(id) else { return nil }
+        return "Uses Apple's built-in speech model. \(better.label) is usually more accurate, after a download of \(better.megabytes) MB."
     }
 
     private var languageSearch: some View {
@@ -445,11 +477,12 @@ struct TranscribeSheet: View {
         }
     }
 
-    private func footer(_ button: some View) -> some View {
+    private func footer(_ button: some View, note: LocalizedStringKey? = nil) -> some View {
         VStack(spacing: 8) {
             button
-            Text(onServer ? "Keep OpenCaptions open until the audio has been sent." : "Keep OpenCaptions open while it works.")
+            Text(note ?? (onServer ? "Keep OpenCaptions open until the audio has been sent." : "Keep OpenCaptions open while it works."))
                 .scaledFont(12).foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 18)
         .padding(.top, 12)

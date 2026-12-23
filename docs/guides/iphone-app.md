@@ -45,7 +45,9 @@ Tap **+** on the Projects screen to pick one from Photos. A video can also come 
 1. **Add a video** from your photos. You see it with its length and size, and can rename it, before it is imported.
 2. **Transcribe.** The sheet asks, as the web app does, for the spoken language and then a speech model among
    those that cover it, the one recommended for that language already chosen. The first use of a model
-   downloads it, and a card shows the progress. Already have subtitles? **Use a subtitles file** on the model
+   downloads it, and a card shows the progress. From version 1.11, on iOS 26 or later, your first captions need no
+   choice of model: until you download one, Apple's built-in model is used where it covers the language, and **Choose
+   another model** shows the rest. Already have subtitles? **Use a subtitles file** on the model
    step takes an SRT or WebVTT file instead, and nothing is transcribed.
 3. **Edit.** The video takes the screen with a compact timeline under it. Tap to play or pause. The corner button takes the picture full screen, leaving a smaller timeline under it.
    While paused, **drag** the caption to move it (it snaps to the centre lines and the margins, with a small haptic tick),
@@ -67,7 +69,7 @@ Undo and redo are in the toolbar.
 | **Cohere Transcribe 2 Nano** | 585 MB | Cohere's small, precise model, for 14 languages: Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. In them it is as accurate as Whisper Large v3 or better, about five times faster, and it detects the language itself. |
 | **Whisper Large v3** | 627 MB | OpenAI's bigger model, the best all-round accuracy, for about 100 languages. |
 | **Parakeet Ultra** | 632 MB | The default: NVIDIA's bigger model, fast, for 25 European languages. |
-| **Apple Speech** | Built into iOS 26 and later | Needs nothing to download. |
+| **Apple Speech** | Built into iOS 26 and later | Needs no download from us; Apple fetches each language the first time. A little less accurate than the recommended models. |
 
 Models are downloaded once and run on the phone.
 

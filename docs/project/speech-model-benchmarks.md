@@ -358,11 +358,16 @@ Neural Engine; an iPhone's speed is not measured. 20 clips per language, error %
 | **Cohere Transcribe 2 Nano** (FluidAudio) | 5.5 | 6.1 | 3.1 | 2.5 | 2.4 | **3.6** | **5.5** | **3.3** | **10.7** | **7.9** | 17.9x |
 | Parakeet Ultra (FluidAudio) | **4.5** | **5.6** | 3.3 | **2.1** | 2.4 | 4.2 | 8.3 | | | | **29.0x** |
 | Whisper Large v3 (WhisperKit) | 5.2 | 8.3 | 3.8 | 2.3 | **2.2** | 4.2 | 8.0 | 3.5 | 13.4 | 8.1 | 3.4x |
+| Apple Speech (macOS 27, 2026-12-23) | 7.3 | 6.6 | 4.2 | 3.5 | 3.7 | 8.9 | | 5.7 | 14.1 | 8.4 | not measured |
 
 - **The Nano is Whisper Large v3's accuracy or better at about five times its speed**, in 585 MB against 627, and
   level with Parakeet Ultra in the European languages (all within the two points of noise, except Polish). Its
   place is the languages Parakeet does not cover: Japanese, Korean and Chinese, and Arabic and Vietnamese (not
   measured), where Whisper was the only choice. Parakeet Ultra stays the default.
+- **Apple Speech is good enough to start with**: about one to three points behind the best model in most languages,
+  five in Portuguese, with no download of ours. The app uses it until a model has been downloaded. It has no Polish,
+  Russian, Turkish or Indonesian. Its words start 0.06 to 0.16 s from the reference at the median, in the five
+  languages timed. The Mac was busy with other work, so its speed was not measured.
 - **Word times** are as close to Whisper's as Parakeet's: starts within 0.04 to 0.06 s of the reference at the median,
   and after 3 s of silence the first word moves by the 3 s in 49 of 50 clips (one Italian clip 4 s off, as in MLX).
   WhisperKit's Large v3 put the first word after silence over 0.5 s off in 4 of 10 German clips.

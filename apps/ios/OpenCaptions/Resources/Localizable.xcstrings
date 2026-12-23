@@ -44142,6 +44142,232 @@
           }
         }
       }
+    },
+    "Choose another model": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un autre modèle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir otro modelo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderes Modell wählen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz inny model"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher outro modelo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un altro modello"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать другую модель"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir model seç"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のモデルを選ぶ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 모델 선택"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择其他模型"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih model lain"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вибрати іншу модель"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار نموذج آخر"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरा मॉडल चुनें"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn mô hình khác"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกโมเดลอื่น"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇其他模型"
+          }
+        }
+      }
+    },
+    "Uses Apple's built-in speech model. %@ is usually more accurate, after a download of %lld MB.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise le modèle vocal intégré d'Apple. %1$@ est généralement plus précis, après un téléchargement de %2$lld Mo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa el modelo de voz integrado de Apple. %1$@ suele ser más preciso, tras una descarga de %2$lld MB."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwendet Apples integriertes Sprachmodell. %1$@ ist meist genauer, nach einem Download von %2$lld MB."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Używa wbudowanego modelu mowy Apple. %1$@ jest zwykle dokładniejszy, po pobraniu %2$lld MB."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa o modelo de fala integrado da Apple. O %1$@ costuma ser mais preciso, após um download de %2$lld MB."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa il modello vocale integrato di Apple. %1$@ è di solito più preciso, dopo un download di %2$lld MB."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется встроенная модель речи Apple. %1$@ обычно точнее, после загрузки %2$lld МБ."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple'ın yerleşik konuşma modelini kullanır. %1$@, %2$lld MB'lık bir indirmeden sonra genellikle daha doğrudur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple の内蔵音声モデルを使います。%1$@ は %2$lld MB のダウンロードが必要ですが、通常より正確です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple의 내장 음성 모델을 사용합니다. %1$@은(는) %2$lld MB를 다운로드해야 하지만 대체로 더 정확합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Apple 内置的语音模型。%1$@ 通常更准确，需下载 %2$lld MB。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memakai model ucapan bawaan Apple. %1$@ biasanya lebih akurat, setelah unduhan %2$lld MB."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовується вбудована модель мовлення Apple. %1$@ зазвичай точніша, після завантаження %2$lld МБ."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم نموذج الكلام المدمج من Apple. يكون %1$@ أدق عادةً، بعد تنزيل %2$lld م.ب."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple के बिल्ट-इन स्पीच मॉडल का इस्तेमाल होता है। %1$@ आम तौर पर ज़्यादा सटीक है, %2$lld MB डाउनलोड के बाद।"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng mô hình giọng nói tích hợp của Apple. %1$@ thường chính xác hơn, sau khi tải %2$lld MB."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้โมเดลเสียงพูดในตัวของ Apple โดยทั่วไป %1$@ แม่นยำกว่า หลังดาวน์โหลด %2$lld MB"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Apple 內建的語音模型。%1$@ 通常更準確，需下載 %2$lld MB。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
