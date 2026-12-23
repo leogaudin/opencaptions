@@ -31,7 +31,7 @@ public final class ParakeetTranscriber: Transcriber {
     }
 
     public func isDownloaded(_ id: String) -> Bool {
-        AsrModels.modelsExist(at: Self.folder(id), version: Self.version(of: id))
+        !DownloadMark.isUnfinished(Self.folder(id)) && AsrModels.modelsExist(at: Self.folder(id), version: Self.version(of: id))
     }
 
     /// What the model takes on disk, in bytes (0 if it is not downloaded).
@@ -69,18 +69,19 @@ public final class ParakeetTranscriber: Transcriber {
         guard !isDownloaded(id) else { return }
         let expected = Double(megabytes) * 1_000_000
         let folder = Self.folder(id)
-        let baseline = DiskUsage.bytes(in: folder)
         let watcher = Task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(300))
-                progress(min(0.99, Double(max(0, DiskUsage.bytes(in: folder) - baseline)) / expected))
+                progress(min(0.99, Double(DiskUsage.bytes(in: folder)) / expected))
             }
         }
         defer { watcher.cancel() }
         // Only the files: `AsrModels.download` also loads (compiles) each model, minutes of waiting with
         // nothing to show. Loading is the first transcription's, which says what it is doing.
-        try await ModelHub.download(
-            id == SpeechModels.parakeetReduxID ? .parakeetRedux : .parakeetUltra, to: folder.deletingLastPathComponent())
+        try await DownloadMark.during(folder) {
+            try await ModelHub.download(
+                id == SpeechModels.parakeetReduxID ? .parakeetRedux : .parakeetUltra, to: folder.deletingLastPathComponent())
+        }
         watcher.cancel()
         _ = await watcher.result
         progress(1)

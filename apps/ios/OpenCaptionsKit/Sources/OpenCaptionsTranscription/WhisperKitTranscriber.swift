@@ -58,11 +58,18 @@ public final class WhisperKitTranscriber: Transcriber {
 
     /// Where a downloaded model lives, if it is there.
     public func folder(for id: String) -> URL? {
-        guard let model = SpeechModels.model(id) else { return nil }
-        let folder = modelsDirectory.appendingPathComponent(
-            "models/argmaxinc/whisperkit-coreml/\(model.variant)", isDirectory: true)
-        let contents = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
-        return contents.contains { $0.hasSuffix(".mlmodelc") } ? folder : nil
+        guard let folder = place(of: id), !DownloadMark.isUnfinished(folder) else { return nil }
+        // Both halves with their weights, which are moved into place once whole.
+        let whole = ["AudioEncoder", "TextDecoder"].allSatisfy {
+            FileManager.default.fileExists(atPath: folder.appendingPathComponent("\($0).mlmodelc/weights/weight.bin").path)
+        }
+        return whole ? folder : nil
+    }
+
+    private func place(of id: String) -> URL? {
+        SpeechModels.model(id).map {
+            modelsDirectory.appendingPathComponent("models/argmaxinc/whisperkit-coreml/\($0.variant)", isDirectory: true)
+        }
     }
 
     /// When Whisper dislikes a window (repetitive, or low confidence) it decodes it again hotter,
@@ -93,13 +100,15 @@ public final class WhisperKitTranscriber: Transcriber {
     ) async throws -> URL {
         guard let model = SpeechModels.model(id) else { throw TranscriptionError.unknownModel(id) }
         if let folder = folder(for: id) { return folder }
+        guard let place = place(of: id) else { throw TranscriptionError.unknownModel(id) }
         try FileManager.default.createDirectory(at: modelsDirectory, withIntermediateDirectories: true)
         // WhisperKit reports progress per file, and a model is a few dozen small files and
         // two or three huge ones, so its fraction races to ~75% and then crawls. Bytes on
         // disk (partial files are written as they arrive) against the model's known size
         // move steadily instead.
         let expected = Double(model.megabytes) * 1_000_000
-        let baseline = DiskUsage.bytes(in: modelsDirectory)
+        // The other models' bytes; what an earlier try left of this one counts as done.
+        let baseline = DiskUsage.bytes(in: modelsDirectory) - DiskUsage.bytes(in: place)
         let directory = modelsDirectory
         let watcher = Task {
             while !Task.isCancelled {
@@ -109,7 +118,9 @@ public final class WhisperKitTranscriber: Transcriber {
             }
         }
         defer { watcher.cancel() }
-        let folder = try await WhisperKit.download(variant: model.variant, downloadBase: modelsDirectory) { _ in }
+        let folder = try await DownloadMark.during(place) {
+            try await WhisperKit.download(variant: model.variant, downloadBase: modelsDirectory) { _ in }
+        }
         // Stopped before the last report, or one more of "99%" could follow it.
         watcher.cancel()
         _ = await watcher.result

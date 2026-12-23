@@ -300,7 +300,7 @@ struct EditorView: View {
                     .disabled(model.transcript?.segments.isEmpty != false || model.isTranscribing)
                 if !Self.safeZones.zones(forRatio: ratio).isEmpty {
                     Toggle(
-                        "Show where Reels, TikTok and Shorts put their buttons", systemImage: "iphone",
+                        "Show what the apps cover", systemImage: "iphone",
                         isOn: $showSafeZones)
                 }
             } label: {

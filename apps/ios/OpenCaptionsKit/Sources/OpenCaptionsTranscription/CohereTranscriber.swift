@@ -36,7 +36,7 @@ public final class CohereTranscriber: Transcriber {
 
     public func isDownloaded(_ id: String) -> Bool {
         let files = FileManager.default
-        return ModelNames.CohereTranscribe.requiredModelsWithWordTimestamps.allSatisfy {
+        return !DownloadMark.isUnfinished(Self.folder) && ModelNames.CohereTranscribe.requiredModelsWithWordTimestamps.allSatisfy {
             files.fileExists(atPath: Self.folder.appendingPathComponent($0).path)
         }
     }
@@ -69,17 +69,18 @@ public final class CohereTranscriber: Transcriber {
         guard !isDownloaded(id) else { return }
         let expected = Double(megabytes) * 1_000_000
         let folder = Self.folder
-        let baseline = DiskUsage.bytes(in: folder)
         let watcher = Task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(300))
-                progress(min(0.99, Double(max(0, DiskUsage.bytes(in: folder) - baseline)) / expected))
+                progress(min(0.99, Double(DiskUsage.bytes(in: folder)) / expected))
             }
         }
         defer { watcher.cancel() }
         // The encoder, the decoder and the word timing heads: the default set of the repository.
-        try await ModelHub.download(
-            Self.repo, to: AsrModels.defaultCacheDirectory(for: .ultra).deletingLastPathComponent())
+        try await DownloadMark.during(folder) {
+            try await ModelHub.download(
+                Self.repo, to: AsrModels.defaultCacheDirectory(for: .ultra).deletingLastPathComponent())
+        }
         watcher.cancel()
         _ = await watcher.result
         progress(1)

@@ -8,9 +8,12 @@ import Testing
     func fakeModel(_ id: String, in root: URL, bytes: Int) throws -> WhisperKitTranscriber {
         let transcriber = WhisperKitTranscriber(modelsDirectory: root)
         let variant = try #require(SpeechModels.model(id)).variant
-        let part = root.appendingPathComponent("models/argmaxinc/whisperkit-coreml/\(variant)/Encoder.mlmodelc", isDirectory: true)
-        try FileManager.default.createDirectory(at: part, withIntermediateDirectories: true)
-        try Data(repeating: 1, count: bytes).write(to: part.appendingPathComponent("weights.bin"))
+        for (part, size) in [("AudioEncoder", bytes - 45), ("TextDecoder", 45)] {
+            let weights = root.appendingPathComponent(
+                "models/argmaxinc/whisperkit-coreml/\(variant)/\(part).mlmodelc/weights", isDirectory: true)
+            try FileManager.default.createDirectory(at: weights, withIntermediateDirectories: true)
+            try Data(repeating: 1, count: size).write(to: weights.appendingPathComponent("weight.bin"))
+        }
         return transcriber
     }
 
