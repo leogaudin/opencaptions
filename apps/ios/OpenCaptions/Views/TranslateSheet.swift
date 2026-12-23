@@ -15,8 +15,12 @@ struct TranslateSheet: View {
     @State private var configuration: TranslationSession.Configuration?
     @State private var phase = Phase.choosing
     @State private var failure: String?
-    /// Which session this is. A session whose window was closed can stay silent for ever, so each try gets a new one.
-    @State private var attempt = 0
+    /// How many requests this run of the app has made. The system does nothing for a request equal to one it
+    /// has had, on this screen or a later one, and once Apple's window is closed that is what asking again
+    /// was: each is made unlike all the others.
+    private static var requests = 0
+    /// Asked again, and nothing to see for it: the person is told why that can be, and where to look.
+    @State private var silent = false
 
     private enum Phase {
         case choosing
@@ -54,7 +58,7 @@ struct TranslateSheet: View {
             HStack(spacing: 10) {
                 Button("Cancel") { dismiss() }.buttonStyle(SecondaryButtonStyle())
                 if phase == .fetching {
-                    Button("Open Apple's window") { attempt += 1 }.buttonStyle(PrimaryButtonStyle())
+                    Button("Download", action: askAgain).buttonStyle(PrimaryButtonStyle())
                 } else {
                     Button(action: start) {
                         if phase == .translating { Spinner() } else { Text("Translate") }
@@ -70,7 +74,7 @@ struct TranslateSheet: View {
         .presentationDragIndicator(.visible)
         .tint(Theme.accent)
         .task { languages = await Self.languages(from: source) }
-        .background { session.id(attempt) }
+        .background { session }
         // Until the language is here, whatever became of Apple's window.
         .task(id: phase == .fetching) {
             guard phase == .fetching, let pair else { return }
@@ -81,7 +85,7 @@ struct TranslateSheet: View {
                     Diagnostics.log("translation: \(pair.target.minimalIdentifier) here after \(Int(Date().timeIntervalSince(began))) s")
                     // Apple's window, if it is still open, hands over by itself.
                     try? await Task.sleep(for: .seconds(1.5))
-                    if !Task.isCancelled, phase == .fetching { attempt += 1 }
+                    if !Task.isCancelled, phase == .fetching { request() }
                     return
                 }
                 try? await Task.sleep(for: .seconds(2))
@@ -98,9 +102,14 @@ struct TranslateSheet: View {
             Text("This language is not on your device yet. Download it in Apple's window, which can take several minutes. The translation starts by itself as soon as it is here.")
                 .scaledFont(14, weight: .medium).foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            Text("You can close Apple's window once the download has started.")
-                .scaledFont(13).foregroundStyle(Theme.textSecondary)
-                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Group {
+                if silent {
+                    Text(ThisDevice.noAppleWindow).foregroundStyle(Theme.textPrimary)
+                } else {
+                    Text("You can close Apple's window once the download has started.").foregroundStyle(Theme.textSecondary)
+                }
+            }
+            .scaledFont(13).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity).padding(.horizontal, 12)
@@ -113,8 +122,14 @@ struct TranslateSheet: View {
             do {
                 if await !Self.isHere(pair) {
                     await fetch()
-                    try await session.prepareTranslation()
-                    guard await Self.isHere(pair) else { return }
+                    Diagnostics.log("translation: asking for \(pair.target.minimalIdentifier)")
+                    // A request left open keeps the next one from being heard.
+                    try await withTaskCancellationHandler {
+                        try await session.prepareTranslation()
+                    } onCancel: { [ended = Ended(session)] in ended.end() }
+                    let here = await Self.isHere(pair)
+                    Diagnostics.log("translation: answered, \(here ? "here" : "not here")")
+                    guard here else { return }
                 }
                 guard !Task.isCancelled else { return }
                 await translating()
@@ -164,10 +179,27 @@ struct TranslateSheet: View {
     }
 
     private func start() {
-        guard let pair else { return }
         failure = nil
-        attempt += 1
-        configuration = .init(source: pair.source, target: pair.target)
+        request()
+    }
+
+    private func askAgain() {
+        request()
+        silent = false
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            if phase == .fetching { withAnimation { silent = true } }
+        }
+    }
+
+    /// Asks the system for a session, with Apple's window if the language is missing.
+    private func request() {
+        guard let pair else { return }
+        var next = TranslationSession.Configuration(source: pair.source, target: pair.target)
+        Self.requests += 1
+        for _ in 0..<Self.requests { next.invalidate() }
+        Diagnostics.log("translation: request \(Self.requests) for \(pair.target.minimalIdentifier)")
+        configuration = next
     }
 
     private func fetch() { phase = .fetching }
@@ -224,6 +256,13 @@ struct TranslateSheet: View {
         }
         return choices.sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }
     }
+}
+
+/// A session to be stopped from wherever its task is cancelled, which is all this does with it.
+private struct Ended: @unchecked Sendable {
+    let session: TranslationSession
+    init(_ session: TranslationSession) { self.session = session }
+    func end() { if #available(iOS 26.0, macOS 26.0, *) { session.cancel() } }
 }
 
 private extension String {
