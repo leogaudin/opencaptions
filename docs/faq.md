@@ -22,8 +22,8 @@ See [Free and Pro](./guides/iphone-app.md#free-and-pro).
 ## Does it upload my videos?
 
 Not unless you choose to. On the iPhone the speech is transcribed on the device, and when you host
-OpenCaptions yourself your videos stay on your own server. There is no tracking and no analytics in either (the website
-counts its visits with Cloudflare, without cookies). The one
+OpenCaptions yourself your videos stay on your own server. Neither the app nor your server tracks you or collects
+analytics (the website counts its visits with Cloudflare, without cookies). The one
 thing a server fetches on its own is a font or a model it does not have yet:
 [what the server connects to](./self-hosting/security.md#what-the-server-connects-to-by-itself).
 
@@ -33,6 +33,12 @@ Whisper transcribes about 100 languages, Parakeet 25 European ones, and Apple Sp
 iOS offers. On a server and in the `opencaptions` package, Omnilingual ASR takes the languages Whisper
 transcribes poorly, such as Hausa, Yoruba or Amharic, out of about 1,600. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the
 interface is available in 19 languages, on the web and in the app. See [Transcription](./guides/transcription.md).
+
+## Can I use it on Windows, Linux or Android?
+
+There is no app for them. On Windows and Linux, run the web editor on your own computer with Docker (the
+[quick start](./getting-started/quick-start.md)), or caption a video from the command line with `npx opencaptions` and
+FFmpeg (see [Agents and the command line](./guides/agents.md)).
 
 ## How do I host it myself?
 

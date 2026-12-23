@@ -22,13 +22,19 @@ export const FAQ: readonly { q: string; a: string }[] = [
   {
     q: msg("Does it upload my videos?"),
     a: msg(
-      "Not unless you choose to. On the iPhone the speech is transcribed on the device, and when you host OpenCaptions yourself your videos stay on your own server. There is no tracking and no analytics.",
+      "Not unless you choose to. On the iPhone the speech is transcribed on the device, and when you host OpenCaptions yourself your videos stay on your own server. Neither the app nor your server tracks you or collects analytics.",
     ),
   },
   {
     q: msg("Which languages does it support?"),
     a: msg(
       "Whisper transcribes about 100 languages and Parakeet 25 European ones, and Apple Speech covers the languages iOS offers. Captions can be drawn in Latin, Cyrillic, Arabic, Hebrew, Indic, Thai and CJK scripts, and the interface is available in 19 languages.",
+    ),
+  },
+  {
+    q: msg("Can I use it on Windows, Linux or Android?"),
+    a: msg(
+      "There is no app for them. On Windows and Linux, run the web editor on your own computer with Docker, or caption a video from the command line with npx opencaptions and FFmpeg.",
     ),
   },
   {
