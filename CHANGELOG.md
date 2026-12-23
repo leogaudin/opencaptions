@@ -1,6 +1,16 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.9.2 (2026-12-23)
+
+### Features
+- Emphasize key words, the word that carries each sentence marked in one step (in the app, from 1.10)
+- Caption several videos in one go on the Mac, one look and one language, into the folder chosen (with Pro, from 1.10)
+- The safe zone checker in Spanish, Portuguese, French, German, Italian, Indonesian, Turkish and Japanese
+
+### Fixes
+- Japanese, Chinese and Thai are cut into phrases, instead of one word a sentence wide or one word a character
+- The server's av library moves to 18.1.1: 18.1.0 was withdrawn for corrupting memory on some audio
 ## 1.9.1 (2026-12-22)
 
 ### Features
