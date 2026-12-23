@@ -23,7 +23,7 @@ test("every page is whole: no text or size left to fill, its own address, and li
 
 test("every language has the texts of the page and of its script, and none that neither uses", () => {
   const page = [...html.matchAll(/\{\{([\s\S]+?)\}\}/g)].map((m) => m[1]?.replace(/\s+/g, " "));
-  const said = [...script.matchAll(/\bt\(\s*"((?:[^"\\]|\\.)+)"/g)].map((m) => m[1]);
+  const said = [...script.matchAll(/\bsay\(\s*"((?:[^"\\]|\\.)+)"/g)].map((m) => m[1]);
   const wanted = [...new Set([...page, ...said])].sort();
   for (const [code, own] of Object.entries(texts)) {
     assert.deepEqual(Object.keys(own).sort(), wanted, code);

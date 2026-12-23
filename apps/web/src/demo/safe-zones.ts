@@ -15,7 +15,7 @@ function element<T extends HTMLElement>(id: string): T {
 
 /** The page's own language, written into it by the build (`scripts/safe-zone-page.ts`); English is the key. */
 const own = JSON.parse(element("texts").textContent || "{}") as Record<string, string>;
-const t = (english: string, size = "") => (own[english] ?? english).replace("{size}", size);
+const say = (english: string, size = "") => (own[english] ?? english).replace("{size}", size);
 
 const stage = element("stage");
 const message = element("message");
@@ -35,7 +35,7 @@ let shown = true;
 let vertical = true;
 function drawZones(): void {
   for (const zone of zones) zone.hidden = !shown || !vertical;
-  toggle.textContent = shown ? t("Hide the zones") : t("Show the zones");
+  toggle.textContent = shown ? say("Hide the zones") : say("Show the zones");
   toggle.setAttribute("aria-pressed", String(shown));
 }
 toggle.addEventListener("click", () => {
@@ -49,8 +49,8 @@ function fit(width: number, height: number): void {
   vertical = width / height <= data.max_ratio;
   const size = `${width} × ${height}`;
   message.textContent = vertical
-    ? t("{size}. Anything under the stripes can be hidden by an app's buttons or text.", size)
-    : t(
+    ? say("{size}. Anything under the stripes can be hidden by an app's buttons or text.", size)
+    : say(
         "{size} is not vertical, so the apps show it smaller, with space around it for their buttons. Use a vertical video (1080 × 1920) to fill the screen.",
         size,
       );
@@ -61,7 +61,7 @@ let opened: { url: string; view: HTMLElement } | undefined;
 function open(picked: File): void {
   const url = URL.createObjectURL(picked);
   const fail = () => {
-    message.textContent = t(
+    message.textContent = say(
       "This browser cannot open that file. Try an MP4 video, or a JPEG or PNG picture.",
     );
   };
