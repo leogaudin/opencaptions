@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Last updated: 5 November 2026. Applies to the OpenCaptions app for Apple devices. The self-hosted web
+*Last updated: 23 December 2026. Applies to the OpenCaptions app for Apple devices. The self-hosted web
 app runs on your own server and keeps nothing anywhere else; see [docs/self-hosting/installation.md](docs/self-hosting/installation.md).*
 
 OpenCaptions does not collect your data. There is no account, no analytics, no advertising, and no
@@ -50,6 +50,12 @@ only pixels the captions are drawn over, on your device. Nothing about them is r
 
 The speech models that run on your device are open models, downloaded once and then used offline. Your
 video and audio are not sent to them or to any AI service, unless you turn on **Remote server** (see above).
+
+## The website
+
+Not the app: opencaptions.app and docs.opencaptions.app count their visits with Cloudflare Web Analytics, which says how
+many people came, from which country and site, and with which browser. It sets no cookies and does not follow you to other
+sites. A video you try on the website is opened by your browser and never uploaded.
 
 ## Children
 

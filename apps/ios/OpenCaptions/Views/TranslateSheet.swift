@@ -51,6 +51,8 @@ struct TranslateSheet: View {
                 waiting
             } else {
                 ScrollView {
+                    // Asking the system about every language takes it a moment.
+                    if languages.isEmpty { Spinner().frame(maxWidth: .infinity).padding(.top, 80) }
                     LazyVStack(spacing: 8) {
                         ForEach(languages) { row($0) }
                     }
@@ -165,9 +167,10 @@ struct TranslateSheet: View {
                     Image(systemName: "arrow.down.circle.fill").foregroundStyle(Theme.textSecondary)
                         .accessibilityLabel("Downloaded")
                 }
-                if target == choice.id { Image(systemName: "checkmark").foregroundStyle(Theme.accent) }
+                if target == choice.id { Image(systemName: "checkmark").foregroundStyle(Theme.textPrimary).fontWeight(.bold) }
             }
             .padding(.horizontal, 14).padding(.vertical, 12)
+            .background(target == choice.id ? Theme.accent.opacity(0.3) : .clear, in: .rect(cornerRadius: 12))
             .background(Theme.raised, in: .rect(cornerRadius: 12))
             .contentShape(.rect)
         }

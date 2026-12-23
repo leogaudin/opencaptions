@@ -22,7 +22,8 @@ See [Free and Pro](./guides/iphone-app.md#free-and-pro).
 ## Does it upload my videos?
 
 Not unless you choose to. On the iPhone the speech is transcribed on the device, and when you host
-OpenCaptions yourself your videos stay on your own server. There is no tracking and no analytics. The one
+OpenCaptions yourself your videos stay on your own server. There is no tracking and no analytics in either (the website
+counts its visits with Cloudflare, without cookies). The one
 thing a server fetches on its own is a font or a model it does not have yet:
 [what the server connects to](./self-hosting/security.md#what-the-server-connects-to-by-itself).
 
