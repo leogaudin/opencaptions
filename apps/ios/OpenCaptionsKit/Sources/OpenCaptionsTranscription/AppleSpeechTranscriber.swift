@@ -5,8 +5,8 @@
     import Speech
 
     /// On-device transcription with the speech model built into iOS 26 (`SpeechTranscriber`). Apple downloads
-    /// and keeps it, per language, so there is nothing for the app to fetch, size or delete; it is here to be
-    /// measured against Whisper and Parakeet, above all on how many words come back with a time of their own.
+    /// and keeps it, per language, so there is nothing for the app to fetch, size or delete. The first
+    /// captions are made with it, where it covers the language, until another model has been downloaded.
     ///
     /// It cannot detect a language: with none given it takes the device's.
     @available(iOS 26.0, macOS 26.0, *)
