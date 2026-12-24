@@ -403,8 +403,11 @@ public final class EditorModel {
     }
 
     /// A new project with these captions in `language` (a BCP 47 tag), beside this one, which stays as it
-    /// is. `lines` has the translation of each segment in turn, and `name` the language as the user reads it.
-    public func translated(_ lines: [String], to language: String, name: String) async throws -> Project {
+    /// is. `lines` has the translation of each segment in turn, and `name` the language as the user reads it,
+    /// which takes the place of any of `names` already at the end of the title: a copy of a copy is named once.
+    public func translated(
+        _ lines: [String], to language: String, name: String, replacing names: Set<String> = []
+    ) async throws -> Project {
         await flush()
         guard let transcript, lines.count == transcript.segments.count else { throw CocoaError(.featureUnsupported) }
         // Traditional Chinese keeps its script: the engine picks the typeface and the words by it.
@@ -413,7 +416,9 @@ public final class EditorModel {
         target.language = tag.script == .init("Hant") ? "zh-Hant" : tag.languageCode?.identifier ?? language
         target.languageDetection = .manual
         let translated = try await engine.reword(target, lines: lines)
-        return try store.copy(project, title: "\(project.title) (\(name))", transcript: translated)
+        var title = project.title
+        while let end = names.lazy.map({ " (\($0))" }).first(where: { title.hasSuffix($0) }) { title.removeLast(end.count) }
+        return try store.copy(project, title: "\(title) (\(name))", transcript: translated)
     }
 
     /// The voice's loudness for the Pulse look, measured from the audio the transcript was made from

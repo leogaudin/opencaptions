@@ -290,8 +290,13 @@ final class PreviewCore {
                     drawnGeneration = sceneOfFrame
                     if let frame {
                         let image = hdr ? frame.hdrCGImage(using: ciContext, whiteScale: min(CaptionFrame.hdrWhiteScale, max(1, hdrHeadroom()))) : frame.cgImage(using: ciContext)
+                        // At once: a layer fades to a new picture by itself, which laid each frame's caption
+                        // over the ones before it.
+                        CATransaction.begin()
+                        CATransaction.setDisableActions(true)
                         overlay.contents = image
                         markLayer.contents = image
+                        CATransaction.commit()
                     }
                     markRect = mark
                     placeMark()

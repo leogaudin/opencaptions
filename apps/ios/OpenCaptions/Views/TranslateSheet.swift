@@ -250,21 +250,22 @@ struct TranslateSheet: View {
     }
 
     private func finish(_ answer: Result<[String], any Error>) async {
-        defer {
-            configuration = nil
-            phase = .choosing
-        }
+        configuration = nil
         guard let target else { return }
         do {
-            let project = try await model.translated(answer.get(), to: target, name: Self.name(of: target))
+            let project = try await model.translated(
+                answer.get(), to: target, name: Self.name(of: target), replacing: Set(languages.map { Self.name(of: $0.id) }))
+            // Still at work until it is gone: the button must not come back to life on its way out.
             dismiss()
             open(project)
+            return
         } catch is CancellationError {
             // Closed, or the download was refused: nothing was made, and nothing needs saying.
         } catch {
             Diagnostics.log("translation to \(target) failed: \(error)")
             failure = error.localizedDescription
         }
+        phase = .choosing
     }
 
     private nonisolated static func name(of language: String) -> String {
@@ -279,9 +280,12 @@ struct TranslateSheet: View {
         for language in await availability.supportedLanguages {
             let id = language.minimalIdentifier
             guard !id.contains("-") || ["pt-PT", "zh-TW"].contains(id),
-                case let status = await availability.status(from: source, to: language), status != .unsupported
+                await availability.status(from: source, to: language) != .unsupported
             else { continue }
             let shown = ["zh": "zh-Hans", "zh-TW": "zh-Hant"][id] ?? id
+            // Asked as the translation will ask it: Apple's own form of a language has a region, which can have
+            // another answer.
+            let status = await availability.status(from: source, to: Locale.Language(identifier: shown))
             choices.append(Choice(id: shown, label: name(of: shown).capitalizedAtStart, isHere: status == .installed))
         }
         return choices.sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }

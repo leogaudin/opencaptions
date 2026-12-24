@@ -287,6 +287,9 @@ final class Counter { var value = 0 }
             #expect(abs(new.start - old.start) < 0.001 && abs(new.end - old.end) < 0.001, "each sentence keeps its time")
         }
         #expect(try Data(contentsOf: #require(store.sourceURL(for: made.id))) == Data("video".utf8))
+        _ = model.rename(to: "clip (French) (English)")
+        let again = try await model.translated(lines, to: "it", name: "Italian", replacing: ["French", "English", "Italian"])
+        #expect(again.title == "clip (Italian)", "a copy of a copy names one language")
         #expect(model.transcript?.words.map(\.text) == ["one", "two", "three.", "Four"], "the original is as it was")
         await #expect(throws: (any Error).self) { try await model.translated([], to: "fr", name: "French") }
     }
