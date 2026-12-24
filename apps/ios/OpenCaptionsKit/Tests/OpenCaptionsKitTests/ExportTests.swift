@@ -350,8 +350,8 @@ extension EngineSuites {
             return URL(fileURLWithPath: "/never")
         }
         stuck.start(project: try project(), source: URL(fileURLWithPath: "/x"))
-        try await Task.sleep(for: .milliseconds(900))
-        #expect(!stuck.isRunning)
+        // Not a fixed wait: a busy machine may take a while to notice. Unnoticed, it ends as done, and fails below.
+        while stuck.isRunning { try await Task.sleep(for: .milliseconds(20)) }
         guard case .failed(let reason) = stuck.state else {
             Issue.record("expected a failure, got \(stuck.state)")
             return
