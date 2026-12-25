@@ -1,6 +1,10 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.9.3 (2026-12-25)
+
+### Fixes
+- Saving as MP4 no longer hangs with FFmpeg 9 on some voices (the npm package)
 ## 1.9.2 (2026-12-23)
 
 ### Features
