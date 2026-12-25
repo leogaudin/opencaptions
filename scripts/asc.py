@@ -106,7 +106,8 @@ def token() -> str:
     key_id, issuer = os.environ["ASC_KEY_ID"], os.environ["ASC_ISSUER"]
     default = Path.home() / ".appstoreconnect" / "private_keys" / f"AuthKey_{key_id}.p8"
     key_file = os.environ.get("ASC_KEY_FILE", str(default))
-    now = int(time.time())
+    # Dated a minute back: Apple refuses a token from its future, which a clock a second fast makes.
+    now = int(time.time()) - 60
     head = {"alg": "ES256", "kid": key_id, "typ": "JWT"}
     body = {"iss": issuer, "iat": now, "exp": now + 1200, "aud": "appstoreconnect-v1"}
     signing = f"{_b64(json.dumps(head).encode())}.{_b64(json.dumps(body).encode())}"
