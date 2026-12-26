@@ -1,6 +1,16 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.10.0 (2026-12-26)
+
+The version of the iPhone, iPad and Mac app now on the App Store; from here on, the app and the rest share one number.
+
+### Features
+- In the app: translate captions, emphasize key words, share a preset as a link, and caption several videos in one go on the Mac (with Pro)
+- The home page offers the app first on Apple devices, and the server elsewhere
+
+### Fixes
+- App Store Connect no longer refuses a token made by a clock that runs a second fast (maintainers' script)
 ## 1.9.3 (2026-12-25)
 
 ### Fixes
