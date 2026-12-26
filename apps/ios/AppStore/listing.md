@@ -18,9 +18,9 @@ The privacy policy is `PRIVACY.md` in the repository root, at <https://github.co
 
 **Mac keywords:** transcribe,speech to text,whisper,srt,youtube,generator,burn in,open,word by word,animated,video
 
-**What's new:** Translate your captions into another language, on your device. Emphasize key words: the app enlarges the word that carries each sentence. Share a preset as a link. Japanese, Chinese and Thai captions break where they should.
+**What's new:** Try any caption style on your own video, Pro ones included, before you decide. Start sooner: on iOS 26, your first captions can use Apple's built-in speech model, in the languages it covers, instead of a large download. The preview now follows cleanly as you move through the video. Translation and Apple Speech have been fixed in several places.
 
-**Mac what's new:** Caption several videos in one go, with Pro. Translate your captions into another language, on your device. Emphasize key words: the app enlarges the word that carries each sentence. Share a preset as a link. Japanese, Chinese and Thai captions break where they should.
+**Mac what's new:** Try any caption style on your own video, Pro ones included, before you decide. Start sooner: on macOS 26, your first captions can use Apple's built-in speech model, in the languages it covers, instead of a large download. The preview now follows cleanly as you move through the video. Translation and Apple Speech have been fixed in several places.
 
 **Description:**
 
@@ -57,9 +57,9 @@ OpenCaptions is open source (AGPL-3.0). Read the code, build it yourself, or hos
 
 **Mac keywords:** légendes,transcription,parole en texte,whisper,vidéo,animés,youtube,srt,générateur,incruster
 
-**What's new:** Traduisez vos sous-titres dans une autre langue, sur votre appareil. Mettez en avant les mots clés : l'app agrandit le mot qui porte chaque phrase. Partagez un préréglage par un lien. Les sous-titres en japonais, chinois et thaï se coupent au bon endroit.
+**What's new:** Essayez tous les styles de sous-titres sur votre propre vidéo, styles Pro compris, avant de vous décider. Commencez plus vite : sur iOS 26, vos premiers sous-titres peuvent utiliser le modèle vocal intégré d'Apple, dans les langues qu'il prend en charge, sans gros téléchargement. L'aperçu reste net quand vous parcourez la vidéo. Plusieurs corrections pour la traduction et Apple Speech.
 
-**Mac what's new:** Sous-titrez plusieurs vidéos d'un coup, avec Pro. Traduisez vos sous-titres dans une autre langue, sur votre appareil. Mettez en avant les mots clés : l'app agrandit le mot qui porte chaque phrase. Partagez un préréglage par un lien. Les sous-titres en japonais, chinois et thaï se coupent au bon endroit.
+**Mac what's new:** Essayez tous les styles de sous-titres sur votre propre vidéo, styles Pro compris, avant de vous décider. Commencez plus vite : sur macOS 26, vos premiers sous-titres peuvent utiliser le modèle vocal intégré d'Apple, dans les langues qu'il prend en charge, sans gros téléchargement. L'aperçu reste net quand vous parcourez la vidéo. Plusieurs corrections pour la traduction et Apple Speech.
 
 **Description:**
 
@@ -94,9 +94,9 @@ OpenCaptions est open source (AGPL-3.0). Lisez le code, compilez-le vous-même o
 
 **Keywords:** transcribir,reels,tiktok,shorts,voz a texto,sin conexión,whisper,vídeo,animados,karaoke,srt,captions
 
-**What's new:** Traduce tus subtítulos a otro idioma, en tu dispositivo. Destaca las palabras clave: la app agranda la palabra que lleva el peso de cada frase. Comparte un preajuste con un enlace. Los subtítulos en japonés, chino y tailandés se cortan donde deben.
+**What's new:** Prueba cualquier estilo de subtítulos en tu propio vídeo, incluidos los Pro, antes de decidirte. Empieza antes: en iOS 26, tus primeros subtítulos pueden usar el modelo de voz integrado de Apple, en los idiomas que admite, sin una descarga grande. La vista previa se mantiene nítida al recorrer el vídeo. Varias correcciones en la traducción y en Apple Speech.
 
-**Mac what's new:** Subtitula varios vídeos de una vez, con Pro. Traduce tus subtítulos a otro idioma, en tu dispositivo. Destaca las palabras clave: la app agranda la palabra que lleva el peso de cada frase. Comparte un preajuste con un enlace. Los subtítulos en japonés, chino y tailandés se cortan donde deben.
+**Mac what's new:** Prueba cualquier estilo de subtítulos en tu propio vídeo, incluidos los Pro, antes de decidirte. Empieza antes: en macOS 26, tus primeros subtítulos pueden usar el modelo de voz integrado de Apple, en los idiomas que admite, sin una descarga grande. La vista previa se mantiene nítida al recorrer el vídeo. Varias correcciones en la traducción y en Apple Speech.
 
 **Description:**
 
@@ -133,9 +133,9 @@ OpenCaptions es de código abierto (AGPL-3.0). Lee el código, compílalo tú mi
 
 **Mac keywords:** Transkription,Sprache zu Text,Whisper,Video,animiert,SRT,Captions,YouTube,Generator,einbrennen
 
-**What's new:** Übersetze deine Untertitel in eine andere Sprache, auf deinem Gerät. Hebe Schlüsselwörter hervor: Die App vergrößert das Wort, das jeden Satz trägt. Teile eine Vorlage als Link. Japanische, chinesische und thailändische Untertitel werden an der richtigen Stelle umbrochen.
+**What's new:** Probiere jeden Untertitelstil an deinem eigenen Video aus, auch die Pro-Stile, bevor du dich entscheidest. Schneller loslegen: Unter iOS 26 können deine ersten Untertitel Apples integriertes Sprachmodell nutzen, in den unterstützten Sprachen und ohne großen Download. Die Vorschau bleibt scharf, wenn du durch das Video gehst. Mehrere Korrekturen bei der Übersetzung und bei Apple Speech.
 
-**Mac what's new:** Untertitle mehrere Videos auf einmal, mit Pro. Übersetze deine Untertitel in eine andere Sprache, auf deinem Gerät. Hebe Schlüsselwörter hervor: Die App vergrößert das Wort, das jeden Satz trägt. Teile eine Vorlage als Link. Japanische, chinesische und thailändische Untertitel werden an der richtigen Stelle umbrochen.
+**Mac what's new:** Probiere jeden Untertitelstil an deinem eigenen Video aus, auch die Pro-Stile, bevor du dich entscheidest. Schneller loslegen: Unter macOS 26 können deine ersten Untertitel Apples integriertes Sprachmodell nutzen, in den unterstützten Sprachen und ohne großen Download. Die Vorschau bleibt scharf, wenn du durch das Video gehst. Mehrere Korrekturen bei der Übersetzung und bei Apple Speech.
 
 **Description:**
 
@@ -170,9 +170,9 @@ OpenCaptions ist Open Source (AGPL-3.0). Lies den Code, baue ihn selbst oder hos
 
 **Keywords:** transkrypcja,reels,tiktok,shorts,mowa na tekst,offline,whisper,wideo,animowane,karaoke,srt,captions
 
-**What's new:** Przetłumacz napisy na inny język, na swoim urządzeniu. Wyróżnij kluczowe słowa: aplikacja powiększa słowo, które niesie każde zdanie. Udostępnij szablon jako link. Napisy po japońsku, chińsku i tajsku dzielą się tam, gdzie powinny.
+**What's new:** Wypróbuj każdy styl napisów na własnym filmie, także style Pro, zanim się zdecydujesz. Zacznij szybciej: w iOS 26 pierwsze napisy mogą korzystać z wbudowanego modelu mowy Apple, w obsługiwanych przez niego językach, bez dużego pobierania. Podgląd pozostaje wyraźny podczas przewijania filmu. Kilka poprawek w tłumaczeniu i Apple Speech.
 
-**Mac what's new:** Dodaj napisy do wielu filmów naraz, z Pro. Przetłumacz napisy na inny język, na swoim urządzeniu. Wyróżnij kluczowe słowa: aplikacja powiększa słowo, które niesie każde zdanie. Udostępnij szablon jako link. Napisy po japońsku, chińsku i tajsku dzielą się tam, gdzie powinny.
+**Mac what's new:** Wypróbuj każdy styl napisów na własnym filmie, także style Pro, zanim się zdecydujesz. Zacznij szybciej: w macOS 26 pierwsze napisy mogą korzystać z wbudowanego modelu mowy Apple, w obsługiwanych przez niego językach, bez dużego pobierania. Podgląd pozostaje wyraźny podczas przewijania filmu. Kilka poprawek w tłumaczeniu i Apple Speech.
 
 **Description:**
 
@@ -207,9 +207,9 @@ OpenCaptions jest open source (AGPL-3.0). Czytaj kod, zbuduj go sam albo uruchom
 
 **Keywords:** transcrever,reels,tiktok,shorts,fala para texto,offline,whisper,vídeo,animadas,karaoke,srt,captions
 
-**What's new:** Traduza suas legendas para outro idioma, no seu dispositivo. Destaque palavras-chave: o app aumenta a palavra que carrega cada frase. Compartilhe uma predefinição por link. Legendas em japonês, chinês e tailandês quebram onde devem.
+**What's new:** Teste qualquer estilo de legenda no seu próprio vídeo, inclusive os Pro, antes de decidir. Comece mais rápido: no iOS 26, suas primeiras legendas podem usar o modelo de fala integrado da Apple, nos idiomas compatíveis, sem um download grande. A prévia continua nítida enquanto você percorre o vídeo. Várias correções na tradução e no Apple Speech.
 
-**Mac what's new:** Legende vários vídeos de uma vez, com o Pro. Traduza suas legendas para outro idioma, no seu dispositivo. Destaque palavras-chave: o app aumenta a palavra que carrega cada frase. Compartilhe uma predefinição por link. Legendas em japonês, chinês e tailandês quebram onde devem.
+**Mac what's new:** Teste qualquer estilo de legenda no seu próprio vídeo, inclusive os Pro, antes de decidir. Comece mais rápido: no macOS 26, suas primeiras legendas podem usar o modelo de fala integrado da Apple, nos idiomas compatíveis, sem um download grande. A prévia continua nítida enquanto você percorre o vídeo. Várias correções na tradução e no Apple Speech.
 
 **Description:**
 
@@ -244,9 +244,9 @@ O OpenCaptions é código aberto (AGPL-3.0). Leia o código, compile você mesmo
 
 **Keywords:** trascrizione,reels,tiktok,shorts,voce in testo,offline,whisper,video,animati,karaoke,srt,captions
 
-**What's new:** Traduci i sottotitoli in un'altra lingua, sul tuo dispositivo. Metti in risalto le parole chiave: l'app ingrandisce la parola che regge ogni frase. Condividi un preset con un link. I sottotitoli in giapponese, cinese e thailandese vanno a capo al punto giusto.
+**What's new:** Prova qualsiasi stile di sottotitoli sul tuo video, anche quelli Pro, prima di decidere. Inizia prima: su iOS 26 i tuoi primi sottotitoli possono usare il modello vocale integrato di Apple, nelle lingue supportate, senza un download pesante. L'anteprima resta nitida mentre scorri il video. Diverse correzioni per la traduzione e Apple Speech.
 
-**Mac what's new:** Sottotitola più video in una volta, con Pro. Traduci i sottotitoli in un'altra lingua, sul tuo dispositivo. Metti in risalto le parole chiave: l'app ingrandisce la parola che regge ogni frase. Condividi un preset con un link. I sottotitoli in giapponese, cinese e thailandese vanno a capo al punto giusto.
+**Mac what's new:** Prova qualsiasi stile di sottotitoli sul tuo video, anche quelli Pro, prima di decidere. Inizia prima: su macOS 26 i tuoi primi sottotitoli possono usare il modello vocale integrato di Apple, nelle lingue supportate, senza un download pesante. L'anteprima resta nitida mentre scorri il video. Diverse correzioni per la traduzione e Apple Speech.
 
 **Description:**
 
@@ -281,9 +281,9 @@ OpenCaptions è open source (AGPL-3.0). Leggi il codice, compilalo da solo o osp
 
 **Keywords:** транскрибация,reels,tiktok,shorts,речь в текст,офлайн,whisper,видео,анимация,караоке,srt,captions
 
-**What's new:** Переводите субтитры на другой язык прямо на устройстве. Выделяйте ключевые слова: приложение увеличивает слово, на котором держится фраза. Делитесь шаблоном по ссылке. Японские, китайские и тайские субтитры переносятся там, где нужно.
+**What's new:** Попробуйте любой стиль субтитров на своём видео, включая стили Pro, прежде чем решать. Начните быстрее: в iOS 26 для первых субтитров можно использовать встроенную модель речи Apple на поддерживаемых ею языках, без большой загрузки. Предпросмотр остаётся чётким при перемотке видео. Несколько исправлений в переводе и Apple Speech.
 
-**Mac what's new:** Добавляйте субтитры сразу к нескольким видео, с Pro. Переводите субтитры на другой язык прямо на устройстве. Выделяйте ключевые слова: приложение увеличивает слово, на котором держится фраза. Делитесь шаблоном по ссылке. Японские, китайские и тайские субтитры переносятся там, где нужно.
+**Mac what's new:** Попробуйте любой стиль субтитров на своём видео, включая стили Pro, прежде чем решать. Начните быстрее: в macOS 26 для первых субтитров можно использовать встроенную модель речи Apple на поддерживаемых ею языках, без большой загрузки. Предпросмотр остаётся чётким при перемотке видео. Несколько исправлений в переводе и Apple Speech.
 
 **Description:**
 
@@ -318,9 +318,9 @@ OpenCaptions — проект с открытым кодом (AGPL-3.0). Чит�
 
 **Keywords:** deşifre,reels,tiktok,shorts,konuşmayı metne,çevrimdışı,whisper,video,animasyonlu,srt,captions,metin
 
-**What's new:** Altyazılarınızı cihazınızda başka bir dile çevirin. Önemli kelimeleri vurgulayın: uygulama her cümleyi taşıyan kelimeyi büyütür. Bir hazır ayarı bağlantıyla paylaşın. Japonca, Çince ve Tayca altyazılar doğru yerden bölünür.
+**What's new:** Karar vermeden önce Pro dahil tüm altyazı stillerini kendi videonuzda deneyin. Daha çabuk başlayın: iOS 26'da ilk altyazılarınız, desteklenen dillerde, büyük bir indirme yapmadan Apple'ın yerleşik konuşma modelini kullanabilir. Videoda gezinirken önizleme net kalır. Çeviride ve Apple Speech'te çeşitli düzeltmeler yapıldı.
 
-**Mac what's new:** Pro ile birden çok videoya tek seferde altyazı ekleyin. Altyazılarınızı cihazınızda başka bir dile çevirin. Önemli kelimeleri vurgulayın: uygulama her cümleyi taşıyan kelimeyi büyütür. Bir hazır ayarı bağlantıyla paylaşın. Japonca, Çince ve Tayca altyazılar doğru yerden bölünür.
+**Mac what's new:** Karar vermeden önce Pro dahil tüm altyazı stillerini kendi videonuzda deneyin. Daha çabuk başlayın: macOS 26'da ilk altyazılarınız, desteklenen dillerde, büyük bir indirme yapmadan Apple'ın yerleşik konuşma modelini kullanabilir. Videoda gezinirken önizleme net kalır. Çeviride ve Apple Speech'te çeşitli düzeltmeler yapıldı.
 
 **Description:**
 
@@ -357,9 +357,9 @@ OpenCaptions açık kaynaklıdır (AGPL-3.0). Kodu okuyun, kendiniz derleyin vey
 
 **Mac keywords:** 文字起こし,テロップ,音声認識,動画,動画編集,キャプション,アニメーション,whisper,srt,youtube,字幕生成,字幕入れ,オフライン
 
-**What's new:** 字幕をデバイス上で別の言語に翻訳できます。「大事な言葉を強調」で、各文の要となる言葉を大きくします。プリセットをリンクで共有できます。日本語、中国語、タイ語の字幕が自然な位置で区切られるようになりました。
+**What's new:** Pro を含むすべての字幕スタイルを、購入前に自分の動画で試せます。iOS 26 では、対応言語なら Apple の内蔵音声モデルを使い、大きなダウンロードなしで最初の字幕を作れます。動画を移動しても、プレビューの字幕がくっきり表示されます。翻訳と Apple Speech の不具合をいくつか修正しました。
 
-**Mac what's new:** Proなら複数の動画にまとめて字幕を付けられます。字幕をデバイス上で別の言語に翻訳できます。「大事な言葉を強調」で、各文の要となる言葉を大きくします。プリセットをリンクで共有できます。日本語、中国語、タイ語の字幕が自然な位置で区切られるようになりました。
+**Mac what's new:** Pro を含むすべての字幕スタイルを、購入前に自分の動画で試せます。macOS 26 では、対応言語なら Apple の内蔵音声モデルを使い、大きなダウンロードなしで最初の字幕を作れます。動画を移動しても、プレビューの字幕がくっきり表示されます。翻訳と Apple Speech の不具合をいくつか修正しました。
 
 **Description:**
 
@@ -394,9 +394,9 @@ OpenCaptionsはオープンソース（AGPL-3.0）です。コードを読む、
 
 **Keywords:** 받아쓰기,릴스,틱톡,쇼츠,음성 텍스트,오프라인,whisper,동영상,캡션,애니메이션,노래방,srt,팟캐스트,영상 편집,자막 생성
 
-**What's new:** 기기에서 자막을 다른 언어로 번역하세요. 핵심 단어 강조: 문장마다 중심이 되는 단어를 크게 보여 줍니다. 프리셋을 링크로 공유하세요. 일본어, 중국어, 태국어 자막이 알맞은 곳에서 나뉩니다.
+**What's new:** 결정하기 전에 Pro를 포함한 모든 자막 스타일을 내 동영상에서 사용해 보세요. 더 빠른 시작: iOS 26에서는 지원되는 언어라면 큰 다운로드 없이 Apple의 내장 음성 모델로 첫 자막을 만들 수 있습니다. 동영상을 탐색할 때도 미리보기가 선명합니다. 번역과 Apple Speech의 여러 문제를 수정했습니다.
 
-**Mac what's new:** Pro로 여러 동영상에 한 번에 자막을 넣으세요. 기기에서 자막을 다른 언어로 번역하세요. 핵심 단어 강조: 문장마다 중심이 되는 단어를 크게 보여 줍니다. 프리셋을 링크로 공유하세요. 일본어, 중국어, 태국어 자막이 알맞은 곳에서 나뉩니다.
+**Mac what's new:** 결정하기 전에 Pro를 포함한 모든 자막 스타일을 내 동영상에서 사용해 보세요. 더 빠른 시작: macOS 26에서는 지원되는 언어라면 큰 다운로드 없이 Apple의 내장 음성 모델로 첫 자막을 만들 수 있습니다. 동영상을 탐색할 때도 미리보기가 선명합니다. 번역과 Apple Speech의 여러 문제를 수정했습니다.
 
 **Description:**
 
@@ -433,9 +433,9 @@ OpenCaptions는 오픈 소스(AGPL-3.0)입니다. 코드를 읽고, 직접 빌�
 
 **Mac keywords:** 转录,语音转文字,语音识别,加字幕,字幕生成,视频,视频编辑,whisper,srt,youtube,动画,离线,短视频,captions
 
-**What's new:** 在设备上将字幕翻译成其他语言。强调关键词：放大每句话中最关键的词。通过链接分享预设。日语、中文和泰语字幕会在合适的位置断开。
+**What's new:** 先在自己的视频上试用任意字幕样式（包括 Pro 样式），再做决定。更快上手：在 iOS 26 上，对于支持的语言，首次制作字幕可使用 Apple 内置的语音模型，无需下载大文件。拖动视频时，预览字幕保持清晰。修复了翻译和 Apple Speech 的多个问题。
 
-**Mac what's new:** 使用 Pro，可一次为多个视频添加字幕。在设备上将字幕翻译成其他语言。强调关键词：放大每句话中最关键的词。通过链接分享预设。日语、中文和泰语字幕会在合适的位置断开。
+**Mac what's new:** 先在自己的视频上试用任意字幕样式（包括 Pro 样式），再做决定。更快上手：在 macOS 26 上，对于支持的语言，首次制作字幕可使用 Apple 内置的语音模型，无需下载大文件。拖动视频时，预览字幕保持清晰。修复了翻译和 Apple Speech 的多个问题。
 
 **Description:**
 
@@ -470,9 +470,9 @@ OpenCaptions 是开源软件（AGPL-3.0）。你可以阅读代码、自行构�
 
 **Keywords:** teks,transkripsi,reels,tiktok,shorts,ucapan ke teks,offline,whisper,video,animasi,karaoke,caption
 
-**What's new:** Terjemahkan teks ke bahasa lain, di perangkat Anda. Tonjolkan kata kunci: aplikasi memperbesar kata yang menjadi inti setiap kalimat. Bagikan preset lewat tautan. Teks bahasa Jepang, Mandarin, dan Thai kini terpotong di tempat yang tepat.
+**What's new:** Coba gaya teks apa pun di video Anda sendiri, termasuk gaya Pro, sebelum memutuskan. Mulai lebih cepat: di iOS 26, teks pertama Anda bisa memakai model ucapan bawaan Apple, dalam bahasa yang didukungnya, tanpa unduhan besar. Pratinjau tetap jelas saat Anda menelusuri video. Beberapa perbaikan pada terjemahan dan Apple Speech.
 
-**Mac what's new:** Beri teks pada beberapa video sekaligus, dengan Pro. Terjemahkan teks ke bahasa lain, di perangkat Anda. Tonjolkan kata kunci: aplikasi memperbesar kata yang menjadi inti setiap kalimat. Bagikan preset lewat tautan. Teks bahasa Jepang, Mandarin, dan Thai kini terpotong di tempat yang tepat.
+**Mac what's new:** Coba gaya teks apa pun di video Anda sendiri, termasuk gaya Pro, sebelum memutuskan. Mulai lebih cepat: di macOS 26, teks pertama Anda bisa memakai model ucapan bawaan Apple, dalam bahasa yang didukungnya, tanpa unduhan besar. Pratinjau tetap jelas saat Anda menelusuri video. Beberapa perbaikan pada terjemahan dan Apple Speech.
 
 **Description:**
 
@@ -507,9 +507,9 @@ OpenCaptions adalah perangkat lunak sumber terbuka (AGPL-3.0). Baca kodenya, ban
 
 **Keywords:** транскрипція,reels,tiktok,shorts,голос у текст,офлайн,whisper,відео,анімація,караоке,srt,captions
 
-**What's new:** Перекладайте субтитри іншою мовою просто на пристрої. Виділяйте ключові слова: застосунок збільшує слово, на якому тримається фраза. Діліться шаблоном за посиланням. Японські, китайські й тайські субтитри переносяться там, де треба.
+**What's new:** Спробуйте будь-який стиль субтитрів на власному відео, зокрема стилі Pro, перш ніж вирішувати. Почніть швидше: в iOS 26 для перших субтитрів можна використати вбудовану модель мовлення Apple підтримуваними нею мовами, без великого завантаження. Попередній перегляд залишається чітким, коли ви перемотуєте відео. Кілька виправлень у перекладі та Apple Speech.
 
-**Mac what's new:** Додавайте субтитри одразу до кількох відео, з Pro. Перекладайте субтитри іншою мовою просто на пристрої. Виділяйте ключові слова: застосунок збільшує слово, на якому тримається фраза. Діліться шаблоном за посиланням. Японські, китайські й тайські субтитри переносяться там, де треба.
+**Mac what's new:** Спробуйте будь-який стиль субтитрів на власному відео, зокрема стилі Pro, перш ніж вирішувати. Почніть швидше: в macOS 26 для перших субтитрів можна використати вбудовану модель мовлення Apple підтримуваними нею мовами, без великого завантаження. Попередній перегляд залишається чітким, коли ви перемотуєте відео. Кілька виправлень у перекладі та Apple Speech.
 
 **Description:**
 
@@ -544,9 +544,9 @@ OpenCaptions — проєкт із відкритим кодом (AGPL-3.0). Ч�
 
 **Keywords:** 影片字幕,語音轉文字,轉錄,聽打,reels,tiktok,shorts,離線,whisper,卡拉OK,srt,動態字幕,字幕製作,podcast,vlog
 
-**What's new:** 在裝置上將字幕翻譯成其他語言。強調關鍵字詞：放大每句話中最關鍵的字詞。透過連結分享預設樣式。日文、中文和泰文字幕會在適當的位置斷開。
+**What's new:** 先在自己的影片上試用任何字幕樣式（包括 Pro 樣式），再做決定。更快上手：在 iOS 26 上，若為支援的語言，首次製作字幕可使用 Apple 內建的語音模型，無需下載大型檔案。拖動影片時，預覽字幕保持清晰。修正了翻譯和 Apple Speech 的多項問題。
 
-**Mac what's new:** 使用 Pro，可一次為多部影片加上字幕。在裝置上將字幕翻譯成其他語言。強調關鍵字詞：放大每句話中最關鍵的字詞。透過連結分享預設樣式。日文、中文和泰文字幕會在適當的位置斷開。
+**Mac what's new:** 先在自己的影片上試用任何字幕樣式（包括 Pro 樣式），再做決定。更快上手：在 macOS 26 上，若為支援的語言，首次製作字幕可使用 Apple 內建的語音模型，無需下載大型檔案。拖動影片時，預覽字幕保持清晰。修正了翻譯和 Apple Speech 的多項問題。
 
 **Description:**
 
@@ -582,9 +582,9 @@ OpenCaptions 是開源軟體（AGPL-3.0）。閱讀程式碼、自行建置，�
 
 **Keywords:** كتابة على الفيديو,تحويل الصوت إلى نص,تفريغ صوتي,reels,tiktok,shorts,whisper,srt,كاريوكي,بودكاست
 
-**What's new:** ترجم تسمياتك التوضيحية إلى لغة أخرى على جهازك. أبرز الكلمات المهمة: يكبّر التطبيق الكلمة التي تحمل معنى كل جملة. شارك نمطًا جاهزًا عبر رابط. تنقسم التسميات اليابانية والصينية والتايلاندية في مواضعها الصحيحة.
+**What's new:** جرّب أي نمط للتسميات التوضيحية على الفيديو الخاص بك، بما في ذلك أنماط Pro، قبل أن تقرر. ابدأ أسرع: على iOS 26 يمكن لتسمياتك الأولى استخدام نموذج الكلام المدمج من Apple، باللغات التي يدعمها، دون تنزيل كبير. تبقى المعاينة واضحة أثناء التنقل في الفيديو. إصلاحات عدة في الترجمة وفي Apple Speech.
 
-**Mac what's new:** أضف تسميات توضيحية إلى عدة مقاطع دفعة واحدة مع Pro. ترجم تسمياتك التوضيحية إلى لغة أخرى على جهازك. أبرز الكلمات المهمة: يكبّر التطبيق الكلمة التي تحمل معنى كل جملة. شارك نمطًا جاهزًا عبر رابط. تنقسم التسميات اليابانية والصينية والتايلاندية في مواضعها الصحيحة.
+**Mac what's new:** جرّب أي نمط للتسميات التوضيحية على الفيديو الخاص بك، بما في ذلك أنماط Pro، قبل أن تقرر. ابدأ أسرع: على macOS 26 يمكن لتسمياتك الأولى استخدام نموذج الكلام المدمج من Apple، باللغات التي يدعمها، دون تنزيل كبير. تبقى المعاينة واضحة أثناء التنقل في الفيديو. إصلاحات عدة في الترجمة وفي Apple Speech.
 
 **Description:**
 
@@ -620,9 +620,9 @@ OpenCaptions مفتوح المصدر (AGPL-3.0). اقرأ الشيفرة، أو 
 
 **Keywords:** कैप्शन,सबटाइटल,वीडियो कैप्शन,ट्रांसक्राइब,आवाज़ से टेक्स्ट,reels,tiktok,shorts,whisper,srt,हिंदी
 
-**What's new:** अपने डिवाइस पर ही कैप्शन का दूसरी भाषा में अनुवाद करें। मुख्य शब्दों पर ज़ोर दें: ऐप हर वाक्य के सबसे अहम शब्द को बड़ा करता है। प्रीसेट को लिंक से शेयर करें। जापानी, चीनी और थाई कैप्शन अब सही जगह पर टूटते हैं।
+**What's new:** फ़ैसला करने से पहले कोई भी कैप्शन स्टाइल अपने वीडियो पर आज़माएँ, Pro स्टाइल भी। जल्दी शुरू करें: iOS 26 पर आपके पहले कैप्शन, समर्थित भाषाओं में, बड़े डाउनलोड के बिना Apple के बिल्ट-इन स्पीच मॉडल से बन सकते हैं। वीडियो में आगे-पीछे जाने पर प्रीव्यू साफ़ रहता है। अनुवाद और Apple Speech में कई सुधार।
 
-**Mac what's new:** Pro के साथ एक साथ कई वीडियो में कैप्शन जोड़ें। अपने डिवाइस पर ही कैप्शन का दूसरी भाषा में अनुवाद करें। मुख्य शब्दों पर ज़ोर दें: ऐप हर वाक्य के सबसे अहम शब्द को बड़ा करता है। प्रीसेट को लिंक से शेयर करें। जापानी, चीनी और थाई कैप्शन अब सही जगह पर टूटते हैं।
+**Mac what's new:** फ़ैसला करने से पहले कोई भी कैप्शन स्टाइल अपने वीडियो पर आज़माएँ, Pro स्टाइल भी। जल्दी शुरू करें: macOS 26 पर आपके पहले कैप्शन, समर्थित भाषाओं में, बड़े डाउनलोड के बिना Apple के बिल्ट-इन स्पीच मॉडल से बन सकते हैं। वीडियो में आगे-पीछे जाने पर प्रीव्यू साफ़ रहता है। अनुवाद और Apple Speech में कई सुधार।
 
 **Description:**
 
@@ -660,9 +660,9 @@ OpenCaptions ओपन सोर्स है (AGPL-3.0)। कोड पढ़�
 
 **Mac keywords:** phụ đề,chèn chữ video,giọng nói thành văn bản,chép lời,tạo phụ đề,youtube,whisper,srt,video
 
-**What's new:** Dịch phụ đề sang ngôn ngữ khác ngay trên thiết bị. Nhấn mạnh từ khóa: ứng dụng phóng to từ mang ý chính của mỗi câu. Chia sẻ mẫu bằng liên kết. Phụ đề tiếng Nhật, tiếng Trung và tiếng Thái được ngắt đúng chỗ.
+**What's new:** Thử mọi kiểu phụ đề trên chính video của bạn, kể cả kiểu Pro, trước khi quyết định. Bắt đầu nhanh hơn: trên iOS 26, phụ đề đầu tiên có thể dùng mô hình giọng nói tích hợp của Apple, với các ngôn ngữ được hỗ trợ, mà không cần tải tệp lớn. Bản xem trước luôn rõ nét khi bạn tua video. Sửa một số lỗi về dịch và Apple Speech.
 
-**Mac what's new:** Thêm phụ đề cho nhiều video cùng lúc, với Pro. Dịch phụ đề sang ngôn ngữ khác ngay trên thiết bị. Nhấn mạnh từ khóa: ứng dụng phóng to từ mang ý chính của mỗi câu. Chia sẻ mẫu bằng liên kết. Phụ đề tiếng Nhật, tiếng Trung và tiếng Thái được ngắt đúng chỗ.
+**Mac what's new:** Thử mọi kiểu phụ đề trên chính video của bạn, kể cả kiểu Pro, trước khi quyết định. Bắt đầu nhanh hơn: trên macOS 26, phụ đề đầu tiên có thể dùng mô hình giọng nói tích hợp của Apple, với các ngôn ngữ được hỗ trợ, mà không cần tải tệp lớn. Bản xem trước luôn rõ nét khi bạn tua video. Sửa một số lỗi về dịch và Apple Speech.
 
 **Description:**
 
@@ -698,9 +698,9 @@ OpenCaptions là phần mềm mã nguồn mở (AGPL-3.0). Đọc mã, tự buil
 
 **Keywords:** ซับ,ซับไตเติ้ล,ใส่ซับวิดีโอ,ถอดเสียง,เสียงเป็นข้อความ,reels,tiktok,shorts,whisper,srt,คาราโอเกะ
 
-**What's new:** แปลคำบรรยายเป็นภาษาอื่นบนอุปกรณ์ของคุณ เน้นคำสำคัญ: แอปขยายคำที่สำคัญที่สุดของแต่ละประโยค แชร์พรีเซ็ตเป็นลิงก์ คำบรรยายภาษาญี่ปุ่น จีน และไทยตัดคำในจุดที่เหมาะสม
+**What's new:** ลองคำบรรยายทุกสไตล์กับวิดีโอของคุณเอง รวมถึงสไตล์ Pro ก่อนตัดสินใจ เริ่มได้เร็วขึ้น: บน iOS 26 คำบรรยายแรกของคุณใช้โมเดลเสียงพูดในตัวของ Apple ได้ในภาษาที่รองรับ โดยไม่ต้องดาวน์โหลดไฟล์ขนาดใหญ่ ตัวอย่างคมชัดขณะเลื่อนดูวิดีโอ แก้ไขปัญหาหลายจุดในการแปลและ Apple Speech
 
-**Mac what's new:** ใส่คำบรรยายให้หลายวิดีโอในครั้งเดียวด้วย Pro แปลคำบรรยายเป็นภาษาอื่นบนอุปกรณ์ของคุณ เน้นคำสำคัญ: แอปขยายคำที่สำคัญที่สุดของแต่ละประโยค แชร์พรีเซ็ตเป็นลิงก์ คำบรรยายภาษาญี่ปุ่น จีน และไทยตัดคำในจุดที่เหมาะสม
+**Mac what's new:** ลองคำบรรยายทุกสไตล์กับวิดีโอของคุณเอง รวมถึงสไตล์ Pro ก่อนตัดสินใจ เริ่มได้เร็วขึ้น: บน macOS 26 คำบรรยายแรกของคุณใช้โมเดลเสียงพูดในตัวของ Apple ได้ในภาษาที่รองรับ โดยไม่ต้องดาวน์โหลดไฟล์ขนาดใหญ่ ตัวอย่างคมชัดขณะเลื่อนดูวิดีโอ แก้ไขปัญหาหลายจุดในการแปลและ Apple Speech
 
 **Description:**
 
