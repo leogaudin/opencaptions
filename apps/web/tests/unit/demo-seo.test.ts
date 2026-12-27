@@ -98,7 +98,17 @@ describe("demo pages: one for each language", () => {
       ...codes().map(urlOf),
       `${SITE_URL}alternatives/`,
       ...PAGE_LANGUAGES.map((c) => `${SITE_URL}safe-zones/${c === "en" ? "" : `${c}/`}`),
+      `${SITE_URL}alternatives/submagic/`,
+      `${SITE_URL}alternatives/capcut/`,
     ]);
+  });
+
+  test("each alternatives page names itself canonical", () => {
+    for (const at of ["alternatives/", "alternatives/submagic/", "alternatives/capcut/"]) {
+      const page = read(`${at}index.html`);
+      assert.ok(page.includes(`<link rel="canonical" href="${SITE_URL}${at}" />`), at);
+      assert.ok(page.includes(`"url":"${SITE_URL}${at}"`), at);
+    }
   });
 });
 
