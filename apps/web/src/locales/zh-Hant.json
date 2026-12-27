@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "其字型 {font} 會在 App 中顯示。",
   "Safe zone checker": "安全區檢查",
   "Emphasize key words": "強調關鍵字詞",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "放大每句話中最關鍵的字詞。還原即可恢復。"
+  "Makes the word that carries each sentence larger. Undo takes it back.": "放大每句話中最關鍵的字詞。還原即可恢復。",
+  "Try your own video": "用你自己的影片試試",
+  "Pick a look and see it on your video.": "選擇一種樣式，在你的影片上查看效果。",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "你的影片不會上傳。首次使用時會下載一個 200 MB 的語音模型。",
+  "Downloading the speech model: {n}%": "正在下載語音模型：{n}%",
+  "This browser cannot read this video.": "此瀏覽器無法讀取這部影片。",
+  "Choose a video of up to {n} minutes.": "請選擇不超過 {n} 分鐘的影片。",
+  "No speech was found in this video.": "這部影片中找不到語音。",
+  "This video could not be transcribed.": "無法轉錄這部影片。"
 }

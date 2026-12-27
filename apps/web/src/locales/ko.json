@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "글꼴({font})은 앱에서 표시됩니다.",
   "Safe zone checker": "세이프존 확인",
   "Emphasize key words": "핵심 단어 강조",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "문장마다 핵심이 되는 단어를 크게 합니다. 실행 취소로 되돌립니다."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "문장마다 핵심이 되는 단어를 크게 합니다. 실행 취소로 되돌립니다.",
+  "Try your own video": "내 동영상으로 해보기",
+  "Pick a look and see it on your video.": "스타일을 골라 내 동영상에서 확인하세요.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "동영상은 업로드되지 않습니다. 처음 한 번 200MB 음성 모델을 다운로드합니다.",
+  "Downloading the speech model: {n}%": "음성 모델 다운로드 중: {n}%",
+  "This browser cannot read this video.": "이 브라우저에서는 이 동영상을 읽을 수 없습니다.",
+  "Choose a video of up to {n} minutes.": "{n}분 이하의 동영상을 선택하세요.",
+  "No speech was found in this video.": "이 동영상에서 음성을 찾지 못했습니다.",
+  "This video could not be transcribed.": "이 동영상을 받아쓰지 못했습니다."
 }

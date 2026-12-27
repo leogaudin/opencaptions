@@ -652,6 +652,11 @@ the same engine (WebAssembly) as in the editor and the download; nothing is draw
 - The clips are data: `demo-public/demo/clips.json` names each clip's video, transcript (the
   API's `Transcript` shape) and credit (shown in the footer; CC BY asks for it). `scripts/make-demo-clip.sh`
   cuts one from a long film (9:16 crop, H.264 + AAC; the current one is 720x1280, 14 s, about 1.4 MB, small enough to serve from the site itself). Safari plays a video only from a server that answers Range requests, and Cloudflare's static assets answer them with the whole file, so the clips go through a Worker (`apps/web/demo-worker.ts`, `run_worker_first` for `/demo/clips/*` in `apps/web/wrangler.jsonc`) that returns the bytes asked for (206). Replacing a clip is replacing its files and the manifest entry; with more than one, the page shows a chip for each.
+- A visitor can try their own video (`ownVideo.ts`, `OwnVideoButton.tsx`): it becomes a project in the page as a clip
+  does, with its object URL as its id, and is never uploaded. Whisper base runs in a worker (`transcribe.worker.ts`,
+  transformers.js on WebGPU), so the button shows only on a computer whose browser has WebGPU. The model comes from
+  Hugging Face and its runtime from jsDelivr, only once a video is chosen (the runtime's file is over the 25 MiB
+  Cloudflare takes). There is no saving here: that is the app's and the server's.
 - The engine's `.wasm` and fonts are not committed: the web Dockerfile's `demo-site` stage builds
   them and the site (`make demo` writes `apps/web/dist-demo`). CI builds that stage on every run and
   `publish-demo` deploys it with `wrangler deploy` from `apps/web` (`wrangler.jsonc`) on `main`, only when `CLOUDFLARE_API_TOKEN`

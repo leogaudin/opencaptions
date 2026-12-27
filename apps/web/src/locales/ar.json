@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "يظهر خطه {font} في التطبيق.",
   "Safe zone checker": "فاحص المنطقة الآمنة",
   "Emphasize key words": "إبراز الكلمات المهمة",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "يكبّر الكلمة التي تحمل معنى كل جملة. التراجع يعيدها كما كانت."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "يكبّر الكلمة التي تحمل معنى كل جملة. التراجع يعيدها كما كانت.",
+  "Try your own video": "جرّب بالفيديو الخاص بك",
+  "Pick a look and see it on your video.": "اختر نمطًا وشاهده على الفيديو الخاص بك.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "لا يُرفع الفيديو الخاص بك. في المرة الأولى يُنزَّل نموذج كلام بحجم 200 ميغابايت.",
+  "Downloading the speech model: {n}%": "جارٍ تنزيل نموذج الكلام: {n}%",
+  "This browser cannot read this video.": "لا يستطيع هذا المتصفح قراءة هذا الفيديو.",
+  "Choose a video of up to {n} minutes.": "اختر فيديو لا تزيد مدته على {n} دقائق.",
+  "No speech was found in this video.": "لم يُعثر على كلام في هذا الفيديو.",
+  "This video could not be transcribed.": "تعذّر تفريغ هذا الفيديو."
 }

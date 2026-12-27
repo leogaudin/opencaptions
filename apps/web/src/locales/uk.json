@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "Його шрифт, {font}, видно в застосунку.",
   "Safe zone checker": "Перевірка безпечної зони",
   "Emphasize key words": "Виділити ключові слова",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "Збільшує слово, на якому тримається фраза. «Скасувати» поверне як було."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Збільшує слово, на якому тримається фраза. «Скасувати» поверне як було.",
+  "Try your own video": "Спробувати на своєму відео",
+  "Pick a look and see it on your video.": "Виберіть стиль і перегляньте його на своєму відео.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "Ваше відео нікуди не вивантажується. Першого разу завантажується мовна модель, 200 МБ.",
+  "Downloading the speech model: {n}%": "Завантаження мовної моделі: {n}%",
+  "This browser cannot read this video.": "Цей браузер не може прочитати це відео.",
+  "Choose a video of up to {n} minutes.": "Виберіть відео тривалістю до {n} хвилин.",
+  "No speech was found in this video.": "У цьому відео не знайдено мовлення.",
+  "This video could not be transcribed.": "Не вдалося розшифрувати це відео."
 }

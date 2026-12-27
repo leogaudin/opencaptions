@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "Font-nya, {font}, tampil di aplikasi.",
   "Safe zone checker": "Pemeriksa zona aman",
   "Emphasize key words": "Tonjolkan kata kunci",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "Memperbesar kata yang menjadi inti setiap kalimat. Urungkan untuk mengembalikannya."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Memperbesar kata yang menjadi inti setiap kalimat. Urungkan untuk mengembalikannya.",
+  "Try your own video": "Coba dengan video Anda",
+  "Pick a look and see it on your video.": "Pilih gaya dan lihat di video Anda.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "Video Anda tidak diunggah. Pertama kali, model suara 200 MB akan diunduh.",
+  "Downloading the speech model: {n}%": "Mengunduh model suara: {n}%",
+  "This browser cannot read this video.": "Browser ini tidak dapat membaca video ini.",
+  "Choose a video of up to {n} minutes.": "Pilih video berdurasi maksimal {n} menit.",
+  "No speech was found in this video.": "Tidak ditemukan ucapan dalam video ini.",
+  "This video could not be transcribed.": "Video ini tidak dapat ditranskripsikan."
 }

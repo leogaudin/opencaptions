@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "其字体 {font} 会在 App 中显示。",
   "Safe zone checker": "安全区检查",
   "Emphasize key words": "强调关键词",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "放大每句话中最关键的词。撤销即可还原。"
+  "Makes the word that carries each sentence larger. Undo takes it back.": "放大每句话中最关键的词。撤销即可还原。",
+  "Try your own video": "用你自己的视频试试",
+  "Pick a look and see it on your video.": "选择一种样式，在你的视频上查看效果。",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "你的视频不会上传。首次使用时会下载一个 200 MB 的语音模型。",
+  "Downloading the speech model: {n}%": "正在下载语音模型：{n}%",
+  "This browser cannot read this video.": "此浏览器无法读取该视频。",
+  "Choose a video of up to {n} minutes.": "请选择不超过 {n} 分钟的视频。",
+  "No speech was found in this video.": "该视频中没有找到语音。",
+  "This video could not be transcribed.": "无法转录该视频。"
 }

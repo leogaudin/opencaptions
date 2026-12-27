@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "Yazı tipi {font} uygulamada görünür.",
   "Safe zone checker": "Güvenli alan denetleyicisi",
   "Emphasize key words": "Önemli kelimeleri vurgula",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "Her cümleyi taşıyan kelimeyi büyütür. Geri al eski haline döndürür."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Her cümleyi taşıyan kelimeyi büyütür. Geri al eski haline döndürür.",
+  "Try your own video": "Kendi videonuzla deneyin",
+  "Pick a look and see it on your video.": "Bir görünüm seçin ve videonuzda görün.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "Videonuz yüklenmez. İlk seferde 200 MB'lık bir konuşma modeli indirilir.",
+  "Downloading the speech model: {n}%": "Konuşma modeli indiriliyor: %{n}",
+  "This browser cannot read this video.": "Bu tarayıcı bu videoyu okuyamıyor.",
+  "Choose a video of up to {n} minutes.": "En fazla {n} dakikalık bir video seçin.",
+  "No speech was found in this video.": "Bu videoda konuşma bulunamadı.",
+  "This video could not be transcribed.": "Bu video yazıya dökülemedi."
 }

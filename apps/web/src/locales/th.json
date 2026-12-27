@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "ฟอนต์ {font} จะแสดงในแอป",
   "Safe zone checker": "ตรวจพื้นที่ปลอดภัย",
   "Emphasize key words": "เน้นคำสำคัญ",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "ขยายคำที่สำคัญที่สุดของแต่ละประโยค เลิกทำเพื่อย้อนกลับ"
+  "Makes the word that carries each sentence larger. Undo takes it back.": "ขยายคำที่สำคัญที่สุดของแต่ละประโยค เลิกทำเพื่อย้อนกลับ",
+  "Try your own video": "ลองกับวิดีโอของคุณ",
+  "Pick a look and see it on your video.": "เลือกสไตล์แล้วดูบนวิดีโอของคุณ",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "วิดีโอของคุณจะไม่ถูกอัปโหลด ครั้งแรกจะมีการดาวน์โหลดโมเดลเสียงพูดขนาด 200 MB",
+  "Downloading the speech model: {n}%": "กำลังดาวน์โหลดโมเดลเสียงพูด: {n}%",
+  "This browser cannot read this video.": "เบราว์เซอร์นี้อ่านวิดีโอนี้ไม่ได้",
+  "Choose a video of up to {n} minutes.": "เลือกวิดีโอที่ยาวไม่เกิน {n} นาที",
+  "No speech was found in this video.": "ไม่พบเสียงพูดในวิดีโอนี้",
+  "This video could not be transcribed.": "ถอดเสียงวิดีโอนี้ไม่ได้"
 }

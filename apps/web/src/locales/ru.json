@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "Его шрифт, {font}, виден в приложении.",
   "Safe zone checker": "Проверка безопасной зоны",
   "Emphasize key words": "Выделить ключевые слова",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "Увеличивает слово, на котором держится фраза. «Отменить» вернёт как было."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Увеличивает слово, на котором держится фраза. «Отменить» вернёт как было.",
+  "Try your own video": "Попробовать на своём видео",
+  "Pick a look and see it on your video.": "Выберите стиль и посмотрите его на своём видео.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "Ваше видео никуда не загружается. В первый раз скачивается речевая модель, 200 МБ.",
+  "Downloading the speech model: {n}%": "Загрузка речевой модели: {n}%",
+  "This browser cannot read this video.": "Этот браузер не может прочитать это видео.",
+  "Choose a video of up to {n} minutes.": "Выберите видео не длиннее {n} минут.",
+  "No speech was found in this video.": "В этом видео не найдена речь.",
+  "This video could not be transcribed.": "Не удалось расшифровать это видео."
 }

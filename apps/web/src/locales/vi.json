@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "Phông chữ {font} của mẫu hiển thị trong ứng dụng.",
   "Safe zone checker": "Kiểm tra vùng an toàn",
   "Emphasize key words": "Nhấn mạnh từ khóa",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "Phóng to từ mang ý chính của mỗi câu. Hoàn tác để trở lại như cũ."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Phóng to từ mang ý chính của mỗi câu. Hoàn tác để trở lại như cũ.",
+  "Try your own video": "Thử với video của bạn",
+  "Pick a look and see it on your video.": "Chọn một kiểu và xem trên video của bạn.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "Video của bạn không bị tải lên. Lần đầu, một mô hình giọng nói 200 MB sẽ được tải xuống.",
+  "Downloading the speech model: {n}%": "Đang tải mô hình giọng nói: {n}%",
+  "This browser cannot read this video.": "Trình duyệt này không đọc được video này.",
+  "Choose a video of up to {n} minutes.": "Hãy chọn video dài tối đa {n} phút.",
+  "No speech was found in this video.": "Không tìm thấy lời nói trong video này.",
+  "This video could not be transcribed.": "Không thể chép lời video này."
 }

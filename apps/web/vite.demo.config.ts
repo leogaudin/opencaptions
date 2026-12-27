@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, type Plugin } from "vite";
+import { defaultClientConditions, defineConfig, type Plugin } from "vite";
 import { fillPage, localizePage, renderDemo } from "./scripts/demo-prerender.ts";
 import { PAGE_LANGUAGES, safeZonePage } from "./scripts/safe-zone-page.ts";
 
@@ -85,7 +85,12 @@ export default defineConfig({
   root: import.meta.dirname,
   publicDir: "demo-public",
   plugins: [demoAsIndex, demoPage, react(), tailwindcss()],
-  resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
+  resolve: {
+    alias: { "@": path.resolve(import.meta.dirname, "./src") },
+    // The speech model's runtime (src/demo/transcribe.worker.ts) comes from its CDN when a visitor asks
+    // for it: its file is over the 25 MiB Cloudflare takes.
+    conditions: ["onnxruntime-web-use-extern-wasm", ...defaultClientConditions],
+  },
   server: { host: true, port: 5174 },
   build: {
     outDir: "dist-demo",

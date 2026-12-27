@@ -1,6 +1,6 @@
 /**
  * The public demo (opencaptions.app): the editor's own preview and its own preset tiles over a
- * sample clip. No API, no account, nothing saved; the captions are drawn by the engine,
+ * sample clip, or the visitor's own. No API, no account, nothing saved; the captions are drawn by the engine,
  * exactly as in the editor and the download.
  */
 import { Volume2, VolumeX } from "lucide-react";
@@ -14,6 +14,7 @@ import { useEditorStore } from "@/store/editorStore";
 import { type Clip, loadClip, loadManifest } from "./clips";
 import { deviceOf } from "./device";
 import { demoFrameClass, external, Page, playerBoxClass } from "./Landing";
+import { OwnVideoButton } from "./OwnVideoButton";
 
 /**
  * Plays the clip as it loads (muted, unless the visitor asked for less motion), and again and again.
@@ -97,6 +98,7 @@ function Demo() {
   const [clips, setClips] = useState<Clip[]>([]);
   const [clipId, setClipId] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [own, setOwn] = useState(false);
   const style = useEditorStore((s) => s.style);
   const setStyle = useEditorStore((s) => s.setStyle);
   const loaded = useEditorStore((s) => s.project !== null);
@@ -167,8 +169,16 @@ function Demo() {
               ))}
             </div>
           )}
+          <OwnVideoButton
+            onReady={(ready) => {
+              useEditorStore.setState(ready);
+              setOwn(true);
+            }}
+          />
           <p className="mb-3 text-sm text-muted-foreground">
-            {t("Pick a look and see it on the sample clip.")}
+            {own
+              ? t("Pick a look and see it on your video.")
+              : t("Pick a look and see it on the sample clip.")}
           </p>
           <PresetStrip
             activeId={active?.id}

@@ -36,11 +36,16 @@ export function loadManifest(): Promise<Clip[]> {
   return manifest;
 }
 
-/** The project the editor's preview is given for a clip: one that exists nowhere but in the page. */
-export async function loadClip(clip: Clip): Promise<{ project: Project; transcript: Transcript }> {
-  const r = await fetch(`${BASE}/clips/${clip.transcript}`);
-  if (!r.ok) throw new Error(`${clip.transcript}: ${r.status}`);
-  const transcript = (await r.json()) as Transcript;
+/** What the editor's preview is given: a project that exists nowhere but in the page. */
+export interface ClipProject {
+  project: Project;
+  transcript: Transcript;
+}
+
+export function projectOf(
+  clip: Pick<Clip, "id" | "label" | "video" | "width" | "height" | "duration" | "fps">,
+  transcript: Transcript,
+): ClipProject {
   const now = new Date().toISOString();
   const project: Project = {
     id: clip.id,
@@ -58,4 +63,10 @@ export async function loadClip(clip: Clip): Promise<{ project: Project; transcri
     active_job: null,
   };
   return { project, transcript };
+}
+
+export async function loadClip(clip: Clip): Promise<ClipProject> {
+  const r = await fetch(`${BASE}/clips/${clip.transcript}`);
+  if (!r.ok) throw new Error(`${clip.transcript}: ${r.status}`);
+  return projectOf(clip, (await r.json()) as Transcript);
 }

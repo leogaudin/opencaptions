@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "フォント（{font}）はアプリで表示されます。",
   "Safe zone checker": "セーフゾーンチェッカー",
   "Emphasize key words": "大事な言葉を強調",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "各文の要となる言葉を大きくします。取り消しで元に戻せます。"
+  "Makes the word that carries each sentence larger. Undo takes it back.": "各文の要となる言葉を大きくします。取り消しで元に戻せます。",
+  "Try your own video": "自分の動画で試す",
+  "Pick a look and see it on your video.": "スタイルを選んで、自分の動画で確認できます。",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "動画はアップロードされません。初回のみ、200 MBの音声認識モデルをダウンロードします。",
+  "Downloading the speech model: {n}%": "音声認識モデルをダウンロード中：{n}%",
+  "This browser cannot read this video.": "このブラウザではこの動画を読み込めません。",
+  "Choose a video of up to {n} minutes.": "{n}分以内の動画を選んでください。",
+  "No speech was found in this video.": "この動画に音声が見つかりませんでした。",
+  "This video could not be transcribed.": "この動画を文字起こしできませんでした。"
 }

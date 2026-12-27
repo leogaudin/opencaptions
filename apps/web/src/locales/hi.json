@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "इसका फ़ॉन्ट {font} ऐप में दिखता है।",
   "Safe zone checker": "सेफ़ ज़ोन जाँच",
   "Emphasize key words": "मुख्य शब्दों पर ज़ोर दें",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "हर वाक्य के सबसे अहम शब्द को बड़ा करता है। पहले जैसा करने के लिए पूर्ववत करें।"
+  "Makes the word that carries each sentence larger. Undo takes it back.": "हर वाक्य के सबसे अहम शब्द को बड़ा करता है। पहले जैसा करने के लिए पूर्ववत करें।",
+  "Try your own video": "अपने वीडियो पर आज़माएँ",
+  "Pick a look and see it on your video.": "कोई स्टाइल चुनें और उसे अपने वीडियो पर देखें।",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "आपका वीडियो अपलोड नहीं होता। पहली बार 200 MB का स्पीच मॉडल डाउनलोड होता है।",
+  "Downloading the speech model: {n}%": "स्पीच मॉडल डाउनलोड हो रहा है: {n}%",
+  "This browser cannot read this video.": "यह ब्राउज़र इस वीडियो को नहीं पढ़ सकता।",
+  "Choose a video of up to {n} minutes.": "अधिकतम {n} मिनट का वीडियो चुनें।",
+  "No speech was found in this video.": "इस वीडियो में कोई आवाज़ नहीं मिली।",
+  "This video could not be transcribed.": "इस वीडियो को ट्रांसक्राइब नहीं किया जा सका।"
 }

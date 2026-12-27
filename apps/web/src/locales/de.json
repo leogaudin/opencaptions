@@ -466,5 +466,13 @@
   "Its font, {font}, shows in the app.": "Seine Schrift, {font}, erscheint in der App.",
   "Safe zone checker": "Safe-Zone-Prüfer",
   "Emphasize key words": "Schlüsselwörter hervorheben",
-  "Makes the word that carries each sentence larger. Undo takes it back.": "Vergrößert das Wort, das jeden Satz trägt. Widerrufen macht es rückgängig."
+  "Makes the word that carries each sentence larger. Undo takes it back.": "Vergrößert das Wort, das jeden Satz trägt. Widerrufen macht es rückgängig.",
+  "Try your own video": "Mit eigenem Video testen",
+  "Pick a look and see it on your video.": "Wähle einen Look und sieh ihn auf deinem Video.",
+  "Your video is not uploaded. The first time, a 200 MB speech model is downloaded.": "Dein Video wird nicht hochgeladen. Beim ersten Mal wird ein Sprachmodell mit 200 MB geladen.",
+  "Downloading the speech model: {n}%": "Sprachmodell wird geladen: {n} %",
+  "This browser cannot read this video.": "Dieser Browser kann dieses Video nicht lesen.",
+  "Choose a video of up to {n} minutes.": "Wähle ein Video von höchstens {n} Minuten.",
+  "No speech was found in this video.": "In diesem Video wurde keine Sprache gefunden.",
+  "This video could not be transcribed.": "Dieses Video konnte nicht transkribiert werden."
 }
