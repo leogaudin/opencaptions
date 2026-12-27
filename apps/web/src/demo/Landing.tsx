@@ -363,6 +363,20 @@ function Footer({ credits }: { credits?: ReactNode }) {
       </nav>
       {credits}
       {t("OpenCaptions is free software, AGPL-3.0.")}
+      {/* Their free listing asks for this link; the image is our own copy, so no visitor's browser calls them. */}
+      <a
+        href="https://www.opensourcealternatives.to"
+        {...external}
+        className="mx-auto mt-6 block w-fit"
+      >
+        <img
+          src="/badge-osa.svg"
+          alt="As seen on Open Source Alternatives"
+          width={270}
+          height={20}
+          loading="lazy"
+        />
+      </a>
     </footer>
   );
 }

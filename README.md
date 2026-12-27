@@ -199,3 +199,5 @@ BTC  bc1qac8u7xc5zan6a6fng8gqp7drapau9208d0l9wp
 ETH  0xc5C9fE87f10BdC4FecEF9De48cD3ba942640774e
 XMR  86bcvPxVaqpTgXuk7FPuJa9sYXbUZnAAFj1sdSiSpr8bWpmW2VhMAF4dzXP2Lead3XFRDurqHnYcKNC2RLPQWvVJ9hbM2Kg
 ```
+
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
