@@ -63,7 +63,7 @@ COPY --from=blog package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 ENV ASTRO_TELEMETRY_DISABLED=1 ASTRO_DISABLE_UPDATE_CHECK=true
 COPY --from=engine testdata /repo/apps/engine/testdata
-COPY --from=engine fonts/Poppins-ExtraBold.ttf fonts/Inter.ttf /repo/apps/engine/fonts/
+COPY --from=engine fonts/Inter.ttf /repo/apps/engine/fonts/
 COPY src/lib/presets.json /repo/apps/web/src/lib/presets.json
 COPY demo-public/favicon.svg /repo/apps/web/demo-public/favicon.svg
 COPY --from=blog astro.config.ts tsconfig.json ./

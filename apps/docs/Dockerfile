@@ -14,8 +14,8 @@ FROM deps AS build
 ENV ASTRO_TELEMETRY_DISABLED=1 ASTRO_DISABLE_UPDATE_CHECK=true
 COPY . .
 COPY --from=docs . src/content/docs
-COPY --from=blog src/lib/card.ts src/lib/card.ts
-COPY --from=engine fonts/Poppins-ExtraBold.ttf fonts/Inter.ttf /repo/apps/engine/fonts/
+COPY --from=blog src/lib/card.ts src/lib/Inter-Black.ttf src/lib/
+COPY --from=engine fonts/Inter.ttf /repo/apps/engine/fonts/
 COPY public/img/favicon.svg /repo/apps/web/demo-public/favicon.svg
 RUN npm run build
 

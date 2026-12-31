@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="apps/ios/OpenCaptions/Resources/Assets.xcassets/AppIcon.appiconset/icon.png" alt="OpenCaptions" width="112" height="112">
+<img src=".github/readme/banner.webp" alt="Say it. See it. Three videos with animated captions on them" width="100%">
 
 # OpenCaptions
 

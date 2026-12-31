@@ -25,7 +25,8 @@ export const DESCRIPTION = msg(
   "Add word-by-word animated captions to any video. Open source and private: transcribe with Whisper, Parakeet or Apple Speech on your iPhone or your own server.",
 );
 export const OG_IMAGE = `${SITE_URL}og.png`;
-const OG_ALT = "OpenCaptions: animated captions that stop the scroll. Free and open source.";
+const OG_ALT =
+  "Say it. See it. OpenCaptions: animated captions for your videos, free and open source.";
 const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 
 const FEATURES = [

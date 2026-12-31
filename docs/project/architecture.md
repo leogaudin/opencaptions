@@ -674,7 +674,7 @@ the same engine (WebAssembly) as in the editor and the download; nothing is draw
   entries in `pages.ts` and `sitemap.xml`; the tests fail until all agree.
   Files for crawlers are in `demo-public/`: `robots.txt` (everyone welcome, the AI crawlers named),
   `sitemap.xml`, `llms.txt`, the icons and `site.webmanifest`, and `og.png` (the link preview,
-  rebuilt by `scripts/make-og-image.swift`). `tests/unit/demo-seo.test.ts` checks all of it. When the
+  rebuilt by `scripts/make-share-images.mjs`). `tests/unit/demo-seo.test.ts` checks all of it. When the
   App Store link exists, set `APP_STORE_URL` in `links.ts` (the page and the structured data follow)
   and update `llms.txt`.
 - The safe zone checker (`safe-zones.html`, `src/demo/safe-zones.ts`) lays the editor's own zones
