@@ -1,6 +1,19 @@
 # Changelog
 
 Every change to OpenCaptions, from its commit messages.
+## 1.11.0 (2026-12-31)
+
+On the App Store for iPhone and iPad; the Mac version follows once Apple has reviewed it.
+
+### Features
+- In the app: every caption style can be tried on a video, and only saving with a Pro one asks for Pro
+- In the app: the first captions need no download on iOS 26 and macOS 26, with Apple's speech model until another is chosen
+- In the app: tap the mark on the video to see what Pro adds
+- The website's demo tries the looks on your own video, transcribed in the browser
+- A page each comparing OpenCaptions with Submagic and CapCut
+
+### Fixes
+- In the app: the preview's captions change at once when a style is picked
 ## 1.10.0 (2026-12-26)
 
 The version of the iPhone, iPad and Mac app now on the App Store; from here on, the app and the rest share one number.
